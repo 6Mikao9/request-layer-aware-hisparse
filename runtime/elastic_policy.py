@@ -37,14 +37,17 @@ def profile_from_measurements(path):
                 rates[str(upper)][str(row["layer"])] = row["misses"] / row["lookups"]
                 xs.append(row["misses"] / steps)
                 ys.append(timing[row["layer"]])
-    n = len(xs)
-    mx, my = sum(xs) / n, sum(ys) / n
-    slope = sum((x - mx) * (y - my) for x, y in zip(xs, ys)) / sum((x - mx) ** 2 for x in xs)
+    # Native organic B1 kernel median, MiniMax-M3.1-Flash A100 TP8, Nov 27.
+    # Use it as a low-load prior, then refit the slope conditional on that prior.
+    fixed_us = 4.096
+    slope = sum(x * (y - fixed_us) for x, y in zip(xs, ys)) / sum(x * x for x in xs)
+    if slope <= 0:
+        raise ValueError("MiniMax kernel observations imply nonpositive transfer cost")
     c4 = {}
     for wave in data["deepseek"]["waves"]:
         upper = wave["context_tokens"][1]
         c4[str(upper)] = {str(r["main_layer"]): r["miss_rate"] for r in wave["layers"]}
-    return dict(minimax=dict(miss_rate=rates, fixed_us=max(0.0, my - slope * mx),
+    return dict(minimax=dict(miss_rate=rates, fixed_us=fixed_us,
                              h2d_gbps=512 / slope / 1e3, bytes_per_miss=512, selected_rows=2048),
                 deepseek_v4=dict(miss_rate=c4, selected_rows=data["deepseek"]["top_k_c4_records"]))
 
@@ -71,7 +74,13 @@ def load_profile(config, root):
 class CostModel:
     def __init__(self, profile):
         self.p = profile
-        self._bins = [(int(k), v) for k, v in profile["miss_rate"].items()]
+        self._bins = sorted((int(k), v) for k, v in profile["miss_rate"].items())
+
+    def ranking_rate(self, layer):
+        key = str(layer)
+        if not self._bins or any(key not in rates for _, rates in self._bins):
+            raise ValueError(f"by_miss_rate requires layer {layer} in every context bin")
+        return sum(rates[key] for _, rates in self._bins) / len(self._bins)
 
     def miss_rate(self, layer, ctx):
         for upper, layers in self._bins:
@@ -185,7 +194,14 @@ class Controller:
         if slo is None:
             return True
         predicted = self.predict_ms(level, batch, ctx)
-        return predicted is None or predicted * slo["tail_factor"] + slo["margin_ms"] <= slo["tpot_ms"]
+        if "measured_bounds" in slo:
+            covered = [cell["upper_ms"] for cell in slo["measured_bounds"]
+                       if cell["level"] == level and cell["batch_min"] <= batch <= cell["batch_max"]
+                       and cell["ctx_min"] <= ctx <= cell["ctx_max"]]
+            if not covered:
+                return False
+            predicted = max(covered + ([predicted] if predicted is not None else []))
+        return predicted is not None and predicted * slo["tail_factor"] + slo["margin_ms"] <= slo["tpot_ms"]
 
     def admission_cap(self, level, ctx):
         """Largest running batch to admit: the SLO bound (with ``slo_admission``) and the batch of the operating

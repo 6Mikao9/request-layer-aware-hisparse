@@ -690,6 +690,55 @@ def scheduler_of(rig, waiting=()):
 
 
 class ControlLoopTests(RigCase):
+    def test_idle_queue_decides_on_arrival_and_retries_after_busy(self):
+        rig = Rig(self, controller={"interval_steps": 4})
+        scheduler = scheduler_of(rig)
+        scheduler.last_batch = None
+        observed = []
+        decide = rig.rt.controller.tick
+
+        def track(obs):
+            observed.append(obs)
+            return decide(obs)
+
+        rig.rt.controller.tick = track
+        for step in (0, 3, 4):
+            rig.rt.steps = step
+            rig.rt.tick(scheduler)
+        self.assertFalse(observed)
+        scheduler.waiting_queue = scheduler_of(rig, waiting=[rig.rt.logical.tokens() + 1]).waiting_queue
+        scheduler.chunked_req = object()
+        rig.rt.tick(scheduler)
+        self.assertTrue(observed[-1].busy)
+        scheduler.chunked_req = None
+        for _ in range(4):
+            rig.rt.tick(scheduler)
+        self.assertEqual(len(observed), 2)
+        self.assertFalse(observed[-1].busy)
+        self.assertGreater(rig.rt.logical.tokens(), observed[-1].tokens)
+        scheduler.waiting_queue = scheduler_of(rig, waiting=[8]).waiting_queue
+        rig.rt.tick(scheduler)
+        self.assertEqual(len(observed), 3)
+
+    def test_smooth_fill_waits_for_peer_and_uses_broadcast_budget(self):
+        rig = Rig(self, mode="smooth")
+        rt = rig.rt
+        rt.rank = 1
+        rt.fill_job = (0, [], [], {})
+        budgets = []
+        votes = []
+        rt._broadcast = lambda value: 7 if value is None else self.fail("nonleader supplied budget")
+
+        def vote(value):
+            votes.append(value)
+            return 0
+
+        rt._agree_min = vote
+        rt.kv.fill = lambda indices, budget, stale_rows: budgets.append(budget) or 0
+        rt._advance_fill(None)
+        self.assertEqual((budgets, votes), ([7], [1]))
+        self.assertIsNotNone(rt.fill_job)
+
     def test_pinned_level_then_controller_backfills_under_low_demand(self):
         rig = Rig(self, controller={"dwell_steps": 2})
         rig.admit(1, 6)

@@ -62,6 +62,11 @@ class ParseTests(unittest.TestCase):
 
 
 class ResolveTests(unittest.TestCase):
+    def test_glm51_prior_is_explicit_and_does_not_require_profile(self):
+        cfg, _ = ec.read(FIXTURES / "glm51_quant_steady.json")
+        self.assertEqual(cfg.groups, "by_layer_id")
+        self.assertEqual(cfg.resolve(range(12)).groups, (tuple(range(1, 9)), (9, 10, 11)))
+
     def test_symbolic_lists_resolve_against_the_bound_model(self):
         config = ec.parse({"schema": ec.SCHEMA, "model": "dsa", "mode": "smooth",
                            "layers": {"eviction_order": ec.BY_MISS_RATE, "granularity": 2,

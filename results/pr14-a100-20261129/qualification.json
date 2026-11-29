@@ -1,0 +1,22 @@
+{
+  "date_asia_shanghai": "2026-11-29",
+  "base_commit": "c0dcb7658c2dea8d5be3759608ec69e390f91ed0",
+  "image_id": "sha256:614b1509bcb729c653528d448bff9850f8977fcad9d12ba56bd6dbe3d7985e87",
+  "sglang_pinned_commit": "e7399a46f420d5903c3f2eddee74f0f9cfe68e11",
+  "elastic_source_hashes_verified": 58,
+  "single_gpu_gate": {
+    "device": "NVIDIA A100-SXM4-80GB",
+    "capability": [8, 0],
+    "event": "hisparse_elastic_gate",
+    "torch": "2.15.0.dev20261005+cu134",
+    "route": {"blocks": true, "tokens": true, "tokens_c4": true},
+    "transfer": {"c4": true, "tokens": true},
+    "vmm": {"chunks": 12, "free": 1, "ok": true, "states": 4},
+    "status": "pass"
+  },
+  "minimax_private_captures_on_shared_storage": [
+    {"cohort": "B1 calibration archive", "requests": 3, "source_tp": 4, "layers": 60, "request_bytes": 10782406298},
+    {"cohort": "B8 graph qualification archive", "requests": 8, "source_tp": 4, "layers": 60, "request_bytes": 33337193917}
+  ],
+  "scope": "Capture checks covered committed per-layer files, SHA-256 receipts, replicated indices, tokenizer, input identity and first output token. The CUDA gate used synthetic rows and did not time a language-model decode."
+}

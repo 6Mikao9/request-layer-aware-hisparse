@@ -26,6 +26,7 @@ from contextlib import contextmanager, nullcontext
 import hashlib
 import importlib
 import json
+import os
 from pathlib import Path
 import time
 
@@ -325,6 +326,7 @@ class Runtime:
         self.group = coordinator.tp_group                  # the coordinator's CPU (Gloo) TP group
         self.rank = dist.get_rank(group=self.group)
         self.steps, self.last_tick, self.step_ms = 0, None, []
+        self.idle_head, self.idle_polls = None, 0
         self.pinned_level, self.receipts = None, []
         self.captured = set()
         self.capture_level = None
@@ -425,6 +427,11 @@ class Runtime:
         rank (FIFO, one agreed count; every rank admitted the same requests), so no decode step waits for a
         long host-to-device copy."""
         kv = self.kv
+        if self.st.get("file_handoff") == "b8":
+            # The pinned file receiver synchronizes each imported request, then
+            # publishes the entire ordered wave after its own TP vote.
+            del kv.fills[:kv.ready()]
+            return
         self.held = [req for _, req in kv.fills]
         if not kv.fills:
             return
@@ -442,15 +449,30 @@ class Runtime:
             self.stock_running = scheduler.max_running_requests
         now = time.monotonic()
         last = last_batch if last_batch is not None else getattr(scheduler, "last_batch", None)
-        if last is not None and last.forward_mode.is_decode():
+        decoded = last is not None and last.forward_mode.is_decode()
+        if decoded:
             self.steps += 1
-            if self.last_tick is not None:
+            if self.rank == 0 and self.last_tick is not None:
                 self.step_ms.append(1e3 * (now - self.last_tick))
         self.last_tick = now
         self._release_filled(scheduler)
         if self.fill_job is not None:
             self._advance_fill(scheduler)
-        if self.steps == 0 or self.steps % self.cfg.controller["interval_steps"]:
+        interval = self.cfg.controller["interval_steps"]
+        due = decoded and self.steps % interval == 0
+        prealloc = getattr(getattr(scheduler, "disagg_decode_prealloc_queue", None), "queue", ())
+        queue = scheduler.waiting_queue or prealloc
+        batch = scheduler.running_batch
+        # A blocked head may never produce a decode. Retry after busy or deferred decisions.
+        if not decoded and queue and (batch is None or batch.is_empty()):
+            head = queue[0]
+            if self.idle_head is not head:
+                self.idle_head, self.idle_polls = head, 0
+            due = self.idle_polls % max(2, interval) == 0
+            self.idle_polls += 1
+        else:
+            self.idle_head, self.idle_polls = None, 0
+        if not due:
             return
         decision = None
         if self.rank == 0:
@@ -649,8 +671,9 @@ class Runtime:
         from the hot rows and the modes flip."""
         level, indices, returning, bounds = self.fill_job
         step = self.step_ms[-1] if self.step_ms else 20.0
-        budget = ep.backfill_rows_per_step(self.cfg, step, self.kv.record_bytes())
-        if self.kv.fill(indices, budget=budget, stale_rows=bounds):
+        budget = self._broadcast(ep.backfill_rows_per_step(self.cfg, step, self.kv.record_bytes()) if self.rank == 0 else None)
+        left = self.kv.fill(indices, budget=budget, stale_rows=bounds)
+        if not self._agree_min(int(left == 0)):
             return
         self._sync()
         self.c.wait_for_pending_backup()
@@ -1354,9 +1377,8 @@ def _bind(state, c, *, torch, dist, module):
     eligible = state["eligible"]
     followers = [layer for i, layer in enumerate(eligible) if c.enable_prefetch and c._is_shared_index_layer[i]]
     cost = ep.CostModel(ep.load_profile(cfg, REPO_ROOT))
-    bins = [int(k) for k in cost.p["miss_rate"]] or [32768]
     bound = cfg.resolve(eligible, followers=followers,
-                        miss_rate=lambda layer: sum(cost.miss_rate(layer, b) for b in bins) / len(bins))
+                        miss_rate=cost.ranking_rate)
     owner = {skip: anchor for anchor, skips in c._prefetch_groups.items() for skip in skips} \
         if c.enable_prefetch else {}
     views = state["views"]
@@ -1504,10 +1526,31 @@ def elastic_digests():
     return {**pinned_digests(), **json.loads(PROVENANCE.read_text())["elastic_dependency_sha256"]}
 
 
-def verify_digests(root):
+_FILE_RECEIVERS = {
+    "1": {
+        "decode.py": "f1a3989f29b3e28501a05f93fda66008597f89f20ec547d0b122b3dab3237fc2",
+        "file_handoff.py": "f1f92539e4eabe379167251ce14484d50fc125a81f8f5b1e5538f1688800c204",
+    },
+    "b8": {
+        "decode.py": "6c6f6059076db1d8533c3f2e4f69b1fd1c798a1f71ca8ba976e5880aa8a05d9c",
+        "file_handoff.py": "14f72e2919b575ec24e944883a044782b735a26dc58bc16087811355f6275749",
+        "import_wave.py": "add7cd409b1506c9924ee0f00253df55eca9b604c0f8373e3bfde623a773ede1",
+        "import_replay.py": "84e5e96e9d76c35d75462c4f4ad61634869bf19c10436ad2e07be72bd0fbdaa2",
+    },
+}
+
+
+def verify_digests(root, *, file_handoff=None):
+    expected_files = elastic_digests()
+    if file_handoff is not None:
+        if file_handoff not in _FILE_RECEIVERS:
+            raise ValueError(f"unknown MiniMax file receiver {file_handoff!r}")
+        expected_files.update({
+            f"srt/disaggregation/{name}": digest for name, digest in _FILE_RECEIVERS[file_handoff].items()
+        })
     return {rel: ("missing" if not (Path(root) / rel).is_file() else
                   "ok" if hashlib.sha256((Path(root) / rel).read_bytes()).hexdigest() == expected else "mismatch")
-            for rel, expected in sorted(elastic_digests().items())}
+            for rel, expected in sorted(expected_files.items())}
 
 
 def install(config, config_sha256):
@@ -1521,12 +1564,18 @@ def install(config, config_sha256):
     import torch
     import torch.distributed as dist
     import sglang
-    root = Path(sglang.__file__).resolve().parent
-    bad = {rel: status for rel, status in verify_digests(root).items() if status != "ok"}
+    file_handoff = os.environ.get("HISPARSE_MINIMAX_FILE_HANDOFF")
+    if file_handoff and config.model != "minimax_m3":
+        raise ValueError("the MiniMax file receiver requires the MiniMax M3 layout")
+    # Overlay packages have a symlink to the stock __init__.py. Inspect the
+    # active package directory itself, where Python resolves child modules.
+    root = Path(sglang.__file__).absolute().parent
+    bad = {rel: status for rel, status in verify_digests(root, file_handoff=file_handoff).items()
+           if status != "ok"}
     broken = [r for r in resolve_symbols(root, config.model) if r["status"] != "ok"]
     if bad or broken:
         raise RuntimeError(f"pinned SGLang mismatch: {bad or broken}")
-    state = dict(config=config, digest=config_sha256, patched=[], runtime=None,
+    state = dict(config=config, digest=config_sha256, patched=[], runtime=None, file_handoff=file_handoff,
                  chunk_bytes=config.memory["chunk_mib"] << 20)
     _STATE = state
     try:
@@ -1593,14 +1642,15 @@ def dry_run(root, config, model, geo):
     eligible = parse_layers(geo["eligible"])
     followers = parse_layers(geo["followers"]) if geo["followers"] else ()
     cost = ep.CostModel(ep.load_profile(config, REPO_ROOT))
-    bins = [int(k) for k in cost.p["miss_rate"]] or [32768]
     bound = config.resolve(eligible, followers=followers,
-                           miss_rate=lambda layer: sum(cost.miss_rate(layer, b) for b in bins) / len(bins))
+                           miss_rate=cost.ranking_rate)
     layout, geometry = plan_layout(bound, **dict(geo, eligible=eligible))
     digests, symbols = verify_digests(root), resolve_symbols(root, model)
     ok = all(v == "ok" for v in digests.values()) and all(s["status"] == "ok" for s in symbols)
     hot = geometry.hot_per_request * min(geometry.max_running, 64)
     return dict(status="pass" if ok else "fail", model=model, config_sha256=bound.digest,
+                slo_evidence=("disabled" if bound.slo is None else "configured_measured_bounds"
+                              if "measured_bounds" in bound.slo else "unverified_prediction"),
                 resolved_config=bound.as_dict(), digests=digests, symbols=symbols,
                 geometry={k: v for k, v in geo.items()}, chunks=geometry.chunks, hot_rows_at_64_requests=hot,
                 levels=ep.describe_levels(bound, geometry, hot),

@@ -42,11 +42,17 @@ class CostModelTests(unittest.TestCase):
         self.assertLess(model.layer_ms(0, 4, 64.0), model.layer_ms(2, 4, 64.0))
         self.assertEqual(model.layer_ms(0, 0, 64.0), 0.0)
 
+    def test_ranking_requires_every_layer_in_each_bin(self):
+        for bins in ({}, {"32768": {"1": 0.2}, "65536": {}}):
+            with self.assertRaisesRegex(ValueError, "layer 1"):
+                ep.CostModel({"miss_rate": bins}).ranking_rate(1)
+
     def test_measured_profile_fits_the_repository_aggregate(self):
         profile = ep.profile_from_measurements("data/a100-hisparse-graph-and-c4-20261124.json")
         mm = profile["minimax"]
         self.assertEqual(sorted(mm["miss_rate"]), ["16384", "32768", "65536"])
         self.assertEqual(len(mm["miss_rate"]["32768"]), 60)
+        self.assertEqual(mm["fixed_us"], 4.096)
         self.assertTrue(8.0 < mm["h2d_gbps"] < 16.0)
         self.assertEqual(len(profile["deepseek_v4"]["miss_rate"]), 2)
 
@@ -83,6 +89,21 @@ class ControllerTests(unittest.TestCase):
         self.assertEqual((decision.tokens, decision.hot_rows), (lazy, rows))    # only what the batch needs
         self.assertGreaterEqual(decision.tokens, 96 + 4 * 2 + 2 * per_new)
         self.assertGreaterEqual(rows, 6 * 8)
+
+    def test_low_batch_slo_requires_coverage_and_uses_the_larger_prediction(self):
+        cell = dict(level=1, batch_min=1, batch_max=1, ctx_min=48, ctx_max=80, upper_ms=15)
+        heuristic = ep.Controller(config(model="dsa", slo={"tpot_ms": 20},
+                                         profile={"base_ms": [10.0, 0.0]}), geometry())
+        self.assertTrue(heuristic.slo_ok(1, 1, 64))
+        for target, allowed in [(14, False), (20, True)]:
+            ctl = ep.Controller(config(model="dsa", slo={"tpot_ms": target, "measured_bounds": [cell]}), geometry())
+            self.assertEqual(ctl.slo_ok(1, 1, 64), allowed)
+            self.assertFalse(ctl.slo_ok(2, 1, 64))
+            self.assertFalse(ctl.slo_ok(1, 2, 64))
+            self.assertFalse(ctl.slo_ok(1, 1, 81))
+            ctl.base.observe(1, 25)
+            self.assertFalse(ctl.slo_ok(1, 1, 64))
+        self.assertFalse(ep.Controller(config(slo={"tpot_ms":20}), geometry()).slo_ok(1, 1, 64))
 
     def test_slo_stops_offloading_and_requests_queue(self):
         pressure = obs(tokens_used=94, tokens_peak=96, running=4, waiting=2, waiting_tokens=40)

@@ -42,7 +42,7 @@ _LAYERS = {"eviction_order", "always_offload", "granularity", "pinned_resident"}
 # Symbolic layer lists resolved when a worker binds the real model (``ElasticConfig.resolve``).
 BY_MISS_RATE = "by_miss_rate"                     # eligible layers, lowest profiled miss rate first
 SHARED_INDEX_FOLLOWERS = "shared_index_followers"  # DSA layers that reuse the previous layer's top-k
-_SLO = {"tpot_ms", "tail_factor", "margin_ms"}
+_SLO = {"tpot_ms", "tail_factor", "margin_ms", "measured_bounds"}
 _PROFILE = {"bytes_per_miss", "selected_rows", "h2d_gbps", "fixed_us", "per_request_us", "miss_rate",
             "default_miss_rate", "exposed", "base_ms", "measurements"}
 _CONTROLLER = {"interval_steps", "high_watermark", "low_watermark", "dwell_steps", "horizon_steps",
@@ -56,6 +56,22 @@ def _number(value, where, *, low=0.0, high=None, strict=False):
     if value < low or (strict and value == low) or (high is not None and value > high):
         raise ValueError(f"{where} is out of range")
     return float(value)
+
+
+def _measured_bounds(rows):
+    fields = {"level", "batch_min", "batch_max", "ctx_min", "ctx_max", "upper_ms"}
+    if type(rows) is not list:
+        raise ValueError("slo.measured_bounds must be an array")
+    result = []
+    for row in rows:
+        if type(row) is not dict or set(row) != fields:
+            raise ValueError(f"slo.measured_bounds requires {sorted(fields)}")
+        cell = {k: _count(row[k], k) for k in fields - {"upper_ms"}}
+        cell["upper_ms"] = _number(row["upper_ms"], "upper_ms", strict=True)
+        if not (1 <= cell["batch_min"] <= cell["batch_max"] and 1 <= cell["ctx_min"] <= cell["ctx_max"]):
+            raise ValueError("slo.measured_bounds has invalid batch/context range")
+        result.append(cell)
+    return result
 
 
 def _layer_list(value, where):
@@ -72,10 +88,10 @@ def _groups(layers):
     step = 1 if granularity is None else _count(granularity, "layers.granularity")
     if step < 1:
         raise ValueError("layers.granularity must be at least 1")
-    if order == BY_MISS_RATE:
-        return BY_MISS_RATE, step
+    if order in (BY_MISS_RATE, "by_layer_id"):
+        return order, step
     if type(order) is not list:
-        raise ValueError(f"layers.eviction_order must be an array or {BY_MISS_RATE!r}")
+        raise ValueError(f"layers.eviction_order must be an array, by_layer_id, or {BY_MISS_RATE!r}")
     nested = [type(x) is list for x in order]
     if any(nested) and not all(nested):
         raise ValueError("layers.eviction_order mixes layer IDs and groups")
@@ -155,9 +171,12 @@ class ElasticConfig:
         eligible = tuple(sorted(eligible))
         always = tuple(sorted(followers)) if self.always_offload == SHARED_INDEX_FOLLOWERS else self.always_offload
         groups = self.groups
-        if groups == BY_MISS_RATE:
+        if groups in (BY_MISS_RATE, "by_layer_id"):
             rest = [layer for layer in eligible if layer not in always and layer not in self.pinned_resident]
-            rest.sort(key=lambda layer: (miss_rate(layer) if miss_rate else 0.0, layer))
+            if groups == BY_MISS_RATE:
+                if miss_rate is None:
+                    raise ValueError("by_miss_rate requires measured layer rates")
+                rest.sort(key=lambda layer: (miss_rate(layer), layer))
             groups = _chunk(rest, self.granularity)
         bound = ElasticConfig(self.model, self.mode, groups, always, self.slo, self.profile,
                               dict(self.controller, max_level=min(self.controller["max_level"], len(groups))),
@@ -229,6 +248,9 @@ def parse(data):
         slo = dict(tpot_ms=_number(raw["tpot_ms"], "slo.tpot_ms", strict=True),
                    tail_factor=_number(raw.get("tail_factor", 1.1), "slo.tail_factor", low=1.0),
                    margin_ms=_number(raw.get("margin_ms", 1.0), "slo.margin_ms"))
+
+        if "measured_bounds" in raw:
+            slo["measured_bounds"] = _measured_bounds(raw["measured_bounds"])
 
     raw = _section(data, "profile", _PROFILE)
     profile = dict(bytes_per_miss=_count(raw.get("bytes_per_miss", 512), "profile.bytes_per_miss"),
