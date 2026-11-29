@@ -1534,7 +1534,7 @@ _FILE_RECEIVERS = {
     "b8": {
         "decode.py": "6c6f6059076db1d8533c3f2e4f69b1fd1c798a1f71ca8ba976e5880aa8a05d9c",
         "file_handoff.py": "14f72e2919b575ec24e944883a044782b735a26dc58bc16087811355f6275749",
-        "import_wave.py": "add7cd409b1506c9924ee0f00253df55eca9b604c0f8373e3bfde623a773ede1",
+        "import_wave.py": "783fc8a839df010e8d5d53d358a3fc8f0b0fea6426180eba24bab0c845f74353",
         "import_replay.py": "84e5e96e9d76c35d75462c4f4ad61634869bf19c10436ad2e07be72bd0fbdaa2",
     },
 }

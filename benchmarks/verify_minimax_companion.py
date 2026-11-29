@@ -8,7 +8,7 @@ import sys
 import os
 from types import SimpleNamespace
 from unittest.mock import patch
-from benchmarks.virtual_pd_minimax_b8 import REPO, configure
+from benchmarks.virtual_pd_minimax_b8 import REPO, configure, repair_wave
 from runtime.launch import resolve
 
 
@@ -39,6 +39,7 @@ def verify_receiver(root):
         work = Path(tmp)
         with tarfile.open(root / "tp8_import_graph_b8_v1/tp8-import-graph-b8-v1.tar.gz") as bundle:
             bundle.extractall(work, filter="data")
+        repair_wave(work / "import_wave.py")
         sys.path.insert(0, tmp)
         try:
             import run as receiver

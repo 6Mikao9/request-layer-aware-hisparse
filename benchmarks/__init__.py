@@ -1,1 +1,1 @@
-"""Independent clients for HiSparse runtime measurements."""
+"""Benchmarks and validation tools for the layer-aware HiSparse experiments."""

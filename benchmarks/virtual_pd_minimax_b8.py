@@ -17,6 +17,40 @@ else:
 GRAPH_BUNDLE_SHA = "5ee673a7b9759a758570aadc44dca9de98484c62373f21e28d28fc899e44df4c"
 
 
+ORIGINAL_COLD_CHECK = '        need(q.kv.kv_committed_len==e["length"] and q.output_ids==[e["first"]]\n             and e["length"]>4096 and c._skip_first_backup[row]\n             and bool((c.req_device_buffer_tokens[:,row,:4096]==-1).all()),"unexpected long direct-admit state")'
+COLD_HELPER = """def check_cold(s,c,q,e,row):
+    def check(ok,reason):
+        if not ok:
+            rank=s.disagg_decode_transfer_queue.tp_rank
+            path=Path(os.environ["MM_WAVE_EVENTS"])/f"rejected-cold-rank-{rank}.json"
+            with path.open("x") as f:
+                json.dump(dict(rank=rank,reason=reason,output_container=type(q.output_ids).__name__,
+                               output_count=len(q.output_ids),token_map_shape=list(c.req_device_buffer_tokens.shape)),f)
+            raise RuntimeError("long direct admit: "+reason)
+    check(q.kv.kv_committed_len==e["length"],"committed_length")
+    check(len(q.output_ids)==1,"boundary_token_count")
+    check(q.output_ids[0]==e["first"],"boundary_token_value")
+    check(e["length"]>4096 and c.device_buffer_size==4096,"long_request_H4096")
+    tokens=c.req_device_buffer_tokens
+    check(tokens.ndim==3 and tokens.shape[0]==60 and 0<=row<tokens.shape[1] and tokens.shape[2]>=4096,"token_map_geometry")
+    check(c._skip_first_backup[row],"skip_first_backup")
+    check(bool((tokens[:,row,:4096]==-1).all()),"historical_slots_cold")
+
+"""
+FIXED_WAVE_SHA = "783fc8a839df010e8d5d53d358a3fc8f0b0fea6426180eba24bab0c845f74353"
+
+
+def repair_wave(path):
+    source = path.read_bytes()
+    if hashlib.sha256(source).hexdigest() != "add7cd409b1506c9924ee0f00253df55eca9b604c0f8373e3bfde623a773ede1":
+        raise ValueError("unknown B8 wave admission source")
+    patched = source.decode().replace(ORIGINAL_COLD_CHECK, "        check_cold(s,c,q,e,row)").replace(
+        "def release(s,items):", COLD_HELPER + "def release(s,items):").encode()
+    if hashlib.sha256(patched).hexdigest() != FIXED_WAVE_SHA:
+        raise ValueError("B8 wave repair digest mismatch")
+    path.write_bytes(patched)
+
+
 def configure(base, config, devices):
     stock_command = base.command
     stock_environment = base.environment
@@ -97,6 +131,7 @@ def main():
     with tempfile.TemporaryDirectory() as work:
         with tarfile.open(archive) as bundle:
             bundle.extractall(work, filter="data")
+        repair_wave(Path(work) / "import_wave.py")
         sys.path.insert(0, work)
         spec = importlib.util.spec_from_file_location("minimax_graph_b8", Path(work) / "run.py")
         runner = importlib.util.module_from_spec(spec)
