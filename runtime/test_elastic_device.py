@@ -785,6 +785,26 @@ class ControlLoopTests(RigCase):
 
 @unittest.skipIf(torch is None, "torch is not installed")
 class PartsTests(unittest.TestCase):
+    def test_unchanged_ceiling_preserves_view_and_flushes_staged_pages(self):
+        a = Paged(64, PAGE)
+        a.need_sort = True
+        ceiling = dev.Ceiling(a, torch)
+        held = a.take(2)
+        free = a.free_pages
+        self.assertIs(ceiling._free(), free)
+        ceiling.set(64)
+        self.assertIs(a.free_pages, free)
+        a.release(held[1:])
+        ceiling.set(64)
+        self.assertFalse(a.staged_pages)
+        self.assertEqual(a.num_staged_pages, 0)
+        self.assertEqual(a.take(1).tolist(), [2])
+        self.assertEqual(held.tolist(), [1, 2])
+        a.need_sort = False
+        a.free_pages = a.free_pages.flip([0])
+        ceiling.set(64)
+        self.assertEqual(a.take(1).tolist(), [3])
+
     def test_ceiling_hands_out_pages_below_it_and_survives_clear(self):
         a = Paged(64, PAGE)
         ceiling = dev.Ceiling(a, torch)

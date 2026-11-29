@@ -244,6 +244,9 @@ class Ceiling:
         allocator.clear = clear
 
     def _free(self):
+        # Callers only read this tensor. Keep the allocator-owned view when no merge is needed.
+        if not self.a.staged_pages:
+            return self.a.free_pages
         return self.torch.cat((self.a.free_pages, *self.a.staged_pages))
 
     def _clip(self):
@@ -283,7 +286,14 @@ class Ceiling:
         if pages > self.a.num_pages:
             raise ValueError(f"ceiling {tokens} exceeds the allocator's {self.a.num_pages * page} tokens")
         old = self.ceiling
-        if pages >= old:
+        if pages == old:
+            # need_sort allocators release into staged_pages and consume a sorted prefix.
+            # Other allocators can prepend unsorted frees, so retain the existing ordering guarantee.
+            if self.a.staged_pages or not getattr(self.a, "need_sort", True):
+                self.a.free_pages = t.sort(self._free())[0]
+                self.a.staged_pages, self.a.num_staged_pages = [], 0
+            return
+        if pages > old:
             extra = t.arange(old + 1, pages + 1, dtype=self.a.free_pages.dtype, device=self.a.free_pages.device)
             self.ceiling = pages
             self.a.free_pages = t.sort(t.cat((self._free(), extra)))[0]
@@ -1439,6 +1449,34 @@ def _bound_receipt(state, c, rt):
 
 
 # ---- scheduler, graphs and the operator pin ----------------------------------------------------------------
+def _native_scheduler_wrapper(owner, name, metrics):
+    """Match the pinned stage wrapper and its optional native NVTX wrapper, including their targets."""
+    import inspect
+    current = owner.__dict__.get(name)
+    original = getattr(current, "__wrapped__", None)
+    code = getattr(original, "__code__", None)
+    if (code is None or hasattr(original, "__wrapped__") or original.__module__ != owner.__module__
+            or getattr(code, "co_qualname", original.__qualname__) != f"{owner.__qualname__}.{name}"
+            or Path(code.co_filename).resolve() != Path(inspect.getfile(owner)).resolve()):
+        return None
+    expected = metrics.scheduler_stage_method(metrics.SCHEDULER_STAGE_GET_NEXT_BATCH)(original)
+    if current.__code__ is not expected.__code__ or current.__globals__ is not expected.__globals__:
+        return None
+    actual = inspect.getclosurevars(current).nonlocals
+    wanted = inspect.getclosurevars(expected).nonlocals
+    target, native = actual["profiled_func"], wanted["profiled_func"]
+    if actual["stage"] != wanted["stage"]:
+        return None
+    if target is native:
+        return current
+    if (getattr(target, "__code__", None) is getattr(native, "__code__", None)
+            and getattr(target, "__globals__", None) is native.__globals__
+            and getattr(target, "__wrapped__", None) is original
+            and inspect.getclosurevars(target).nonlocals == inspect.getclosurevars(native).nonlocals):
+        return current
+    return None
+
+
 def _scheduler(state):
     """The controller ticks between batches, on every TP rank, in both the normal and the PD decode loop."""
     scheduler_cls = importlib.import_module("sglang.srt.managers.scheduler").Scheduler
@@ -1456,8 +1494,11 @@ def _scheduler(state):
             rt.tick(self)
         return original_disagg(self, running_batch)
 
-    original_next = _patch(state, scheduler_cls, "get_next_batch_to_run", next_batch)
-    original_disagg = _patch(state, mixin, "get_next_disagg_decode_batch_to_run", next_disagg_batch)
+    metrics = importlib.import_module("sglang.srt.observability.scheduler_stage_metrics")
+    original_next = _patch(state, scheduler_cls, "get_next_batch_to_run", next_batch,
+                           native_wrapper=_native_scheduler_wrapper(scheduler_cls, "get_next_batch_to_run", metrics))
+    original_disagg = _patch(state, mixin, "get_next_disagg_decode_batch_to_run", next_disagg_batch,
+                             native_wrapper=_native_scheduler_wrapper(mixin, "get_next_disagg_decode_batch_to_run", metrics))
 
 
 def _graphs(state):

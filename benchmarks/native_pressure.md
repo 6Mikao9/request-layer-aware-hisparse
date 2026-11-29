@@ -58,3 +58,27 @@ python -m benchmarks.saturated_service compare sg-clean.json vllm-clean.json
 ```
 
 The first warmup rows finish before the measured origin. Row i of the remaining manifest arrives at i/rate seconds. TTFT includes client backlog and ends on first visible text; request TPOT is the observed time from first visible text to stream completion divided by server usage completion_tokens minus one. Completion trailers and text buffering can affect this client metric. Missing timing stays null. Output token/s counts stop and length responses over the first scheduled arrival through final drain. Goodput counts stop responses satisfying both latency targets per second; one-token responses have no measurable TPOT and are excluded from goodput. With no custom stop strings the API stop reason is the natural-stop proxy. Failed, length and stop counts retain the full offered denominator. The report preserves every request and the clean launch command. Budget labels are operator declarations; verify actual allocations independently. Run Nsight and graph probes in separate processes from these clean runs.
+
+### MiniMax TP8 with a 16 GiB per-rank host KV budget
+
+For the measured 60-layer BF16 layout (30,720 host bytes per token per rank), page size 128, and `host_to_device_ratio=1`, the pinned host pool sizes to `(P // 128 + 1) * 128` rows. The extra page explains the stock measurement of 189,568 rows for P=47,360 at ratio 4. Use identical SGLang flags for stock and elastic, including ratio 1, the same static memory fraction, B64 request limit and graph sizes. Set the ratio inside each native argv's existing `--hisparse-config`. Verify the running pool sizes from each arm.
+
+The following derives the pressure launcher's cap and evidence file from the host budget. Run it in the private experiment directory and pass the resulting options to each existing `benchmarks.pressure_service` invocation.
+
+```bash
+CAP=$(python - <<'PY'
+import json
+from pathlib import Path
+budget, row, page, ratio = 16 * 2**30, 30720, 128, 1
+cap = ((budget // row // page - 1) // ratio) * page
+with Path("host-budget.json").open("x") as file:
+    json.dump(dict(host_bytes_per_rank=budget, row_bytes=row, page_size=page,
+                   host_to_device_ratio=ratio, max_physical_rows=cap), file)
+print(cap)
+PY
+)
+CAP_ARGS=(--measured-max-total-tokens "$CAP" --capacity-evidence host-budget.json)
+# Append "${CAP_ARGS[@]}" to each SGLang pressure_service invocation.
+```
+
+This yields 559,104 physical rows before any lower HBM constraint. Pinned `kv_cache_configurator.py::_apply_token_constraints` takes the minimum of automatically profiled capacity and the user limit. The effective ratio-1 limit is therefore `min(auto_P, 559104)` after page alignment. The 16 GiB limit covers host KV payload and reserves no bytes for other process allocations. Across TP8 it permits just under 128 GiB of host KV. A common ceiling does not guarantee equal actual pool use or B64 residency; record actual admission and residency separately for each implementation.
