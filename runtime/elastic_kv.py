@@ -24,12 +24,27 @@ from contextlib import nullcontext
 OFFLOADED, RESIDENT, FLUSHED = 0, 1, 2      # FLUSHED: the newest record already went to host at a transition
 
 
+def allocated_backup_ready(slots, records, active_slots, seqs, allocated, *, page_size, table_width):
+    """Check on CPU that the stock allocator would only return existing views."""
+    if not slots or slots != active_slots or len(slots) != len(seqs) or len(records) != len(slots):
+        return False
+    return all(
+        0 <= slot < len(allocated)
+        and record == seq - 2
+        and 0 <= record < (end := int(allocated[slot])) <= table_width
+        and end % page_size == 0
+        for slot, record, seq in zip(slots, records, seqs, strict=True)
+    )
+
+
 class MHALayers:
     """MiniMax: per-layer combined K and V buffers [rows, heads, dim]; host is the HiSparse MHA host pool."""
     kind = "mha"
 
-    def __init__(self, torch, k, v, host):
+    def __init__(self, torch, k, v, host, *, batched_writeback=False):
         self.torch, self.k, self.v, self.host = torch, list(k), list(v), host
+        self.batched_writeback = batched_writeback
+        self._backup_ptrs = {}
         # per-token bytes of one layer's K (= V) row, as the stock host pool passes them to the kernels
         self.item = getattr(host, "token_stride_size", None) or self.k[0].stride(0) * self.k[0].element_size()
 
@@ -37,14 +52,14 @@ class MHALayers:
         self.k[i][dst] = self.k[i][src]
         self.v[i][dst] = self.v[i][src]
 
-    def _host(self, i, src, dst, to_host):
+    def _host(self, i, src, dst, to_host, *, ingress_kwargs=None):
         hk, hv = self.host.k_buffer[i], self.host.v_buffer[i]
         pairs = ((self.k[i], hk), (self.v[i], hv)) if to_host else ((hk, self.k[i]), (hv, self.v[i]))
         if self.k[i].is_cuda:
             from sgl_kernel.kvcacheio import transfer_kv_per_layer
             (sk, dk), (sv, dv) = pairs
             transfer_kv_per_layer(src_k=sk, dst_k=dk, src_v=sv, dst_v=dv, src_indices=src, dst_indices=dst,
-                                  item_size=self.item)
+                                  item_size=self.item, **(ingress_kwargs or {}))
             return
         for source, target in pairs:
             target[dst] = source[src]
@@ -52,8 +67,60 @@ class MHALayers:
     def d2h(self, i, src, host_rows):
         self._host(i, src, host_rows, True)
 
+    def d2h_many(self, indices, src, host_rows):
+        """Native layer-first backup of layers with exactly the same source rows.
+
+        The pointer tables contain only the selected layers; resident and flushed
+        layers cannot be overwritten through a masked-but-still-present pointer.
+        The caller retains the native backup stream and completion event fences.
+        Combined VMM regions need not be adjacent between layers.
+        """
+        indices = tuple(indices)
+        if not indices:
+            return
+        if (not self.batched_writeback or not self.k[0].is_cuda):
+            for i in indices:
+                self.d2h(i, src, host_rows)
+            return
+        if len(set(indices)) != len(indices) or any(i < 0 or i >= len(self.k) for i in indices):
+            raise ValueError("backup requires distinct valid layer indices")
+        if indices not in self._backup_ptrs:
+            arrays = [[buffers[i] for i in indices] for buffers in
+                      (self.k, self.host.k_buffer, self.v, self.host.v_buffer)]
+            for tensors in arrays:
+                if any(not x.is_contiguous() or x.stride(0) * x.element_size() != self.item for x in tensors):
+                    raise ValueError("batched backup requires native packed MHA rows")
+            t, device = self.torch, self.k[0].device
+            from sglang.srt.mem_cache.pool_host.common import make_kernel_ptr_table
+            selected = t.tensor(indices, dtype=t.int64, device=device)
+            ptrs = []
+            for part, tensors in enumerate(arrays):
+                native_host = (getattr(self.host, "k_data_ptrs", None) if part == 1 else
+                               getattr(self.host, "v_data_ptrs", None) if part == 3 else None)
+                if native_host is not None:
+                    # Registered host memory may have a device-accessible alias
+                    # distinct from its CPU data_ptr. Preserve the native table.
+                    ptrs.append(native_host.index_select(0, selected))
+                else:
+                    ptrs.append(make_kernel_ptr_table(tensors, device,
+                                host_memory_registered=part in (1, 3)))
+            ptrs = tuple(ptrs)
+            # Modes change only between forwards; bound cache growth for services
+            # that exercise many possible layer subsets. Tables are stream-owned.
+            if len(self._backup_ptrs) >= 32:
+                self._backup_ptrs.pop(next(iter(self._backup_ptrs)))
+            self._backup_ptrs[indices] = ptrs
+        from sgl_kernel.kvcacheio import transfer_kv_all_layer
+        sk, dk, sv, dv = self._backup_ptrs[indices]
+        transfer_kv_all_layer(src_k_layers=sk, dst_k_layers=dk, src_v_layers=sv, dst_v_layers=dv,
+                             src_indices=src, dst_indices=host_rows, item_size=self.item,
+                             num_layers=len(indices))
+
     def h2d(self, i, host_rows, dst):
         self._host(i, host_rows, dst, False)
+
+    def h2d_resident_ingress(self, i, host_rows, dst, block_quota):
+        self._host(i, host_rows, dst, False, ingress_kwargs={"block_quota": block_quota})
 
 
 class MLALayers:
@@ -161,7 +228,7 @@ class ElasticKV:
                                   device=device)
         self.stale_limit = torch.zeros((n, slots), dtype=torch.int32, device=device)
         self.live = {}                       # slot -> records on the device, the newest decode record included
-        self.hosted = {}                     # slot -> records whose host copy is complete (write-through lags 1)
+        self.hosted = {}                     # slot -> backup watermark for layers that require write-through
         self.filled = {}                     # pool index -> {slot: records refilled} while a backfill runs
 
     # ---- queries -----------------------------------------------------------------------------------------
@@ -204,7 +271,56 @@ class ElasticKV:
             progress.pop(slot, None)
 
     # ---- write-through -----------------------------------------------------------------------------------
-    def write_through(self, slots, records, host_rows):
+    def try_reserve_without_writeback(self, slots, records):
+        """Reserve host pages at their usual boundary without advancing the backup watermark."""
+        if self.through or any(self.written[i] != RESIDENT for i in self.managed):
+            return False
+        c = self.c
+        allocated = c.req_to_host_pool_allocated_len
+        table = c.req_to_host_pool
+        page = getattr(c.mem_pool_host, "page_size", None)
+        if (type(page) is not int or page <= 0
+                or allocated.device.type != "cpu" or allocated.ndim != 1
+                or allocated.dtype not in (self.torch.int32, self.torch.int64)
+                or table.ndim != 2 or table.shape[0] != len(allocated)):
+            return False
+        missing = []
+        for slot, record in zip(slots, records, strict=True):
+            if not 0 <= slot < len(allocated):
+                return False
+            have = int(allocated[slot])
+            if not (0 <= have <= table.shape[1] and have % page == 0
+                    and 0 <= record <= have and record < table.shape[1]):
+                return False
+            if record == have:
+                if have + page > table.shape[1]:
+                    return False
+                missing.append((slot, record))
+        for slot, record in missing:
+            c.mem_pool_host.alloc_paged_token_slots(table, allocated, slot, record, 1)
+        # Resident layers with write-through disabled flush their full history on offload.
+        return True
+
+    def try_allocated_writeback(self, slots, records, active_slots, seqs, seq_lens, req_pool_indices):
+        """Reuse native CUDA inputs only when every active previous row is allocated."""
+        c, t = self.c, self.torch
+        if self.ratio != 1 or self.rows.kind != "mha" or self.device.type != "cuda":
+            return False
+        allocated, table = c.req_to_host_pool_allocated_len, c.req_to_host_pool
+        batch = len(active_slots)
+        if (allocated.device.type != "cpu" or allocated.ndim != 1
+                or table.device != self.device or table.dtype != t.int64 or table.ndim != 2
+                or table.shape[0] != len(allocated)
+                or any(x.device != self.device or x.shape != (batch,) or x.dtype != t.int64
+                       for x in (seq_lens, req_pool_indices))
+                or not allocated_backup_ready(slots, records, active_slots, seqs, allocated,
+                                              page_size=c.mem_pool_device.page_size,
+                                              table_width=table.shape[1])):
+            return False
+        self.write_through(slots, records, None, allocated_inputs=(req_pool_indices, seq_lens))
+        return True
+
+    def write_through(self, slots, records, host_rows, *, allocated_inputs=None):
         """Back the previous decode record of ``slots`` up to host for every managed layer, from the rows the
         last forward wrote: the request's device-buffer slot (offloaded) or its logical row (resident). Runs
         on the decode backup stream after the forward that produced the records, like the stock backup.
@@ -213,27 +329,53 @@ class ElasticKV:
         cuda = self.device.type == "cuda"
         copy = [i for i in sorted(self.managed)
                 if self.written[i] == OFFLOADED or (self.written[i] == RESIDENT and self.through)]
-        slots_t, records_t = self._long(slots), self._long(records)
-        host_t = host_rows.to(self.device).long()
-        hot = c.req_to_device_buffer[slots_t, records_t.clamp(max=c.device_buffer_size)].long()
-        logical = c.req_to_token_pool.req_to_token[slots_t, (records_t + 1) * self.ratio - 1].long() // self.ratio
-        if cuda:
-            c.wait_for_pending_backup()
-            schedule = t.cuda.current_stream()
-        with self._stream(c.decode_backup_stream):
+        if copy:
+            if allocated_inputs is None:
+                slots_t, records_t = self._long(slots), self._long(records)
+                host_t = host_rows.to(device=self.device, dtype=t.int64)
+            else:
+                slots_t, seq_lens = allocated_inputs
+                records_t = seq_lens - 2
+                host_t = c.req_to_host_pool[slots_t, records_t]
+            hot = logical = None
+            if any(self.written[i] == OFFLOADED for i in copy):
+                hot = c.req_to_device_buffer[slots_t, records_t.clamp(max=c.device_buffer_size)].long()
+            if any(self.written[i] == RESIDENT for i in copy):
+                positions = records_t if self.ratio == 1 else (records_t + 1) * self.ratio - 1
+                logical = c.req_to_token_pool.req_to_token[slots_t, positions].long()
+                if self.ratio != 1:
+                    logical = logical // self.ratio
             if cuda:
-                c.decode_backup_stream.wait_stream(schedule)
-                if c.decode_producer_stream is not None:
-                    c.decode_backup_stream.wait_stream(c.decode_producer_stream)
-            for i in copy:
-                src = hot if self.written[i] == OFFLOADED else logical + self.hot_offset[i]
-                self.rows.d2h(i, src, host_t)
+                c.wait_for_pending_backup()
+                schedule = t.cuda.current_stream()
+            with self._stream(c.decode_backup_stream):
+                if cuda:
+                    c.decode_backup_stream.wait_stream(schedule)
+                    if c.decode_producer_stream is not None:
+                        c.decode_backup_stream.wait_stream(c.decode_producer_stream)
+                resident_sources = {}
+                groups = {}
+                for i in copy:
+                    src = hot
+                    if self.written[i] == RESIDENT:
+                        offset = self.hot_offset[i]
+                        if offset not in resident_sources:
+                            resident_sources[offset] = logical + offset
+                        src = resident_sources[offset]
+                    if getattr(self.rows, "batched_writeback", False):
+                        key = self.hot_offset[i] if self.written[i] == RESIDENT else None
+                        groups.setdefault(key, (src, []))[1].append(i)
+                    else:
+                        self.rows.d2h(i, src, host_t)
+                for src, indices in groups.values():
+                    self.rows.d2h_many(indices, src, host_t)
+                if cuda:
+                    c._backup_done_event.record()
+                    for tensor in (host_t, hot, logical):
+                        if tensor is not None:
+                            tensor.record_stream(c.decode_backup_stream)
             if cuda:
-                c._backup_done_event.record()
-                for tensor in (slots_t, records_t, host_t, hot, logical):
-                    tensor.record_stream(c.decode_backup_stream)
-        if cuda:
-            c._has_pending_backup = True
+                c._has_pending_backup = True
         for slot, record in zip(slots, records):
             self.hosted[slot] = max(self.hosted.get(slot, 0), record + 1)
 
@@ -249,7 +391,7 @@ class ElasticKV:
         for i in sorted(self.managed):
             self.rows.d2h(i, hot_rows if self.mode[i] == OFFLOADED else logical + self.hot_offset[i], host_rows)
 
-    def fill_request(self, slot, records, host_rows, *, stream=None, req=None):
+    def fill_request(self, slot, records, host_rows, *, stream=None, req=None, block_quota=2):
         """PD decode admission: copy a request's records from host into every resident layer's logical rows (KV
         lands in host for all HiSparse layers, as in the stock direct admission). On CUDA the copies run on
         ``stream`` and the request waits in ``fills`` until ``ready`` reports them done."""
@@ -264,14 +406,25 @@ class ElasticKV:
             with self._stream(stream if cuda else None):
                 if cuda:
                     stream.wait_event(start)
-                for i, m in enumerate(self.mode):
-                    if m == RESIDENT:
-                        self.rows.h2d(i, host, logical + self.hot_offset[i])
-                if cuda:
-                    done = t.cuda.Event()
-                    done.record(stream)
-                    for tensor in (logical, host):
-                        tensor.record_stream(stream)
+                try:
+                    for i, m in enumerate(self.mode):
+                        if m == RESIDENT:
+                            dst = logical + self.hot_offset[i]
+                            if block_quota == 2:
+                                self.rows.h2d(i, host, dst)
+                            else:
+                                self.rows.h2d_resident_ingress(i, host, dst, block_quota)
+                    if cuda:
+                        done = t.cuda.Event()
+                        done.record(stream)
+                        for tensor in (logical, host):
+                            tensor.record_stream(stream)
+                except Exception:
+                    if cuda and block_quota != 2:
+                        # A later launch may fail after earlier layers queued writes.
+                        # Settle them before handing the slot back to the caller.
+                        stream.synchronize()
+                    raise
             if cuda:
                 self.fills.append((done, req))
         self.admitted(slot, records)
@@ -366,8 +519,8 @@ class ElasticKV:
                 if stop > done:
                     host = c.req_to_host_pool[slot, done:stop].long()
                     dst = self.resident_rows(i, slot, done, stop)
-                    keep = int(self.stale_limit[i, slot])
-                    if keep > done and limit_row:
+                    keep = int(self.stale_limit[i, slot]) if limit_row else 0
+                    if keep > done:
                         valid = (self.torch.arange(done, stop, device=self.device) < keep) & \
                                 (dst - self.hot_offset[i] < limit_row)
                         host, dst = host[~valid], dst[~valid]
@@ -526,13 +679,18 @@ class ElasticKV:
         for move in movers:
             move(dst, src)
         req_to_token = self.c.req_to_token_pool.req_to_token
-        remap = t.arange(int(old.max()) + 1, device=self.device)
+        highest = max(source for source, _ in moves)
+        remap = t.arange(highest + 1, device=self.device)
         remap[old] = new
-        pages = req_to_token.long() // page
-        hit = pages <= int(old.max())
-        moved = t.where(hit, remap[pages.clamp(max=int(old.max()))] * page + req_to_token.long() % page,
-                        req_to_token.long())
-        req_to_token.copy_(moved.to(req_to_token.dtype))
+        # Rows outside active requests may retain negative sentinels. Do not
+        # index the remap with them. Bound temporaries for long-context pools.
+        rows_per_chunk = max(1, (1 << 20) // max(1, req_to_token.shape[1]))
+        for table in req_to_token.split(rows_per_chunk, dim=0):
+            locs = table.long()
+            pages = locs // page
+            hit = (locs >= 0) & (pages <= highest)
+            moved = remap[pages.clamp(0, highest)] * page + locs % page
+            table.copy_(t.where(hit, moved, locs))
         if mapping is not None:
             mapping[dst] = mapping[src]
             mapping[src] = 0

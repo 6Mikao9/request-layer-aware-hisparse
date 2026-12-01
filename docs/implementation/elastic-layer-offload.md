@@ -153,6 +153,7 @@ DeepSeek-V4 的接入：`DeepSeekV4TokenToKVPool._make_kv_pool` 构造 `HiSparse
 | `slo_admission`（有 SLO 时开） | 按模型限制准入 | 排队变长，换 TPOT |
 | `throughput_guard`（开） | 多卸一组要换来至少 `min_gain` 的吞吐 | 无；关掉后只要装得下就卸 |
 | `fused_route`（开） | CUDA 路由核 | 首次绑定时一次 JIT 编译；关掉后常驻层每层每步多十几个小 Graph 节点，smooth 版每层再多二十多个 |
+| `combined_peak_readback`（关） | 策略观测时，同设备的 logical/hot 峰值合为一次主机读回 | 两次峰值归约照常执行，另做一次 `stack`。异设备沿用各自读回。性能影响待 GPU 验证。 |
 
 模拟器中可用 `min_gain` 调节吞吐保护，具体结果见下表。
 

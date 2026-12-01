@@ -53,11 +53,16 @@ class Layout:
     """Pure chunk accounting; no device. ``max_tokens`` and ``hot_rows`` size the virtual reservations; logical
     capacities are multiples of ``page_tokens``."""
 
-    def __init__(self, specs, *, chunk_bytes, max_tokens, hot_rows, page_tokens):
+    def __init__(self, specs, *, chunk_bytes, max_tokens, hot_rows, page_tokens, base_anchor_layers=()):
         if max_tokens % page_tokens:
             raise ValueError("max_tokens must be a page multiple")
         self.specs, self.chunk, self.page = tuple(specs), chunk_bytes, page_tokens
         self.max_tokens, self.hot_rows = max_tokens, hot_rows
+        # Smooth consumers pass the combined tensor's base even while reading its
+        # resident region. Triton validates that base pointer before launching.
+        # Each buffer needs its own mapped first chunk (also the padding row);
+        # it is charged to the same physical budget, never aliased across layers.
+        self.base_anchor_layers = frozenset(base_anchor_layers)
         names = [s.name for s in self.specs]
         if len(set(names)) != len(names):
             raise ValueError("duplicate buffer names")
@@ -87,6 +92,8 @@ class Layout:
         if spec.kind == ALWAYS:
             out.append((0, self.region_rows(spec, LOGICAL, tokens) * rb))
             return out
+        if spec.kind == SWITCHABLE and spec.layer in self.base_anchor_layers:
+            out.append((0, 1))  # chunk_set rounds this to one physical chunk
         if spec.layer in offloaded:
             out.append((0, self.region_rows(spec, HOT, hot_rows) * rb))
         if spec.kind == SWITCHABLE and (spec.layer not in offloaded or spec.layer in filling):
@@ -214,6 +221,7 @@ class ElasticMemory:
             self.add(spec)
         self.tokens, self.hot_rows, self.offloaded, self.filling = 0, 0, frozenset(), frozenset()
         self.stale = {}                       # (layer, buffer) -> bytes of its inactive resident region backed
+        self._resized = False
         if physical_chunks is not None:
             self.seal(physical_chunks)
 
@@ -232,6 +240,16 @@ class ElasticMemory:
             raise RuntimeError("the chunk pool already exists")
         self.handles = self.backend.create(physical_chunks, self.layout.chunk)
         self.free = list(range(physical_chunks - 1, -1, -1))     # pop() hands out low chunk IDs first
+
+    def configure_base_anchors(self, layers):
+        """Resolve smooth managed layers after construction, before any mapping or capacity cache."""
+        if self._resized or any(h is not None for b in self.buffers.values() for h in b.chunks):
+            raise RuntimeError("base anchors must be configured before the first resize")
+        layers = frozenset(layers)
+        eligible = {s.layer for s in self.layout.specs if s.kind == SWITCHABLE}
+        if not layers <= eligible:
+            raise ValueError("base anchors refer to unregistered switchable layers")
+        self.layout.base_anchor_layers = layers
 
     @property
     def free_chunks(self):
@@ -300,6 +318,7 @@ class ElasticMemory:
         if planned is None:
             raise MemoryError(f"state tokens={tokens} hot_rows={hot_rows} offloaded={sorted(offloaded)} does not "
                               f"fit {len(self.handles)} chunks")
+        self._resized = True
         maps, unmaps, reclaims = planned
         chunk = self.layout.chunk
         if unmaps or reclaims:

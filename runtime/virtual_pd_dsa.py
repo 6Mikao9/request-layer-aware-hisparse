@@ -89,15 +89,30 @@ def import_preallocated(path, coordinator, req, *, model_revision, rank, tp_size
     pool, host = coordinator.mem_pool_device, coordinator.mem_pool_host
     if host.layout != "layer_first":
         raise ValueError("requires layer_first HiSparse MLA host pool")
-    data = torch.load(path, map_location="cpu", weights_only=True)
-    if data["identity"] != identity or data["layout"] != _layout(pool):
-        raise ValueError("request, TP shard, or DSA layout mismatch")
     n, slot = len(req.origin_input_ids), req.kv.req_pool_idx
     if int(coordinator.req_to_host_pool_allocated_len[slot]) < n:
         raise ValueError("native PD host preallocation incomplete")
     rows = _locations(coordinator.req_to_token_pool.req_to_token, slot, n)
     host_rows = _locations(coordinator.req_to_host_pool, slot, n)
     parts = _checked_parts(pool, slot, rows, host.kv_buffer, host_rows)
+    return _restore_parts(path, identity, pool, parts)
+
+
+def import_resident(path, pool, req_pool, req, *, model_revision, rank, tp_size, first_token):
+    """Restore D's allocated ordinary MLA rows at the same native PD commit boundary."""
+    if hasattr(pool, "full_to_hisparse_device_index_mapping"):
+        raise ValueError("requires ordinary resident DSA cache")
+    identity = _identity(req, model_revision, rank, tp_size, first_token)
+    slot = req.kv.req_pool_idx
+    rows = _locations(req_pool.req_to_token, slot, len(req.origin_input_ids))
+    parts = _checked_parts(pool, slot, rows, pool.kv_buffer, rows)
+    return _restore_parts(path, identity, pool, parts)
+
+
+def _restore_parts(path, identity, pool, parts):
+    data = torch.load(path, map_location="cpu", weights_only=True, mmap=True)
+    if data["identity"] != identity or data["layout"] != _layout(pool):
+        raise ValueError("request, TP shard, or DSA layout mismatch")
     saved = data["tensors"]
     if set(saved) != {key for key, _, _ in parts}:
         raise ValueError("incomplete DSA shard")
@@ -107,5 +122,15 @@ def import_preallocated(path, coordinator, req, *, model_revision, rank, tp_size
             raise ValueError(f"invalid {key} shape or dtype")
     for key, buf, idx in parts:
         buf[idx] = saved[key].to(buf.device)
-    if rows.numel() and pool.index_k_with_scale_buffer[0].is_cuda:
-        torch.cuda.synchronize(pool.index_k_with_scale_buffer[0].device)
+    # Compare the exact stored bytes, including packed scales, NaNs and padding in a compression ring.
+    # Keep transient readback bounded to one slice of one layer.
+    verified=0
+    for key,buf,idx in parts:
+        for start in range(0,len(idx[0]),4096):
+            where=tuple(axis[start:start+4096] for axis in idx)
+            actual=buf[where].detach().cpu().contiguous().view(torch.uint8)
+            expected=saved[key][start:start+4096].contiguous().view(torch.uint8)
+            if not torch.equal(actual,expected):
+                raise ValueError(f"DSA destination readback mismatch: {key}")
+            verified+=actual.numel()
+    return {"components":len(parts),"layers":pool.layer_num,"verified_bytes":verified}

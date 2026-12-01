@@ -10,6 +10,17 @@
 | SGLang 弹性组件，单张 A100 | `runtime.cuda_elastic_gate` 的 VMM、路由核和搬运三组检查全部通过，VMM 使用了 FABRIC 回退路径。覆盖的搬运含 token 行和原生打包 C4 记录。[门禁实现](../../runtime/cuda_elastic_gate.py) | TP8 模型服务中的跨 rank 切级、PD 导入后的正确输出、真实压力下的容量复用和性能。V4 全 BF16 C4 仍是独立实现项。 |
 | 固定源码与本地 CPU 回归 | 固定源文件校验 58/58 项匹配。该轮本地 CPU 套件报告 371 项，另记 4 项因 clang 条件跳过。[固定来源](../../runtime/PROVENANCE.json) | CPU 覆盖与单卡门禁均不提供模型服务延迟、吞吐或跨引擎性能差值。 |
 
+## 当前实机评估进度
+
+| 评估项 | 状态 | 实机证据及验收边界 |
+| --- | --- | --- |
+| MiniMax 同 TP4 虚拟 PD、A/B/D/E 固定 B8 | 固定工作量诊断完成 | 同八条真实 agent 输入，每条 512 个新 D token。最慢 rank 的 CUDA 窗口中，A 全驻留最快，为 407.47 token/s，B 为 292.40、D 为 385.52、E 为 367.85。A 后缀 8/8 与 B 一致，独立原生参考待验。D/E 各有 8/8 条后缀与 B 分歧。 |
+| MiniMax E smooth 与 Nsight 时间线 | 部分完成 | 修复首 chunk 映射后，SM80 gate 通过 6 次 Graph replay。E 固定 level 1 的整模复跑达到 367.85 token/s，8/8 后缀分歧。B/D 第 33–64 步的 128 个 rank-step 覆盖均通过核验，描述性 forward span 中位数为 26.630 / 21.084 ms，对应 swap/route 核时长和为 4.525 / 0.385 ms。动态重映射、完整回填和因果归因仍待验证。 |
+| 三模型虚拟 PD 与跨引擎对照 | 部分完成 | DeepSeek-V4 TP8 resident 单请求完成文件导入与 512 个 D token，首次分歧在第 7 个 D token。GLM-5.1 的 SM80 算子完成 A100 图回放，整模未验证。MiniMax TP4 vLLM Hybrid C 仍待完成。 |
+| 动态策略与正式性能比较 | 未验证 | 仍需三档压力与切换轨迹、重复轮次，以及相同物理预算和延迟门槛下的可持续并发与 SLO goodput。固定 B8 的快照不涵盖这些指标。 |
+
+[完整跑次记录与历史失败](../../results/pr14-a100-20261129/README.md)
+
 ## 截图七项核查
 
 | 项目 | 合并版与本分支可核查的状态 | 还需什么证据 |
@@ -59,6 +70,69 @@
 | 已回收 chunk 但 running batch 没有提高 | 检查逻辑上限、活页最高地址、图池/索引占用和队列需求，用额外请求验收回收空间；再调分组、分配或 compaction。 | 在同 HBM、同 host 限额下成功接收更多请求，并报告对应尾延迟。 |
 | 回填时 p99 激增或反复升降 | 对齐逐 rank 切换起止和 PCIe 流量，一次仅调整回填配额、低水位驻留时间或组大小。 | 恢复低压性能的时间和突发 p99 同时可接受，goodput 维持或提高。 |
 | 预测允许卸载但实测超 SLO | 按目标模型和工作点补相邻级别的端到端上界，检查 host backup、同步和排队是否被计入，重放独立到达轨迹。 | 控制器提前限流，报告 TTFT 增量、TPOT 达标率及最终 goodput 的联合变化。 |
+
+## 2026-11-30：基线修复后的性能优化顺序
+
+用户要求继续优化本方法、尽量接近可实现的性能上限。先完成 vLLM MiniMax 适配的地址与缓存生命周期修复，不能用每步清空 LRU 或错误读取空块的结果当作 Hybrid 基线。
+
+以相同请求/生成工作量、TP、实际 HBM、Graph、overlap 和状态窗口为控制条件：
+
+1. 常驻层以原生全驻留路径为参照，逐项消除额外路由、持续写穿、CPU/GPU 状态回读与图节点；不能靠丢失必要 KV 或更少计算得到更低时延。
+2. 卸载层固定真实选择和换入计划，测纯管理、数据搬运及暴露等待；先回放同一计划，再验证完整 decode。沿用原生算子与工程优化算子分别保留开关。
+3. 对每步全 rank 时间线构建实际依赖路径，以每层实际关键 rank 的必要字节、测得的有效带宽和可重叠区间计算下界。不可把所有核时间相加当端到端，也不可默认等待能减半。
+4. 先验证稳态的可省开销，再优化切换停顿；steady/smooth、写穿、路由融合、状态回读、拷贝重叠各自消融。报告剩余差距和达到理论可省时间的比例，不承诺一定达到某个加速比。
+5. 同显存下报告固定 batch 的 TPOT/吞吐，并另测能容纳的最大 batch 与 SLO 曲线；最终保留 clean 复测与对应 Nsight Systems/必要 Nsight Compute 证据。
+
+用户补充的优化点：层已转为 offloaded、但旧 resident 物理页尚未被回收时，继续命中有效 GPU KV。现有 `ElasticMemory.plan(keep_stale=True)` 按需回收旧页；smooth/E 已由 `stale_limit`（每请求卸载时的有效 token 边界）和 `route[:,2]`（仍有物理映射的逻辑行边界）共同检查，并在 `smooth_select` 中绕过这些 KV 的 host 换入。steady/D 的 decode 路由仍直接进入原生热池，没有消费该旧驻留区；回填阶段会利用它。后续为 D 添加独立开关，优先把有效性检查融入现有地址解析，避免照搬 E 的 select/swap/merge 三段启动成本。回收、compaction、请求槽位复用必须先使对应可读范围失效，并等待先前读操作结束；不可将未映射但尚未覆盖的物理字节当作可访问 KV。MiniMax 当前 E 按 128-token 选块整块判断可直读性，部分有效块仍走热池；分别统计旧驻留命中、热池命中与真实 host miss。此项尚无新增 GPU 收益结果，不等于已解决稳态性能差距。
+
+## 2026-11-30 用户补充的下一轮控制条件
+
+- 机制主表按相同实际 GPU KV 字节预算对齐，主 KV、索引 KV、hot 与保留旧驻留页均计入，别名去重；host KV 上限相同。元数据、暂存、Graph/通信占用另报。不要再将相同 `gpu_memory_utilization=0.94` 当作相同 KV 容量。当前 C31 实际 14,769,192,960 B/rank，而 D/E B32 为 12,232,687,616 B/rank。**下一轮统一 B31**，先找双方能容纳同一批请求的共同预算，不能简单把 C 降到旧 D/E 池大小：当前适配共池分配单位为 3,932,160 B，初始 2,372 个索引页加最少 1,023 个 hot/尾页及一个 null 页，需要至少 3,396 块（13,353,615,360 B）；512 步末乐观下限为 3,520 块（13,841,203,200 B）。这是源码推算必要条件，不是完整原生准入保证。先核验 SGLang 能否给出与旧 C31 相同的约 14.77 GB KV 池，并实读各臂预算/峰值及舍入差额；若不足，先处理非 KV 开销，明确阻塞原因，不偷偷降低 B。保持原生自动逻辑容量，不加人为低总 token 上限。
+- **已有 B32 的 E 也关闭了 `stale_hits`**，见 `minimax-tp4-marlin-indexvmm32.json` 的 D/E 配置。代码支持未回收旧页直读，不等于该功能已在这批结果中运行。下一轮 E 的 on/off 消融固定池预算、输入、层状态与生成工作量，记录真实命中与 TPOT；D 的消费端优化单独实现和验收。
+- 对我们的方案和 vLLM Hybrid，收集同一稳态窗口**每一步、每层、每 rank**的有效选中 token 行、旧驻留命中、hot 命中、host miss 和实际执行搬运的逻辑字节。CPU→GPU 换入与 GPU→CPU 新 KV 备份分别累计；切换卸载/回填另列。报告总字节、每步均值/分位数、`sum(host_miss_valid_rows)/sum(selected_valid_rows)` 加权率和逐步率分布；不能只平均各层百分比。跨 TP 同时报全 rank 总量与逐层关键 rank，且最大 miss rank 不自动等于实际最慢 rank。
+- MiniMax 当前 C 为 128-token 块级 hot 状态，SGLang 为 token 行级：有效 miss 与物理搬运需分开统计，将块内多搬/无效尾部、K/V 行字节、实际 head 数和去重语义明确记录。融合换入核直接读取注册 host 内存，不能靠统计 `cudaMemcpy` 次数反推出总搬运量；计划执行字节不冒充包含协议开销的 PCIe 总线硬件计数。
+- 当前 lifecycle-profile 的首次满批与 dispatch 96/128 抽样仅服务正确性排错，不代表完整测窗平均 miss。后续全窗口统计独立诊断跑，clean 性能不带逐步 D2H 计数读取。
+- 后续正式请求改用真实 16K–32K 输入，按 16K–24K、24K–32K 分桶，不拼接填充。当前近零 miss 异常排查先沿用原 8,409–12,191-token 的同一批 agent 请求，避免同时改变输入。原来的 12,928 是上下文容量上限，不是所有请求的实际长度。
+- 已核验最近 D/E B32 没有逐步实际 miss 回执；配置中的 `profile.miss_rate` 是历史先验，不能与 C31 的两个实测快照比较。C31 首次满批每 rank 换入 18,130 个 128-token 块，96/128 近零的原因尚未确认。须在每层 Graph 内复制实际逻辑选集及换入前热池状态，再独立重算 resident/hot/miss 并核对 native swap_counts；不能在 forward 后读共享 TopK 缓冲区冒充所有层的选集。
+
+## 2026-11-30 选集异常复核（尚未定位根因）
+
+vLLM B31 的独立 Graph 内 pre-resolve 快照与原生 `swap_counts` 一致，但这只验证给定选集的命中分类。`selection-audit-9vngjoyb` 的 dispatch 1/96/256/450 中，抽查输入行 1、2、15、30（从 0 开始）各自的 Top-K 在 60 层上相同，在四个 TP rank 上也相同；输入行 0 则有明显层间与 rank 间差异。不能据此确认索引器有效，也不能把近零 miss 与约 37 ms TPOT 用于方法胜负表。当前优先检查索引得分退化、Graph 实际页表绑定与查询向量；不以缓存命中自洽代替模型计算正确性。
+
+四条真实 agent 输入分别为 8,409、8,841、10,699、8,552 token，输入哈希互不相同，公共提示前缀为 1,302 token。它们来自不同代码问题与操作轨迹，不是重复输入。“相同选集”指单条请求跨层/跨 rank 相同，并非四条请求互相选集相同。原始文本、token 和选中位置保留在私有容器工作区。
+
+`minimax4-miss31-retry-cmuvip8_` 的 SGLang D/E 诊断在第一条实际 decode 前失败：诊断包 `elastic_device` 与 `elastic_config` 不配套，触发 `KeyError: combined_peak_readback`；没有实际 miss 回执，E 未启动，失败目录保留。用户随后要求用原生 SGLang HiSparse 单独复核同一批输入的实际选集，先不做性能比较。该复核与 GLM-5.1 原生支持调查分开进行。
+
+GLM-5.1 当前本地 A100 回执仅证明已适配的 SM80 算子可进行 Graph replay，并非未修改上游的整模 Hybrid HiSparse + Graph 验收。官方 SM80 DSA 支持 [PR #38476](https://github.com/vllm-project/vllm/pull/38476) 于本次查询仍为 open；不能将模型注册或量化权重可加载当作完整原生支持。
+
+### 原生 SGLang 选集复测与备用基线方向
+
+- 复测保持同一批 31 条输入、TP4、GPU 0–3、NUMA0、Top-K 16 个 128-token 块、hot 4096 和真实 CUDA Graph，在 D1/D33/D96 各保存 60 层、4 rank 的逻辑选集。vLLM 对应的 dispatch 1/33/96 回执均确认实际 B31 且 `min_d=max_d=dispatch`。这对齐了输入和采样进度，但不保证不同引擎生成的后续 token 一致；跨框架逐项选集相等需要先验证相同实际前缀与 decode 输入。
+- `sgl-native-selection31-w13y8uy0` 已完成 31 个虚拟 PD 导入，在 D1 原生 forward 后的诊断导出失败：固定安装版 `Req.origin_input_ids` 为 `array.array`，不能直接 `json.dumps`。0 个有效选集 NPZ，不能据此评价模型。修正为与密封输入一致的 `list[int]` 规范哈希，包含实际容器类型的 fixture 在本机及固定 SGLang 镜像内均通过。旧源码、日志与失败输出保留；新尝试为 `sgl-native-selection31-arrayfix-8a_z5feb`。
+- 用户允许：若 vLLM MiniMax 适配持续异常，按官方 Hybrid HiSparse 的机制在 SGLang 上适配 MiniMax。已整理[同框架页级 Hybrid 基线设计](sglang-hybrid-minimax-baseline-plan.md)，包括共用物理页预算、常驻/热池/host 查找顺序、备份与回收顺序、Graph/overlap、公平性和验收门槛。该文档是设计准备，尚无此新基线的实现或 GPU 结果；不能把它与官方 vLLM 实测混称。
+
+修正后的 SGLang 复测已成功退出：31 条请求各返回 96 个新 D token，4 rank 各有 97 次完整 Graph replay（包含 overlap 的末尾前瞻），D1/D33/D96 的 60 层、4 rank 共 12 个私有快照齐全。独立从 vLLM 原始输入重算的哈希与 SGLang 31/31 相同。下表是 D1 在每个 rank 的 60 层中有多少种不同选集（忽略排序）：
+
+| 输入序号（从 1 开始） | SGLang rank 0/1/2/3 | vLLM rank 0/1/2/3 | 两边 P 边界 token 相同 |
+| --- | --- | --- | --- |
+| 2 | 60 / 60 / 60 / 57 | 1 / 1 / 1 / 1 | 否 |
+| 3 | 56 / 57 / 59 / 54 | 1 / 1 / 1 / 1 | 是 |
+| 16 | 57 / 59 / 60 / 59 | 1 / 1 / 1 / 1 | 是 |
+| 31 | 60 / 58 / 58 / 58 | 1 / 1 / 1 / 1 | 否 |
+
+D33/D96 的 SGLang 同样有明显层间差异；vLLM 四条请求仍各自只有一种选集。不能用输入内容相同来解释此异常。两边 P 边界仅 15/31 条一致，且 P 生产者数值路径不同，因此这份证据用于定位选集退化，不是逐 token 数值等价或性能证明。vLLM D1 回执的 `graph_buckets=[]`，D2/D33/D96 为 `[31]`；不能把“配置开启 Graph”写成每个采样步都已 replay。原始位置与 token 仅留远端，公开汇总见 [选集复核](../../results/pr14-a100-20261129/minimax-selector-cross-framework-diagnostic.json)。
+
+用户要求继续定位 selector/指针问题。下一轮诊断只新增观察：在 Top-K 将 NaN 变为统一底分之前保存实际 Q、score、索引器真实页表及 operand 布局，核对 D1 和首个完整 Graph replay。独立层缓冲避免复用 Top-K/score 导致误读；执行模式、request owner 与有效长度都须核验。进程正常退出不能替代所有 rank 的诊断回执通过。
+
+### 数值及 Top-K 联合验收门槛（2026-11-30 更新）
+
+用户要求后续改造或重写均保持数值正确，Top-K 也必须比较。固定 temperature=0、相同权重/输入 KV 和实际 teacher-forced 前缀；在所有计划请求、步、层、rank、head 上分别记录索引器输出及 attention 实际读取的逻辑位置。不能用物理 hot slot 比较，也不能直接把索引器快照复制成消费端证据。原始数据仅保存在私有工作区。
+
+- 完整词表 logits 的最大绝对误差门槛暂定 `1e-3`，逐行 argmax 必须一致；同栈优先要求逐位一致。超限不得事后放宽阈值。
+- Top-K 有效逻辑 ID 及顺序严格一致，核验实际有效数量、越界、重复和 padding。即使两臂同样少选也失败。额外报告 Jaccard、对称差及仅顺序变化；分数并列须另有原始分数证据，不自动豁免。
+- [联合验收工具](../../benchmarks/topk_parity_gate.py)及[采集契约](../../benchmarks/topk_parity_gate.md)已有 13 项 CPU 测试通过；尚无整模 GPU 联合通过回执。历史仅 suffix 相同或选集多样性正常的结果不能替代该门槛。
+
+`numeric-audit-jd8xkro5` 的原始得分诊断在首个实际 decode 时被采集器拒绝：同一 batch 的预热与实际请求 score/table 形状不同，触发 `snapshot geometry changed for captured indexer batch`。0 个 numeric NPZ、0 个 swap-plan 回执，退出 1，GPU 0–3 已释放。失败及旧源码保留。修复将快照按真实几何与 capture/eager 阶段分开；先做固定镜像的真实 CUDA Graph 采集器小测试，再决定整模复跑。该失败不是 selector 根因证据。
 
 ## 后续 PR 可引用的复用说明
 

@@ -71,6 +71,93 @@ def configure(base, config, devices):
     base.environment = environment
 
 
+def enable_overlap(runner):
+    from benchmarks.minimax_overlap import verify
+    stock_patch = runner.patch_overlay
+    stock_command = runner.base.command
+    stock_env = runner.base.environment
+
+    def patch_overlay(overlay):
+        stock_patch(overlay)
+        path = overlay / "sglang/srt/disaggregation/import_wave.py"
+        raw = path.read_bytes()
+        if hashlib.sha256(raw).hexdigest() != FIXED_WAVE_SHA:
+            raise ValueError("unrecognized MiniMax wave source")
+        text = raw.decode().replace("from .import_replay import install_for_import",
+                                    "from benchmarks.minimax_overlap import install_observer").replace(
+            "install_for_import([q.rid for q in cohort]", "install_observer(s,[q.rid for q in cohort]")
+        path.write_bytes(text.encode())
+
+    def command(options, arm):
+        cmd = stock_command(options, arm)
+        if arm != "import" or cmd.count("--disable-overlap-schedule") != 1:
+            raise ValueError("expected pinned non-overlap import argv")
+        cmd.remove("--disable-overlap-schedule")
+        return cmd
+
+    def environment(*args):
+        env = stock_env(*args)
+        env["HISPARSE_MINIMAX_FILE_HANDOFF"] = "b8-overlap"
+        env["PYTHONPATH"] = str(REPO) + os.pathsep + env["PYTHONPATH"]
+        return env
+
+    runner.patch_overlay, runner.verify = patch_overlay, verify
+    runner.base.command, runner.base.environment = command, environment
+
+
+def enable_resident(runner):
+    patch = runner.patch_overlay
+    command = runner.base.command
+    verify = runner.verify
+    save = runner.base.save
+
+    def resident_overlay(overlay):
+        patch(overlay)
+        d = overlay / "sglang/srt/disaggregation"
+        file = d / "file_handoff.py"
+        if hashlib.sha256(file.read_bytes().replace(b"\r\n", b"\n")).hexdigest() != "14f72e2919b575ec24e944883a044782b735a26dc58bc16087811355f6275749":
+            raise ValueError("unexpected B8 transport")
+        text = file.read_bytes().decode()
+        text = text[:text.index("def commit(queue,dreq):")] + "from benchmarks.minimax_resident import commit\n"
+        file.write_bytes(text.encode())
+        file = d / "import_wave.py"
+        if hashlib.sha256(file.read_bytes()).hexdigest() != "620f532d83a967296e347f12b81959c7112a30043f1758d6d1ac0495f799af32":
+            raise ValueError("unexpected B8 overlap wave")
+        text = file.read_bytes().decode()
+        start,end = text.index("def check_cold("),text.index("def release(s,items):")
+        text = text[:start] + text[end:]
+        text = text.replace("check_cold(s,c,q,e,row)",
+            'need(c is None and not s.enable_hisparse and list(q.output_ids)==[e["first"]] and q.kv.kv_committed_len==e["length"],"resident admission mismatch")')
+        text = text.replace("cold=True","resident=True")
+        file.write_bytes(text.encode())
+
+    def resident_command(options, arm):
+        cmd = command(options,arm)
+        argv = cmd[cmd.index("--model-path"):]
+        argv.remove("--enable-hisparse")
+        i = argv.index("--hisparse-config")
+        del argv[i:i+2]
+        return [sys.executable,"-u","-m","benchmarks.minimax_resident",*argv]
+
+    def verify_resident(events,entries):
+        result = verify(events,entries)
+        for rank in range(8):
+            rows = [json.loads(line) for line in (events/f"wave-rank-{rank}.jsonl").read_bytes().splitlines()]
+            ready = [r for r in rows if r["event"]=="ready"]
+            if (len(ready)!=len(entries) or not all(r.get("resident") is True for r in ready)
+                    or {r["rid"] for r in ready}!={e["rid"] for e in entries}):
+                raise ValueError("missing native resident admission evidence")
+        return dict(result,initial_state="resident",enable_hisparse=False)
+
+    def resident_save(path,data):
+        if path.name=="plan.json":
+            data=dict(data,import_initial_state="resident",enable_hisparse=False)
+        return save(path,data)
+
+    runner.patch_overlay, runner.base.command = resident_overlay,resident_command
+    runner.verify,runner.base.save = verify_resident,resident_save
+
+
 def select_wave(original, selected):
     def manifests(root, n):
         ledger = (root / "completed.jsonl").read_bytes().splitlines()
@@ -101,7 +188,8 @@ def compare_reference(out, reference):
 
     plan = json.loads((reference / "plan.json").read_bytes())
     proof = json.loads((reference / "complete.json").read_bytes())
-    if "elastic_kv.launch" not in plan["cmd"] or proof["actual_graph_replay"]["returned_replays"] != 56:
+    if (not {"elastic_kv.launch", "benchmarks.minimax_resident"}.intersection(plan["cmd"])
+            or proof["actual_graph_replay"]["returned_replays"] not in (56, 64)):
         raise ValueError("reference must be a completed stock graph wave")
     if tokens(out) != tokens(reference):
         raise ValueError("stock and candidate greedy output IDs differ")
@@ -114,14 +202,31 @@ def main():
     arm = p.add_mutually_exclusive_group(required=True)
     arm.add_argument("--elastic-config", type=Path)
     arm.add_argument("--stock", action="store_true")
+    arm.add_argument("--resident", action="store_true", help="native device main KV and index KV; requires --overlap")
     p.add_argument("--reference", type=Path, help="compare every generated ID with a completed stock B8 directory")
     p.add_argument("--devices", default="0,1,2,3,4,5,6,7")
-    p.add_argument("--rid", nargs=8)
+    wave = p.add_mutually_exclusive_group()
+    wave.add_argument("--rid", nargs=8)
+    wave.add_argument("--wave-json", type=Path, help='sealed JSON with split and eight ordered producer rids')
+    p.add_argument("--overlap", action="store_true", help="qualify the native PD overlap loop and full B8 graph")
     p.add_argument("--port", type=int, default=31118)
     p.add_argument("--physical-rows", type=int)
     p.add_argument("--mem-fraction", type=float, default=.94)
     p.add_argument("--execute", action="store_true")
     a = p.parse_args()
+    if a.resident and (not a.overlap or a.physical_rows is not None):
+        p.error("--resident requires --overlap and automatic native pool sizing")
+    selected_split = None
+    if a.wave_json:
+        raw_wave = a.wave_json.read_bytes()
+        wave_spec = json.loads(raw_wave)
+        selected_split = wave_spec["split"]
+        a.rid = wave_spec["rids"]
+        if (selected_split not in ("train", "validation") or not isinstance(a.rid, list)
+                or len(a.rid) != 8 or any(not isinstance(r, str) for r in a.rid) or len(set(a.rid)) != 8):
+            p.error("wave JSON must select eight distinct TP4 producer IDs and a sealed split")
+    if a.overlap and not a.wave_json:
+        p.error("--overlap requires --wave-json to freeze identical inputs across arms")
     devices = a.devices.split(",")
     if len(devices) != 8 or len(set(devices)) != 8 or not all(i.isdecimal() for i in devices):
         p.error("provide eight distinct allocated device indices")
@@ -143,8 +248,19 @@ def main():
         os.environ["CUDA_VISIBLE_DEVICES"] = a.devices
         if a.elastic_config:
             configure(runner.base, a.elastic_config.resolve(strict=True), a.devices)
+        if a.overlap:
+            enable_overlap(runner)
+        if a.resident:
+            enable_resident(runner)
         if a.rid:
             runner.cohort.manifests = select_wave(runner.cohort.manifests, a.rid)
+        if a.wave_json:
+            old_validate = runner.cohort.validate
+            def check_split(entries, *args):
+                if any(entry['split'] != selected_split for entry in entries):
+                    raise ValueError('sealed rows differ from requested wave split')
+                return old_validate(entries, *args)
+            runner.cohort.validate = check_split
         sys.argv = ["run.py", "--expected-n", "8", "--imports", str(a.capture.resolve()),
                     "--model", str(a.model.resolve()), "--sealed", str(a.sealed.resolve() / "requests.jsonl"),
                     "--sglang-python", str(a.sglang_python.resolve()), "--out", str(a.out.resolve()),
@@ -156,9 +272,11 @@ def main():
         if a.execute:
             sys.argv.append("--execute")
         runner.main()
+        if a.wave_json:
+            (a.out / 'selected-wave.sha256').write_text(hashlib.sha256(raw_wave).hexdigest())
         if a.execute:
             proof = json.loads((a.out / "complete.json").read_bytes())
-            if (proof["actual_graph_replay"]["returned_replays"] != 56
+            if (proof["actual_graph_replay"]["returned_replays"] not in ((56, 64) if a.overlap else (56,))
                     or proof["import_readbacks"] != 64 or proof["actual_B"] != 8):
                 raise RuntimeError("TP8 B8 graph qualification failed")
             if a.reference:

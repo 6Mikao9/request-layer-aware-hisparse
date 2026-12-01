@@ -45,6 +45,20 @@ class Handoff(unittest.TestCase):
             torch.testing.assert_close(dst._compress_tail_k[0][1], src._compress_tail_k[0][0])
             torch.testing.assert_close(dst._compress_tail_score[0][1], src._compress_tail_score[0][0])
 
+    def test_resident_decoder_restores_relocated_mla_and_index(self):
+        from .virtual_pd_dsa import import_resident
+        src, dst = pool(), pool()
+        req = NS(origin_input_ids=[11,12,13], rid="resident", kv=NS(req_pool_idx=0))
+        args = dict(model_revision="glm51", rank=3, tp_size=8, first_token=14)
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder)/"rank3.pt"
+            export_prefill(path,src,NS(req_to_token=torch.tensor([[4,5,6]])),req,**args)
+            dst.kv_buffer[0].zero_()
+            import_resident(path,dst,NS(req_to_token=torch.tensor([[8,9,10]])),req,**args)
+            torch.testing.assert_close(dst.kv_buffer[0][8:11],src.kv_buffer[0][4:7])
+            torch.testing.assert_close(dst.index_k_with_scale_buffer[0][2,:8],src.index_k_with_scale_buffer[0][1,:8])
+
+
 class WorkerPath(unittest.TestCase):
     def test_two_rank_export_restore_and_failure_before_native_commit(self):
         from concurrent.futures import ThreadPoolExecutor
@@ -99,6 +113,9 @@ class WorkerPath(unittest.TestCase):
             obj.hisparse_coordinator = NS(mem_pool_device=model_pool, req_to_token_pool=obj.req_to_token_pool,
                 mem_pool_host=NS(layout="layer_first", kv_buffer=torch.zeros_like(torch.stack(model_pool.kv_buffer))),
                 req_to_host_pool=torch.tensor([[0, 1, 2]]), req_to_host_pool_allocated_len=[3])
+            if receive == "resident":
+                obj.hisparse_coordinator = None
+                model_pool.kv_buffer[0].zero_()
             queue = D()
             queue.scheduler = obj
             queue.metadata_buffers = NS(output_ids=torch.zeros(1, 1), cached_tokens=torch.zeros(1, 16))
@@ -106,9 +123,9 @@ class WorkerPath(unittest.TestCase):
 
         with tempfile.TemporaryDirectory() as folder, patch.dict(os.environ, GLM_DSA_HANDOFF_ROOT=folder,
                 GLM_DSA_HANDOFF_REVISION="rev"), patch.dict(sys.modules, {"sglang.srt.disaggregation.prefill": mod}),                 patch.object(worker.dist, "all_gather_object", gather), ThreadPoolExecutor(2) as threads:
-            for receive in (False, True):
+            for receive in (False, True, "resident"):
                 list(threads.map(lambda rank: run(rank, receive), [0, 1]))
-            self.assertEqual(commits, [7, 7])
+            self.assertEqual(commits, [7, 7, 7, 7])
             manifest = next(Path(folder).glob("*.json"))
             rows = json.loads(manifest.read_text())
             for index in (4, 7):
@@ -119,4 +136,4 @@ class WorkerPath(unittest.TestCase):
                 for outcome in outcomes:
                     with self.assertRaises(RuntimeError):
                         outcome.result()
-            self.assertEqual(commits, [7, 7])
+            self.assertEqual(commits, [7, 7, 7, 7])

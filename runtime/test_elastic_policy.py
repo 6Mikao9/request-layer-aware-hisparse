@@ -64,8 +64,75 @@ class CostModelTests(unittest.TestCase):
         self.assertAlmostEqual(a, 10.0, places=6)
         self.assertAlmostEqual(b, 0.5, places=6)
 
+    def test_base_estimator_refits_on_nonnegative_axes(self):
+        base = ep.BaseEstimator()
+        base.observe(32, 10)
+        self.assertEqual(base.coefficients(), (0.0, 10 / 32))
+        self.assertEqual(base(12), 3.75)
+
+        base = ep.BaseEstimator()
+        base.observe(16, 16)
+        base.observe(32, 48)
+        self.assertEqual(base.coefficients()[0], 0.0)
+        self.assertAlmostEqual(base.coefficients()[1], (0.98 * 16 * 16 + 32 * 48) / (0.98 * 16**2 + 32**2))
+        self.assertAlmostEqual(8 / base(8), 32 / base(32))
+
+        decreasing = ep.BaseEstimator(decay=1)
+        decreasing.observe(16, 48)
+        decreasing.observe(32, 16)
+        self.assertEqual(decreasing.coefficients(), (32.0, 0.0))
+
+    def test_invalid_observations_do_not_even_decay_existing_statistics(self):
+        base = ep.BaseEstimator()
+        base.observe(16, 12)
+        prior = vars(base).copy()
+        for batch, step in ((0, 10), (True, 10), (8, 0), (8, -1), (8, float("nan")),
+                            (8, float("inf")), (1e300, 5), (16, 1e308)):
+            with self.subTest(batch=batch, step=step):
+                base.observe(batch, step)
+                self.assertEqual(vars(base), prior)
+
 
 class ControllerTests(unittest.TestCase):
+    def test_invalid_prediction_falls_back_to_capacity_and_cannot_pass_slo(self):
+        ctl = ep.Controller(config(slo={"tpot_ms": 20}), geometry())
+        points = [(0, 4), (1, 6), (2, 8)]
+        target = points[-1]
+        for invalid in (None, 0.0, -1.0, float("nan"), float("inf"), 5e-324):
+            with self.subTest(invalid=invalid):
+                ctl.predict_ms = lambda level, batch, ctx: invalid if level == 1 else 10.0
+                self.assertIs(ctl._best_throughput(points, target, 64), target)
+                if invalid != 5e-324:  # A positive finite API value may satisfy the SLO.
+                    self.assertFalse(ctl.slo_ok(1, 6, 64))
+
+    def test_invalid_base_and_offload_adjusted_samples(self):
+        ctl = ep.Controller(config(slo={"tpot_ms": 20}, profile={"base_ms": [float("inf"), 0.0]}),
+                            geometry())
+        self.assertIsNone(ctl.predict_ms(0, 4, 64))
+        self.assertFalse(ctl.slo_ok(0, 4, 64))
+        self.assertIsNone(ep.BaseEstimator(prior=(-5.0, 0.5)).coefficients())
+        ctl.observe(obs(level=1, running=4, step_ms=0.001))
+        self.assertEqual(ctl.base.w, 0)
+        ctl.observe(obs(level=1, running=4, step_ms=10))
+        self.assertGreater(ctl.predict_ms(1, 4, 64), 0)
+
+    def test_level_one_reserved_file_wave_charges_only_remaining_rows(self):
+        g = geometry()
+        cfg = config(controller={"initial_level": 1, "min_level": 1, "max_level": 1})
+        live, physical_cap = 78_422, 122_752
+        pressure = obs(level=1, tokens=physical_cap, tokens_used=live, tokens_peak=live,
+                       hot_rows=32, mean_context=live / 8, waiting=8, waiting_tokens=live)
+        for unallocated, expected in ((None, 4), ((128,) * 8, 8), ((8192,) * 8, 5)):
+            with self.subTest(unallocated=unallocated):
+                ctl = ep.Controller(cfg, g)
+                # Hold the observed level's mapped logical capacity constant to
+                # isolate the real-file-wave admission arithmetic.
+                ctl.capacity = lambda level, hot_rows: physical_cap
+                candidate = ep.replace(pressure, waiting_unallocated=unallocated)
+                result = ctl.tick(candidate)
+                self.assertEqual(result.level, 1)
+                self.assertEqual(result.admission_cap, expected)
+
     def test_grows_into_free_chunks_before_offloading(self):
         g = geometry(chunks=geometry().chunks + 4)
         ctl = ep.Controller(config(), g)
@@ -120,6 +187,53 @@ class ControllerTests(unittest.TestCase):
         self.assertTrue(loose.slo_ok(1, 6, 64.0) and not loose.slo_ok(2, 6, 64.0))
         partial = loose.tick(pressure)
         self.assertEqual(partial.level, 1)          # the highest level the SLO allows, short of the demand
+
+    def test_burst_can_admit_slo_feasible_subset_after_skipping_uncovered_level(self):
+        pressure = obs(tokens_used=75, tokens_peak=79, running=2, waiting=6, waiting_tokens=80)
+        cells = [
+            dict(level=0, batch_min=2, batch_max=3, ctx_min=1, ctx_max=1024, upper_ms=12),
+            dict(level=2, batch_min=2, batch_max=5, ctx_min=1, ctx_max=1024, upper_ms=12),
+        ]
+        for guard in (True, False):
+            with self.subTest(throughput_guard=guard):
+                ctl = ep.Controller(config(slo={"tpot_ms": 20, "measured_bounds": cells},
+                                           profile={"base_ms": [10.0, 0.0]},
+                                           features={"throughput_guard": guard}), geometry())
+                self.assertEqual(ctl.operating_point(2, pressure, 80 / 6 + 2)[0], 8)
+                self.assertFalse(ctl.slo_ok(1, 5, pressure.mean_context))
+                self.assertFalse(ctl.slo_ok(2, 8, pressure.mean_context))
+                decision = ctl.tick(pressure)
+                self.assertEqual((decision.level, decision.admission_cap), (2, 5))
+                self.assertEqual(decision.hot_rows, ctl._hot_rows_for(pressure, 5))
+
+    def test_prefers_smaller_level_when_larger_level_has_a_lower_slo_batch(self):
+        pressure = obs(tokens_used=75, tokens_peak=79, running=2, waiting=6, waiting_tokens=80)
+        cells = [
+            dict(level=1, batch_min=2, batch_max=5, ctx_min=1, ctx_max=1024, upper_ms=12),
+            dict(level=2, batch_min=2, batch_max=4, ctx_min=1, ctx_max=1024, upper_ms=12),
+        ]
+        ctl = ep.Controller(config(slo={"tpot_ms": 20, "measured_bounds": cells},
+                                   profile={"base_ms": [10.0, 0.0]}), geometry())
+        decision = ctl.tick(pressure)
+        self.assertEqual((decision.level, decision.admission_cap), (1, 5))
+
+    def test_running_batch_over_slo_can_keep_its_capacity_but_cannot_admit_more(self):
+        ctl = ep.Controller(config(slo={"tpot_ms": 10}, profile={"base_ms": [9.0, 2.0]}),
+                            geometry())
+        pressure = obs(tokens=84, tokens_used=79, tokens_peak=80, running=3,
+                       waiting=3, waiting_tokens=60)
+        self.assertFalse(ctl.slo_ok(0, 3, pressure.mean_context))
+        decision = ctl.tick(pressure)
+        self.assertEqual((decision.level, decision.admission_cap), (0, 3))
+        self.assertGreater(decision.tokens, pressure.tokens)
+        self.assertIn("SLO exceeded", decision.reason)
+
+    def test_disabled_slo_keeps_capacity_and_throughput_decision(self):
+        pressure = obs(tokens_used=75, tokens_peak=79, running=2, waiting=6, waiting_tokens=80)
+        settings = {"features": {"slo_admission": False}, "profile": {"base_ms": [10.0, 0.0]}}
+        with_slo = ep.Controller(config(slo={"tpot_ms": 1}, **settings), geometry())
+        capacity_only = ep.Controller(config(**settings), geometry())
+        self.assertEqual(with_slo.tick(pressure), capacity_only.tick(pressure))
 
     def test_throughput_guard_prefers_the_lower_level_when_offloading_does_not_pay(self):
         # Base 10 ms + 2 ms per request: one more request no longer pays for 20 us x 2 layers plus their misses.
