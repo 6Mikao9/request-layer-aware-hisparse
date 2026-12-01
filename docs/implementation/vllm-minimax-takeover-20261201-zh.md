@@ -23,3 +23,5 @@
 3. 跨引擎控制用于比较 vLLM 和 SGLang 的方法性能。需另验证同模型、量化、TP、输入/KV/实际 teacher 前缀、batch、Graph、overlap、KV 字节预算和测量窗口；已有跨引擎自由生成输出或仅 P 边界相同不能补足该证据。若不能建立共享、可验证的数值对照，分别报告两套引擎的同栈正确性与诊断，不将 C 当成正式跨引擎速度基线。C24/C31 clean 重跑排在联合门槛之后，随结果保留实际 Graph、batch、miss 和搬运证据；候选 gather 内核与正确性修复分别验证。
 
 本地复核涵盖固定源码补丁、logits 和 Top-K 门槛，15 项 CPU 测试及 18 项子测试通过。已完成上述私有 SM80 构建和 CPU 加载，GPU gate 和整模 Top-K、logits 测试仍待运行。
+
+**2026-12-01 更新：** 第 1、2 步已在 A100 GPU 0–3 完成。kernel gate 中旧扩展复现 bug、新扩展在 BF16/FP8 的 eager 与 CUDA Graph 下通过；adapter Bug 5/6 修复通过 GPU gate；32 条 P 胶囊重生成后无全零或非有限 index 文件。同栈 teacher forcing（B=4、16 步、CUDA Graph）中 host 臂与 resident 臂的全词表 logits 逐比特一致，`index_selected` 和 `attention_consumed` 两处有序 Top-K 均零差异。第 3 步跨引擎对照尚未开始。 [聚合回执](../../results/vllm-minimax-fix-20261201/README.md)

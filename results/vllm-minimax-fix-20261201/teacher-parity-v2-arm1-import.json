@@ -1,0 +1,9 @@
+{
+  "placement": "auto",
+  "receipts": 16,
+  "all_ok": true,
+  "host_only_layer_rows_total": 0,
+  "placement_paths": [
+    "native-resident"
+  ]
+}

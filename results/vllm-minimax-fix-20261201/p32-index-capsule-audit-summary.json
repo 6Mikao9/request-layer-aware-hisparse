@@ -1,0 +1,28 @@
+{
+  "receipts": {
+    "tp": 4,
+    "writers": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "physical_head_pools": 4,
+    "per_head_bytes": 6893076480,
+    "visible_bytes_per_rank": 6893076480,
+    "total_physical_bytes": 27572305920,
+    "configured_total_bytes": 27572305920
+  },
+  "summary": {
+    "total_capsules": 32,
+    "total_index_files_checked": 7680,
+    "total_all_zero_files": 0,
+    "total_nonfinite_files": 0,
+    "global_min_nonzero_ratio": 0.999999,
+    "global_min_std": 2.086518,
+    "global_max_absmax": 21.625,
+    "global_min_distinct_stored_vectors": 8409,
+    "all_pass": true
+  },
+  "per_request_rows_omitted": 32
+}

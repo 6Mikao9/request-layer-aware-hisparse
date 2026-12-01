@@ -74,12 +74,49 @@ class MiniMaxHost(unittest.TestCase):
             with patch("torch.distributed.all_gather_object", side_effect=gather):
                 self.assertEqual(h.exchange(region, wire[rank], group), wire[owner])
 
+    def test_spill_transfer_durability_and_block_invalidation_patches(self):
+        worker_stub = (
+            "class W:\n"
+            "    def _submit_transfers(self, transfers: list[SparseKVPageTransfer]) -> None:\n"
+            "        if self.cache_handles[0].runtime.eager_host_mirror:\n"
+            "            self._record_transfer_completion(transfers)\n"
+            "        else:\n"
+            "            self._enqueue_transfers(transfers)\n"
+        )
+        patched_w = h.fix_spill_transfer_durability(worker_stub)
+        self.assertNotIn("_record_transfer_completion", patched_w)
+        self.assertIn("self._enqueue_transfers(transfers)", patched_w)
+
+        runtime_stub = (
+            "class R:\n"
+            "    def init(self, index_group, row_bytes):\n"
+            "        index_group.stats_row_bytes += row_bytes\n"
+            "    def invalidate_written_slots(self, written_slots, req_id_per_token):\n"
+            "        num_tokens = len(written_slots)\n"
+            "        torch.ops._C_cache_ops.hisparse_invalidate_written_slots(\n"
+            "            self.index_group.device_global_indices,\n"
+            "            self.request_state_indices,\n"
+            "            req_id_per_token[:num_tokens],\n"
+            "            written_slots[:num_tokens],\n"
+            "        )\n"
+        )
+        patched_r = h.fix_block_invalidation_and_stats(runtime_stub)
+        self.assertIn("row_bytes * self.logical_block_size", patched_r)
+        self.assertIn("self.logical_block_size > 1", patched_r)
+        compile(patched_r, "<runtime>", "exec")
+
     @unittest.skipUnless(os.environ.get("R29_PD_SOURCE"), "requires pinned r29 source")
     def test_pinned_runtime_and_worker(self):
         root = Path(os.environ["R29_PD_SOURCE"])
         for name in h.PINS:
             path = root / (name.replace(".", "/")+".py")
             raw = path.read_bytes()
-            compile(h.patch(name, raw), str(path), "exec")
+            patched = h.patch(name, raw)
+            compile(patched, str(path), "exec")
+            if name == h.WORKER:
+                self.assertIn("    def _submit_transfers(self, transfers: list[SparseKVPageTransfer]) -> None:\n        self._enqueue_transfers(transfers)\n", patched)
+            if name == h.RUNTIME:
+                self.assertIn("row_bytes * self.logical_block_size", patched)
+                self.assertIn("resident_null_block=0", patched)
             with self.assertRaisesRegex(ValueError, "unexpected"):
                 h.patch(name, raw+b" ")

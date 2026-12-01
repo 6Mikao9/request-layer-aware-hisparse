@@ -133,6 +133,61 @@ def fix_resident_null_block(source):
                    "            else 0,\n            resident_null_block=0,\n        )")
 
 
+def fix_block_invalidation_and_stats(source):
+    # With logical_block_size > 1 (128 for MiniMax), device_global_indices
+    # stores block-aligned host row starts (physical_block * 128), while
+    # mirror_slot_mapping carries per-token host slots (physical_block * 128 + offset).
+    # Align written_slots to block starts so writes at offset != 0 invalidate
+    # stale hot entries; also scale stats_row_bytes by logical_block_size so
+    # reported H2D bytes match full-block gathers.
+    source = replace(
+        source,
+        "        index_group.stats_row_bytes += row_bytes\n",
+        "        index_group.stats_row_bytes += row_bytes * self.logical_block_size\n",
+    )
+    return replace(
+        source,
+        "        torch.ops._C_cache_ops.hisparse_invalidate_written_slots(\n"
+        "            self.index_group.device_global_indices,\n"
+        "            self.request_state_indices,\n"
+        "            req_id_per_token[:num_tokens],\n"
+        "            written_slots[:num_tokens],\n"
+        "        )\n",
+        "        slots = written_slots[:num_tokens]\n"
+        "        if self.logical_block_size > 1:\n"
+        "            slots = torch.where(\n"
+        "                slots >= 0,\n"
+        "                torch.div(slots, self.logical_block_size, rounding_mode=\"floor\")\n"
+        "                * self.logical_block_size,\n"
+        "                slots,\n"
+        "            )\n"
+        "        torch.ops._C_cache_ops.hisparse_invalidate_written_slots(\n"
+        "            self.index_group.device_global_indices,\n"
+        "            self.request_state_indices,\n"
+        "            req_id_per_token[:num_tokens],\n"
+        "            slots,\n"
+        "        )\n",
+    )
+
+
+def fix_spill_transfer_durability(source):
+    # The pinned MiniMax runtime gates host_mirror_required with
+    # `not self.all_context_pages_resident`, so rows written while all pages
+    # are GPU-resident are NOT mirrored to host DRAM. Skipping _enqueue_transfers
+    # when eager_host_mirror=True falsely marks unmirrored pages as durable on
+    # host before releasing GPU blocks, causing silent zero/stale host reads.
+    return replace(
+        source,
+        "    def _submit_transfers(self, transfers: list[SparseKVPageTransfer]) -> None:\n"
+        "        if self.cache_handles[0].runtime.eager_host_mirror:\n"
+        "            self._record_transfer_completion(transfers)\n"
+        "        else:\n"
+        "            self._enqueue_transfers(transfers)\n",
+        "    def _submit_transfers(self, transfers: list[SparseKVPageTransfer]) -> None:\n"
+        "        self._enqueue_transfers(transfers)\n",
+    )
+
+
 def patch(name, raw):
     import os
     if hashlib.sha256(raw).hexdigest() != PINS[name]:
@@ -162,6 +217,7 @@ def patch(name, raw):
                        "use_shared_hisparse_host_pool(vllm_config))")
     if name == RUNTIME:
         s = fix_resident_null_block(s)
+        s = fix_block_invalidation_and_stats(s)
         gather = os.environ.get("VLLM_MINIMAX_PAGE_GATHER", "native")
         if gather == "row-parallel-v1":
             s = replace(s, "import torch\n", "import torch\nimport benchmarks.vllm_page_gather_op\n")
@@ -190,6 +246,7 @@ def patch(name, raw):
                     "        from benchmarks.vllm_hma_request_lifecycle import reset_new_owners\n"
                     "        reset_new_owners(self, metadata, request_state_indices, request_ids)\n"
                     "        if request_state_indices is not None:\n")
+    s = fix_spill_transfer_durability(s)
     s = replace(s, "    return shared_host_region is None or get_tensor_model_parallel_rank() == 0",
                 "    from benchmarks.vllm_minimax_host import writer\n"
                 "    return writer(shared_host_region, get_tensor_model_parallel_rank())")

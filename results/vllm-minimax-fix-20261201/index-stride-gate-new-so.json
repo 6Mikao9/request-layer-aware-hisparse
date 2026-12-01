@@ -1,0 +1,66 @@
+{
+  "schema": "minimax-index-stride-gate-audited-v1",
+  "loaded_so_path": "/workspace/vllm-src/vllm/_C_stable_libtorch.abi3.so",
+  "loaded_so_sha256": "99e6c411f6697ec5658e5038c7bfe44a5f5edc79f32e72f9f72f113ae2b9b8cf",
+  "proc_maps_so": [
+    "/workspace/vllm-src/vllm/_C_stable_libtorch.abi3.so",
+    "/workspace/vllm-src/vllm/_moe_C_stable_libtorch.abi3.so"
+  ],
+  "device": "NVIDIA A100-SXM4-80GB",
+  "compute_capability": [
+    8,
+    0
+  ],
+  "cases": [
+    {
+      "mode": "eager",
+      "checks": {
+        "dense_index_exact": true,
+        "main_exact_both_including_padding": true,
+        "qkv_query_outputs_exact": true,
+        "logical_index_exact_including_padding": true,
+        "gapped_storage_exact_including_guards": true
+      },
+      "changed_guard_elements": 0,
+      "nonzero_page_writes_at_legacy_flat_address": 0,
+      "reproduces_flat_stride_bug": false,
+      "passes": true
+    },
+    {
+      "mode": "cuda_graph",
+      "checks": {
+        "dense_index_exact": true,
+        "main_exact_both_including_padding": true,
+        "qkv_query_outputs_exact": true,
+        "logical_index_exact_including_padding": true,
+        "gapped_storage_exact_including_guards": true
+      },
+      "changed_guard_elements": 0,
+      "nonzero_page_writes_at_legacy_flat_address": 0,
+      "reproduces_flat_stride_bug": false,
+      "passes": true
+    }
+  ],
+  "fp8_cases": [
+    {
+      "mode": "eager",
+      "dtype": "float8_e4m3fn",
+      "logical_index_exact_vs_dense": true,
+      "changed_guard_elements": 0,
+      "main_exact": true,
+      "q_and_iq_exact": true,
+      "valid_rows_written": 3,
+      "passes": true
+    },
+    {
+      "mode": "cuda_graph",
+      "dtype": "float8_e4m3fn",
+      "logical_index_exact_vs_dense": true,
+      "changed_guard_elements": 0,
+      "main_exact": true,
+      "q_and_iq_exact": true,
+      "valid_rows_written": 3,
+      "passes": true
+    }
+  ]
+}

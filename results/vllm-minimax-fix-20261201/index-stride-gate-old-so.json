@@ -1,0 +1,45 @@
+{
+  "schema": "minimax-index-stride-gate-audited-v1",
+  "loaded_so_path": "/workspace/vllm-src/vllm/_C_stable_libtorch.abi3.so",
+  "loaded_so_sha256": "45e7c09451712a7a2dc3c732184c6cdc6588c0ee73dc776b52c181dad16429be",
+  "proc_maps_so": [
+    "/workspace/vllm-src/vllm/_C_stable_libtorch.abi3.so",
+    "/workspace/vllm-src/vllm/_moe_C_stable_libtorch.abi3.so"
+  ],
+  "device": "NVIDIA A100-SXM4-80GB",
+  "compute_capability": [
+    8,
+    0
+  ],
+  "cases": [
+    {
+      "mode": "eager",
+      "checks": {
+        "dense_index_exact": true,
+        "main_exact_both_including_padding": true,
+        "qkv_query_outputs_exact": true,
+        "logical_index_exact_including_padding": false,
+        "gapped_storage_exact_including_guards": false
+      },
+      "changed_guard_elements": 256,
+      "nonzero_page_writes_at_legacy_flat_address": 2,
+      "reproduces_flat_stride_bug": true,
+      "passes": false
+    },
+    {
+      "mode": "cuda_graph",
+      "checks": {
+        "dense_index_exact": true,
+        "main_exact_both_including_padding": true,
+        "qkv_query_outputs_exact": true,
+        "logical_index_exact_including_padding": false,
+        "gapped_storage_exact_including_guards": false
+      },
+      "changed_guard_elements": 256,
+      "nonzero_page_writes_at_legacy_flat_address": 2,
+      "reproduces_flat_stride_bug": true,
+      "passes": false
+    }
+  ],
+  "fp8_cases": []
+}
