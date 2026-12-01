@@ -134,6 +134,13 @@ D33/D96 的 SGLang 同样有明显层间差异；vLLM 四条请求仍各自只�
 
 `numeric-audit-jd8xkro5` 的原始得分诊断在首个实际 decode 时被采集器拒绝：同一 batch 的预热与实际请求 score/table 形状不同，触发 `snapshot geometry changed for captured indexer batch`。0 个 numeric NPZ、0 个 swap-plan 回执，退出 1，GPU 0–3 已释放。失败及旧源码保留。修复将快照按真实几何与 capture/eager 阶段分开；先做固定镜像的真实 CUDA Graph 采集器小测试，再决定整模复跑。该失败不是 selector 根因证据。
 
+### 新研究重点：4 层共享索引预取掩盖与 `always_offload` 理论分析（2026-12-01）
+
+针对 Issue #13 启动配置中 `always_offload` 与 `eviction_order` 的两级设计，新增基于 A100 实测数据（2026-11-24 三波逐层 miss/时延及 2026-12-01 Marlin `T0`）的定量理论分析，见 [MiniMax 四层共享索引预取理论分析](minimax-4layer-shared-index-prefetch-analysis-zh.md) 与 [聚合计算结果](../../results/minimax-fixed8-20261201/shared-index-4layer-prefetch-theory.json)：
+
+- **核心结论**：若 MiniMax 按每 4 层共享 1 次索引组织，末尾 1 层卸载（`R-R-R-O`，15 层）在所测全部波次与 `11.231 GB/s` 拟合带宽下理论暴露传输均为 `0.00 ms`；末尾 2 层卸载（`R-R-O-O`，30 层）在绝大多数组可完全掩盖，仅少数中段高 miss 组退回 `R-R-R-O` 形成混合 `O26–O29` 即可把暴露压回 `0 ms`。在 `43.35 GiB/rank`、`L=28,672` 下，共享索引（`I60→I15`）叠加 `R-R-R-O / 混合 O26` 可将理论 $B_{\max}$ 从 `32` 提升至 `54 / 65`（`1.69× / 2.03×`）。
+- **界限与待做**：本结论为模型估算且未背书共享索引对模型精度的影响；后续推进须先确认 MiniMax 4 层共享索引精度，再将 DSA 的 `skip_io` + prefetch stream 异步预取重放扩展至 MiniMax 块级缓存，并用真机 Nsight 校准 `exposed_l` 与写穿争用。
+
 ## 后续 PR 可引用的复用说明
 
 运行时复用固定 SGLang `e7399a46` 的 HiSparse 协调器、换入及传输核、host 池、直连准入，以及 CUDA VMM 的分配、映射和访问控制。#11 提供运行时挂钩、源码摘要校验、手动钉住状态和 TP 级别同步。本实现新增按层的物理 chunk 分配策略、路由与切换、准入控制器及 steady/smooth Graph 组织。vLLM Hybrid 提供同模型比较对象；vAttention、kvcached 和 LayerKV 是虚拟显存及按层调度的研究参考。各项实现与文献可从固定来源逐一核对。[固定 SGLang 源码](https://github.com/sgl-project/sglang/tree/e7399a46f420d5903c3f2eddee74f0f9cfe68e11) · [#11 适配设计](dynamic-offload.md) · [实现来源与文献](elastic-layer-offload.md#复用的实现与相关工作)
