@@ -1,0 +1,617 @@
+{
+  "run_id": "minimax-c4-kvmatched-b16-rvmvmkag",
+  "status": "strict full-wave guard interrupted run before a complete valid performance receipt",
+  "failure": "staged SSD cohort did not dispatch one full-wave decode step",
+  "performance_available": false,
+  "source_manifest_sha256": "c7581c28cb7083c4717ea27fde6a391750255ac827f144f130a3b31cf7ff8587",
+  "storage": [
+    {
+      "cache_groups": [
+        {
+          "block_pool_id": null,
+          "block_size": 128,
+          "group_id": 0,
+          "hot_blocks_per_request": null,
+          "layer_names_count": 60,
+          "page_bytes": 3932160,
+          "role": "hisparse_source",
+          "spec": "UniformTypeKVCacheSpecs"
+        },
+        {
+          "block_pool_id": 0,
+          "block_size": 128,
+          "group_id": 1,
+          "hot_blocks_per_request": null,
+          "layer_names_count": 60,
+          "page_bytes": 1966080,
+          "role": "hisparse_indexer",
+          "spec": "UniformTypeKVCacheSpecs"
+        },
+        {
+          "block_pool_id": 0,
+          "block_size": 128,
+          "group_id": 2,
+          "hot_blocks_per_request": null,
+          "layer_names_count": 60,
+          "page_bytes": 3932160,
+          "role": "default",
+          "spec": "HiSparseResidentSpec"
+        },
+        {
+          "block_pool_id": 0,
+          "block_size": 128,
+          "group_id": 3,
+          "hot_blocks_per_request": 32,
+          "layer_names_count": 60,
+          "page_bytes": 3932160,
+          "role": "default",
+          "spec": "HiSparseHotSpec"
+        }
+      ],
+      "gpu_block_stride": 3932160,
+      "gpu_configured_bytes": 8914206720,
+      "gpu_kv_storage_bytes": 8914206720,
+      "gpu_num_blocks": 2267,
+      "gpu_role_backing_bytes": {
+        "hisparse_hot": 8914206720,
+        "hisparse_indexer": 8914206720,
+        "hisparse_resident": 8914206720
+      },
+      "gpu_storage_minus_configured_bytes": 0,
+      "hisparse_kv_staging_storage_bytes": {
+        "cuda:0": {
+          "bytes": 62914560,
+          "disjoint_extents": 1
+        }
+      },
+      "hisparse_metadata_storage_bytes": {
+        "cpu": {
+          "bytes": 960,
+          "disjoint_extents": 60
+        },
+        "cuda:0": {
+          "bytes": 539520,
+          "disjoint_extents": 606
+        }
+      },
+      "host_block_stride": 3932160,
+      "host_num_blocks": 1753,
+      "host_shared_regions": [
+        {
+          "bytes": 6893076480,
+          "owner": 0
+        }
+      ],
+      "host_storage_visible_bytes": 6893076480,
+      "rank": 0
+    },
+    {
+      "cache_groups": [
+        {
+          "block_pool_id": null,
+          "block_size": 128,
+          "group_id": 0,
+          "hot_blocks_per_request": null,
+          "layer_names_count": 60,
+          "page_bytes": 3932160,
+          "role": "hisparse_source",
+          "spec": "UniformTypeKVCacheSpecs"
+        },
+        {
+          "block_pool_id": 0,
+          "block_size": 128,
+          "group_id": 1,
+          "hot_blocks_per_request": null,
+          "layer_names_count": 60,
+          "page_bytes": 1966080,
+          "role": "hisparse_indexer",
+          "spec": "UniformTypeKVCacheSpecs"
+        },
+        {
+          "block_pool_id": 0,
+          "block_size": 128,
+          "group_id": 2,
+          "hot_blocks_per_request": null,
+          "layer_names_count": 60,
+          "page_bytes": 3932160,
+          "role": "default",
+          "spec": "HiSparseResidentSpec"
+        },
+        {
+          "block_pool_id": 0,
+          "block_size": 128,
+          "group_id": 3,
+          "hot_blocks_per_request": 32,
+          "layer_names_count": 60,
+          "page_bytes": 3932160,
+          "role": "default",
+          "spec": "HiSparseHotSpec"
+        }
+      ],
+      "gpu_block_stride": 3932160,
+      "gpu_configured_bytes": 8914206720,
+      "gpu_kv_storage_bytes": 8914206720,
+      "gpu_num_blocks": 2267,
+      "gpu_role_backing_bytes": {
+        "hisparse_hot": 8914206720,
+        "hisparse_indexer": 8914206720,
+        "hisparse_resident": 8914206720
+      },
+      "gpu_storage_minus_configured_bytes": 0,
+      "hisparse_kv_staging_storage_bytes": {
+        "cuda:1": {
+          "bytes": 62914560,
+          "disjoint_extents": 1
+        }
+      },
+      "hisparse_metadata_storage_bytes": {
+        "cpu": {
+          "bytes": 960,
+          "disjoint_extents": 60
+        },
+        "cuda:1": {
+          "bytes": 539520,
+          "disjoint_extents": 606
+        }
+      },
+      "host_block_stride": 3932160,
+      "host_num_blocks": 1753,
+      "host_shared_regions": [
+        {
+          "bytes": 6893076480,
+          "owner": 1
+        }
+      ],
+      "host_storage_visible_bytes": 6893076480,
+      "rank": 1
+    },
+    {
+      "cache_groups": [
+        {
+          "block_pool_id": null,
+          "block_size": 128,
+          "group_id": 0,
+          "hot_blocks_per_request": null,
+          "layer_names_count": 60,
+          "page_bytes": 3932160,
+          "role": "hisparse_source",
+          "spec": "UniformTypeKVCacheSpecs"
+        },
+        {
+          "block_pool_id": 0,
+          "block_size": 128,
+          "group_id": 1,
+          "hot_blocks_per_request": null,
+          "layer_names_count": 60,
+          "page_bytes": 1966080,
+          "role": "hisparse_indexer",
+          "spec": "UniformTypeKVCacheSpecs"
+        },
+        {
+          "block_pool_id": 0,
+          "block_size": 128,
+          "group_id": 2,
+          "hot_blocks_per_request": null,
+          "layer_names_count": 60,
+          "page_bytes": 3932160,
+          "role": "default",
+          "spec": "HiSparseResidentSpec"
+        },
+        {
+          "block_pool_id": 0,
+          "block_size": 128,
+          "group_id": 3,
+          "hot_blocks_per_request": 32,
+          "layer_names_count": 60,
+          "page_bytes": 3932160,
+          "role": "default",
+          "spec": "HiSparseHotSpec"
+        }
+      ],
+      "gpu_block_stride": 3932160,
+      "gpu_configured_bytes": 8914206720,
+      "gpu_kv_storage_bytes": 8914206720,
+      "gpu_num_blocks": 2267,
+      "gpu_role_backing_bytes": {
+        "hisparse_hot": 8914206720,
+        "hisparse_indexer": 8914206720,
+        "hisparse_resident": 8914206720
+      },
+      "gpu_storage_minus_configured_bytes": 0,
+      "hisparse_kv_staging_storage_bytes": {
+        "cuda:2": {
+          "bytes": 62914560,
+          "disjoint_extents": 1
+        }
+      },
+      "hisparse_metadata_storage_bytes": {
+        "cpu": {
+          "bytes": 960,
+          "disjoint_extents": 60
+        },
+        "cuda:2": {
+          "bytes": 539520,
+          "disjoint_extents": 606
+        }
+      },
+      "host_block_stride": 3932160,
+      "host_num_blocks": 1753,
+      "host_shared_regions": [
+        {
+          "bytes": 6893076480,
+          "owner": 2
+        }
+      ],
+      "host_storage_visible_bytes": 6893076480,
+      "rank": 2
+    },
+    {
+      "cache_groups": [
+        {
+          "block_pool_id": null,
+          "block_size": 128,
+          "group_id": 0,
+          "hot_blocks_per_request": null,
+          "layer_names_count": 60,
+          "page_bytes": 3932160,
+          "role": "hisparse_source",
+          "spec": "UniformTypeKVCacheSpecs"
+        },
+        {
+          "block_pool_id": 0,
+          "block_size": 128,
+          "group_id": 1,
+          "hot_blocks_per_request": null,
+          "layer_names_count": 60,
+          "page_bytes": 1966080,
+          "role": "hisparse_indexer",
+          "spec": "UniformTypeKVCacheSpecs"
+        },
+        {
+          "block_pool_id": 0,
+          "block_size": 128,
+          "group_id": 2,
+          "hot_blocks_per_request": null,
+          "layer_names_count": 60,
+          "page_bytes": 3932160,
+          "role": "default",
+          "spec": "HiSparseResidentSpec"
+        },
+        {
+          "block_pool_id": 0,
+          "block_size": 128,
+          "group_id": 3,
+          "hot_blocks_per_request": 32,
+          "layer_names_count": 60,
+          "page_bytes": 3932160,
+          "role": "default",
+          "spec": "HiSparseHotSpec"
+        }
+      ],
+      "gpu_block_stride": 3932160,
+      "gpu_configured_bytes": 8914206720,
+      "gpu_kv_storage_bytes": 8914206720,
+      "gpu_num_blocks": 2267,
+      "gpu_role_backing_bytes": {
+        "hisparse_hot": 8914206720,
+        "hisparse_indexer": 8914206720,
+        "hisparse_resident": 8914206720
+      },
+      "gpu_storage_minus_configured_bytes": 0,
+      "hisparse_kv_staging_storage_bytes": {
+        "cuda:3": {
+          "bytes": 62914560,
+          "disjoint_extents": 1
+        }
+      },
+      "hisparse_metadata_storage_bytes": {
+        "cpu": {
+          "bytes": 960,
+          "disjoint_extents": 60
+        },
+        "cuda:3": {
+          "bytes": 539520,
+          "disjoint_extents": 606
+        }
+      },
+      "host_block_stride": 3932160,
+      "host_num_blocks": 1753,
+      "host_shared_regions": [
+        {
+          "bytes": 6893076480,
+          "owner": 3
+        }
+      ],
+      "host_storage_visible_bytes": 6893076480,
+      "rank": 3
+    }
+  ],
+  "staged_events": [
+    {
+      "event": "admission_progress",
+      "offered": 16,
+      "admitted": 4,
+      "verified": 0,
+      "decode_barrier_released": false,
+      "initial_native_resident": 4,
+      "initial_native_host": 0,
+      "completed_eviction_pages": 0,
+      "completed_eviction_pages_before_decode": null,
+      "requests_with_completed_eviction": 0
+    },
+    {
+      "event": "admission_progress",
+      "offered": 16,
+      "admitted": 9,
+      "verified": 0,
+      "decode_barrier_released": false,
+      "initial_native_resident": 9,
+      "initial_native_host": 0,
+      "completed_eviction_pages": 0,
+      "completed_eviction_pages_before_decode": null,
+      "requests_with_completed_eviction": 0
+    },
+    {
+      "event": "admission_progress",
+      "offered": 16,
+      "admitted": 14,
+      "verified": 4,
+      "decode_barrier_released": false,
+      "initial_native_resident": 14,
+      "initial_native_host": 0,
+      "completed_eviction_pages": 0,
+      "completed_eviction_pages_before_decode": null,
+      "requests_with_completed_eviction": 0
+    },
+    {
+      "event": "admission_progress",
+      "offered": 16,
+      "admitted": 14,
+      "verified": 9,
+      "decode_barrier_released": false,
+      "initial_native_resident": 14,
+      "initial_native_host": 0,
+      "completed_eviction_pages": 0,
+      "completed_eviction_pages_before_decode": null,
+      "requests_with_completed_eviction": 0
+    },
+    {
+      "event": "admission_progress",
+      "offered": 16,
+      "admitted": 14,
+      "verified": 14,
+      "decode_barrier_released": false,
+      "initial_native_resident": 14,
+      "initial_native_host": 0,
+      "completed_eviction_pages": 54,
+      "completed_eviction_pages_before_decode": null,
+      "requests_with_completed_eviction": 1
+    },
+    {
+      "event": "admission_progress",
+      "offered": 16,
+      "admitted": 14,
+      "verified": 14,
+      "decode_barrier_released": false,
+      "initial_native_resident": 14,
+      "initial_native_host": 0,
+      "completed_eviction_pages": 87,
+      "completed_eviction_pages_before_decode": null,
+      "requests_with_completed_eviction": 2
+    },
+    {
+      "event": "admission_progress",
+      "offered": 16,
+      "admitted": 14,
+      "verified": 14,
+      "decode_barrier_released": false,
+      "initial_native_resident": 14,
+      "initial_native_host": 0,
+      "completed_eviction_pages": 120,
+      "completed_eviction_pages_before_decode": null,
+      "requests_with_completed_eviction": 3
+    },
+    {
+      "event": "admission_progress",
+      "offered": 16,
+      "admitted": 14,
+      "verified": 14,
+      "decode_barrier_released": false,
+      "initial_native_resident": 14,
+      "initial_native_host": 0,
+      "completed_eviction_pages": 153,
+      "completed_eviction_pages_before_decode": null,
+      "requests_with_completed_eviction": 4
+    },
+    {
+      "event": "admission_progress",
+      "offered": 16,
+      "admitted": 14,
+      "verified": 14,
+      "decode_barrier_released": false,
+      "initial_native_resident": 14,
+      "initial_native_host": 0,
+      "completed_eviction_pages": 186,
+      "completed_eviction_pages_before_decode": null,
+      "requests_with_completed_eviction": 5
+    },
+    {
+      "event": "admission_progress",
+      "offered": 16,
+      "admitted": 14,
+      "verified": 14,
+      "decode_barrier_released": false,
+      "initial_native_resident": 14,
+      "initial_native_host": 0,
+      "completed_eviction_pages": 219,
+      "completed_eviction_pages_before_decode": null,
+      "requests_with_completed_eviction": 6
+    },
+    {
+      "event": "admission_progress",
+      "offered": 16,
+      "admitted": 14,
+      "verified": 14,
+      "decode_barrier_released": false,
+      "initial_native_resident": 14,
+      "initial_native_host": 0,
+      "completed_eviction_pages": 252,
+      "completed_eviction_pages_before_decode": null,
+      "requests_with_completed_eviction": 7
+    },
+    {
+      "event": "admission_progress",
+      "offered": 16,
+      "admitted": 14,
+      "verified": 14,
+      "decode_barrier_released": false,
+      "initial_native_resident": 14,
+      "initial_native_host": 0,
+      "completed_eviction_pages": 285,
+      "completed_eviction_pages_before_decode": null,
+      "requests_with_completed_eviction": 8
+    },
+    {
+      "event": "admission_progress",
+      "offered": 16,
+      "admitted": 14,
+      "verified": 14,
+      "decode_barrier_released": false,
+      "initial_native_resident": 14,
+      "initial_native_host": 0,
+      "completed_eviction_pages": 318,
+      "completed_eviction_pages_before_decode": null,
+      "requests_with_completed_eviction": 9
+    },
+    {
+      "event": "admission_progress",
+      "offered": 16,
+      "admitted": 14,
+      "verified": 14,
+      "decode_barrier_released": false,
+      "initial_native_resident": 14,
+      "initial_native_host": 0,
+      "completed_eviction_pages": 351,
+      "completed_eviction_pages_before_decode": null,
+      "requests_with_completed_eviction": 10
+    },
+    {
+      "event": "admission_progress",
+      "offered": 16,
+      "admitted": 14,
+      "verified": 14,
+      "decode_barrier_released": false,
+      "initial_native_resident": 14,
+      "initial_native_host": 0,
+      "completed_eviction_pages": 384,
+      "completed_eviction_pages_before_decode": null,
+      "requests_with_completed_eviction": 11
+    },
+    {
+      "event": "admission_progress",
+      "offered": 16,
+      "admitted": 14,
+      "verified": 14,
+      "decode_barrier_released": false,
+      "initial_native_resident": 14,
+      "initial_native_host": 0,
+      "completed_eviction_pages": 417,
+      "completed_eviction_pages_before_decode": null,
+      "requests_with_completed_eviction": 12
+    },
+    {
+      "event": "admission_progress",
+      "offered": 16,
+      "admitted": 14,
+      "verified": 14,
+      "decode_barrier_released": false,
+      "initial_native_resident": 14,
+      "initial_native_host": 0,
+      "completed_eviction_pages": 450,
+      "completed_eviction_pages_before_decode": null,
+      "requests_with_completed_eviction": 13
+    },
+    {
+      "event": "admission_progress",
+      "offered": 16,
+      "admitted": 15,
+      "verified": 14,
+      "decode_barrier_released": false,
+      "initial_native_resident": 14,
+      "initial_native_host": 1,
+      "completed_eviction_pages": 483,
+      "completed_eviction_pages_before_decode": null,
+      "requests_with_completed_eviction": 14
+    },
+    {
+      "event": "admission_progress",
+      "offered": 16,
+      "admitted": 15,
+      "verified": 14,
+      "decode_barrier_released": false,
+      "initial_native_resident": 14,
+      "initial_native_host": 1,
+      "completed_eviction_pages": 516,
+      "completed_eviction_pages_before_decode": null,
+      "requests_with_completed_eviction": 14
+    },
+    {
+      "event": "admission_progress",
+      "offered": 16,
+      "admitted": 16,
+      "verified": 15,
+      "decode_barrier_released": false,
+      "initial_native_resident": 14,
+      "initial_native_host": 2,
+      "completed_eviction_pages": 617,
+      "completed_eviction_pages_before_decode": null,
+      "requests_with_completed_eviction": 14
+    },
+    {
+      "event": "admission_progress",
+      "offered": 16,
+      "admitted": 16,
+      "verified": 15,
+      "decode_barrier_released": false,
+      "initial_native_resident": 14,
+      "initial_native_host": 2,
+      "completed_eviction_pages": 650,
+      "completed_eviction_pages_before_decode": null,
+      "requests_with_completed_eviction": 14
+    },
+    {
+      "event": "admission_progress",
+      "offered": 16,
+      "admitted": 16,
+      "verified": 16,
+      "decode_barrier_released": false,
+      "initial_native_resident": 14,
+      "initial_native_host": 2,
+      "completed_eviction_pages": 650,
+      "completed_eviction_pages_before_decode": null,
+      "requests_with_completed_eviction": 14
+    },
+    {
+      "event": "prompt_placement",
+      "before_decode_ordinal": 1,
+      "placement": {
+        "requests": 16,
+        "resident_manager_pages": 446,
+        "host_only_manager_pages": 799,
+        "requests_with_host_only_pages": 16
+      },
+      "offered": 16,
+      "admitted": 16,
+      "verified": 16,
+      "decode_barrier_released": true,
+      "initial_native_resident": 14,
+      "initial_native_host": 2,
+      "completed_eviction_pages": 650,
+      "completed_eviction_pages_before_decode": 650,
+      "requests_with_completed_eviction": 14
+    }
+  ],
+  "input_target_gpu_kv_bytes_per_rank": 8915648512,
+  "exact_rejected_ordinal": null,
+  "correction": "Initial note incorrectly inferred rejection before first decode; original receipt did not record ordinal. Diagnostic repeat rejected at248."
+}

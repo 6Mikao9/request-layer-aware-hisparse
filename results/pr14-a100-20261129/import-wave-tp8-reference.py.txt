@@ -1,0 +1,96 @@
+"""Per-rank, exclusive one-wave barrier. Partial cohorts never enter waiting_queue."""
+import hashlib
+import json
+import os
+from pathlib import Path
+
+def need(ok,msg):
+    if not ok:raise RuntimeError(msg)
+
+def entries():
+    raw=Path(os.environ["MM_WAVE_SPEC"]).read_bytes()
+    need(hashlib.sha256(raw).hexdigest()==os.environ["MM_WAVE_SHA"],"changed wave")
+    return json.loads(raw)
+
+def entry(rid):
+    e,=[e for e in entries() if e["rid"]==rid]
+    return e
+
+class Barrier:
+    def __init__(self,order):
+        need(len(set(order))==len(order)>0,"requires distinct RIDs")
+        self.order=order
+        self.ready={}
+        self.released=False
+        self.step=0
+
+    def offer(self,items):
+        for q in items:
+            need(not self.released and q.rid in self.order and q.rid not in self.ready,"duplicate/foreign admission")
+            self.ready[q.rid]=q
+        if len(self.ready)!=len(self.order):return []
+        ids=[self.ready[r] for r in self.order]
+        need(len({q.kv.req_pool_idx for q in ids})==len(self.order),"request slots overlap")
+        self.released=True
+        self.ready.clear()
+        return ids
+
+def state(s):
+    if not hasattr(s,"_private_wave"):
+        s._private_wave=Barrier([e["rid"] for e in entries()])
+    return s._private_wave
+
+def log(s,event,**kw):
+    rank=s.disagg_decode_transfer_queue.tp_rank
+    dest=Path(os.environ["MM_WAVE_EVENTS"])/f"wave-rank-{rank}.jsonl"
+    with dest.open("a") as f:f.write(json.dumps(dict(rank=rank,event=event,**kw))+"\n")
+
+def check_cold(s,c,q,e,row):
+    def check(ok,reason):
+        if not ok:
+            rank=s.disagg_decode_transfer_queue.tp_rank
+            path=Path(os.environ["MM_WAVE_EVENTS"])/f"rejected-cold-rank-{rank}.json"
+            with path.open("x") as f:
+                json.dump(dict(rank=rank,reason=reason,output_container=type(q.output_ids).__name__,
+                               output_count=len(q.output_ids),token_map_shape=list(c.req_device_buffer_tokens.shape)),f)
+            raise RuntimeError("long direct admit: "+reason)
+    check(q.kv.kv_committed_len==e["length"],"committed_length")
+    check(len(q.output_ids)==1,"boundary_token_count")
+    check(q.output_ids[0]==e["first"],"boundary_token_value")
+    check(e["length"]>4096 and c.device_buffer_size==4096,"long_request_H4096")
+    tokens=c.req_device_buffer_tokens
+    check(tokens.ndim==3 and tokens.shape[0]==60 and 0<=row<tokens.shape[1] and tokens.shape[2]>=4096,"token_map_geometry")
+    check(c._skip_first_backup[row],"skip_first_backup")
+    check(bool((tokens[:,row,:4096]==-1).all()),"historical_slots_cold")
+
+def release(s,items):
+    import torch
+    b=state(s)
+    c=s.hisparse_coordinator
+    for q in items:
+        e=entry(q.rid)
+        row=q.kv.req_pool_idx
+        check_cold(s,c,q,e,row)
+        torch.cuda.synchronize()
+        log(s,"ready",rid=q.rid,length=e["length"],slot=int(row),cold=True)
+    cohort=b.offer(items)
+    if cohort:
+        import torch.distributed as dist
+        local=[(q.rid,len(q.origin_input_ids),q.output_ids[0]) for q in cohort]
+        votes=[None]*8
+        dist.all_gather_object(votes,local,group=s.disagg_decode_transfer_queue.gloo_group)
+        need(all(v==local for v in votes),"wave readiness differs across ranks")
+        from benchmarks.minimax_overlap import install_observer
+        install_observer(s,[q.rid for q in cohort],Path(os.environ["MM_WAVE_EVENTS"]))
+        log(s,"release",rids=[q.rid for q in cohort])
+    return cohort
+
+def decoded(s,batch):
+    if not batch.forward_mode.is_decode():return
+    b=state(s)
+    ids=[q.rid for q in batch.reqs]
+    need(b.released and ids==b.order,"actual pure decode batch differs from ordered wave")
+    b.step+=1
+    lens=batch.seq_lens.tolist()
+    need(lens==[entry(r)["length"]+b.step for r in ids],"decode history off by one")
+    log(s,"decode_returned",ordinal=b.step,rids=ids,seq_lens=lens,B=len(ids))

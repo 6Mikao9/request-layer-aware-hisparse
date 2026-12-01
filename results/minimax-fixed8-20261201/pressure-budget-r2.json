@@ -1,0 +1,99 @@
+{
+  "schema": "minimax-tp8-pressure-budget-r2-cpu-v1",
+  "measured": false,
+  "tp_size": 8,
+  "batch": 32,
+  "decode_tokens": 512,
+  "host_ratio": 2,
+  "b32_required_logical_rows": 905344,
+  "assumptions": {
+    "page_rows": 128,
+    "vmm_chunk_bytes": 2097152,
+    "layer_count": 60,
+    "main_kv_row_bytes_all_layers": 30720,
+    "index_row_bytes_all_layers": 15360,
+    "native_r2_sizing_bytes_per_physical_row": 61440,
+    "index_residency": "always backed, 60 K-only BF16 planes",
+    "elastic_mode": "steady, index_vmm enabled, no smooth anchors",
+    "padding_rows_per_plane": 128,
+    "hot_rows_scopes": {
+      "150272": "fixed B32 0.9-watermark estimate",
+      "225536": "representative open-loop candidate, sensitivity only"
+    }
+  },
+  "source_methods": [
+    "runtime.elastic_memory.Layout.max_tokens_for",
+    "runtime.minimax_index_vmm.index_spec",
+    "runtime.elastic_device.Factory.seal",
+    "docs/implementation/minimax-tp8-host-ratio-readiness-zh.md"
+  ],
+  "budgets": [
+    {
+      "profile_target_bytes_per_rank": 43352326144,
+      "vmm_chunks": 20672,
+      "a_logical_rows": 940800,
+      "a_rows_minus_b32_requirement": 35456,
+      "native_main_hot_ceiling_rows": 705536,
+      "native_r2_logical_ceiling_rows": 1411072,
+      "r2_host_main_allocated_rows_including_padding": 1411200,
+      "r2_host_main_bytes_per_rank": 43352064000,
+      "elastic_logical_rows_by_hot_rows": {
+        "150272": {
+          "0": 933760,
+          "8": 1015680,
+          "16": 1105792
+        },
+        "225536": {
+          "0": 933760,
+          "8": 1007488,
+          "16": 1089408
+        }
+      }
+    },
+    {
+      "profile_target_bytes_per_rank": 41875931136,
+      "vmm_chunks": 19968,
+      "a_logical_rows": 908672,
+      "a_rows_minus_b32_requirement": 3328,
+      "native_main_hot_ceiling_rows": 681472,
+      "native_r2_logical_ceiling_rows": 1362944,
+      "r2_host_main_allocated_rows_including_padding": 1363072,
+      "r2_host_main_bytes_per_rank": 41873571840,
+      "elastic_logical_rows_by_hot_rows": {
+        "150272": {
+          "0": 900992,
+          "8": 974720,
+          "16": 1064832
+        },
+        "225536": {
+          "0": 900992,
+          "8": 974720,
+          "16": 1048448
+        }
+      }
+    },
+    {
+      "profile_target_bytes_per_rank": 40802189312,
+      "vmm_chunks": 19456,
+      "a_logical_rows": 885376,
+      "a_rows_minus_b32_requirement": -19968,
+      "native_main_hot_ceiling_rows": 664064,
+      "native_r2_logical_ceiling_rows": 1328128,
+      "r2_host_main_allocated_rows_including_padding": 1328256,
+      "r2_host_main_bytes_per_rank": 40804024320,
+      "elastic_logical_rows_by_hot_rows": {
+        "150272": {
+          "0": 884608,
+          "8": 950144,
+          "16": 1040256
+        },
+        "225536": {
+          "0": 884608,
+          "8": 941952,
+          "16": 1023872
+        }
+      }
+    }
+  ],
+  "qualification": "Geometry only. Does not verify admission, actual residency, timing or physical pool equality."
+}

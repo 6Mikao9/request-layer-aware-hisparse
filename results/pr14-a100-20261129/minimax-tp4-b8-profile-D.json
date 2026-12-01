@@ -1,0 +1,2743 @@
+{
+  "arm": "D",
+  "tp": 4,
+  "batch": 8,
+  "range": [
+    33,
+    64
+  ],
+  "measurement_scope": "Main sparse attention and merge kernels, plus the pinned swap/route kernel on declared offloaded layers. Spans include gaps between these kernels. Projection, index/top-k, FFN, and whole decoder layer timings are unavailable from these markers. Swap/route kernel time includes its internal work. Spans use recorded endpoints. Reported overlap counts duplicate time in the exported timestamps and does not establish concurrent execution or a critical path.",
+  "rank_layer_medians": [
+    {
+      "rank": 0,
+      "layer": 0,
+      "swap_route_kernel_ns": 45840.0,
+      "main_attention_kernel_ns": 12320.0,
+      "merge_kernel_ns": 2944.0,
+      "main_to_merge_gpu_span_ns": 15280.5,
+      "swap_to_merge_gpu_span_ns": 62640.5,
+      "reported_overlap_ns": 0.0
+    },
+    {
+      "rank": 0,
+      "layer": 1,
+      "swap_route_kernel_ns": 52208.5,
+      "main_attention_kernel_ns": 12288.0,
+      "merge_kernel_ns": 2912.0,
+      "main_to_merge_gpu_span_ns": 15264.0,
+      "swap_to_merge_gpu_span_ns": 69136.5,
+      "reported_overlap_ns": 0.0
+    },
+    {
+      "rank": 0,
+      "layer": 2,
+      "swap_route_kernel_ns": 41104.0,
+      "main_attention_kernel_ns": 12288.0,
+      "merge_kernel_ns": 2880.0,
+      "main_to_merge_gpu_span_ns": 15232.0,
+      "swap_to_merge_gpu_span_ns": 56416.0,
+      "reported_overlap_ns": 0.0
+    },
+    {
+      "rank": 0,
+      "layer": 3,
+      "swap_route_kernel_ns": 45616.0,
+      "main_attention_kernel_ns": 12336.0,
+      "merge_kernel_ns": 2944.0,
+      "main_to_merge_gpu_span_ns": 15296.0,
+      "swap_to_merge_gpu_span_ns": 62735.5,
+      "reported_overlap_ns": 0.0
+    },
+    {
+      "rank": 0,
+      "layer": 4,
+      "swap_route_kernel_ns": null,
+      "main_attention_kernel_ns": 12224.0,
+      "merge_kernel_ns": 2752.0,
+      "main_to_merge_gpu_span_ns": 15488.0,
+      "swap_to_merge_gpu_span_ns": null,
+      "reported_overlap_ns": 0.0
+    },
+    {
+      "rank": 0,
+      "layer": 5,
+      "swap_route_kernel_ns": null,
+      "main_attention_kernel_ns": 12320.0,
+      "merge_kernel_ns": 3232.0,
+      "main_to_merge_gpu_span_ns": 15599.5,
+      "swap_to_merge_gpu_span_ns": null,
+      "reported_overlap_ns": 0.0
+    },
+    {
+      "rank": 0,
+      "layer": 6,
+      "swap_route_kernel_ns": null,
+      "main_attention_kernel_ns": 12256.0,
+      "merge_kernel_ns": 3168.0,
+      "main_to_merge_gpu_span_ns": 15568.0,
+      "swap_to_merge_gpu_span_ns": null,
+      "reported_overlap_ns": 0.0
+    },
+    {
+      "rank": 0,
+      "layer": 7,
+      "swap_route_kernel_ns": null,
+      "main_attention_kernel_ns": 12352.0,
+      "merge_kernel_ns": 2816.0,
+      "main_to_merge_gpu_span_ns": 15616.5,
+      "swap_to_merge_gpu_span_ns": null,
+      "reported_overlap_ns": 0.0
+    },
+    {
+      "rank": 0,
+      "layer": 8,
+      "swap_route_kernel_ns": null,
+      "main_attention_kernel_ns": 12400.0,
+      "merge_kernel_ns": 2784.0,
+      "main_to_merge_gpu_span_ns": 15728.0,
+      "swap_to_merge_gpu_span_ns": null,
+      "reported_overlap_ns": 0.0
+    },
+    {
+      "rank": 0,
+      "layer": 9,
+      "swap_route_kernel_ns": null,
+      "main_attention_kernel_ns": 12592.0,
+      "merge_kernel_ns": 3216.0,
+      "main_to_merge_gpu_span_ns": 15872.0,
+      "swap_to_merge_gpu_span_ns": null,
+      "reported_overlap_ns": 0.0
+    },
+    {
+      "rank": 0,
+      "layer": 10,
+      "swap_route_kernel_ns": null,
+      "main_attention_kernel_ns": 12736.0,
+      "merge_kernel_ns": 2992.0,
+      "main_to_merge_gpu_span_ns": 16016.0,
+      "swap_to_merge_gpu_span_ns": null,
+      "reported_overlap_ns": 0.0
+    },
+    {
+      "rank": 0,
+      "layer": 11,
+      "swap_route_kernel_ns": null,
+      "main_attention_kernel_ns": 12272.0,
+      "merge_kernel_ns": 3200.0,
+      "main_to_merge_gpu_span_ns": 15519.5,
+      "swap_to_merge_gpu_span_ns": null,
+      "reported_overlap_ns": 0.0
+    },
+    {
+      "rank": 0,
+      "layer": 12,
+      "swap_route_kernel_ns": null,
+      "main_attention_kernel_ns": 12368.0,
+      "merge_kernel_ns": 3040.0,
+      "main_to_merge_gpu_span_ns": 15584.0,
+      "swap_to_merge_gpu_span_ns": null,
+      "reported_overlap_ns": 0.0
+    },
+    {
+      "rank": 0,
+      "layer": 13,
+      "swap_route_kernel_ns": null,
+      "main_attention_kernel_ns": 12672.0,
+      "merge_kernel_ns": 3200.0,
+      "main_to_merge_gpu_span_ns": 15888.0,
+      "swap_to_merge_gpu_span_ns": null,
+      "reported_overlap_ns": 0.0
+    },
+    {
+      "rank": 0,
+      "layer": 14,
+      "swap_route_kernel_ns": null,
+      "main_attention_kernel_ns": 13040.0,
+      "merge_kernel_ns": 3168.0,
+      "main_to_merge_gpu_span_ns": 16304.0,
+      "swap_to_merge_gpu_span_ns": null,
+      "reported_overlap_ns": 0.0
+    },
+    {
+      "rank": 0,
+      "layer": 15,
+      "swap_route_kernel_ns": 60896.5,
+      "main_attention_kernel_ns": 12336.0,
+      "merge_kernel_ns": 2880.0,
+      "main_to_merge_gpu_span_ns": 15248.0,
+      "swap_to_merge_gpu_span_ns": 76064.0,
+      "reported_overlap_ns": 0.0
+    },
+    {
+      "rank": 0,
+      "layer": 16,
+      "swap_route_kernel_ns": null,
+      "main_attention_kernel_ns": 12400.0,
+      "merge_kernel_ns": 2800.0,
+      "main_to_merge_gpu_span_ns": 15648.0,
+      "swap_to_merge_gpu_span_ns": null,
+      "reported_overlap_ns": 0.0
+    },
+    {
+      "rank": 0,
+      "layer": 17,
+      "swap_route_kernel_ns": null,
+      "main_attention_kernel_ns": 12720.0,
+      "merge_kernel_ns": 3199.5,
+      "main_to_merge_gpu_span_ns": 16016.0,
+      "swap_to_merge_gpu_span_ns": null,
+      "reported_overlap_ns": 0.0
+    },
+    {
+      "rank": 0,
+      "layer": 18,
+      "swap_route_kernel_ns": 51808.0,
+      "main_attention_kernel_ns": 12448.0,
+      "merge_kernel_ns": 2912.0,
+      "main_to_merge_gpu_span_ns": 15392.0,
+      "swap_to_merge_gpu_span_ns": 67664.0,
+      "reported_overlap_ns": 0.0
+    },
+    {
+      "rank": 0,
+      "layer": 19,
+      "swap_route_kernel_ns": null,
+      "main_attention_kernel_ns": 12592.0,
+      "merge_kernel_ns": 3024.0,
+      "main_to_merge_gpu_span_ns": 15872.0,
+      "swap_to_merge_gpu_span_ns": null,
+      "reported_overlap_ns": 0.0
+    },
+    {
+      "rank": 0,
+      "layer": 20,
+      "swap_route_kernel_ns": null,
+      "main_attention_kernel_ns": 12464.0,
+      "merge_kernel_ns": 3136.0,
+      "main_to_merge_gpu_span_ns": 15680.0,
+      "swap_to_merge_gpu_span_ns": null,
+      "reported_overlap_ns": 0.0
+    },
+    {
+      "rank": 0,
+      "layer": 21,
+      "swap_route_kernel_ns": null,
+      "main_attention_kernel_ns": 12624.0,
+      "merge_kernel_ns": 2863.5,
+      "main_to_merge_gpu_span_ns": 15856.0,
+      "swap_to_merge_gpu_span_ns": null,
+      "reported_overlap_ns": 0.0
+    },
+    {
+      "rank": 0,
+      "layer": 22,
+      "swap_route_kernel_ns": null,
+      "main_attention_kernel_ns": 12592.0,
+      "merge_kernel_ns": 3120.0,
+      "main_to_merge_gpu_span_ns": 15824.0,
+      "swap_to_merge_gpu_span_ns": null,
+      "reported_overlap_ns": 0.0
+    },
+    {
+      "rank": 0,
+      "layer": 23,
+      "swap_route_kernel_ns": null,
+      "main_attention_kernel_ns": 12384.0,
+      "merge_kernel_ns": 3231.0,
+      "main_to_merge_gpu_span_ns": 15632.0,
+      "swap_to_merge_gpu_span_ns": null,
+      "reported_overlap_ns": 0.0
+    },
+    {
+      "rank": 0,
+      "layer": 24,
+      "swap_route_kernel_ns": null,
+      "main_attention_kernel_ns": 12976.0,
+      "merge_kernel_ns": 3152.0,
+      "main_to_merge_gpu_span_ns": 16192.0,
+      "swap_to_merge_gpu_span_ns": null,
+      "reported_overlap_ns": 0.0
+    },
+    {
+      "rank": 0,
+      "layer": 25,
+      "swap_route_kernel_ns": null,
+      "main_attention_kernel_ns": 12496.0,
+      "merge_kernel_ns": 3168.0,
+      "main_to_merge_gpu_span_ns": 15824.5,
+      "swap_to_merge_gpu_span_ns": null,
+      "reported_overlap_ns": 0.0
+    },
+    {
+      "rank": 0,
+      "layer": 26,
+      "swap_route_kernel_ns": null,
+      "main_attention_kernel_ns": 12448.0,
+      "merge_kernel_ns": 3152.0,
+      "main_to_merge_gpu_span_ns": 15664.0,
+      "swap_to_merge_gpu_span_ns": null,
+      "reported_overlap_ns": 0.0
+    },
+    {
+      "rank": 0,
+      "layer": 27,
+      "swap_route_kernel_ns": null,
+      "main_attention_kernel_ns": 12352.0,
+      "merge_kernel_ns": 2784.0,
+      "main_to_merge_gpu_span_ns": 15648.0,
+      "swap_to_merge_gpu_span_ns": null,
+      "reported_overlap_ns": 0.0
+    },
+    {
+      "rank": 0,
+      "layer": 28,
+      "swap_route_kernel_ns": null,
+      "main_attention_kernel_ns": 12352.0,
+      "merge_kernel_ns": 2784.0,
+      "main_to_merge_gpu_span_ns": 15648.0,
+      "swap_to_merge_gpu_span_ns": null,
+      "reported_overlap_ns": 0.0
+    },
+    {
+      "rank": 0,
+      "layer": 29,
+      "swap_route_kernel_ns": null,
+      "main_attention_kernel_ns": 12576.0,
+      "merge_kernel_ns": 2816.0,
+      "main_to_merge_gpu_span_ns": 15888.0,
+      "swap_to_merge_gpu_span_ns": null,
+      "reported_overlap_ns": 0.0
+    },
+    {
+      "rank": 0,
+      "layer": 30,
+      "swap_route_kernel_ns": null,
+      "main_attention_kernel_ns": 12480.0,
+      "merge_kernel_ns": 2976.0,
+      "main_to_merge_gpu_span_ns": 15696.0,
+      "swap_to_merge_gpu_span_ns": null,
+      "reported_overlap_ns": 0.0
+    },
+    {
+      "rank": 0,
+      "layer": 31,
+      "swap_route_kernel_ns": null,
+      "main_attention_kernel_ns": 12624.5,
+      "merge_kernel_ns": 2848.0,
+      "main_to_merge_gpu_span_ns": 15936.0,
+      "swap_to_merge_gpu_span_ns": null,
+      "reported_overlap_ns": 0.0
+    },
+    {
+      "rank": 0,
+      "layer": 32,
+      "swap_route_kernel_ns": null,
+      "main_attention_kernel_ns": 12608.0,
+      "merge_kernel_ns": 3168.0,
+      "main_to_merge_gpu_span_ns": 15888.5,
+      "swap_to_merge_gpu_span_ns": null,
+      "reported_overlap_ns": 0.0
+    },
+    {
+      "rank": 0,
+      "layer": 33,
+      "swap_route_kernel_ns": null,
+      "main_attention_kernel_ns": 12512.0,
+      "merge_kernel_ns": 2752.0,
+      "main_to_merge_gpu_span_ns": 15776.0,
+      "swap_to_merge_gpu_span_ns": null,
+      "reported_overlap_ns": 0.0
+    },
+    {
+      "rank": 0,
+      "layer": 34,
+      "swap_route_kernel_ns": null,
+      "main_attention_kernel_ns": 12384.0,
+      "merge_kernel_ns": 2992.0,
+      "main_to_merge_gpu_span_ns": 15616.0,
+      "swap_to_merge_gpu_span_ns": null,
+      "reported_overlap_ns": 0.0
+    },
+    {
+      "rank": 0,
+      "layer": 35,
+      "swap_route_kernel_ns": null,
+      "main_attention_kernel_ns": 12464.0,
+      "merge_kernel_ns": 2752.0,
+      "main_to_merge_gpu_span_ns": 15728.0,
+      "swap_to_merge_gpu_span_ns": null,
+      "reported_overlap_ns": 0.0
+    },
+    {
+      "rank": 0,
+      "layer": 36,
+      "swap_route_kernel_ns": null,
+      "main_attention_kernel_ns": 12768.0,
+      "merge_kernel_ns": 2784.0,
+      "main_to_merge_gpu_span_ns": 16032.0,
+      "swap_to_merge_gpu_span_ns": null,
+      "reported_overlap_ns": 0.0
+    },
+    {
+      "rank": 0,
+      "layer": 37,
+      "swap_route_kernel_ns": null,
+      "main_attention_kernel_ns": 12512.0,
+      "merge_kernel_ns": 2768.0,
+      "main_to_merge_gpu_span_ns": 15792.0,
+      "swap_to_merge_gpu_span_ns": null,
+      "reported_overlap_ns": 0.0
+    },
+    {
+      "rank": 0,
+      "layer": 38,
+      "swap_route_kernel_ns": null,
+      "main_attention_kernel_ns": 12416.0,
+      "merge_kernel_ns": 3168.0,
+      "main_to_merge_gpu_span_ns": 15696.0,
+      "swap_to_merge_gpu_span_ns": null,
+      "reported_overlap_ns": 0.0
+    },
+    {
+      "rank": 0,
+      "layer": 39,
+      "swap_route_kernel_ns": null,
+      "main_attention_kernel_ns": 12352.0,
+      "merge_kernel_ns": 2752.0,
+      "main_to_merge_gpu_span_ns": 15616.0,
+      "swap_to_merge_gpu_span_ns": null,
+      "reported_overlap_ns": 0.0
+    },
+    {
+      "rank": 0,
+      "layer": 40,
+      "swap_route_kernel_ns": null,
+      "main_attention_kernel_ns": 12512.0,
+      "merge_kernel_ns": 2832.0,
+      "main_to_merge_gpu_span_ns": 15791.5,
+      "swap_to_merge_gpu_span_ns": null,
+      "reported_overlap_ns": 0.0
+    },
+    {
+      "rank": 0,
+      "layer": 41,
+      "swap_route_kernel_ns": null,
+      "main_attention_kernel_ns": 12464.5,
+      "merge_kernel_ns": 2752.0,
+      "main_to_merge_gpu_span_ns": 15760.0,
+      "swap_to_merge_gpu_span_ns": null,
+      "reported_overlap_ns": 0.0
+    },
+    {
+      "rank": 0,
+      "layer": 42,
+      "swap_route_kernel_ns": null,
+      "main_attention_kernel_ns": 12432.0,
+      "merge_kernel_ns": 2816.0,
+      "main_to_merge_gpu_span_ns": 15696.0,
+      "swap_to_merge_gpu_span_ns": null,
+      "reported_overlap_ns": 0.0
+    },
+    {
+      "rank": 0,
+      "layer": 43,
+      "swap_route_kernel_ns": null,
+      "main_attention_kernel_ns": 12480.0,
+      "merge_kernel_ns": 3152.0,
+      "main_to_merge_gpu_span_ns": 15776.0,
+      "swap_to_merge_gpu_span_ns": null,
+      "reported_overlap_ns": 0.0
+    },
+    {
+      "rank": 0,
+      "layer": 44,
+      "swap_route_kernel_ns": null,
+      "main_attention_kernel_ns": 12640.0,
+      "merge_kernel_ns": 3168.0,
+      "main_to_merge_gpu_span_ns": 15872.0,
+      "swap_to_merge_gpu_span_ns": null,
+      "reported_overlap_ns": 0.0
+    },
+    {
+      "rank": 0,
+      "layer": 45,
+      "swap_route_kernel_ns": null,
+      "main_attention_kernel_ns": 12480.0,
+      "merge_kernel_ns": 2848.0,
+      "main_to_merge_gpu_span_ns": 15776.0,
+      "swap_to_merge_gpu_span_ns": null,
+      "reported_overlap_ns": 0.0
+    },
+    {
+      "rank": 0,
+      "layer": 46,
+      "swap_route_kernel_ns": null,
+      "main_attention_kernel_ns": 12640.0,
+      "merge_kernel_ns": 2992.0,
+      "main_to_merge_gpu_span_ns": 15920.0,
+      "swap_to_merge_gpu_span_ns": null,
+      "reported_overlap_ns": 0.0
+    },
+    {
+      "rank": 0,
+      "layer": 47,
+      "swap_route_kernel_ns": 65408.0,
+      "main_attention_kernel_ns": 12240.0,
+      "merge_kernel_ns": 2880.0,
+      "main_to_merge_gpu_span_ns": 15216.0,
+      "swap_to_merge_gpu_span_ns": 81552.0,
+      "reported_overlap_ns": 0.0
+    },
+    {
+      "rank": 0,
+      "layer": 48,
+      "swap_route_kernel_ns": null,
+      "main_attention_kernel_ns": 12336.0,
+      "merge_kernel_ns": 3232.0,
+      "main_to_merge_gpu_span_ns": 15616.0,
+      "swap_to_merge_gpu_span_ns": null,
+      "reported_overlap_ns": 0.0
+    },
+    {
+      "rank": 0,
+      "layer": 49,
+      "swap_route_kernel_ns": null,
+      "main_attention_kernel_ns": 12576.0,
+      "merge_kernel_ns": 3024.0,
+      "main_to_merge_gpu_span_ns": 15840.0,
+      "swap_to_merge_gpu_span_ns": null,
+      "reported_overlap_ns": 0.0
+    },
+    {
+      "rank": 0,
+      "layer": 50,
+      "swap_route_kernel_ns": null,
+      "main_attention_kernel_ns": 12656.0,
+      "merge_kernel_ns": 3184.0,
+      "main_to_merge_gpu_span_ns": 15888.0,
+      "swap_to_merge_gpu_span_ns": null,
+      "reported_overlap_ns": 0.0
+    },
+    {
+      "rank": 0,
+      "layer": 51,
+      "swap_route_kernel_ns": null,
+      "main_attention_kernel_ns": 12496.0,
+      "merge_kernel_ns": 2752.0,
+      "main_to_merge_gpu_span_ns": 15808.0,
+      "swap_to_merge_gpu_span_ns": null,
+      "reported_overlap_ns": 0.0
+    },
+    {
+      "rank": 0,
+      "layer": 52,
+      "swap_route_kernel_ns": null,
+      "main_attention_kernel_ns": 12624.0,
+      "merge_kernel_ns": 3184.0,
+      "main_to_merge_gpu_span_ns": 15920.0,
+      "swap_to_merge_gpu_span_ns": null,
+      "reported_overlap_ns": 0.0
+    },
+    {
+      "rank": 0,
+      "layer": 53,
+      "swap_route_kernel_ns": null,
+      "main_attention_kernel_ns": 12480.0,
+      "merge_kernel_ns": 3152.0,
+      "main_to_merge_gpu_span_ns": 15744.0,
+      "swap_to_merge_gpu_span_ns": null,
+      "reported_overlap_ns": 0.0
+    },
+    {
+      "rank": 0,
+      "layer": 54,
+      "swap_route_kernel_ns": null,
+      "main_attention_kernel_ns": 12448.0,
+      "merge_kernel_ns": 2800.0,
+      "main_to_merge_gpu_span_ns": 15680.0,
+      "swap_to_merge_gpu_span_ns": null,
+      "reported_overlap_ns": 0.0
+    },
+    {
+      "rank": 0,
+      "layer": 55,
+      "swap_route_kernel_ns": null,
+      "main_attention_kernel_ns": 12624.0,
+      "merge_kernel_ns": 3136.0,
+      "main_to_merge_gpu_span_ns": 15872.0,
+      "swap_to_merge_gpu_span_ns": null,
+      "reported_overlap_ns": 0.0
+    },
+    {
+      "rank": 0,
+      "layer": 56,
+      "swap_route_kernel_ns": null,
+      "main_attention_kernel_ns": 12560.0,
+      "merge_kernel_ns": 2832.0,
+      "main_to_merge_gpu_span_ns": 15840.0,
+      "swap_to_merge_gpu_span_ns": null,
+      "reported_overlap_ns": 0.0
+    },
+    {
+      "rank": 0,
+      "layer": 57,
+      "swap_route_kernel_ns": null,
+      "main_attention_kernel_ns": 12528.0,
+      "merge_kernel_ns": 2752.0,
+      "main_to_merge_gpu_span_ns": 15744.0,
+      "swap_to_merge_gpu_span_ns": null,
+      "reported_overlap_ns": 0.0
+    },
+    {
+      "rank": 0,
+      "layer": 58,
+      "swap_route_kernel_ns": 28145.0,
+      "main_attention_kernel_ns": 12288.0,
+      "merge_kernel_ns": 2912.0,
+      "main_to_merge_gpu_span_ns": 15232.0,
+      "swap_to_merge_gpu_span_ns": 45329.0,
+      "reported_overlap_ns": 0.0
+    },
+    {
+      "rank": 0,
+      "layer": 59,
+      "swap_route_kernel_ns": null,
+      "main_attention_kernel_ns": 12624.0,
+      "merge_kernel_ns": 2768.0,
+      "main_to_merge_gpu_span_ns": 15840.0,
+      "swap_to_merge_gpu_span_ns": null,
+      "reported_overlap_ns": 0.0
+    },
+    {
+      "rank": 1,
+      "layer": 0,
+      "swap_route_kernel_ns": 41680.0,
+      "main_attention_kernel_ns": 12480.0,
+      "merge_kernel_ns": 2912.0,
+      "main_to_merge_gpu_span_ns": 15439.5,
+      "swap_to_merge_gpu_span_ns": 57151.5,
+      "reported_overlap_ns": 0.0
+    },
+    {
+      "rank": 1,
+      "layer": 1,
+      "swap_route_kernel_ns": 40575.5,
+      "main_attention_kernel_ns": 12159.5,
+      "merge_kernel_ns": 2848.0,
+      "main_to_merge_gpu_span_ns": 15072.0,
+      "swap_to_merge_gpu_span_ns": 55647.5,
+      "reported_overlap_ns": 0.0
+    },
+    {
+      "rank": 1,
+      "layer": 2,
+      "swap_route_kernel_ns": 40000.0,
+      "main_attention_kernel_ns": 12272.0,
+      "merge_kernel_ns": 2848.0,
+      "main_to_merge_gpu_span_ns": 15199.5,
+      "swap_to_merge_gpu_span_ns": 55168.0,
+      "reported_overlap_ns": 0.0
+    },
+    {
+      "rank": 1,
+      "layer": 3,
+      "swap_route_kernel_ns": 42112.0,
+      "main_attention_kernel_ns": 12448.0,
+      "merge_kernel_ns": 2912.0,
+      "main_to_merge_gpu_span_ns": 15456.0,
+      "swap_to_merge_gpu_span_ns": 58591.0,
+      "reported_overlap_ns": 0.0
+    },
+    {
+      "rank": 1,
+      "layer": 4,
+      "swap_route_kernel_ns": null,
+      "main_attention_kernel_ns": 12128.0,
+      "merge_kernel_ns": 2784.0,
+      "main_to_merge_gpu_span_ns": 15424.0,
+      "swap_to_merge_gpu_span_ns": null,
+      "reported_overlap_ns": 0.0
+    },
+    {
+      "rank": 1,
+      "layer": 5,
+      "swap_route_kernel_ns": null,
+      "main_attention_kernel_ns": 12192.0,
+      "merge_kernel_ns": 2816.0,
+      "main_to_merge_gpu_span_ns": 15503.5,
+      "swap_to_merge_gpu_span_ns": null,
+      "reported_overlap_ns": 0.0
+    },
+    {
+      "rank": 1,
+      "layer": 6,
+      "swap_route_kernel_ns": null,
+      "main_attention_kernel_ns": 12304.0,
+      "merge_kernel_ns": 2784.0,
+      "main_to_merge_gpu_span_ns": 15584.0,
+      "swap_to_merge_gpu_span_ns": null,
+      "reported_overlap_ns": 0.0
+    },
+    {
+      "rank": 1,
+      "layer": 7,
+      "swap_route_kernel_ns": null,
+      "main_attention_kernel_ns": 12304.0,
+      "merge_kernel_ns": 2816.0,
+      "main_to_merge_gpu_span_ns": 15600.0,
+      "swap_to_merge_gpu_span_ns": null,
+      "reported_overlap_ns": 0.0
+    },
+    {
+      "rank": 1,
+      "layer": 8,
+      "swap_route_kernel_ns": null,
+      "main_attention_kernel_ns": 12432.0,
+      "merge_kernel_ns": 2784.0,
+      "main_to_merge_gpu_span_ns": 15728.0,
+      "swap_to_merge_gpu_span_ns": null,
+      "reported_overlap_ns": 0.0
+    },
+    {
+      "rank": 1,
+      "layer": 9,
+      "swap_route_kernel_ns": null,
+      "main_attention_kernel_ns": 12592.0,
+      "merge_kernel_ns": 2816.0,
+      "main_to_merge_gpu_span_ns": 15920.0,
+      "swap_to_merge_gpu_span_ns": null,
+      "reported_overlap_ns": 0.0
+    },
+    {
+      "rank": 1,
+      "layer": 10,
+      "swap_route_kernel_ns": null,
+      "main_attention_kernel_ns": 12735.5,
+      "merge_kernel_ns": 2784.0,
+      "main_to_merge_gpu_span_ns": 16031.5,
+      "swap_to_merge_gpu_span_ns": null,
+      "reported_overlap_ns": 0.0
+    },
+    {
+      "rank": 1,
+      "layer": 11,
+      "swap_route_kernel_ns": null,
+      "main_attention_kernel_ns": 12368.0,
+      "merge_kernel_ns": 2816.0,
+      "main_to_merge_gpu_span_ns": 15680.0,
+      "swap_to_merge_gpu_span_ns": null,
+      "reported_overlap_ns": 0.0
+    },
+    {
+      "rank": 1,
+      "layer": 12,
+      "swap_route_kernel_ns": null,
+      "main_attention_kernel_ns": 12192.0,
+      "merge_kernel_ns": 2784.0,
+      "main_to_merge_gpu_span_ns": 15488.0,
+      "swap_to_merge_gpu_span_ns": null,
+      "reported_overlap_ns": 0.0
+    },
+    {
+      "rank": 1,
+      "layer": 13,
+      "swap_route_kernel_ns": null,
+      "main_attention_kernel_ns": 12352.0,
+      "merge_kernel_ns": 2816.0,
+      "main_to_merge_gpu_span_ns": 15664.0,
+      "swap_to_merge_gpu_span_ns": null,
+      "reported_overlap_ns": 0.0
+    },
+    {
+      "rank": 1,
+      "layer": 14,
+      "swap_route_kernel_ns": null,
+      "main_attention_kernel_ns": 12592.0,
+      "merge_kernel_ns": 2800.0,
+      "main_to_merge_gpu_span_ns": 15936.0,
+      "swap_to_merge_gpu_span_ns": null,
+      "reported_overlap_ns": 0.0
+    },
+    {
+      "rank": 1,
+      "layer": 15,
+      "swap_route_kernel_ns": 43984.0,
+      "main_attention_kernel_ns": 12176.0,
+      "merge_kernel_ns": 2880.0,
+      "main_to_merge_gpu_span_ns": 15088.0,
+      "swap_to_merge_gpu_span_ns": 59184.0,
+      "reported_overlap_ns": 0.0
+    },
+    {
+      "rank": 1,
+      "layer": 16,
+      "swap_route_kernel_ns": null,
+      "main_attention_kernel_ns": 12703.5,
+      "merge_kernel_ns": 2752.0,
+      "main_to_merge_gpu_span_ns": 16000.0,
+      "swap_to_merge_gpu_span_ns": null,
+      "reported_overlap_ns": 0.0
+    },
+    {
+      "rank": 1,
+      "layer": 17,
+      "swap_route_kernel_ns": null,
+      "main_attention_kernel_ns": 12448.0,
+      "merge_kernel_ns": 2816.0,
+      "main_to_merge_gpu_span_ns": 15744.0,
+      "swap_to_merge_gpu_span_ns": null,
+      "reported_overlap_ns": 0.0
+    },
+    {
+      "rank": 1,
+      "layer": 18,
+      "swap_route_kernel_ns": 59472.0,
+      "main_attention_kernel_ns": 12016.0,
+      "merge_kernel_ns": 2880.0,
+      "main_to_merge_gpu_span_ns": 14959.5,
+      "swap_to_merge_gpu_span_ns": 74560.0,
+      "reported_overlap_ns": 0.0
+    },
+    {
+      "rank": 1,
+      "layer": 19,
+      "swap_route_kernel_ns": null,
+      "main_attention_kernel_ns": 12352.0,
+      "merge_kernel_ns": 2816.0,
+      "main_to_merge_gpu_span_ns": 15679.5,
+      "swap_to_merge_gpu_span_ns": null,
+      "reported_overlap_ns": 0.0
+    },
+    {
+      "rank": 1,
+      "layer": 20,
+      "swap_route_kernel_ns": null,
+      "main_attention_kernel_ns": 12576.0,
+      "merge_kernel_ns": 2784.0,
+      "main_to_merge_gpu_span_ns": 15888.0,
+      "swap_to_merge_gpu_span_ns": null,
+      "reported_overlap_ns": 0.0
+    },
+    {
+      "rank": 1,
+      "layer": 21,
+      "swap_route_kernel_ns": null,
+      "main_attention_kernel_ns": 12352.0,
+      "merge_kernel_ns": 2816.0,
+      "main_to_merge_gpu_span_ns": 15696.0,
+      "swap_to_merge_gpu_span_ns": null,
+      "reported_overlap_ns": 0.0
+    },
+    {
+      "rank": 1,
+      "layer": 22,
+      "swap_route_kernel_ns": null,
+      "main_attention_kernel_ns": 12656.0,
+      "merge_kernel_ns": 2784.0,
+      "main_to_merge_gpu_span_ns": 15952.0,
+      "swap_to_merge_gpu_span_ns": null,
+      "reported_overlap_ns": 0.0
+    },
+    {
+      "rank": 1,
+      "layer": 23,
+      "swap_route_kernel_ns": null,
+      "main_attention_kernel_ns": 12704.0,
+      "merge_kernel_ns": 2847.0,
+      "main_to_merge_gpu_span_ns": 16031.5,
+      "swap_to_merge_gpu_span_ns": null,
+      "reported_overlap_ns": 0.0
+    },
+    {
+      "rank": 1,
+      "layer": 24,
+      "swap_route_kernel_ns": null,
+      "main_attention_kernel_ns": 12512.0,
+      "merge_kernel_ns": 2784.0,
+      "main_to_merge_gpu_span_ns": 15824.0,
+      "swap_to_merge_gpu_span_ns": null,
+      "reported_overlap_ns": 0.0
+    },
+    {
+      "rank": 1,
+      "layer": 25,
+      "swap_route_kernel_ns": null,
+      "main_attention_kernel_ns": 12368.0,
+      "merge_kernel_ns": 2816.0,
+      "main_to_merge_gpu_span_ns": 15760.0,
+      "swap_to_merge_gpu_span_ns": null,
+      "reported_overlap_ns": 0.0
+    },
+    {
+      "rank": 1,
+      "layer": 26,
+      "swap_route_kernel_ns": null,
+      "main_attention_kernel_ns": 12496.0,
+      "merge_kernel_ns": 2784.0,
+      "main_to_merge_gpu_span_ns": 15792.0,
+      "swap_to_merge_gpu_span_ns": null,
+      "reported_overlap_ns": 0.0
+    },
+    {
+      "rank": 1,
+      "layer": 27,
+      "swap_route_kernel_ns": null,
+      "main_attention_kernel_ns": 12336.0,
+      "merge_kernel_ns": 2816.0,
+      "main_to_merge_gpu_span_ns": 15647.5,
+      "swap_to_merge_gpu_span_ns": null,
+      "reported_overlap_ns": 0.0
+    },
+    {
+      "rank": 1,
+      "layer": 28,
+      "swap_route_kernel_ns": null,
+      "main_attention_kernel_ns": 12320.0,
+      "merge_kernel_ns": 2784.0,
+      "main_to_merge_gpu_span_ns": 15696.0,
+      "swap_to_merge_gpu_span_ns": null,
+      "reported_overlap_ns": 0.0
+    },
+    {
+      "rank": 1,
+      "layer": 29,
+      "swap_route_kernel_ns": null,
+      "main_attention_kernel_ns": 12527.5,
+      "merge_kernel_ns": 2816.0,
+      "main_to_merge_gpu_span_ns": 15840.0,
+      "swap_to_merge_gpu_span_ns": null,
+      "reported_overlap_ns": 0.0
+    },
+    {
+      "rank": 1,
+      "layer": 30,
+      "swap_route_kernel_ns": null,
+      "main_attention_kernel_ns": 12496.0,
+      "merge_kernel_ns": 2784.0,
+      "main_to_merge_gpu_span_ns": 15839.5,
+      "swap_to_merge_gpu_span_ns": null,
+      "reported_overlap_ns": 0.0
+    },
+    {
+      "rank": 1,
+      "layer": 31,
+      "swap_route_kernel_ns": null,
+      "main_attention_kernel_ns": 12592.0,
+      "merge_kernel_ns": 2816.0,
+      "main_to_merge_gpu_span_ns": 15872.0,
+      "swap_to_merge_gpu_span_ns": null,
+      "reported_overlap_ns": 0.0
+    },
+    {
+      "rank": 1,
+      "layer": 32,
+      "swap_route_kernel_ns": null,
+      "main_attention_kernel_ns": 12272.0,
+      "merge_kernel_ns": 2816.0,
+      "main_to_merge_gpu_span_ns": 15551.5,
+      "swap_to_merge_gpu_span_ns": null,
+      "reported_overlap_ns": 0.0
+    },
+    {
+      "rank": 1,
+      "layer": 33,
+      "swap_route_kernel_ns": null,
+      "main_attention_kernel_ns": 12256.0,
+      "merge_kernel_ns": 2784.0,
+      "main_to_merge_gpu_span_ns": 15536.0,
+      "swap_to_merge_gpu_span_ns": null,
+      "reported_overlap_ns": 0.0
+    },
+    {
+      "rank": 1,
+      "layer": 34,
+      "swap_route_kernel_ns": null,
+      "main_attention_kernel_ns": 12320.0,
+      "merge_kernel_ns": 2816.0,
+      "main_to_merge_gpu_span_ns": 15616.0,
+      "swap_to_merge_gpu_span_ns": null,
+      "reported_overlap_ns": 0.0
+    },
+    {
+      "rank": 1,
+      "layer": 35,
+      "swap_route_kernel_ns": null,
+      "main_attention_kernel_ns": 12368.0,
+      "merge_kernel_ns": 2784.0,
+      "main_to_merge_gpu_span_ns": 15648.0,
+      "swap_to_merge_gpu_span_ns": null,
+      "reported_overlap_ns": 0.0
+    },
+    {
+      "rank": 1,
+      "layer": 36,
+      "swap_route_kernel_ns": null,
+      "main_attention_kernel_ns": 12576.0,
+      "merge_kernel_ns": 2816.0,
+      "main_to_merge_gpu_span_ns": 15904.0,
+      "swap_to_merge_gpu_span_ns": null,
+      "reported_overlap_ns": 0.0
+    },
+    {
+      "rank": 1,
+      "layer": 37,
+      "swap_route_kernel_ns": null,
+      "main_attention_kernel_ns": 12303.5,
+      "merge_kernel_ns": 2784.0,
+      "main_to_merge_gpu_span_ns": 15599.5,
+      "swap_to_merge_gpu_span_ns": null,
+      "reported_overlap_ns": 0.0
+    },
+    {
+      "rank": 1,
+      "layer": 38,
+      "swap_route_kernel_ns": null,
+      "main_attention_kernel_ns": 12272.0,
+      "merge_kernel_ns": 2784.0,
+      "main_to_merge_gpu_span_ns": 15600.0,
+      "swap_to_merge_gpu_span_ns": null,
+      "reported_overlap_ns": 0.0
+    },
+    {
+      "rank": 1,
+      "layer": 39,
+      "swap_route_kernel_ns": null,
+      "main_attention_kernel_ns": 12496.0,
+      "merge_kernel_ns": 2784.0,
+      "main_to_merge_gpu_span_ns": 15808.0,
+      "swap_to_merge_gpu_span_ns": null,
+      "reported_overlap_ns": 0.0
+    },
+    {
+      "rank": 1,
+      "layer": 40,
+      "swap_route_kernel_ns": null,
+      "main_attention_kernel_ns": 12448.0,
+      "merge_kernel_ns": 2816.0,
+      "main_to_merge_gpu_span_ns": 15743.5,
+      "swap_to_merge_gpu_span_ns": null,
+      "reported_overlap_ns": 0.0
+    },
+    {
+      "rank": 1,
+      "layer": 41,
+      "swap_route_kernel_ns": null,
+      "main_attention_kernel_ns": 12272.0,
+      "merge_kernel_ns": 2784.0,
+      "main_to_merge_gpu_span_ns": 15584.0,
+      "swap_to_merge_gpu_span_ns": null,
+      "reported_overlap_ns": 0.0
+    },
+    {
+      "rank": 1,
+      "layer": 42,
+      "swap_route_kernel_ns": null,
+      "main_attention_kernel_ns": 12608.0,
+      "merge_kernel_ns": 2816.0,
+      "main_to_merge_gpu_span_ns": 15936.0,
+      "swap_to_merge_gpu_span_ns": null,
+      "reported_overlap_ns": 0.0
+    },
+    {
+      "rank": 1,
+      "layer": 43,
+      "swap_route_kernel_ns": null,
+      "main_attention_kernel_ns": 12544.0,
+      "merge_kernel_ns": 2784.0,
+      "main_to_merge_gpu_span_ns": 15840.0,
+      "swap_to_merge_gpu_span_ns": null,
+      "reported_overlap_ns": 0.0
+    },
+    {
+      "rank": 1,
+      "layer": 44,
+      "swap_route_kernel_ns": null,
+      "main_attention_kernel_ns": 12272.0,
+      "merge_kernel_ns": 2816.0,
+      "main_to_merge_gpu_span_ns": 15567.5,
+      "swap_to_merge_gpu_span_ns": null,
+      "reported_overlap_ns": 0.0
+    },
+    {
+      "rank": 1,
+      "layer": 45,
+      "swap_route_kernel_ns": null,
+      "main_attention_kernel_ns": 12192.0,
+      "merge_kernel_ns": 2816.0,
+      "main_to_merge_gpu_span_ns": 15520.0,
+      "swap_to_merge_gpu_span_ns": null,
+      "reported_overlap_ns": 0.0
+    },
+    {
+      "rank": 1,
+      "layer": 46,
+      "swap_route_kernel_ns": null,
+      "main_attention_kernel_ns": 12224.0,
+      "merge_kernel_ns": 2784.0,
+      "main_to_merge_gpu_span_ns": 15552.0,
+      "swap_to_merge_gpu_span_ns": null,
+      "reported_overlap_ns": 0.0
+    },
+    {
+      "rank": 1,
+      "layer": 47,
+      "swap_route_kernel_ns": 44848.0,
+      "main_attention_kernel_ns": 12224.0,
+      "merge_kernel_ns": 2848.0,
+      "main_to_merge_gpu_span_ns": 15168.0,
+      "swap_to_merge_gpu_span_ns": 60256.0,
+      "reported_overlap_ns": 0.0
+    },
+    {
+      "rank": 1,
+      "layer": 48,
+      "swap_route_kernel_ns": null,
+      "main_attention_kernel_ns": 12224.0,
+      "merge_kernel_ns": 2816.0,
+      "main_to_merge_gpu_span_ns": 15584.0,
+      "swap_to_merge_gpu_span_ns": null,
+      "reported_overlap_ns": 0.0
+    },
+    {
+      "rank": 1,
+      "layer": 49,
+      "swap_route_kernel_ns": null,
+      "main_attention_kernel_ns": 12240.0,
+      "merge_kernel_ns": 2784.0,
+      "main_to_merge_gpu_span_ns": 15552.0,
+      "swap_to_merge_gpu_span_ns": null,
+      "reported_overlap_ns": 0.0
+    },
+    {
+      "rank": 1,
+      "layer": 50,
+      "swap_route_kernel_ns": null,
+      "main_attention_kernel_ns": 12448.0,
+      "merge_kernel_ns": 2816.0,
+      "main_to_merge_gpu_span_ns": 15776.0,
+      "swap_to_merge_gpu_span_ns": null,
+      "reported_overlap_ns": 0.0
+    },
+    {
+      "rank": 1,
+      "layer": 51,
+      "swap_route_kernel_ns": null,
+      "main_attention_kernel_ns": 12656.0,
+      "merge_kernel_ns": 2784.0,
+      "main_to_merge_gpu_span_ns": 15968.0,
+      "swap_to_merge_gpu_span_ns": null,
+      "reported_overlap_ns": 0.0
+    },
+    {
+      "rank": 1,
+      "layer": 52,
+      "swap_route_kernel_ns": null,
+      "main_attention_kernel_ns": 12400.0,
+      "merge_kernel_ns": 2816.0,
+      "main_to_merge_gpu_span_ns": 15744.0,
+      "swap_to_merge_gpu_span_ns": null,
+      "reported_overlap_ns": 0.0
+    },
+    {
+      "rank": 1,
+      "layer": 53,
+      "swap_route_kernel_ns": null,
+      "main_attention_kernel_ns": 12528.0,
+      "merge_kernel_ns": 2784.0,
+      "main_to_merge_gpu_span_ns": 15888.0,
+      "swap_to_merge_gpu_span_ns": null,
+      "reported_overlap_ns": 0.0
+    },
+    {
+      "rank": 1,
+      "layer": 54,
+      "swap_route_kernel_ns": null,
+      "main_attention_kernel_ns": 12496.0,
+      "merge_kernel_ns": 2816.0,
+      "main_to_merge_gpu_span_ns": 15808.0,
+      "swap_to_merge_gpu_span_ns": null,
+      "reported_overlap_ns": 0.0
+    },
+    {
+      "rank": 1,
+      "layer": 55,
+      "swap_route_kernel_ns": null,
+      "main_attention_kernel_ns": 12384.0,
+      "merge_kernel_ns": 2784.0,
+      "main_to_merge_gpu_span_ns": 15680.0,
+      "swap_to_merge_gpu_span_ns": null,
+      "reported_overlap_ns": 0.0
+    },
+    {
+      "rank": 1,
+      "layer": 56,
+      "swap_route_kernel_ns": null,
+      "main_attention_kernel_ns": 12384.0,
+      "merge_kernel_ns": 2816.0,
+      "main_to_merge_gpu_span_ns": 15712.0,
+      "swap_to_merge_gpu_span_ns": null,
+      "reported_overlap_ns": 0.0
+    },
+    {
+      "rank": 1,
+      "layer": 57,
+      "swap_route_kernel_ns": null,
+      "main_attention_kernel_ns": 12383.5,
+      "merge_kernel_ns": 2784.0,
+      "main_to_merge_gpu_span_ns": 15679.5,
+      "swap_to_merge_gpu_span_ns": null,
+      "reported_overlap_ns": 0.0
+    },
+    {
+      "rank": 1,
+      "layer": 58,
+      "swap_route_kernel_ns": 43439.5,
+      "main_attention_kernel_ns": 12400.0,
+      "merge_kernel_ns": 2880.0,
+      "main_to_merge_gpu_span_ns": 15312.0,
+      "swap_to_merge_gpu_span_ns": 58751.5,
+      "reported_overlap_ns": 0.0
+    },
+    {
+      "rank": 1,
+      "layer": 59,
+      "swap_route_kernel_ns": null,
+      "main_attention_kernel_ns": 12352.0,
+      "merge_kernel_ns": 2784.0,
+      "main_to_merge_gpu_span_ns": 15664.0,
+      "swap_to_merge_gpu_span_ns": null,
+      "reported_overlap_ns": 0.0
+    },
+    {
+      "rank": 2,
+      "layer": 0,
+      "swap_route_kernel_ns": 42816.5,
+      "main_attention_kernel_ns": 12368.0,
+      "merge_kernel_ns": 2880.0,
+      "main_to_merge_gpu_span_ns": 15327.5,
+      "swap_to_merge_gpu_span_ns": 58192.0,
+      "reported_overlap_ns": 0.0
+    },
+    {
+      "rank": 2,
+      "layer": 1,
+      "swap_route_kernel_ns": 40768.0,
+      "main_attention_kernel_ns": 12224.0,
+      "merge_kernel_ns": 2848.0,
+      "main_to_merge_gpu_span_ns": 15168.0,
+      "swap_to_merge_gpu_span_ns": 56112.0,
+      "reported_overlap_ns": 0.0
+    },
+    {
+      "rank": 2,
+      "layer": 2,
+      "swap_route_kernel_ns": 40016.0,
+      "main_attention_kernel_ns": 12128.0,
+      "merge_kernel_ns": 2848.0,
+      "main_to_merge_gpu_span_ns": 15040.0,
+      "swap_to_merge_gpu_span_ns": 55072.0,
+      "reported_overlap_ns": 0.0
+    },
+    {
+      "rank": 2,
+      "layer": 3,
+      "swap_route_kernel_ns": 40624.0,
+      "main_attention_kernel_ns": 12176.0,
+      "merge_kernel_ns": 2880.0,
+      "main_to_merge_gpu_span_ns": 15184.0,
+      "swap_to_merge_gpu_span_ns": 56208.0,
+      "reported_overlap_ns": 0.0
+    },
+    {
+      "rank": 2,
+      "layer": 4,
+      "swap_route_kernel_ns": null,
+      "main_attention_kernel_ns": 12128.0,
+      "merge_kernel_ns": 2752.0,
+      "main_to_merge_gpu_span_ns": 15392.5,
+      "swap_to_merge_gpu_span_ns": null,
+      "reported_overlap_ns": 0.0
+    },
+    {
+      "rank": 2,
+      "layer": 5,
+      "swap_route_kernel_ns": null,
+      "main_attention_kernel_ns": 12160.0,
+      "merge_kernel_ns": 2784.0,
+      "main_to_merge_gpu_span_ns": 15488.0,
+      "swap_to_merge_gpu_span_ns": null,
+      "reported_overlap_ns": 0.0
+    },
+    {
+      "rank": 2,
+      "layer": 6,
+      "swap_route_kernel_ns": null,
+      "main_attention_kernel_ns": 12320.0,
+      "merge_kernel_ns": 2752.0,
+      "main_to_merge_gpu_span_ns": 15616.0,
+      "swap_to_merge_gpu_span_ns": null,
+      "reported_overlap_ns": 0.0
+    },
+    {
+      "rank": 2,
+      "layer": 7,
+      "swap_route_kernel_ns": null,
+      "main_attention_kernel_ns": 12256.0,
+      "merge_kernel_ns": 2784.0,
+      "main_to_merge_gpu_span_ns": 15520.0,
+      "swap_to_merge_gpu_span_ns": null,
+      "reported_overlap_ns": 0.0
+    },
+    {
+      "rank": 2,
+      "layer": 8,
+      "swap_route_kernel_ns": null,
+      "main_attention_kernel_ns": 12320.0,
+      "merge_kernel_ns": 2752.0,
+      "main_to_merge_gpu_span_ns": 15584.0,
+      "swap_to_merge_gpu_span_ns": null,
+      "reported_overlap_ns": 0.0
+    },
+    {
+      "rank": 2,
+      "layer": 9,
+      "swap_route_kernel_ns": null,
+      "main_attention_kernel_ns": 12224.0,
+      "merge_kernel_ns": 2784.0,
+      "main_to_merge_gpu_span_ns": 15520.0,
+      "swap_to_merge_gpu_span_ns": null,
+      "reported_overlap_ns": 0.0
+    },
+    {
+      "rank": 2,
+      "layer": 10,
+      "swap_route_kernel_ns": null,
+      "main_attention_kernel_ns": 12864.0,
+      "merge_kernel_ns": 2752.0,
+      "main_to_merge_gpu_span_ns": 16160.0,
+      "swap_to_merge_gpu_span_ns": null,
+      "reported_overlap_ns": 0.0
+    },
+    {
+      "rank": 2,
+      "layer": 11,
+      "swap_route_kernel_ns": null,
+      "main_attention_kernel_ns": 12368.0,
+      "merge_kernel_ns": 2784.0,
+      "main_to_merge_gpu_span_ns": 15632.0,
+      "swap_to_merge_gpu_span_ns": null,
+      "reported_overlap_ns": 0.0
+    },
+    {
+      "rank": 2,
+      "layer": 12,
+      "swap_route_kernel_ns": null,
+      "main_attention_kernel_ns": 12288.0,
+      "merge_kernel_ns": 2768.0,
+      "main_to_merge_gpu_span_ns": 15584.0,
+      "swap_to_merge_gpu_span_ns": null,
+      "reported_overlap_ns": 0.0
+    },
+    {
+      "rank": 2,
+      "layer": 13,
+      "swap_route_kernel_ns": null,
+      "main_attention_kernel_ns": 12368.0,
+      "merge_kernel_ns": 2784.0,
+      "main_to_merge_gpu_span_ns": 15648.0,
+      "swap_to_merge_gpu_span_ns": null,
+      "reported_overlap_ns": 0.0
+    },
+    {
+      "rank": 2,
+      "layer": 14,
+      "swap_route_kernel_ns": null,
+      "main_attention_kernel_ns": 12864.0,
+      "merge_kernel_ns": 2752.0,
+      "main_to_merge_gpu_span_ns": 16144.0,
+      "swap_to_merge_gpu_span_ns": null,
+      "reported_overlap_ns": 0.0
+    },
+    {
+      "rank": 2,
+      "layer": 15,
+      "swap_route_kernel_ns": 41824.0,
+      "main_attention_kernel_ns": 12368.5,
+      "merge_kernel_ns": 2848.0,
+      "main_to_merge_gpu_span_ns": 15296.0,
+      "swap_to_merge_gpu_span_ns": 57056.0,
+      "reported_overlap_ns": 0.0
+    },
+    {
+      "rank": 2,
+      "layer": 16,
+      "swap_route_kernel_ns": null,
+      "main_attention_kernel_ns": 12656.5,
+      "merge_kernel_ns": 2752.0,
+      "main_to_merge_gpu_span_ns": 15952.0,
+      "swap_to_merge_gpu_span_ns": null,
+      "reported_overlap_ns": 0.0
+    },
+    {
+      "rank": 2,
+      "layer": 17,
+      "swap_route_kernel_ns": null,
+      "main_attention_kernel_ns": 12336.0,
+      "merge_kernel_ns": 2784.0,
+      "main_to_merge_gpu_span_ns": 15616.0,
+      "swap_to_merge_gpu_span_ns": null,
+      "reported_overlap_ns": 0.0
+    },
+    {
+      "rank": 2,
+      "layer": 18,
+      "swap_route_kernel_ns": 44272.0,
+      "main_attention_kernel_ns": 12032.0,
+      "merge_kernel_ns": 2848.0,
+      "main_to_merge_gpu_span_ns": 14944.0,
+      "swap_to_merge_gpu_span_ns": 59504.0,
+      "reported_overlap_ns": 0.0
+    },
+    {
+      "rank": 2,
+      "layer": 19,
+      "swap_route_kernel_ns": null,
+      "main_attention_kernel_ns": 12320.0,
+      "merge_kernel_ns": 2768.0,
+      "main_to_merge_gpu_span_ns": 15616.0,
+      "swap_to_merge_gpu_span_ns": null,
+      "reported_overlap_ns": 0.0
+    },
+    {
+      "rank": 2,
+      "layer": 20,
+      "swap_route_kernel_ns": null,
+      "main_attention_kernel_ns": 12432.0,
+      "merge_kernel_ns": 2752.0,
+      "main_to_merge_gpu_span_ns": 15712.0,
+      "swap_to_merge_gpu_span_ns": null,
+      "reported_overlap_ns": 0.0
+    },
+    {
+      "rank": 2,
+      "layer": 21,
+      "swap_route_kernel_ns": null,
+      "main_attention_kernel_ns": 12352.0,
+      "merge_kernel_ns": 2799.5,
+      "main_to_merge_gpu_span_ns": 15680.0,
+      "swap_to_merge_gpu_span_ns": null,
+      "reported_overlap_ns": 0.0
+    },
+    {
+      "rank": 2,
+      "layer": 22,
+      "swap_route_kernel_ns": null,
+      "main_attention_kernel_ns": 12688.0,
+      "merge_kernel_ns": 2752.0,
+      "main_to_merge_gpu_span_ns": 16000.0,
+      "swap_to_merge_gpu_span_ns": null,
+      "reported_overlap_ns": 0.0
+    },
+    {
+      "rank": 2,
+      "layer": 23,
+      "swap_route_kernel_ns": null,
+      "main_attention_kernel_ns": 12576.0,
+      "merge_kernel_ns": 2784.0,
+      "main_to_merge_gpu_span_ns": 15872.0,
+      "swap_to_merge_gpu_span_ns": null,
+      "reported_overlap_ns": 0.0
+    },
+    {
+      "rank": 2,
+      "layer": 24,
+      "swap_route_kernel_ns": null,
+      "main_attention_kernel_ns": 12432.0,
+      "merge_kernel_ns": 2720.0,
+      "main_to_merge_gpu_span_ns": 15712.0,
+      "swap_to_merge_gpu_span_ns": null,
+      "reported_overlap_ns": 0.0
+    },
+    {
+      "rank": 2,
+      "layer": 25,
+      "swap_route_kernel_ns": null,
+      "main_attention_kernel_ns": 12352.0,
+      "merge_kernel_ns": 2784.0,
+      "main_to_merge_gpu_span_ns": 15648.0,
+      "swap_to_merge_gpu_span_ns": null,
+      "reported_overlap_ns": 0.0
+    },
+    {
+      "rank": 2,
+      "layer": 26,
+      "swap_route_kernel_ns": null,
+      "main_attention_kernel_ns": 12528.0,
+      "merge_kernel_ns": 2752.0,
+      "main_to_merge_gpu_span_ns": 15872.0,
+      "swap_to_merge_gpu_span_ns": null,
+      "reported_overlap_ns": 0.0
+    },
+    {
+      "rank": 2,
+      "layer": 27,
+      "swap_route_kernel_ns": null,
+      "main_attention_kernel_ns": 12512.0,
+      "merge_kernel_ns": 2784.0,
+      "main_to_merge_gpu_span_ns": 15792.5,
+      "swap_to_merge_gpu_span_ns": null,
+      "reported_overlap_ns": 0.0
+    },
+    {
+      "rank": 2,
+      "layer": 28,
+      "swap_route_kernel_ns": null,
+      "main_attention_kernel_ns": 12320.0,
+      "merge_kernel_ns": 2752.0,
+      "main_to_merge_gpu_span_ns": 15632.0,
+      "swap_to_merge_gpu_span_ns": null,
+      "reported_overlap_ns": 0.0
+    },
+    {
+      "rank": 2,
+      "layer": 29,
+      "swap_route_kernel_ns": null,
+      "main_attention_kernel_ns": 12448.0,
+      "merge_kernel_ns": 2784.0,
+      "main_to_merge_gpu_span_ns": 15744.0,
+      "swap_to_merge_gpu_span_ns": null,
+      "reported_overlap_ns": 0.0
+    },
+    {
+      "rank": 2,
+      "layer": 30,
+      "swap_route_kernel_ns": null,
+      "main_attention_kernel_ns": 12464.0,
+      "merge_kernel_ns": 2752.0,
+      "main_to_merge_gpu_span_ns": 15792.0,
+      "swap_to_merge_gpu_span_ns": null,
+      "reported_overlap_ns": 0.0
+    },
+    {
+      "rank": 2,
+      "layer": 31,
+      "swap_route_kernel_ns": null,
+      "main_attention_kernel_ns": 12608.0,
+      "merge_kernel_ns": 2784.0,
+      "main_to_merge_gpu_span_ns": 15888.0,
+      "swap_to_merge_gpu_span_ns": null,
+      "reported_overlap_ns": 0.0
+    },
+    {
+      "rank": 2,
+      "layer": 32,
+      "swap_route_kernel_ns": null,
+      "main_attention_kernel_ns": 12400.0,
+      "merge_kernel_ns": 2784.0,
+      "main_to_merge_gpu_span_ns": 15712.0,
+      "swap_to_merge_gpu_span_ns": null,
+      "reported_overlap_ns": 0.0
+    },
+    {
+      "rank": 2,
+      "layer": 33,
+      "swap_route_kernel_ns": null,
+      "main_attention_kernel_ns": 12352.0,
+      "merge_kernel_ns": 2752.0,
+      "main_to_merge_gpu_span_ns": 15664.0,
+      "swap_to_merge_gpu_span_ns": null,
+      "reported_overlap_ns": 0.0
+    },
+    {
+      "rank": 2,
+      "layer": 34,
+      "swap_route_kernel_ns": null,
+      "main_attention_kernel_ns": 12224.0,
+      "merge_kernel_ns": 2784.0,
+      "main_to_merge_gpu_span_ns": 15520.0,
+      "swap_to_merge_gpu_span_ns": null,
+      "reported_overlap_ns": 0.0
+    },
+    {
+      "rank": 2,
+      "layer": 35,
+      "swap_route_kernel_ns": null,
+      "main_attention_kernel_ns": 12256.0,
+      "merge_kernel_ns": 2752.0,
+      "main_to_merge_gpu_span_ns": 15520.0,
+      "swap_to_merge_gpu_span_ns": null,
+      "reported_overlap_ns": 0.0
+    },
+    {
+      "rank": 2,
+      "layer": 36,
+      "swap_route_kernel_ns": null,
+      "main_attention_kernel_ns": 12800.0,
+      "merge_kernel_ns": 2784.0,
+      "main_to_merge_gpu_span_ns": 16160.0,
+      "swap_to_merge_gpu_span_ns": null,
+      "reported_overlap_ns": 0.0
+    },
+    {
+      "rank": 2,
+      "layer": 37,
+      "swap_route_kernel_ns": null,
+      "main_attention_kernel_ns": 12288.0,
+      "merge_kernel_ns": 2752.0,
+      "main_to_merge_gpu_span_ns": 15584.0,
+      "swap_to_merge_gpu_span_ns": null,
+      "reported_overlap_ns": 0.0
+    },
+    {
+      "rank": 2,
+      "layer": 38,
+      "swap_route_kernel_ns": null,
+      "main_attention_kernel_ns": 12352.0,
+      "merge_kernel_ns": 2784.0,
+      "main_to_merge_gpu_span_ns": 15648.0,
+      "swap_to_merge_gpu_span_ns": null,
+      "reported_overlap_ns": 0.0
+    },
+    {
+      "rank": 2,
+      "layer": 39,
+      "swap_route_kernel_ns": null,
+      "main_attention_kernel_ns": 12448.0,
+      "merge_kernel_ns": 2752.0,
+      "main_to_merge_gpu_span_ns": 15744.0,
+      "swap_to_merge_gpu_span_ns": null,
+      "reported_overlap_ns": 0.0
+    },
+    {
+      "rank": 2,
+      "layer": 40,
+      "swap_route_kernel_ns": null,
+      "main_attention_kernel_ns": 12448.0,
+      "merge_kernel_ns": 2784.0,
+      "main_to_merge_gpu_span_ns": 15712.0,
+      "swap_to_merge_gpu_span_ns": null,
+      "reported_overlap_ns": 0.0
+    },
+    {
+      "rank": 2,
+      "layer": 41,
+      "swap_route_kernel_ns": null,
+      "main_attention_kernel_ns": 12304.0,
+      "merge_kernel_ns": 2752.0,
+      "main_to_merge_gpu_span_ns": 15584.0,
+      "swap_to_merge_gpu_span_ns": null,
+      "reported_overlap_ns": 0.0
+    },
+    {
+      "rank": 2,
+      "layer": 42,
+      "swap_route_kernel_ns": null,
+      "main_attention_kernel_ns": 12752.0,
+      "merge_kernel_ns": 2784.0,
+      "main_to_merge_gpu_span_ns": 16128.0,
+      "swap_to_merge_gpu_span_ns": null,
+      "reported_overlap_ns": 0.0
+    },
+    {
+      "rank": 2,
+      "layer": 43,
+      "swap_route_kernel_ns": null,
+      "main_attention_kernel_ns": 12288.0,
+      "merge_kernel_ns": 2752.0,
+      "main_to_merge_gpu_span_ns": 15568.0,
+      "swap_to_merge_gpu_span_ns": null,
+      "reported_overlap_ns": 0.0
+    },
+    {
+      "rank": 2,
+      "layer": 44,
+      "swap_route_kernel_ns": null,
+      "main_attention_kernel_ns": 12224.0,
+      "merge_kernel_ns": 2784.0,
+      "main_to_merge_gpu_span_ns": 15520.0,
+      "swap_to_merge_gpu_span_ns": null,
+      "reported_overlap_ns": 0.0
+    },
+    {
+      "rank": 2,
+      "layer": 45,
+      "swap_route_kernel_ns": null,
+      "main_attention_kernel_ns": 12400.0,
+      "merge_kernel_ns": 2784.0,
+      "main_to_merge_gpu_span_ns": 15712.0,
+      "swap_to_merge_gpu_span_ns": null,
+      "reported_overlap_ns": 0.0
+    },
+    {
+      "rank": 2,
+      "layer": 46,
+      "swap_route_kernel_ns": null,
+      "main_attention_kernel_ns": 12240.0,
+      "merge_kernel_ns": 2752.0,
+      "main_to_merge_gpu_span_ns": 15504.0,
+      "swap_to_merge_gpu_span_ns": null,
+      "reported_overlap_ns": 0.0
+    },
+    {
+      "rank": 2,
+      "layer": 47,
+      "swap_route_kernel_ns": 49824.0,
+      "main_attention_kernel_ns": 12208.0,
+      "merge_kernel_ns": 2848.0,
+      "main_to_merge_gpu_span_ns": 15136.0,
+      "swap_to_merge_gpu_span_ns": 64960.0,
+      "reported_overlap_ns": 0.0
+    },
+    {
+      "rank": 2,
+      "layer": 48,
+      "swap_route_kernel_ns": null,
+      "main_attention_kernel_ns": 12288.0,
+      "merge_kernel_ns": 2784.0,
+      "main_to_merge_gpu_span_ns": 15584.0,
+      "swap_to_merge_gpu_span_ns": null,
+      "reported_overlap_ns": 0.0
+    },
+    {
+      "rank": 2,
+      "layer": 49,
+      "swap_route_kernel_ns": null,
+      "main_attention_kernel_ns": 12384.0,
+      "merge_kernel_ns": 2752.0,
+      "main_to_merge_gpu_span_ns": 15680.0,
+      "swap_to_merge_gpu_span_ns": null,
+      "reported_overlap_ns": 0.0
+    },
+    {
+      "rank": 2,
+      "layer": 50,
+      "swap_route_kernel_ns": null,
+      "main_attention_kernel_ns": 12272.0,
+      "merge_kernel_ns": 2784.0,
+      "main_to_merge_gpu_span_ns": 15552.0,
+      "swap_to_merge_gpu_span_ns": null,
+      "reported_overlap_ns": 0.0
+    },
+    {
+      "rank": 2,
+      "layer": 51,
+      "swap_route_kernel_ns": null,
+      "main_attention_kernel_ns": 12576.0,
+      "merge_kernel_ns": 2752.0,
+      "main_to_merge_gpu_span_ns": 15888.0,
+      "swap_to_merge_gpu_span_ns": null,
+      "reported_overlap_ns": 0.0
+    },
+    {
+      "rank": 2,
+      "layer": 52,
+      "swap_route_kernel_ns": null,
+      "main_attention_kernel_ns": 12368.0,
+      "merge_kernel_ns": 2784.0,
+      "main_to_merge_gpu_span_ns": 15680.0,
+      "swap_to_merge_gpu_span_ns": null,
+      "reported_overlap_ns": 0.0
+    },
+    {
+      "rank": 2,
+      "layer": 53,
+      "swap_route_kernel_ns": null,
+      "main_attention_kernel_ns": 12240.0,
+      "merge_kernel_ns": 2752.0,
+      "main_to_merge_gpu_span_ns": 15520.0,
+      "swap_to_merge_gpu_span_ns": null,
+      "reported_overlap_ns": 0.0
+    },
+    {
+      "rank": 2,
+      "layer": 54,
+      "swap_route_kernel_ns": null,
+      "main_attention_kernel_ns": 12288.5,
+      "merge_kernel_ns": 2784.0,
+      "main_to_merge_gpu_span_ns": 15584.0,
+      "swap_to_merge_gpu_span_ns": null,
+      "reported_overlap_ns": 0.0
+    },
+    {
+      "rank": 2,
+      "layer": 55,
+      "swap_route_kernel_ns": null,
+      "main_attention_kernel_ns": 12384.0,
+      "merge_kernel_ns": 2752.0,
+      "main_to_merge_gpu_span_ns": 15680.0,
+      "swap_to_merge_gpu_span_ns": null,
+      "reported_overlap_ns": 0.0
+    },
+    {
+      "rank": 2,
+      "layer": 56,
+      "swap_route_kernel_ns": null,
+      "main_attention_kernel_ns": 12352.0,
+      "merge_kernel_ns": 2784.0,
+      "main_to_merge_gpu_span_ns": 15632.0,
+      "swap_to_merge_gpu_span_ns": null,
+      "reported_overlap_ns": 0.0
+    },
+    {
+      "rank": 2,
+      "layer": 57,
+      "swap_route_kernel_ns": null,
+      "main_attention_kernel_ns": 12288.0,
+      "merge_kernel_ns": 2752.0,
+      "main_to_merge_gpu_span_ns": 15632.0,
+      "swap_to_merge_gpu_span_ns": null,
+      "reported_overlap_ns": 0.0
+    },
+    {
+      "rank": 2,
+      "layer": 58,
+      "swap_route_kernel_ns": 43392.0,
+      "main_attention_kernel_ns": 12288.0,
+      "merge_kernel_ns": 2880.0,
+      "main_to_merge_gpu_span_ns": 15232.0,
+      "swap_to_merge_gpu_span_ns": 58752.0,
+      "reported_overlap_ns": 0.0
+    },
+    {
+      "rank": 2,
+      "layer": 59,
+      "swap_route_kernel_ns": null,
+      "main_attention_kernel_ns": 12256.0,
+      "merge_kernel_ns": 2752.0,
+      "main_to_merge_gpu_span_ns": 15520.0,
+      "swap_to_merge_gpu_span_ns": null,
+      "reported_overlap_ns": 0.0
+    },
+    {
+      "rank": 3,
+      "layer": 0,
+      "swap_route_kernel_ns": 56944.5,
+      "main_attention_kernel_ns": 12064.0,
+      "merge_kernel_ns": 2943.0,
+      "main_to_merge_gpu_span_ns": 15040.0,
+      "swap_to_merge_gpu_span_ns": 72096.5,
+      "reported_overlap_ns": 0.0
+    },
+    {
+      "rank": 3,
+      "layer": 1,
+      "swap_route_kernel_ns": 41920.0,
+      "main_attention_kernel_ns": 12144.0,
+      "merge_kernel_ns": 2880.0,
+      "main_to_merge_gpu_span_ns": 15104.5,
+      "swap_to_merge_gpu_span_ns": 57088.5,
+      "reported_overlap_ns": 0.0
+    },
+    {
+      "rank": 3,
+      "layer": 2,
+      "swap_route_kernel_ns": 42368.0,
+      "main_attention_kernel_ns": 12000.5,
+      "merge_kernel_ns": 2880.0,
+      "main_to_merge_gpu_span_ns": 14976.5,
+      "swap_to_merge_gpu_span_ns": 57344.5,
+      "reported_overlap_ns": 0.0
+    },
+    {
+      "rank": 3,
+      "layer": 3,
+      "swap_route_kernel_ns": 59632.5,
+      "main_attention_kernel_ns": 12080.0,
+      "merge_kernel_ns": 2944.0,
+      "main_to_merge_gpu_span_ns": 15103.0,
+      "swap_to_merge_gpu_span_ns": 74656.5,
+      "reported_overlap_ns": 0.0
+    },
+    {
+      "rank": 3,
+      "layer": 4,
+      "swap_route_kernel_ns": null,
+      "main_attention_kernel_ns": 12544.0,
+      "merge_kernel_ns": 2800.0,
+      "main_to_merge_gpu_span_ns": 15872.0,
+      "swap_to_merge_gpu_span_ns": null,
+      "reported_overlap_ns": 0.0
+    },
+    {
+      "rank": 3,
+      "layer": 5,
+      "swap_route_kernel_ns": null,
+      "main_attention_kernel_ns": 12480.0,
+      "merge_kernel_ns": 2848.0,
+      "main_to_merge_gpu_span_ns": 15840.0,
+      "swap_to_merge_gpu_span_ns": null,
+      "reported_overlap_ns": 0.0
+    },
+    {
+      "rank": 3,
+      "layer": 6,
+      "swap_route_kernel_ns": null,
+      "main_attention_kernel_ns": 12400.0,
+      "merge_kernel_ns": 2784.0,
+      "main_to_merge_gpu_span_ns": 15760.5,
+      "swap_to_merge_gpu_span_ns": null,
+      "reported_overlap_ns": 0.0
+    },
+    {
+      "rank": 3,
+      "layer": 7,
+      "swap_route_kernel_ns": null,
+      "main_attention_kernel_ns": 12464.0,
+      "merge_kernel_ns": 2847.0,
+      "main_to_merge_gpu_span_ns": 15840.0,
+      "swap_to_merge_gpu_span_ns": null,
+      "reported_overlap_ns": 0.0
+    },
+    {
+      "rank": 3,
+      "layer": 8,
+      "swap_route_kernel_ns": null,
+      "main_attention_kernel_ns": 12432.0,
+      "merge_kernel_ns": 2816.0,
+      "main_to_merge_gpu_span_ns": 15792.0,
+      "swap_to_merge_gpu_span_ns": null,
+      "reported_overlap_ns": 0.0
+    },
+    {
+      "rank": 3,
+      "layer": 9,
+      "swap_route_kernel_ns": null,
+      "main_attention_kernel_ns": 12448.0,
+      "merge_kernel_ns": 2848.0,
+      "main_to_merge_gpu_span_ns": 15807.5,
+      "swap_to_merge_gpu_span_ns": null,
+      "reported_overlap_ns": 0.0
+    },
+    {
+      "rank": 3,
+      "layer": 10,
+      "swap_route_kernel_ns": null,
+      "main_attention_kernel_ns": 12608.0,
+      "merge_kernel_ns": 2816.0,
+      "main_to_merge_gpu_span_ns": 15968.5,
+      "swap_to_merge_gpu_span_ns": null,
+      "reported_overlap_ns": 0.0
+    },
+    {
+      "rank": 3,
+      "layer": 11,
+      "swap_route_kernel_ns": null,
+      "main_attention_kernel_ns": 12512.0,
+      "merge_kernel_ns": 2848.0,
+      "main_to_merge_gpu_span_ns": 15872.0,
+      "swap_to_merge_gpu_span_ns": null,
+      "reported_overlap_ns": 0.0
+    },
+    {
+      "rank": 3,
+      "layer": 12,
+      "swap_route_kernel_ns": null,
+      "main_attention_kernel_ns": 12320.0,
+      "merge_kernel_ns": 2816.0,
+      "main_to_merge_gpu_span_ns": 15680.5,
+      "swap_to_merge_gpu_span_ns": null,
+      "reported_overlap_ns": 0.0
+    },
+    {
+      "rank": 3,
+      "layer": 13,
+      "swap_route_kernel_ns": null,
+      "main_attention_kernel_ns": 12704.0,
+      "merge_kernel_ns": 2848.0,
+      "main_to_merge_gpu_span_ns": 16048.0,
+      "swap_to_merge_gpu_span_ns": null,
+      "reported_overlap_ns": 0.0
+    },
+    {
+      "rank": 3,
+      "layer": 14,
+      "swap_route_kernel_ns": null,
+      "main_attention_kernel_ns": 12944.0,
+      "merge_kernel_ns": 2816.0,
+      "main_to_merge_gpu_span_ns": 16272.0,
+      "swap_to_merge_gpu_span_ns": null,
+      "reported_overlap_ns": 0.0
+    },
+    {
+      "rank": 3,
+      "layer": 15,
+      "swap_route_kernel_ns": 43264.5,
+      "main_attention_kernel_ns": 12160.0,
+      "merge_kernel_ns": 2880.0,
+      "main_to_merge_gpu_span_ns": 15056.0,
+      "swap_to_merge_gpu_span_ns": 58320.5,
+      "reported_overlap_ns": 0.0
+    },
+    {
+      "rank": 3,
+      "layer": 16,
+      "swap_route_kernel_ns": null,
+      "main_attention_kernel_ns": 12784.0,
+      "merge_kernel_ns": 2816.0,
+      "main_to_merge_gpu_span_ns": 16144.0,
+      "swap_to_merge_gpu_span_ns": null,
+      "reported_overlap_ns": 0.0
+    },
+    {
+      "rank": 3,
+      "layer": 17,
+      "swap_route_kernel_ns": null,
+      "main_attention_kernel_ns": 12560.0,
+      "merge_kernel_ns": 2848.0,
+      "main_to_merge_gpu_span_ns": 15952.0,
+      "swap_to_merge_gpu_span_ns": null,
+      "reported_overlap_ns": 0.0
+    },
+    {
+      "rank": 3,
+      "layer": 18,
+      "swap_route_kernel_ns": 60752.0,
+      "main_attention_kernel_ns": 12208.0,
+      "merge_kernel_ns": 2880.0,
+      "main_to_merge_gpu_span_ns": 15152.0,
+      "swap_to_merge_gpu_span_ns": 76480.5,
+      "reported_overlap_ns": 0.0
+    },
+    {
+      "rank": 3,
+      "layer": 19,
+      "swap_route_kernel_ns": null,
+      "main_attention_kernel_ns": 12608.5,
+      "merge_kernel_ns": 2848.0,
+      "main_to_merge_gpu_span_ns": 15952.5,
+      "swap_to_merge_gpu_span_ns": null,
+      "reported_overlap_ns": 0.0
+    },
+    {
+      "rank": 3,
+      "layer": 20,
+      "swap_route_kernel_ns": null,
+      "main_attention_kernel_ns": 12640.0,
+      "merge_kernel_ns": 2816.0,
+      "main_to_merge_gpu_span_ns": 16000.0,
+      "swap_to_merge_gpu_span_ns": null,
+      "reported_overlap_ns": 0.0
+    },
+    {
+      "rank": 3,
+      "layer": 21,
+      "swap_route_kernel_ns": null,
+      "main_attention_kernel_ns": 12849.0,
+      "merge_kernel_ns": 2848.0,
+      "main_to_merge_gpu_span_ns": 16192.5,
+      "swap_to_merge_gpu_span_ns": null,
+      "reported_overlap_ns": 0.0
+    },
+    {
+      "rank": 3,
+      "layer": 22,
+      "swap_route_kernel_ns": null,
+      "main_attention_kernel_ns": 12624.0,
+      "merge_kernel_ns": 2784.0,
+      "main_to_merge_gpu_span_ns": 15920.0,
+      "swap_to_merge_gpu_span_ns": null,
+      "reported_overlap_ns": 0.0
+    },
+    {
+      "rank": 3,
+      "layer": 23,
+      "swap_route_kernel_ns": null,
+      "main_attention_kernel_ns": 12880.5,
+      "merge_kernel_ns": 2847.0,
+      "main_to_merge_gpu_span_ns": 16192.0,
+      "swap_to_merge_gpu_span_ns": null,
+      "reported_overlap_ns": 0.0
+    },
+    {
+      "rank": 3,
+      "layer": 24,
+      "swap_route_kernel_ns": null,
+      "main_attention_kernel_ns": 12768.5,
+      "merge_kernel_ns": 2816.0,
+      "main_to_merge_gpu_span_ns": 16096.5,
+      "swap_to_merge_gpu_span_ns": null,
+      "reported_overlap_ns": 0.0
+    },
+    {
+      "rank": 3,
+      "layer": 25,
+      "swap_route_kernel_ns": null,
+      "main_attention_kernel_ns": 12592.0,
+      "merge_kernel_ns": 2848.0,
+      "main_to_merge_gpu_span_ns": 15920.0,
+      "swap_to_merge_gpu_span_ns": null,
+      "reported_overlap_ns": 0.0
+    },
+    {
+      "rank": 3,
+      "layer": 26,
+      "swap_route_kernel_ns": null,
+      "main_attention_kernel_ns": 12512.0,
+      "merge_kernel_ns": 2784.0,
+      "main_to_merge_gpu_span_ns": 15840.0,
+      "swap_to_merge_gpu_span_ns": null,
+      "reported_overlap_ns": 0.0
+    },
+    {
+      "rank": 3,
+      "layer": 27,
+      "swap_route_kernel_ns": null,
+      "main_attention_kernel_ns": 12560.0,
+      "merge_kernel_ns": 2848.0,
+      "main_to_merge_gpu_span_ns": 15904.5,
+      "swap_to_merge_gpu_span_ns": null,
+      "reported_overlap_ns": 0.0
+    },
+    {
+      "rank": 3,
+      "layer": 28,
+      "swap_route_kernel_ns": null,
+      "main_attention_kernel_ns": 12688.0,
+      "merge_kernel_ns": 2816.0,
+      "main_to_merge_gpu_span_ns": 16064.0,
+      "swap_to_merge_gpu_span_ns": null,
+      "reported_overlap_ns": 0.0
+    },
+    {
+      "rank": 3,
+      "layer": 29,
+      "swap_route_kernel_ns": null,
+      "main_attention_kernel_ns": 12672.0,
+      "merge_kernel_ns": 2848.0,
+      "main_to_merge_gpu_span_ns": 16016.0,
+      "swap_to_merge_gpu_span_ns": null,
+      "reported_overlap_ns": 0.0
+    },
+    {
+      "rank": 3,
+      "layer": 30,
+      "swap_route_kernel_ns": null,
+      "main_attention_kernel_ns": 12496.0,
+      "merge_kernel_ns": 2816.0,
+      "main_to_merge_gpu_span_ns": 15840.0,
+      "swap_to_merge_gpu_span_ns": null,
+      "reported_overlap_ns": 0.0
+    },
+    {
+      "rank": 3,
+      "layer": 31,
+      "swap_route_kernel_ns": null,
+      "main_attention_kernel_ns": 12736.0,
+      "merge_kernel_ns": 2848.0,
+      "main_to_merge_gpu_span_ns": 16048.0,
+      "swap_to_merge_gpu_span_ns": null,
+      "reported_overlap_ns": 0.0
+    },
+    {
+      "rank": 3,
+      "layer": 32,
+      "swap_route_kernel_ns": null,
+      "main_attention_kernel_ns": 12576.5,
+      "merge_kernel_ns": 2848.0,
+      "main_to_merge_gpu_span_ns": 15936.5,
+      "swap_to_merge_gpu_span_ns": null,
+      "reported_overlap_ns": 0.0
+    },
+    {
+      "rank": 3,
+      "layer": 33,
+      "swap_route_kernel_ns": null,
+      "main_attention_kernel_ns": 12480.0,
+      "merge_kernel_ns": 2816.0,
+      "main_to_merge_gpu_span_ns": 15856.0,
+      "swap_to_merge_gpu_span_ns": null,
+      "reported_overlap_ns": 0.0
+    },
+    {
+      "rank": 3,
+      "layer": 34,
+      "swap_route_kernel_ns": null,
+      "main_attention_kernel_ns": 12800.0,
+      "merge_kernel_ns": 2848.0,
+      "main_to_merge_gpu_span_ns": 16160.0,
+      "swap_to_merge_gpu_span_ns": null,
+      "reported_overlap_ns": 0.0
+    },
+    {
+      "rank": 3,
+      "layer": 35,
+      "swap_route_kernel_ns": null,
+      "main_attention_kernel_ns": 12688.5,
+      "merge_kernel_ns": 2784.0,
+      "main_to_merge_gpu_span_ns": 16000.5,
+      "swap_to_merge_gpu_span_ns": null,
+      "reported_overlap_ns": 0.0
+    },
+    {
+      "rank": 3,
+      "layer": 36,
+      "swap_route_kernel_ns": null,
+      "main_attention_kernel_ns": 12640.0,
+      "merge_kernel_ns": 2848.0,
+      "main_to_merge_gpu_span_ns": 15936.0,
+      "swap_to_merge_gpu_span_ns": null,
+      "reported_overlap_ns": 0.0
+    },
+    {
+      "rank": 3,
+      "layer": 37,
+      "swap_route_kernel_ns": null,
+      "main_attention_kernel_ns": 12560.0,
+      "merge_kernel_ns": 2816.0,
+      "main_to_merge_gpu_span_ns": 15856.0,
+      "swap_to_merge_gpu_span_ns": null,
+      "reported_overlap_ns": 0.0
+    },
+    {
+      "rank": 3,
+      "layer": 38,
+      "swap_route_kernel_ns": null,
+      "main_attention_kernel_ns": 12400.0,
+      "merge_kernel_ns": 2848.0,
+      "main_to_merge_gpu_span_ns": 15744.0,
+      "swap_to_merge_gpu_span_ns": null,
+      "reported_overlap_ns": 0.0
+    },
+    {
+      "rank": 3,
+      "layer": 39,
+      "swap_route_kernel_ns": null,
+      "main_attention_kernel_ns": 12480.0,
+      "merge_kernel_ns": 2816.0,
+      "main_to_merge_gpu_span_ns": 15808.5,
+      "swap_to_merge_gpu_span_ns": null,
+      "reported_overlap_ns": 0.0
+    },
+    {
+      "rank": 3,
+      "layer": 40,
+      "swap_route_kernel_ns": null,
+      "main_attention_kernel_ns": 12608.0,
+      "merge_kernel_ns": 2848.0,
+      "main_to_merge_gpu_span_ns": 15936.0,
+      "swap_to_merge_gpu_span_ns": null,
+      "reported_overlap_ns": 0.0
+    },
+    {
+      "rank": 3,
+      "layer": 41,
+      "swap_route_kernel_ns": null,
+      "main_attention_kernel_ns": 12624.0,
+      "merge_kernel_ns": 2816.0,
+      "main_to_merge_gpu_span_ns": 15968.0,
+      "swap_to_merge_gpu_span_ns": null,
+      "reported_overlap_ns": 0.0
+    },
+    {
+      "rank": 3,
+      "layer": 42,
+      "swap_route_kernel_ns": null,
+      "main_attention_kernel_ns": 12480.0,
+      "merge_kernel_ns": 2848.0,
+      "main_to_merge_gpu_span_ns": 15824.0,
+      "swap_to_merge_gpu_span_ns": null,
+      "reported_overlap_ns": 0.0
+    },
+    {
+      "rank": 3,
+      "layer": 43,
+      "swap_route_kernel_ns": null,
+      "main_attention_kernel_ns": 12448.0,
+      "merge_kernel_ns": 2816.0,
+      "main_to_merge_gpu_span_ns": 15808.5,
+      "swap_to_merge_gpu_span_ns": null,
+      "reported_overlap_ns": 0.0
+    },
+    {
+      "rank": 3,
+      "layer": 44,
+      "swap_route_kernel_ns": null,
+      "main_attention_kernel_ns": 12768.0,
+      "merge_kernel_ns": 2848.0,
+      "main_to_merge_gpu_span_ns": 16096.5,
+      "swap_to_merge_gpu_span_ns": null,
+      "reported_overlap_ns": 0.0
+    },
+    {
+      "rank": 3,
+      "layer": 45,
+      "swap_route_kernel_ns": null,
+      "main_attention_kernel_ns": 12400.5,
+      "merge_kernel_ns": 2816.0,
+      "main_to_merge_gpu_span_ns": 15776.0,
+      "swap_to_merge_gpu_span_ns": null,
+      "reported_overlap_ns": 0.0
+    },
+    {
+      "rank": 3,
+      "layer": 46,
+      "swap_route_kernel_ns": null,
+      "main_attention_kernel_ns": 12576.0,
+      "merge_kernel_ns": 2816.0,
+      "main_to_merge_gpu_span_ns": 15888.5,
+      "swap_to_merge_gpu_span_ns": null,
+      "reported_overlap_ns": 0.0
+    },
+    {
+      "rank": 3,
+      "layer": 47,
+      "swap_route_kernel_ns": 25344.5,
+      "main_attention_kernel_ns": 12032.0,
+      "merge_kernel_ns": 2880.0,
+      "main_to_merge_gpu_span_ns": 15008.0,
+      "swap_to_merge_gpu_span_ns": 40577.0,
+      "reported_overlap_ns": 0.0
+    },
+    {
+      "rank": 3,
+      "layer": 48,
+      "swap_route_kernel_ns": null,
+      "main_attention_kernel_ns": 12544.0,
+      "merge_kernel_ns": 2847.0,
+      "main_to_merge_gpu_span_ns": 15871.5,
+      "swap_to_merge_gpu_span_ns": null,
+      "reported_overlap_ns": 0.0
+    },
+    {
+      "rank": 3,
+      "layer": 49,
+      "swap_route_kernel_ns": null,
+      "main_attention_kernel_ns": 12976.0,
+      "merge_kernel_ns": 2816.0,
+      "main_to_merge_gpu_span_ns": 16320.0,
+      "swap_to_merge_gpu_span_ns": null,
+      "reported_overlap_ns": 0.0
+    },
+    {
+      "rank": 3,
+      "layer": 50,
+      "swap_route_kernel_ns": null,
+      "main_attention_kernel_ns": 12656.0,
+      "merge_kernel_ns": 2848.0,
+      "main_to_merge_gpu_span_ns": 16016.0,
+      "swap_to_merge_gpu_span_ns": null,
+      "reported_overlap_ns": 0.0
+    },
+    {
+      "rank": 3,
+      "layer": 51,
+      "swap_route_kernel_ns": null,
+      "main_attention_kernel_ns": 12784.0,
+      "merge_kernel_ns": 2784.0,
+      "main_to_merge_gpu_span_ns": 16112.0,
+      "swap_to_merge_gpu_span_ns": null,
+      "reported_overlap_ns": 0.0
+    },
+    {
+      "rank": 3,
+      "layer": 52,
+      "swap_route_kernel_ns": null,
+      "main_attention_kernel_ns": 12624.0,
+      "merge_kernel_ns": 2848.0,
+      "main_to_merge_gpu_span_ns": 15968.0,
+      "swap_to_merge_gpu_span_ns": null,
+      "reported_overlap_ns": 0.0
+    },
+    {
+      "rank": 3,
+      "layer": 53,
+      "swap_route_kernel_ns": null,
+      "main_attention_kernel_ns": 12560.0,
+      "merge_kernel_ns": 2784.0,
+      "main_to_merge_gpu_span_ns": 15888.0,
+      "swap_to_merge_gpu_span_ns": null,
+      "reported_overlap_ns": 0.0
+    },
+    {
+      "rank": 3,
+      "layer": 54,
+      "swap_route_kernel_ns": null,
+      "main_attention_kernel_ns": 12592.0,
+      "merge_kernel_ns": 2816.0,
+      "main_to_merge_gpu_span_ns": 15920.0,
+      "swap_to_merge_gpu_span_ns": null,
+      "reported_overlap_ns": 0.0
+    },
+    {
+      "rank": 3,
+      "layer": 55,
+      "swap_route_kernel_ns": null,
+      "main_attention_kernel_ns": 12688.0,
+      "merge_kernel_ns": 2816.0,
+      "main_to_merge_gpu_span_ns": 16032.5,
+      "swap_to_merge_gpu_span_ns": null,
+      "reported_overlap_ns": 0.0
+    },
+    {
+      "rank": 3,
+      "layer": 56,
+      "swap_route_kernel_ns": null,
+      "main_attention_kernel_ns": 12752.0,
+      "merge_kernel_ns": 2832.5,
+      "main_to_merge_gpu_span_ns": 16080.0,
+      "swap_to_merge_gpu_span_ns": null,
+      "reported_overlap_ns": 0.0
+    },
+    {
+      "rank": 3,
+      "layer": 57,
+      "swap_route_kernel_ns": null,
+      "main_attention_kernel_ns": 12688.0,
+      "merge_kernel_ns": 2816.0,
+      "main_to_merge_gpu_span_ns": 16016.0,
+      "swap_to_merge_gpu_span_ns": null,
+      "reported_overlap_ns": 0.0
+    },
+    {
+      "rank": 3,
+      "layer": 58,
+      "swap_route_kernel_ns": 43120.0,
+      "main_attention_kernel_ns": 12064.0,
+      "merge_kernel_ns": 2912.0,
+      "main_to_merge_gpu_span_ns": 15024.0,
+      "swap_to_merge_gpu_span_ns": 58240.5,
+      "reported_overlap_ns": 0.0
+    },
+    {
+      "rank": 3,
+      "layer": 59,
+      "swap_route_kernel_ns": null,
+      "main_attention_kernel_ns": 12592.0,
+      "merge_kernel_ns": 2816.0,
+      "main_to_merge_gpu_span_ns": 15968.0,
+      "swap_to_merge_gpu_span_ns": null,
+      "reported_overlap_ns": 0.0
+    }
+  ],
+  "max_forward_rank_per_step": [
+    {
+      "ordinal": 33,
+      "rank": 1,
+      "forward_ms": 20.775607,
+      "graph_ms": 20.728407,
+      "swap_ms": 0.292671,
+      "attention_ms": 0.742272,
+      "merge_ms": 0.16979,
+      "reported_overlap_us": 0.0
+    },
+    {
+      "ordinal": 34,
+      "rank": 0,
+      "forward_ms": 20.603639,
+      "graph_ms": 20.556567,
+      "swap_ms": 0.323616,
+      "attention_ms": 0.740835,
+      "merge_ms": 0.172509,
+      "reported_overlap_us": 0.0
+    },
+    {
+      "ordinal": 35,
+      "rank": 0,
+      "forward_ms": 22.137948,
+      "graph_ms": 22.091323,
+      "swap_ms": 0.532868,
+      "attention_ms": 0.807234,
+      "merge_ms": 0.199361,
+      "reported_overlap_us": 0.0
+    },
+    {
+      "ordinal": 36,
+      "rank": 3,
+      "forward_ms": 21.926414,
+      "graph_ms": 21.879566,
+      "swap_ms": 0.308481,
+      "attention_ms": 0.755206,
+      "merge_ms": 0.170912,
+      "reported_overlap_us": 0.0
+    },
+    {
+      "ordinal": 37,
+      "rank": 3,
+      "forward_ms": 21.957551,
+      "graph_ms": 21.910958,
+      "swap_ms": 0.383648,
+      "attention_ms": 0.753253,
+      "merge_ms": 0.169919,
+      "reported_overlap_us": 0.0
+    },
+    {
+      "ordinal": 38,
+      "rank": 3,
+      "forward_ms": 22.709332,
+      "graph_ms": 22.662388,
+      "swap_ms": 0.465572,
+      "attention_ms": 0.753287,
+      "merge_ms": 0.170049,
+      "reported_overlap_us": 0.0
+    },
+    {
+      "ordinal": 39,
+      "rank": 1,
+      "forward_ms": 22.727536,
+      "graph_ms": 22.680272,
+      "swap_ms": 0.327295,
+      "attention_ms": 0.748349,
+      "merge_ms": 0.169501,
+      "reported_overlap_us": 0.0
+    },
+    {
+      "ordinal": 40,
+      "rank": 3,
+      "forward_ms": 22.42325,
+      "graph_ms": 22.376433,
+      "swap_ms": 0.392258,
+      "attention_ms": 0.74919,
+      "merge_ms": 0.170239,
+      "reported_overlap_us": 0.0
+    },
+    {
+      "ordinal": 41,
+      "rank": 3,
+      "forward_ms": 22.022255,
+      "graph_ms": 21.975279,
+      "swap_ms": 0.33981,
+      "attention_ms": 0.754534,
+      "merge_ms": 0.170048,
+      "reported_overlap_us": 0.0
+    },
+    {
+      "ordinal": 42,
+      "rank": 3,
+      "forward_ms": 22.462546,
+      "graph_ms": 22.416242,
+      "swap_ms": 0.356899,
+      "attention_ms": 0.752516,
+      "merge_ms": 0.170272,
+      "reported_overlap_us": 0.0
+    },
+    {
+      "ordinal": 43,
+      "rank": 3,
+      "forward_ms": 22.150864,
+      "graph_ms": 22.104496,
+      "swap_ms": 0.350949,
+      "attention_ms": 0.75066,
+      "merge_ms": 0.170141,
+      "reported_overlap_us": 0.0
+    },
+    {
+      "ordinal": 44,
+      "rank": 3,
+      "forward_ms": 22.401585,
+      "graph_ms": 22.354225,
+      "swap_ms": 0.392195,
+      "attention_ms": 0.751363,
+      "merge_ms": 0.170145,
+      "reported_overlap_us": 0.0
+    },
+    {
+      "ordinal": 45,
+      "rank": 3,
+      "forward_ms": 22.401874,
+      "graph_ms": 22.355473,
+      "swap_ms": 0.415939,
+      "attention_ms": 0.753954,
+      "merge_ms": 0.170399,
+      "reported_overlap_us": 0.0
+    },
+    {
+      "ordinal": 46,
+      "rank": 3,
+      "forward_ms": 21.507692,
+      "graph_ms": 21.4611,
+      "swap_ms": 0.406657,
+      "attention_ms": 0.752997,
+      "merge_ms": 0.169984,
+      "reported_overlap_us": 0.0
+    },
+    {
+      "ordinal": 47,
+      "rank": 3,
+      "forward_ms": 21.056232,
+      "graph_ms": 21.009384,
+      "swap_ms": 0.324865,
+      "attention_ms": 0.75322,
+      "merge_ms": 0.170268,
+      "reported_overlap_us": 0.0
+    },
+    {
+      "ordinal": 48,
+      "rank": 0,
+      "forward_ms": 21.040184,
+      "graph_ms": 20.992216,
+      "swap_ms": 0.397793,
+      "attention_ms": 0.743298,
+      "merge_ms": 0.173728,
+      "reported_overlap_us": 0.0
+    },
+    {
+      "ordinal": 49,
+      "rank": 3,
+      "forward_ms": 20.827751,
+      "graph_ms": 20.779302,
+      "swap_ms": 0.442341,
+      "attention_ms": 0.751107,
+      "merge_ms": 0.173567,
+      "reported_overlap_us": 0.0
+    },
+    {
+      "ordinal": 50,
+      "rank": 0,
+      "forward_ms": 20.837464,
+      "graph_ms": 20.789528,
+      "swap_ms": 0.441887,
+      "attention_ms": 0.745793,
+      "merge_ms": 0.171838,
+      "reported_overlap_us": 0.0
+    },
+    {
+      "ordinal": 51,
+      "rank": 2,
+      "forward_ms": 20.998669,
+      "graph_ms": 20.950925,
+      "swap_ms": 0.382721,
+      "attention_ms": 0.74797,
+      "merge_ms": 0.166881,
+      "reported_overlap_us": 0.0
+    },
+    {
+      "ordinal": 52,
+      "rank": 0,
+      "forward_ms": 20.059989,
+      "graph_ms": 20.012565,
+      "swap_ms": 0.386753,
+      "attention_ms": 0.742304,
+      "merge_ms": 0.17395,
+      "reported_overlap_us": 0.0
+    },
+    {
+      "ordinal": 53,
+      "rank": 3,
+      "forward_ms": 20.344516,
+      "graph_ms": 20.297732,
+      "swap_ms": 0.324707,
+      "attention_ms": 0.7569,
+      "merge_ms": 0.17008,
+      "reported_overlap_us": 0.0
+    },
+    {
+      "ordinal": 54,
+      "rank": 3,
+      "forward_ms": 20.847623,
+      "graph_ms": 20.800455,
+      "swap_ms": 0.33968,
+      "attention_ms": 0.753926,
+      "merge_ms": 0.171744,
+      "reported_overlap_us": 0.0
+    },
+    {
+      "ordinal": 55,
+      "rank": 0,
+      "forward_ms": 20.916216,
+      "graph_ms": 20.868792,
+      "swap_ms": 0.470656,
+      "attention_ms": 0.743777,
+      "merge_ms": 0.171616,
+      "reported_overlap_us": 0.0
+    },
+    {
+      "ordinal": 56,
+      "rank": 1,
+      "forward_ms": 21.069654,
+      "graph_ms": 21.022774,
+      "swap_ms": 0.328604,
+      "attention_ms": 0.744828,
+      "merge_ms": 0.168508,
+      "reported_overlap_us": 0.0
+    },
+    {
+      "ordinal": 57,
+      "rank": 0,
+      "forward_ms": 20.478935,
+      "graph_ms": 20.432919,
+      "swap_ms": 0.403041,
+      "attention_ms": 0.741922,
+      "merge_ms": 0.171902,
+      "reported_overlap_us": 0.0
+    },
+    {
+      "ordinal": 58,
+      "rank": 0,
+      "forward_ms": 20.747224,
+      "graph_ms": 20.701048,
+      "swap_ms": 0.35824,
+      "attention_ms": 0.743072,
+      "merge_ms": 0.171677,
+      "reported_overlap_us": 0.0
+    },
+    {
+      "ordinal": 59,
+      "rank": 0,
+      "forward_ms": 20.689367,
+      "graph_ms": 20.642583,
+      "swap_ms": 0.413888,
+      "attention_ms": 0.741505,
+      "merge_ms": 0.170943,
+      "reported_overlap_us": 0.0
+    },
+    {
+      "ordinal": 60,
+      "rank": 3,
+      "forward_ms": 20.96884,
+      "graph_ms": 20.922568,
+      "swap_ms": 0.325475,
+      "attention_ms": 0.755302,
+      "merge_ms": 0.170076,
+      "reported_overlap_us": 0.0
+    },
+    {
+      "ordinal": 61,
+      "rank": 0,
+      "forward_ms": 21.408057,
+      "graph_ms": 21.360665,
+      "swap_ms": 0.434272,
+      "attention_ms": 0.741697,
+      "merge_ms": 0.170109,
+      "reported_overlap_us": 0.0
+    },
+    {
+      "ordinal": 62,
+      "rank": 0,
+      "forward_ms": 21.365177,
+      "graph_ms": 21.318553,
+      "swap_ms": 0.428771,
+      "attention_ms": 0.744737,
+      "merge_ms": 0.171967,
+      "reported_overlap_us": 0.0
+    },
+    {
+      "ordinal": 63,
+      "rank": 1,
+      "forward_ms": 21.152822,
+      "graph_ms": 21.10575,
+      "swap_ms": 0.373951,
+      "attention_ms": 0.749598,
+      "merge_ms": 0.168702,
+      "reported_overlap_us": 0.0
+    },
+    {
+      "ordinal": 64,
+      "rank": 1,
+      "forward_ms": 21.09871,
+      "graph_ms": 21.051318,
+      "swap_ms": 0.428093,
+      "attention_ms": 0.747453,
+      "merge_ms": 0.168896,
+      "reported_overlap_us": 0.0
+    }
+  ],
+  "median": {
+    "forward_ms": 21.084182,
+    "graph_ms": 21.037045999999997,
+    "swap_ms": 0.3852005,
+    "attention_ms": 0.749394,
+    "merge_ms": 0.1702535,
+    "reported_overlap_us": 0.0
+  },
+  "trace_sha256": "e5739a5975f7d16bb7d6151a432bbe1b2e4710a34f39b169d1d52d3a23b82a52"
+}

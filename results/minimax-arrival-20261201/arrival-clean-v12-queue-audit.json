@@ -1,0 +1,49 @@
+{
+  "scope": "entire archived D-v12 run including qualification and drain; not steady window",
+  "high_queue_sample_count": 2973,
+  "active_hist": {
+    "31": 2254,
+    "32": 494,
+    "30": 225
+  },
+  "queue_components": {
+    "waiting": {
+      "min": 0,
+      "max": 0,
+      "mean": 0.0
+    },
+    "preallocation": {
+      "min": 19,
+      "max": 140,
+      "mean": 63.13185334678776
+    },
+    "retracted": {
+      "min": 0,
+      "max": 0,
+      "mean": 0.0
+    },
+    "transfer": {
+      "min": 0,
+      "max": 2,
+      "mean": 0.5667675748402288
+    },
+    "held_fill": {
+      "min": 0,
+      "max": 1,
+      "mean": 0.3427514295324588
+    }
+  },
+  "rank0_transition_count": 96,
+  "transition_level_hist": {
+    "0": 96
+  },
+  "transition_admission_hist": {
+    "33": 87,
+    "34": 8,
+    "32": 1
+  },
+  "limitations": [
+    "No same-tick guard/candidate/busy breakdown in this archived run",
+    "Transition receipts cover committed changes, not all rejected or hold decisions"
+  ]
+}

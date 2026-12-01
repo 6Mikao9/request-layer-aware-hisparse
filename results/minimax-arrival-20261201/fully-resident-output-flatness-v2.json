@@ -1,0 +1,456 @@
+{
+  "schema": "minimax-arrival-output-flatness-v1",
+  "preparation_sha256": "9db31da5f1a2c9207cf9a6f09b931c4fcd5a61909ec50249000f953876a6bc42",
+  "rank_zero_events_sha256": "e97226590ce060e40d7f7096efff0a27ed168118ed8939ea9ccb294608ce29e4",
+  "method": {
+    "bin_seconds": 10,
+    "bins": 12,
+    "head_tail_bins": 3,
+    "max_relative_bin_deviation": 0.1,
+    "max_relative_head_tail_difference": 0.05
+  },
+  "scope": "finite-window client SSE output; independent of queue sustainability and SLO",
+  "points": [
+    {
+      "arm": "A",
+      "target_rps": 1.6,
+      "served_output": {
+        "flat": true,
+        "bins_pass": true,
+        "head_tail_pass": true,
+        "output_tokens_s": 791.6416666666667,
+        "bin_counts": {
+          "scheduled": [
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16
+          ],
+          "sent": [
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16
+          ],
+          "received": [
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16
+          ],
+          "completed": [
+            16,
+            15,
+            16,
+            15,
+            16,
+            15,
+            16,
+            15,
+            16,
+            15,
+            15,
+            15
+          ],
+          "tokens": [
+            7879,
+            7952,
+            7952,
+            7953,
+            7856,
+            7987,
+            7886,
+            7921,
+            7889,
+            7921,
+            7888,
+            7913
+          ]
+        },
+        "bin_output_tokens_s": [
+          787.9,
+          795.2,
+          795.2,
+          795.3,
+          785.6,
+          798.7,
+          788.6,
+          792.1,
+          788.9,
+          792.1,
+          788.8,
+          791.3
+        ],
+        "max_relative_bin_deviation": 0.008916071033822122,
+        "head_output_tokens_s": 792.7666666666667,
+        "tail_output_tokens_s": 790.7333333333333,
+        "tail_minus_head_tokens_s": -2.033333333333333,
+        "relative_head_tail_difference": 0.002568502163226207,
+        "coalesced_sse_tokens_crossing_internal_edges": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "coalesced_sse_intervals": 0,
+        "coalesced_sse_intervals_crossing_window_boundary": 0
+      },
+      "original_verdict": {
+        "stable": false,
+        "steady_tokens_s": null,
+        "reasons": [
+          "overload_queue_growth"
+        ],
+        "flow_balance": {
+          "arrival_boundary": "server_received",
+          "arrivals_minus_completions": 7,
+          "arrivals_minus_completions_by_bin": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            2
+          ],
+          "queued_last_minus_first_third_mean": 4.270839296199998
+        },
+        "server_received_rps": 1.6,
+        "completion_rps": 1.5416666666666667
+      },
+      "evidence_sha256": {
+        "summary": "6ef8b84ad319470886379e9dabf31dd6c4ca571db057141c403d3b6d60286808",
+        "point_plan": "2ff02c4bc0e82004fd295a9ec1c50fa1b7102ce8aef050748e427a48b9d1da37",
+        "private_trace": "3e73867e09d88982bc117846c63e82236fa4d0c5831518a4b1955c671b8c0dad",
+        "drain": "579e96fa70898fcc48ed2519dd14e80fbece4c8b083839da42d53535bb3ab432"
+      },
+      "independent_capacity_status": "overload"
+    },
+    {
+      "arm": "A",
+      "target_rps": 1.75,
+      "served_output": {
+        "flat": true,
+        "bins_pass": true,
+        "head_tail_pass": true,
+        "output_tokens_s": 788.5916666666667,
+        "bin_counts": {
+          "scheduled": [
+            18,
+            17,
+            18,
+            17,
+            18,
+            17,
+            18,
+            17,
+            18,
+            17,
+            18,
+            17
+          ],
+          "sent": [
+            18,
+            17,
+            18,
+            17,
+            18,
+            17,
+            18,
+            17,
+            18,
+            17,
+            18,
+            17
+          ],
+          "received": [
+            18,
+            17,
+            18,
+            17,
+            18,
+            17,
+            18,
+            17,
+            18,
+            17,
+            18,
+            17
+          ],
+          "completed": [
+            15,
+            16,
+            15,
+            15,
+            15,
+            17,
+            14,
+            17,
+            14,
+            17,
+            14,
+            16
+          ],
+          "tokens": [
+            7932,
+            7877,
+            7954,
+            7344,
+            8450,
+            7742,
+            8018,
+            7759,
+            8035,
+            7743,
+            7953,
+            7824
+          ]
+        },
+        "bin_output_tokens_s": [
+          793.2,
+          787.7,
+          795.4,
+          734.4,
+          845.0,
+          774.2,
+          801.8,
+          775.9,
+          803.5,
+          774.3,
+          795.3,
+          782.4
+        ],
+        "max_relative_bin_deviation": 0.0715304709873086,
+        "head_output_tokens_s": 792.1,
+        "tail_output_tokens_s": 784.0,
+        "tail_minus_head_tokens_s": -8.1,
+        "relative_head_tail_difference": 0.010271475520706745,
+        "coalesced_sse_tokens_crossing_internal_edges": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "coalesced_sse_intervals": 0,
+        "coalesced_sse_intervals_crossing_window_boundary": 0
+      },
+      "original_verdict": {
+        "stable": false,
+        "steady_tokens_s": null,
+        "reasons": [
+          "overload_queue_growth",
+          "completion_rate_differs_from_arrivals"
+        ],
+        "flow_balance": {
+          "arrival_boundary": "server_received",
+          "arrivals_minus_completions": 25,
+          "arrivals_minus_completions_by_bin": [
+            4,
+            5,
+            3,
+            4,
+            4,
+            5
+          ],
+          "queued_last_minus_first_third_mean": 16.756325298074998
+        },
+        "server_received_rps": 1.75,
+        "completion_rps": 1.5416666666666667
+      },
+      "evidence_sha256": {
+        "summary": "e9cbd2d357f014e2ab5d5635769338e90d56f82d03d6ecb45d4dd14035953d09",
+        "point_plan": "433bf425c53643f2f346894ffbf533ce75f017e57fb6dca5bbe1228dc5aebe06",
+        "private_trace": "f50bf058dbc761b0ffe751fe09918a00f6df4d98dd1f34bf495b8fa3ef8fd25d",
+        "drain": "1136d4036f4b002210830c8f033211e2da68e9ccfc2bb3ccb830774d79935893"
+      },
+      "independent_capacity_status": "overload"
+    },
+    {
+      "arm": "A",
+      "target_rps": 2.0,
+      "served_output": {
+        "flat": true,
+        "bins_pass": true,
+        "head_tail_pass": true,
+        "output_tokens_s": 787.75,
+        "bin_counts": {
+          "scheduled": [
+            20,
+            20,
+            20,
+            20,
+            20,
+            20,
+            20,
+            20,
+            20,
+            20,
+            20,
+            20
+          ],
+          "sent": [
+            20,
+            20,
+            20,
+            20,
+            20,
+            20,
+            20,
+            20,
+            20,
+            20,
+            20,
+            20
+          ],
+          "received": [
+            20,
+            20,
+            20,
+            20,
+            20,
+            20,
+            20,
+            20,
+            20,
+            20,
+            20,
+            20
+          ],
+          "completed": [
+            18,
+            12,
+            18,
+            13,
+            18,
+            13,
+            17,
+            14,
+            17,
+            14,
+            16,
+            15
+          ],
+          "tokens": [
+            7551,
+            8194,
+            7662,
+            8069,
+            7709,
+            8050,
+            7746,
+            7999,
+            7824,
+            7921,
+            7843,
+            7962
+          ]
+        },
+        "bin_output_tokens_s": [
+          755.1,
+          819.4,
+          766.2,
+          806.9,
+          770.9,
+          805.0,
+          774.6,
+          799.9,
+          782.4,
+          792.1,
+          784.3,
+          796.2
+        ],
+        "max_relative_bin_deviation": 0.0414471596318629,
+        "head_output_tokens_s": 780.2333333333333,
+        "tail_output_tokens_s": 790.8666666666667,
+        "tail_minus_head_tokens_s": 10.633333333333333,
+        "relative_head_tail_difference": 0.013498360308896647,
+        "coalesced_sse_tokens_crossing_internal_edges": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "coalesced_sse_intervals": 0,
+        "coalesced_sse_intervals_crossing_window_boundary": 0
+      },
+      "original_verdict": {
+        "stable": false,
+        "steady_tokens_s": null,
+        "reasons": [
+          "overload_queue_growth",
+          "completion_rate_differs_from_arrivals"
+        ],
+        "flow_balance": {
+          "arrival_boundary": "server_received",
+          "arrivals_minus_completions": 55,
+          "arrivals_minus_completions_by_bin": [
+            10,
+            9,
+            9,
+            9,
+            9,
+            9
+          ],
+          "queued_last_minus_first_third_mean": 36.896253900600016
+        },
+        "server_received_rps": 2.0,
+        "completion_rps": 1.5416666666666667
+      },
+      "evidence_sha256": {
+        "summary": "29ae2515fc67b1d89783579948b4aee105d5d264a94dd3439f7513c0268a95a3",
+        "point_plan": "91afbe7ab76f9a20fbb34d5a6f47a38606625a6aaf12765da1cc04e880bfbe28",
+        "private_trace": "015ab4062a214671e6d0728920388f243b4767d50c63b92bb4bd1f7d0e1f8e86",
+        "drain": "64c5af1604fc30f1499401f53363f4e1e7bbffddd12c82e8939dced21f7af1b6"
+      },
+      "independent_capacity_status": "overload"
+    }
+  ],
+  "comparison_scope": "independent_resident_capacity",
+  "selection_contrast": false,
+  "analyzer_sha256": "1b6e104d768dc80727a376825dee7c7efa930c914e21c32a00a5ca9fd002241e",
+  "analysis_source_sha256": "a8229aff2f0398a4d74459515be6d2d95951082e6502688a88bce54d685cbec1"
+}

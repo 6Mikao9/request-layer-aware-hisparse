@@ -1,0 +1,227 @@
+{
+  "run_id": "minimax-c4-kvmatched-native16-z4p5bvp_",
+  "status": "performance_only",
+  "source_manifest_sha256": "124484808b3ac4339ea1265d01dbf8f1c5b876544c184f5ee8e718f0b9d24e26",
+  "result": {
+    "batch": 16,
+    "tp": 4,
+    "fixed_context_length": 12928,
+    "launch_argv_sha256": "97a545de7b66d4ff268b846fb19f655cb089bc6a1b66486546603b25eb32ad29",
+    "pair_sha256": "7abca22424950b73231aea610199b520b676ffe7056bb01e242fd88f423ffce4",
+    "imports": {
+      "rank_receipts": 64,
+      "host_only_layer_rows_per_rank": [
+        1144320,
+        1144320,
+        1144320,
+        1144320
+      ]
+    },
+    "placement": {
+      "initial_import_paths": {
+        "native_resident": 14,
+        "native_host": 2
+      },
+      "prompt_placement_snapshots": [
+        {
+          "before_decode_ordinal": 1,
+          "completed_eviction_pages": 650,
+          "requests": 16,
+          "resident_manager_pages": 446,
+          "host_only_manager_pages": 799,
+          "requests_with_host_only_pages": 16,
+          "before_dispatch_round": 1
+        },
+        {
+          "before_decode_ordinal": 250,
+          "completed_eviction_pages": 682,
+          "requests": 16,
+          "resident_manager_pages": 414,
+          "host_only_manager_pages": 831,
+          "requests_with_host_only_pages": 16,
+          "before_dispatch_round": 250
+        },
+        {
+          "before_decode_ordinal": 380,
+          "completed_eviction_pages": 714,
+          "requests": 16,
+          "resident_manager_pages": 382,
+          "host_only_manager_pages": 863,
+          "requests_with_host_only_pages": 16,
+          "before_dispatch_round": 380
+        },
+        {
+          "before_decode_ordinal": 510,
+          "completed_eviction_pages": 746,
+          "requests": 16,
+          "resident_manager_pages": 350,
+          "host_only_manager_pages": 895,
+          "requests_with_host_only_pages": 16,
+          "before_dispatch_round": 510
+        }
+      ],
+      "first_snapshot_with_host_only_before_d_ordinal": 1,
+      "first_snapshot_with_mixed_prompt_before_d_ordinal": 1,
+      "final_confirmed_prompt_placement": null,
+      "completed_eviction_pages": 746,
+      "pending_native_work_at_last_schedule": false,
+      "pending_native_work_after_output": false,
+      "scheduled_decode_steps": 518,
+      "placement_scope": "Imported prompt history in shared scheduler page tables. New decode KV and independent TP rank misses were not measured."
+    },
+    "graph": {
+      "schema": "native-variable-b-v1",
+      "scheduler_rounds": 518,
+      "actual_b_histogram": {
+        "2": 6,
+        "14": 6,
+        "16": 506
+      },
+      "spill_pending_rounds": 6,
+      "empty_round_schedule_ns": 0,
+      "scheduler_trace_span_ns": 11066430524,
+      "scheduled_d_tokens": 8192,
+      "per_request_d_tokens": 512,
+      "ranks": [
+        {
+          "rank": 0,
+          "startup_steps_excluded": 4,
+          "execution": [
+            {
+              "actual_b": 2,
+              "graph_bucket": 2,
+              "steps": 6
+            },
+            {
+              "actual_b": 14,
+              "graph_bucket": 16,
+              "steps": 6
+            },
+            {
+              "actual_b": 16,
+              "graph_bucket": null,
+              "steps": 1
+            },
+            {
+              "actual_b": 16,
+              "graph_bucket": 16,
+              "steps": 505
+            }
+          ]
+        },
+        {
+          "rank": 1,
+          "startup_steps_excluded": 4,
+          "execution": [
+            {
+              "actual_b": 2,
+              "graph_bucket": 2,
+              "steps": 6
+            },
+            {
+              "actual_b": 14,
+              "graph_bucket": 16,
+              "steps": 6
+            },
+            {
+              "actual_b": 16,
+              "graph_bucket": null,
+              "steps": 1
+            },
+            {
+              "actual_b": 16,
+              "graph_bucket": 16,
+              "steps": 505
+            }
+          ]
+        },
+        {
+          "rank": 2,
+          "startup_steps_excluded": 4,
+          "execution": [
+            {
+              "actual_b": 2,
+              "graph_bucket": 2,
+              "steps": 6
+            },
+            {
+              "actual_b": 14,
+              "graph_bucket": 16,
+              "steps": 6
+            },
+            {
+              "actual_b": 16,
+              "graph_bucket": null,
+              "steps": 1
+            },
+            {
+              "actual_b": 16,
+              "graph_bucket": 16,
+              "steps": 505
+            }
+          ]
+        },
+        {
+          "rank": 3,
+          "startup_steps_excluded": 4,
+          "execution": [
+            {
+              "actual_b": 2,
+              "graph_bucket": 2,
+              "steps": 6
+            },
+            {
+              "actual_b": 14,
+              "graph_bucket": 16,
+              "steps": 6
+            },
+            {
+              "actual_b": 16,
+              "graph_bucket": null,
+              "steps": 1
+            },
+            {
+              "actual_b": 16,
+              "graph_bucket": 16,
+              "steps": 505
+            }
+          ]
+        }
+      ]
+    },
+    "client": {
+      "measured_d_tokens": 4096,
+      "whole_window_seconds": 5.490744898,
+      "coalesced_updates": 0,
+      "observed_request_intervals": 4096,
+      "throughput_basis": "nominal_cohort_progress",
+      "actual_window_received_tokens": 4100,
+      "actual_window_received_tokens_s": 746.711070385627,
+      "mean_wave_tpot_ms": 21.4482222578125,
+      "decode_tokens_per_second": 745.9825717803727,
+      "start_frontier_d_ordinal": 32,
+      "end_frontier_d_ordinal": 288
+    },
+    "accuracy": {
+      "status": "performance_only",
+      "divergent_requests": 16,
+      "first_differing_d_ordinal": 1,
+      "producer_auxiliary_differences": 0
+    }
+  },
+  "non_graph_decode_ordinals": [
+    1
+  ],
+  "gpu_kv_bytes_per_rank": 8914206720,
+  "sglang_gpu_kv_bytes_per_rank_by_arm": {
+    "A": 8912240640,
+    "B": 8916172800,
+    "D": 8915648512,
+    "E": 8907522048
+  },
+  "notes": [
+    "Approximate GPU KV byte match. C is 0.0162% below D and 0.0750% above E using measured per-arm totals as denominators.",
+    "All 16 requests diverged from native producer suffix at fresh D1. Accuracy unresolved.",
+    "Nominal cohort progress includes partial/spill delay; actual SSE throughput reported separately."
+  ]
+}

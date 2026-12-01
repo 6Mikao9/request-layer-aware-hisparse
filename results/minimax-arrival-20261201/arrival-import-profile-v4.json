@@ -1,0 +1,829 @@
+{
+  "schema": "minimax-arrival-nsys-async-summary-v1",
+  "analyzed_window_ns": 9026480709,
+  "trim_each_edge_ns": 500000000,
+  "ranks": [
+    {
+      "rank": 0,
+      "nvtx_host_wall": {
+        "commit_ns": {
+          "count": 10,
+          "median": 60441490.5,
+          "min": 54871486,
+          "max": 74774292
+        },
+        "async_commit_restore_ns": {
+          "count": 10,
+          "median": 11988543.5,
+          "min": 8062628,
+          "max": 30757537
+        },
+        "agree_ns": {
+          "count": 10,
+          "median": 16663276.5,
+          "min": 7078567,
+          "max": 28464859
+        }
+      },
+      "dropped_nvtx": {
+        "commit": 2,
+        "async_commit_restore": 2,
+        "agree": 2,
+        "cpu_copy": 1
+      },
+      "commit_cuda_event_synchronize_ns": {
+        "count": 10,
+        "median": 28362410.0,
+        "min": 10715380,
+        "max": 34106693
+      },
+      "event_sync_calls_by_phase": {
+        "other_commit": 10
+      },
+      "graph_gpu": {
+        "gpu_span_ns": {
+          "count": 202,
+          "median": 35294956.0,
+          "min": 34083557,
+          "max": 66467556
+        },
+        "kernel_sum_ns": {
+          "count": 202,
+          "median": 36104434.5,
+          "min": 34899343,
+          "max": 67282300
+        },
+        "kernel_union_ns": {
+          "count": 202,
+          "median": 34588054.5,
+          "min": 33400168,
+          "max": 65769207
+        },
+        "kernel_overlap_excess_ns": {
+          "count": 202,
+          "median": 1508757.5,
+          "min": 1473859,
+          "max": 1663396
+        },
+        "kernel_count": {
+          "count": 202,
+          "median": 1597.0,
+          "min": 1597,
+          "max": 1597
+        },
+        "activity_count": {
+          "count": 202,
+          "median": 1711.0,
+          "min": 1711,
+          "max": 1711
+        }
+      },
+      "truncated_graph_launches": 2,
+      "host_graph_submit_gap_ns": {
+        "count": 201,
+        "median": 31629949,
+        "min": 12854685,
+        "max": 146310050
+      },
+      "commit_overlap_with_submit_gap_ns": {
+        "count": 201,
+        "median": 0,
+        "min": 0,
+        "max": 74774292
+      },
+      "background_cpu_copy_ns": {
+        "count": 10,
+        "median": 196333733.5,
+        "min": 170518577,
+        "max": 283281767
+      },
+      "background_cpu_copy_overlap_with_submit_gap_ns": {
+        "count": 201,
+        "median": 0,
+        "min": 0,
+        "max": 51153440
+      }
+    },
+    {
+      "rank": 1,
+      "nvtx_host_wall": {
+        "commit_ns": {
+          "count": 10,
+          "median": 59264684.5,
+          "min": 53451949,
+          "max": 72626192
+        },
+        "async_commit_restore_ns": {
+          "count": 10,
+          "median": 21038580.0,
+          "min": 10816413,
+          "max": 33884135
+        },
+        "agree_ns": {
+          "count": 10,
+          "median": 14338894.5,
+          "min": 7101762,
+          "max": 26482467
+        }
+      },
+      "dropped_nvtx": {
+        "commit": 2,
+        "async_commit_restore": 2,
+        "agree": 2,
+        "cpu_copy": 1
+      },
+      "commit_cuda_event_synchronize_ns": {
+        "count": 10,
+        "median": 23861455.5,
+        "min": 6774165,
+        "max": 32432149
+      },
+      "event_sync_calls_by_phase": {
+        "other_commit": 10
+      },
+      "graph_gpu": {
+        "gpu_span_ns": {
+          "count": 202,
+          "median": 35220512.0,
+          "min": 34152721,
+          "max": 66457218
+        },
+        "kernel_sum_ns": {
+          "count": 202,
+          "median": 36024985.0,
+          "min": 34986124,
+          "max": 67275839
+        },
+        "kernel_union_ns": {
+          "count": 202,
+          "median": 34510668.0,
+          "min": 33470735,
+          "max": 65774847
+        },
+        "kernel_overlap_excess_ns": {
+          "count": 202,
+          "median": 1514654.0,
+          "min": 1480094,
+          "max": 1662555
+        },
+        "kernel_count": {
+          "count": 202,
+          "median": 1597.0,
+          "min": 1597,
+          "max": 1597
+        },
+        "activity_count": {
+          "count": 202,
+          "median": 1711.0,
+          "min": 1711,
+          "max": 1711
+        }
+      },
+      "truncated_graph_launches": 2,
+      "host_graph_submit_gap_ns": {
+        "count": 201,
+        "median": 31126376,
+        "min": 14260221,
+        "max": 145110430
+      },
+      "commit_overlap_with_submit_gap_ns": {
+        "count": 201,
+        "median": 0,
+        "min": 0,
+        "max": 72626192
+      },
+      "background_cpu_copy_ns": {
+        "count": 10,
+        "median": 190861595.0,
+        "min": 169404075,
+        "max": 262834507
+      },
+      "background_cpu_copy_overlap_with_submit_gap_ns": {
+        "count": 201,
+        "median": 0,
+        "min": 0,
+        "max": 46361402
+      }
+    },
+    {
+      "rank": 2,
+      "nvtx_host_wall": {
+        "commit_ns": {
+          "count": 10,
+          "median": 60338391.0,
+          "min": 53323345,
+          "max": 73477482
+        },
+        "async_commit_restore_ns": {
+          "count": 10,
+          "median": 15671126.0,
+          "min": 10035617,
+          "max": 35774770
+        },
+        "agree_ns": {
+          "count": 10,
+          "median": 12221261.0,
+          "min": 6944753,
+          "max": 20890810
+        }
+      },
+      "dropped_nvtx": {
+        "commit": 2,
+        "async_commit_restore": 2,
+        "agree": 2,
+        "cpu_copy": 1
+      },
+      "commit_cuda_event_synchronize_ns": {
+        "count": 10,
+        "median": 27590410.0,
+        "min": 12781928,
+        "max": 33516357
+      },
+      "event_sync_calls_by_phase": {
+        "other_commit": 10
+      },
+      "graph_gpu": {
+        "gpu_span_ns": {
+          "count": 202,
+          "median": 35233325.0,
+          "min": 34040009,
+          "max": 66458604
+        },
+        "kernel_sum_ns": {
+          "count": 202,
+          "median": 36047976.5,
+          "min": 34838099,
+          "max": 67251202
+        },
+        "kernel_union_ns": {
+          "count": 202,
+          "median": 34529653.5,
+          "min": 33317903,
+          "max": 65741660
+        },
+        "kernel_overlap_excess_ns": {
+          "count": 202,
+          "median": 1520659.5,
+          "min": 1495395,
+          "max": 1672643
+        },
+        "kernel_count": {
+          "count": 202,
+          "median": 1597.0,
+          "min": 1597,
+          "max": 1597
+        },
+        "activity_count": {
+          "count": 202,
+          "median": 1711.0,
+          "min": 1711,
+          "max": 1711
+        }
+      },
+      "truncated_graph_launches": 2,
+      "host_graph_submit_gap_ns": {
+        "count": 201,
+        "median": 31679844,
+        "min": 12591055,
+        "max": 138942017
+      },
+      "commit_overlap_with_submit_gap_ns": {
+        "count": 201,
+        "median": 0,
+        "min": 0,
+        "max": 73477482
+      },
+      "background_cpu_copy_ns": {
+        "count": 10,
+        "median": 194644957.5,
+        "min": 178215829,
+        "max": 241667499
+      },
+      "background_cpu_copy_overlap_with_submit_gap_ns": {
+        "count": 201,
+        "median": 0,
+        "min": 0,
+        "max": 46628371
+      }
+    },
+    {
+      "rank": 3,
+      "nvtx_host_wall": {
+        "commit_ns": {
+          "count": 10,
+          "median": 60898459.5,
+          "min": 54054035,
+          "max": 72962152
+        },
+        "async_commit_restore_ns": {
+          "count": 10,
+          "median": 14639582.0,
+          "min": 10906087,
+          "max": 38567534
+        },
+        "agree_ns": {
+          "count": 10,
+          "median": 9941644.0,
+          "min": 7566352,
+          "max": 31835298
+        }
+      },
+      "dropped_nvtx": {
+        "commit": 2,
+        "async_commit_restore": 2,
+        "agree": 2,
+        "cpu_copy": 1
+      },
+      "commit_cuda_event_synchronize_ns": {
+        "count": 10,
+        "median": 27843561.5,
+        "min": 12899329,
+        "max": 32860149
+      },
+      "event_sync_calls_by_phase": {
+        "other_commit": 10
+      },
+      "graph_gpu": {
+        "gpu_span_ns": {
+          "count": 202,
+          "median": 35203649.5,
+          "min": 34106472,
+          "max": 54790470
+        },
+        "kernel_sum_ns": {
+          "count": 202,
+          "median": 36017986.0,
+          "min": 34941489,
+          "max": 55612321
+        },
+        "kernel_union_ns": {
+          "count": 202,
+          "median": 34495230.5,
+          "min": 33437799,
+          "max": 54098267
+        },
+        "kernel_overlap_excess_ns": {
+          "count": 202,
+          "median": 1521899.5,
+          "min": 1496424,
+          "max": 1685545
+        },
+        "kernel_count": {
+          "count": 202,
+          "median": 1597.0,
+          "min": 1597,
+          "max": 1597
+        },
+        "activity_count": {
+          "count": 202,
+          "median": 1711.0,
+          "min": 1711,
+          "max": 1711
+        }
+      },
+      "truncated_graph_launches": 2,
+      "host_graph_submit_gap_ns": {
+        "count": 201,
+        "median": 31101494,
+        "min": 15198744,
+        "max": 135895871
+      },
+      "commit_overlap_with_submit_gap_ns": {
+        "count": 201,
+        "median": 0,
+        "min": 0,
+        "max": 72962152
+      },
+      "background_cpu_copy_ns": {
+        "count": 10,
+        "median": 182341817.0,
+        "min": 164611281,
+        "max": 265526140
+      },
+      "background_cpu_copy_overlap_with_submit_gap_ns": {
+        "count": 201,
+        "median": 0,
+        "min": 0,
+        "max": 44397632
+      }
+    },
+    {
+      "rank": 4,
+      "nvtx_host_wall": {
+        "commit_ns": {
+          "count": 10,
+          "median": 60007737.5,
+          "min": 53912832,
+          "max": 73131114
+        },
+        "async_commit_restore_ns": {
+          "count": 10,
+          "median": 15348542.5,
+          "min": 9452484,
+          "max": 29181487
+        },
+        "agree_ns": {
+          "count": 10,
+          "median": 13251139.5,
+          "min": 8040155,
+          "max": 17288262
+        }
+      },
+      "dropped_nvtx": {
+        "commit": 2,
+        "async_commit_restore": 2,
+        "agree": 2,
+        "cpu_copy": 1
+      },
+      "commit_cuda_event_synchronize_ns": {
+        "count": 10,
+        "median": 28736572.0,
+        "min": 21197727,
+        "max": 35467096
+      },
+      "event_sync_calls_by_phase": {
+        "other_commit": 10
+      },
+      "graph_gpu": {
+        "gpu_span_ns": {
+          "count": 202,
+          "median": 35312795.5,
+          "min": 34134648,
+          "max": 65666594
+        },
+        "kernel_sum_ns": {
+          "count": 202,
+          "median": 36065046.5,
+          "min": 34913949,
+          "max": 66469358
+        },
+        "kernel_union_ns": {
+          "count": 202,
+          "median": 34546621.5,
+          "min": 33397780,
+          "max": 64946435
+        },
+        "kernel_overlap_excess_ns": {
+          "count": 202,
+          "median": 1516087.5,
+          "min": 1490823,
+          "max": 1679687
+        },
+        "kernel_count": {
+          "count": 202,
+          "median": 1597.0,
+          "min": 1597,
+          "max": 1597
+        },
+        "activity_count": {
+          "count": 202,
+          "median": 1711.0,
+          "min": 1711,
+          "max": 1711
+        }
+      },
+      "truncated_graph_launches": 2,
+      "host_graph_submit_gap_ns": {
+        "count": 201,
+        "median": 31314445,
+        "min": 15920111,
+        "max": 144978251
+      },
+      "commit_overlap_with_submit_gap_ns": {
+        "count": 201,
+        "median": 0,
+        "min": 0,
+        "max": 73131114
+      },
+      "background_cpu_copy_ns": {
+        "count": 10,
+        "median": 177938573.0,
+        "min": 162302853,
+        "max": 221236536
+      },
+      "background_cpu_copy_overlap_with_submit_gap_ns": {
+        "count": 201,
+        "median": 0,
+        "min": 0,
+        "max": 42783591
+      }
+    },
+    {
+      "rank": 5,
+      "nvtx_host_wall": {
+        "commit_ns": {
+          "count": 10,
+          "median": 59387990.0,
+          "min": 54481083,
+          "max": 73209360
+        },
+        "async_commit_restore_ns": {
+          "count": 10,
+          "median": 13946474.5,
+          "min": 9306551,
+          "max": 25852426
+        },
+        "agree_ns": {
+          "count": 10,
+          "median": 13218491.5,
+          "min": 8532516,
+          "max": 20787929
+        }
+      },
+      "dropped_nvtx": {
+        "commit": 2,
+        "async_commit_restore": 2,
+        "agree": 2,
+        "cpu_copy": 1
+      },
+      "commit_cuda_event_synchronize_ns": {
+        "count": 10,
+        "median": 29132131.5,
+        "min": 20438475,
+        "max": 35116195
+      },
+      "event_sync_calls_by_phase": {
+        "other_commit": 10
+      },
+      "graph_gpu": {
+        "gpu_span_ns": {
+          "count": 202,
+          "median": 35330454.0,
+          "min": 34139766,
+          "max": 66460203
+        },
+        "kernel_sum_ns": {
+          "count": 202,
+          "median": 36125583.5,
+          "min": 34917028,
+          "max": 67266842
+        },
+        "kernel_union_ns": {
+          "count": 202,
+          "median": 34598670.5,
+          "min": 33398404,
+          "max": 65727418
+        },
+        "kernel_overlap_excess_ns": {
+          "count": 202,
+          "median": 1529903.0,
+          "min": 1501760,
+          "max": 1676224
+        },
+        "kernel_count": {
+          "count": 202,
+          "median": 1597.0,
+          "min": 1597,
+          "max": 1597
+        },
+        "activity_count": {
+          "count": 202,
+          "median": 1711.0,
+          "min": 1711,
+          "max": 1711
+        }
+      },
+      "truncated_graph_launches": 2,
+      "host_graph_submit_gap_ns": {
+        "count": 201,
+        "median": 31487143,
+        "min": 16579557,
+        "max": 142922797
+      },
+      "commit_overlap_with_submit_gap_ns": {
+        "count": 201,
+        "median": 0,
+        "min": 0,
+        "max": 73209360
+      },
+      "background_cpu_copy_ns": {
+        "count": 10,
+        "median": 177693657.0,
+        "min": 164985099,
+        "max": 278590338
+      },
+      "background_cpu_copy_overlap_with_submit_gap_ns": {
+        "count": 201,
+        "median": 0,
+        "min": 0,
+        "max": 42936586
+      }
+    },
+    {
+      "rank": 6,
+      "nvtx_host_wall": {
+        "commit_ns": {
+          "count": 10,
+          "median": 59325297.0,
+          "min": 54425297,
+          "max": 75854767
+        },
+        "async_commit_restore_ns": {
+          "count": 10,
+          "median": 15259999.5,
+          "min": 9278602,
+          "max": 26934904
+        },
+        "agree_ns": {
+          "count": 10,
+          "median": 12524698.0,
+          "min": 8447731,
+          "max": 28789320
+        }
+      },
+      "dropped_nvtx": {
+        "commit": 2,
+        "async_commit_restore": 2,
+        "agree": 2,
+        "cpu_copy": 1
+      },
+      "commit_cuda_event_synchronize_ns": {
+        "count": 10,
+        "median": 28429166.0,
+        "min": 15235997,
+        "max": 34849637
+      },
+      "event_sync_calls_by_phase": {
+        "other_commit": 10
+      },
+      "graph_gpu": {
+        "gpu_span_ns": {
+          "count": 202,
+          "median": 35340574.5,
+          "min": 34160121,
+          "max": 65994758
+        },
+        "kernel_sum_ns": {
+          "count": 202,
+          "median": 36144901.0,
+          "min": 34985863,
+          "max": 66797646
+        },
+        "kernel_union_ns": {
+          "count": 202,
+          "median": 34601535.5,
+          "min": 33443070,
+          "max": 65279049
+        },
+        "kernel_overlap_excess_ns": {
+          "count": 202,
+          "median": 1532999.5,
+          "min": 1502820,
+          "max": 1687977
+        },
+        "kernel_count": {
+          "count": 202,
+          "median": 1597.0,
+          "min": 1597,
+          "max": 1597
+        },
+        "activity_count": {
+          "count": 202,
+          "median": 1711.0,
+          "min": 1711,
+          "max": 1711
+        }
+      },
+      "truncated_graph_launches": 2,
+      "host_graph_submit_gap_ns": {
+        "count": 201,
+        "median": 31102234,
+        "min": 16827635,
+        "max": 143413675
+      },
+      "commit_overlap_with_submit_gap_ns": {
+        "count": 201,
+        "median": 0,
+        "min": 0,
+        "max": 75854767
+      },
+      "background_cpu_copy_ns": {
+        "count": 10,
+        "median": 185152652.0,
+        "min": 162453500,
+        "max": 224077541
+      },
+      "background_cpu_copy_overlap_with_submit_gap_ns": {
+        "count": 201,
+        "median": 0,
+        "min": 0,
+        "max": 42721796
+      }
+    },
+    {
+      "rank": 7,
+      "nvtx_host_wall": {
+        "commit_ns": {
+          "count": 10,
+          "median": 59904938.5,
+          "min": 54987399,
+          "max": 75085235
+        },
+        "async_commit_restore_ns": {
+          "count": 10,
+          "median": 14919838.0,
+          "min": 8574216,
+          "max": 42886274
+        },
+        "agree_ns": {
+          "count": 10,
+          "median": 13796069.0,
+          "min": 8944321,
+          "max": 16907329
+        }
+      },
+      "dropped_nvtx": {
+        "commit": 2,
+        "async_commit_restore": 2,
+        "agree": 2,
+        "cpu_copy": 1
+      },
+      "commit_cuda_event_synchronize_ns": {
+        "count": 10,
+        "median": 28359582.5,
+        "min": 11933472,
+        "max": 34647226
+      },
+      "event_sync_calls_by_phase": {
+        "other_commit": 10
+      },
+      "graph_gpu": {
+        "gpu_span_ns": {
+          "count": 202,
+          "median": 35318615.0,
+          "min": 34158693,
+          "max": 64873793
+        },
+        "kernel_sum_ns": {
+          "count": 202,
+          "median": 36117829.0,
+          "min": 34981036,
+          "max": 65680080
+        },
+        "kernel_union_ns": {
+          "count": 202,
+          "median": 34588974.5,
+          "min": 33450473,
+          "max": 64154540
+        },
+        "kernel_overlap_excess_ns": {
+          "count": 202,
+          "median": 1528306.5,
+          "min": 1502722,
+          "max": 1674273
+        },
+        "kernel_count": {
+          "count": 202,
+          "median": 1597.0,
+          "min": 1597,
+          "max": 1597
+        },
+        "activity_count": {
+          "count": 202,
+          "median": 1711.0,
+          "min": 1711,
+          "max": 1711
+        }
+      },
+      "truncated_graph_launches": 2,
+      "host_graph_submit_gap_ns": {
+        "count": 201,
+        "median": 31435065,
+        "min": 16394101,
+        "max": 142343900
+      },
+      "commit_overlap_with_submit_gap_ns": {
+        "count": 201,
+        "median": 0,
+        "min": 0,
+        "max": 75085235
+      },
+      "background_cpu_copy_ns": {
+        "count": 10,
+        "median": 192066400.0,
+        "min": 170594681,
+        "max": 263334374
+      },
+      "background_cpu_copy_overlap_with_submit_gap_ns": {
+        "count": 201,
+        "median": 0,
+        "min": 0,
+        "max": 42413780
+      }
+    }
+  ],
+  "scopes": {
+    "nvtx": "scheduler host wall time for complete ticket pairs; async restore excludes the prior worker copy",
+    "event_sync": "CUDA API host wall time; no claim of pure import wait",
+    "graph": "process-scoped CUDA runtime correlation; per-Graph GPU span and sum/union",
+    "gap": "same scheduler thread consecutive Graph API end-to-next-start; not GPU idle",
+    "commit_gap_overlap": "duration intersection; not causal attribution",
+    "background_cpu_copy": "separate worker thread; paired full NVTX ranges only; may overlap scheduler work, do not add host durations",
+    "background_cpu_copy_gap_overlap": "duration intersection; not causal attribution"
+  },
+  "analysis_source_manifest_sha256": "582a45992ae103a175ed75f78c8bc8b7e407143ab64781398ffcd9ef0f54492f",
+  "source_analysis_dir": "execution-analysis-v2",
+  "gpu_used_for_analysis": false,
+  "run_scope": "D-profile-v4 precheck-rejected drain; not clean throughput or the A-v13 measured window",
+  "rank_mapping_evidence_sha256": "00383a8b22c1a6179df984712c526456c726325175ab7f341b9864e05b5dc0d6"
+}

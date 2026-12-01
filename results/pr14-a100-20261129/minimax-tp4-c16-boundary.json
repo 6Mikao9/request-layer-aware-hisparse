@@ -1,0 +1,95 @@
+[
+  {
+    "batch": 16,
+    "tp": 4,
+    "fixed_context_length": 12928,
+    "launch_argv_sha256": "e02966b05bd9eb92884f14019e92afc20ab3089fe724b24982169959db157cb7",
+    "pair_sha256": "82caa1366eccf8cd42bfcd0b8b5d31635318c7fec5cd49238f840dbefa8c4163",
+    "imports": {
+      "rank_receipts": 64,
+      "host_only_layer_rows_per_rank": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "placement": {
+      "initial_import_paths": {
+        "native_resident": 16,
+        "native_host": 0
+      },
+      "prompt_placement_snapshots": [
+        {
+          "before_decode_ordinal": 1,
+          "completed_eviction_pages": 0,
+          "requests": 16,
+          "resident_manager_pages": 1245,
+          "host_only_manager_pages": 0,
+          "requests_with_host_only_pages": 0
+        }
+      ],
+      "first_snapshot_with_host_only_before_d_ordinal": null,
+      "first_snapshot_with_mixed_prompt_before_d_ordinal": null,
+      "final_confirmed_prompt_placement": {
+        "requests": 16,
+        "resident_manager_pages": 1245,
+        "host_only_manager_pages": 0,
+        "requests_with_host_only_pages": 0
+      },
+      "completed_eviction_pages": 0,
+      "pending_native_work_at_last_schedule": false,
+      "pending_native_work_after_output": false,
+      "scheduled_decode_steps": 512,
+      "placement_scope": "Imported prompt history in shared scheduler page tables. New decode KV and independent TP rank misses were not measured."
+    },
+    "graph": {
+      "decode_steps_per_rank": [
+        512,
+        512,
+        512,
+        512
+      ],
+      "full_batch_graph_steps_per_rank": [
+        511,
+        511,
+        511,
+        511
+      ],
+      "post_warm_graph_steps_per_rank": [
+        480,
+        480,
+        480,
+        480
+      ],
+      "measured_first_d_ordinal": 33,
+      "measured_last_d_ordinal": 288,
+      "measured_full_graph_steps_per_rank": [
+        256,
+        256,
+        256,
+        256
+      ],
+      "excluded_startup_steps_per_rank": [
+        4,
+        4,
+        4,
+        4
+      ]
+    },
+    "client": {
+      "measured_d_tokens": 4096,
+      "whole_window_seconds": 6.887954686,
+      "coalesced_updates": 0,
+      "observed_request_intervals": 4096,
+      "mean_wave_tpot_ms": 26.9060729921875,
+      "decode_tokens_per_second": 594.6612872360002
+    },
+    "accuracy": {
+      "status": "performance_only",
+      "divergent_requests": 16,
+      "first_differing_d_ordinal": 1,
+      "producer_auxiliary_differences": 0
+    }
+  }
+]

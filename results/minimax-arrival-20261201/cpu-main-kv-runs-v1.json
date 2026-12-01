@@ -1,0 +1,149 @@
+{
+  "schema": "minimax-cpu-main-kv-runs-bench-v1",
+  "scope": "synthetic pageable CPU only; no model, pinned memory, or GPU initialization",
+  "rows": 28000,
+  "layers": 60,
+  "rows_per_tensor_shape": [
+    28000,
+    1,
+    128
+  ],
+  "dtype": "bfloat16",
+  "main_payload_bytes": 860160000,
+  "torch_threads": 1,
+  "process": {
+    "rss_bytes": 2329628672,
+    "peak_rss_bytes": 2329628672,
+    "cpu_affinity": [
+      0
+    ],
+    "allowed_memory_nodes": "0",
+    "mapped_numa_bytes": {
+      "0": 2085273600,
+      "1": 245112832
+    }
+  },
+  "repeats_abba": 3,
+  "cases": [
+    {
+      "runs": 1,
+      "usable_destination_rows": 28002,
+      "plan_ms": {
+        "median": 0.092183,
+        "min": 0.079754,
+        "max": 0.229672
+      },
+      "index_copy_ms": {
+        "median": 301.310418,
+        "min": 300.328158,
+        "max": 305.435481
+      },
+      "ordered_copy_ms": {
+        "median": 123.60874100000001,
+        "min": 123.1091,
+        "max": 126.825551
+      },
+      "paired_scatter_over_ordered_copy": {
+        "median": 2.4304881792032615,
+        "min": 2.418082566742039,
+        "max": 2.4579815776131255
+      }
+    },
+    {
+      "runs": 4,
+      "usable_destination_rows": 28005,
+      "plan_ms": {
+        "median": 0.161626,
+        "min": 0.148991,
+        "max": 0.307125
+      },
+      "index_copy_ms": {
+        "median": 303.223099,
+        "min": 299.161348,
+        "max": 304.347816
+      },
+      "ordered_copy_ms": {
+        "median": 126.50084749999999,
+        "min": 126.122875,
+        "max": 129.840993
+      },
+      "paired_scatter_over_ordered_copy": {
+        "median": 2.37814059285132,
+        "min": 2.3645806393551867,
+        "max": 2.396911293543856
+      }
+    },
+    {
+      "runs": 16,
+      "usable_destination_rows": 28017,
+      "plan_ms": {
+        "median": 0.194459,
+        "min": 0.183604,
+        "max": 0.346425
+      },
+      "index_copy_ms": {
+        "median": 304.721636,
+        "min": 303.475891,
+        "max": 307.955887
+      },
+      "ordered_copy_ms": {
+        "median": 136.598243,
+        "min": 135.878183,
+        "max": 139.961658
+      },
+      "paired_scatter_over_ordered_copy": {
+        "median": 2.2398784391743165,
+        "min": 2.19427853403825,
+        "max": 2.244447172320897
+      }
+    },
+    {
+      "runs": 64,
+      "usable_destination_rows": 28065,
+      "plan_ms": {
+        "median": 0.310428,
+        "min": 0.291386,
+        "max": 0.461482
+      },
+      "index_copy_ms": {
+        "median": 303.549733,
+        "min": 301.804611,
+        "max": 305.53842
+      },
+      "ordered_copy_ms": {
+        "median": 174.78743500000002,
+        "min": 173.699625,
+        "max": 176.21578
+      },
+      "paired_scatter_over_ordered_copy": {
+        "median": 1.7325841399915867,
+        "min": 1.7278857530022522,
+        "max": 1.7505077655612147
+      }
+    },
+    {
+      "runs": 220,
+      "usable_destination_rows": 28221,
+      "plan_ms": {
+        "median": 0.699542,
+        "min": 0.672822,
+        "max": 0.86649
+      },
+      "index_copy_ms": {
+        "median": 306.3792495,
+        "min": 302.604527,
+        "max": 309.331262
+      },
+      "ordered_copy_ms": {
+        "median": 303.53795249999996,
+        "min": 301.167963,
+        "max": 306.199401
+      },
+      "paired_scatter_over_ordered_copy": {
+        "median": 1.0111638944688623,
+        "min": 1.002503208256017,
+        "max": 1.013565107733857
+      }
+    }
+  ]
+}

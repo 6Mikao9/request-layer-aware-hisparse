@@ -1,0 +1,31 @@
+{
+  "engine": "vLLM 0.29.0+hisparse r29 SM80 adapted fork",
+  "device": "A100-SXM4-80GB, GPU 0",
+  "image": "sha256:c2914767605584b6d8f45686b82de173ecc99e781897aa3d0a66dacd72c51ae1",
+  "scope": "numerical operator check of installed modules under graph replay",
+  "loaded_mode": "candidate",
+  "loaded_modules": [
+    "benchmarks.vllm_sm80_sparse_reference",
+    "vllm.models.deepseek_v4.nvidia.flashmla",
+    "vllm.v1.attention.backends.mla.flashmla_sparse",
+    "vllm.v1.attention.ops.triton_mla_sparse_kernel"
+  ],
+  "checks": [
+    {
+      "model": "glm51",
+      "device": "cuda",
+      "installed_consumer": true,
+      "operator_graph_replay": true,
+      "changed_physical_ids": true,
+      "full_model_pd_tested": false
+    },
+    {
+      "model": "v4",
+      "device": "cuda",
+      "installed_consumer": true,
+      "operator_graph_replay": true,
+      "changed_physical_ids": true,
+      "full_model_pd_tested": false
+    }
+  ]
+}

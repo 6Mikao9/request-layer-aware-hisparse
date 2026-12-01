@@ -1,0 +1,110 @@
+{
+  "scope": "single-GPU constructor/backing/Graph checks, not model decode or performance",
+  "runs": [
+    {
+      "checks": [
+        {
+          "free_chunks": 6,
+          "logical_rows": 8192,
+          "mapped_chunks": 18,
+          "stage": "initial"
+        },
+        {
+          "free_chunks": 6,
+          "logical_rows": 24576,
+          "mapped_chunks": 18,
+          "stage": "grown_and_main_offloaded"
+        },
+        {
+          "free_chunks": 6,
+          "logical_rows": 8192,
+          "mapped_chunks": 18,
+          "stage": "compacted_and_shrunk"
+        },
+        {
+          "free_chunks": 6,
+          "logical_rows": 24576,
+          "mapped_chunks": 18,
+          "stage": "regrown"
+        }
+      ],
+      "device": "NVIDIA A100-SXM4-80GB",
+      "graph_replays": 4,
+      "index_virtual_rows": 32896,
+      "layers": [
+        3,
+        4,
+        5
+      ],
+      "physical_bytes": 50331648,
+      "physical_chunks": 24,
+      "scope": "native K-only constructor/store/getter plus CUDA Graph gather; no model timing",
+      "exit_code": 0,
+      "run": "minimax-index-vmm-gate-n8rv268n",
+      "source_sha256": {
+        "runtime/elastic_config.py": "a5a4bcd833d703ab8c4bc58f1bef8fe69303fc29ae1421d30b34c6c67174d900",
+        "runtime/elastic_device.py": "779b2916e3b52d29fd4197bbb3ec59ea0d7b257950e31eaa3614e4f79395b1d7",
+        "runtime/minimax_index_vmm.py": "7b123101bbab9b0e6cc9a6297d283c9226ac9b1f5ad9af2c73464c554d0ec05d",
+        "runtime/test_minimax_index_vmm.py": "e3e8570a71bfd93c6e010157639a8880721725bd3f66ced886f3b7b78fc39e19",
+        "benchmarks/minimax_index_vmm_gate.py": "48e084ece0913f25c6e758c2ebb3d2b50cf1d7dc1158130fc2ed37cc6ca9375b",
+        "benchmarks/minimax_steady_window.py": "a319c9cf3b884cbf64ea9bac428751348872ebd97461f8a51a6e660208787185",
+        "benchmarks/summarize_minimax_sgl_runs.py": "6641e80f6c795921e2447d027f046792a7078c49f1ef0836d77419fff461cc8d",
+        "benchmarks/test_minimax_pd_steady.py": "799e9066b1b228e62cb70501155176b90cf0bb737fe83ba5eadbce6fd2463650",
+        "benchmarks/test_summarize_minimax_sgl_runs.py": "9b7d3258d8791e56f149f36427a2281bd3b104853a43a91ef08462d68f887a3e"
+      }
+    },
+    {
+      "checks": [
+        {
+          "free_chunks": 6,
+          "logical_rows": 8192,
+          "mapped_chunks": 18,
+          "stage": "initial"
+        },
+        {
+          "free_chunks": 6,
+          "logical_rows": 24576,
+          "mapped_chunks": 18,
+          "stage": "grown_and_main_offloaded"
+        },
+        {
+          "free_chunks": 6,
+          "logical_rows": 8192,
+          "mapped_chunks": 18,
+          "stage": "compacted_and_shrunk"
+        },
+        {
+          "free_chunks": 6,
+          "logical_rows": 24576,
+          "mapped_chunks": 18,
+          "stage": "regrown"
+        }
+      ],
+      "device": "NVIDIA A100-SXM4-80GB",
+      "graph_replays": 4,
+      "index_virtual_rows": 32896,
+      "layers": [
+        3,
+        4,
+        5
+      ],
+      "native_parent_constructor": true,
+      "physical_bytes": 50331648,
+      "physical_chunks": 24,
+      "scope": "native K-only constructor/store/getter plus CUDA Graph gather; no model timing",
+      "exit_code": 0,
+      "run": "minimax-index-vmm-parent-9k_5hczm",
+      "source_sha256": {
+        "runtime/elastic_config.py": "a5a4bcd833d703ab8c4bc58f1bef8fe69303fc29ae1421d30b34c6c67174d900",
+        "runtime/elastic_device.py": "779b2916e3b52d29fd4197bbb3ec59ea0d7b257950e31eaa3614e4f79395b1d7",
+        "runtime/minimax_index_vmm.py": "7b123101bbab9b0e6cc9a6297d283c9226ac9b1f5ad9af2c73464c554d0ec05d",
+        "runtime/test_minimax_index_vmm.py": "e3e8570a71bfd93c6e010157639a8880721725bd3f66ced886f3b7b78fc39e19",
+        "benchmarks/minimax_index_vmm_gate.py": "a86c8739466d37ceb75b7db3ad645b5c7a4ea52ca28bdb80a654d727b5379ca7",
+        "benchmarks/minimax_steady_window.py": "a319c9cf3b884cbf64ea9bac428751348872ebd97461f8a51a6e660208787185",
+        "benchmarks/summarize_minimax_sgl_runs.py": "6641e80f6c795921e2447d027f046792a7078c49f1ef0836d77419fff461cc8d",
+        "benchmarks/test_minimax_pd_steady.py": "799e9066b1b228e62cb70501155176b90cf0bb737fe83ba5eadbce6fd2463650",
+        "benchmarks/test_summarize_minimax_sgl_runs.py": "9b7d3258d8791e56f149f36427a2281bd3b104853a43a91ef08462d68f887a3e"
+      }
+    }
+  ]
+}

@@ -1,0 +1,394 @@
+{
+  "T0": {
+    "0": {
+      "uuid": "GPU-21a1ae2e-55e9-4d4b-e3fc-b9692613582a",
+      "samples": 35,
+      "sm_mhz": [
+        1410,
+        1410
+      ],
+      "memory_mhz": [
+        1593,
+        1593
+      ]
+    },
+    "1": {
+      "uuid": "GPU-1a5160d6-a4e2-7c39-7183-a36d5275f0ad",
+      "samples": 35,
+      "sm_mhz": [
+        1410,
+        1410
+      ],
+      "memory_mhz": [
+        1593,
+        1593
+      ]
+    },
+    "2": {
+      "uuid": "GPU-659b37e4-6ff1-87d7-9b41-d9e84166a9fd",
+      "samples": 35,
+      "sm_mhz": [
+        1410,
+        1410
+      ],
+      "memory_mhz": [
+        1593,
+        1593
+      ]
+    },
+    "3": {
+      "uuid": "GPU-564757b6-4aa1-7a93-f029-41583adc74e4",
+      "samples": 35,
+      "sm_mhz": [
+        1410,
+        1410
+      ],
+      "memory_mhz": [
+        1593,
+        1593
+      ]
+    },
+    "4": {
+      "uuid": "GPU-1fa2ec27-d991-efcb-0b34-6341b8e6f5a9",
+      "samples": 35,
+      "sm_mhz": [
+        1410,
+        1410
+      ],
+      "memory_mhz": [
+        1593,
+        1593
+      ]
+    },
+    "5": {
+      "uuid": "GPU-b1ff0398-021a-2683-e161-f2fb4e1c2d64",
+      "samples": 35,
+      "sm_mhz": [
+        1410,
+        1410
+      ],
+      "memory_mhz": [
+        1593,
+        1593
+      ]
+    },
+    "6": {
+      "uuid": "GPU-a4fdc5f7-bdf7-6f81-e586-ff31e3fa2c0f",
+      "samples": 35,
+      "sm_mhz": [
+        1410,
+        1410
+      ],
+      "memory_mhz": [
+        1593,
+        1593
+      ]
+    },
+    "7": {
+      "uuid": "GPU-e993a4f7-9b9f-4991-efc6-d3028901255d",
+      "samples": 35,
+      "sm_mhz": [
+        1410,
+        1410
+      ],
+      "memory_mhz": [
+        1593,
+        1593
+      ]
+    }
+  },
+  "T8": {
+    "0": {
+      "uuid": "GPU-21a1ae2e-55e9-4d4b-e3fc-b9692613582a",
+      "samples": 37,
+      "sm_mhz": [
+        1410,
+        1410
+      ],
+      "memory_mhz": [
+        1593,
+        1593
+      ]
+    },
+    "1": {
+      "uuid": "GPU-1a5160d6-a4e2-7c39-7183-a36d5275f0ad",
+      "samples": 37,
+      "sm_mhz": [
+        1410,
+        1410
+      ],
+      "memory_mhz": [
+        1593,
+        1593
+      ]
+    },
+    "2": {
+      "uuid": "GPU-659b37e4-6ff1-87d7-9b41-d9e84166a9fd",
+      "samples": 37,
+      "sm_mhz": [
+        1410,
+        1410
+      ],
+      "memory_mhz": [
+        1593,
+        1593
+      ]
+    },
+    "3": {
+      "uuid": "GPU-564757b6-4aa1-7a93-f029-41583adc74e4",
+      "samples": 37,
+      "sm_mhz": [
+        1410,
+        1410
+      ],
+      "memory_mhz": [
+        1593,
+        1593
+      ]
+    },
+    "4": {
+      "uuid": "GPU-1fa2ec27-d991-efcb-0b34-6341b8e6f5a9",
+      "samples": 37,
+      "sm_mhz": [
+        1410,
+        1410
+      ],
+      "memory_mhz": [
+        1593,
+        1593
+      ]
+    },
+    "5": {
+      "uuid": "GPU-b1ff0398-021a-2683-e161-f2fb4e1c2d64",
+      "samples": 37,
+      "sm_mhz": [
+        1410,
+        1410
+      ],
+      "memory_mhz": [
+        1593,
+        1593
+      ]
+    },
+    "6": {
+      "uuid": "GPU-a4fdc5f7-bdf7-6f81-e586-ff31e3fa2c0f",
+      "samples": 37,
+      "sm_mhz": [
+        1410,
+        1410
+      ],
+      "memory_mhz": [
+        1593,
+        1593
+      ]
+    },
+    "7": {
+      "uuid": "GPU-e993a4f7-9b9f-4991-efc6-d3028901255d",
+      "samples": 37,
+      "sm_mhz": [
+        1410,
+        1410
+      ],
+      "memory_mhz": [
+        1593,
+        1593
+      ]
+    }
+  },
+  "R8": {
+    "0": {
+      "uuid": "GPU-21a1ae2e-55e9-4d4b-e3fc-b9692613582a",
+      "samples": 43,
+      "sm_mhz": [
+        1410,
+        1410
+      ],
+      "memory_mhz": [
+        1593,
+        1593
+      ]
+    },
+    "1": {
+      "uuid": "GPU-1a5160d6-a4e2-7c39-7183-a36d5275f0ad",
+      "samples": 43,
+      "sm_mhz": [
+        1410,
+        1410
+      ],
+      "memory_mhz": [
+        1593,
+        1593
+      ]
+    },
+    "2": {
+      "uuid": "GPU-659b37e4-6ff1-87d7-9b41-d9e84166a9fd",
+      "samples": 43,
+      "sm_mhz": [
+        1410,
+        1410
+      ],
+      "memory_mhz": [
+        1593,
+        1593
+      ]
+    },
+    "3": {
+      "uuid": "GPU-564757b6-4aa1-7a93-f029-41583adc74e4",
+      "samples": 43,
+      "sm_mhz": [
+        1410,
+        1410
+      ],
+      "memory_mhz": [
+        1593,
+        1593
+      ]
+    },
+    "4": {
+      "uuid": "GPU-1fa2ec27-d991-efcb-0b34-6341b8e6f5a9",
+      "samples": 43,
+      "sm_mhz": [
+        1410,
+        1410
+      ],
+      "memory_mhz": [
+        1593,
+        1593
+      ]
+    },
+    "5": {
+      "uuid": "GPU-b1ff0398-021a-2683-e161-f2fb4e1c2d64",
+      "samples": 43,
+      "sm_mhz": [
+        1410,
+        1410
+      ],
+      "memory_mhz": [
+        1593,
+        1593
+      ]
+    },
+    "6": {
+      "uuid": "GPU-a4fdc5f7-bdf7-6f81-e586-ff31e3fa2c0f",
+      "samples": 43,
+      "sm_mhz": [
+        1410,
+        1410
+      ],
+      "memory_mhz": [
+        1593,
+        1593
+      ]
+    },
+    "7": {
+      "uuid": "GPU-e993a4f7-9b9f-4991-efc6-d3028901255d",
+      "samples": 43,
+      "sm_mhz": [
+        1410,
+        1410
+      ],
+      "memory_mhz": [
+        1593,
+        1593
+      ]
+    }
+  },
+  "T8-WB": {
+    "0": {
+      "uuid": "GPU-21a1ae2e-55e9-4d4b-e3fc-b9692613582a",
+      "samples": 37,
+      "sm_mhz": [
+        1410,
+        1410
+      ],
+      "memory_mhz": [
+        1593,
+        1593
+      ]
+    },
+    "1": {
+      "uuid": "GPU-1a5160d6-a4e2-7c39-7183-a36d5275f0ad",
+      "samples": 37,
+      "sm_mhz": [
+        1410,
+        1410
+      ],
+      "memory_mhz": [
+        1593,
+        1593
+      ]
+    },
+    "2": {
+      "uuid": "GPU-659b37e4-6ff1-87d7-9b41-d9e84166a9fd",
+      "samples": 37,
+      "sm_mhz": [
+        1410,
+        1410
+      ],
+      "memory_mhz": [
+        1593,
+        1593
+      ]
+    },
+    "3": {
+      "uuid": "GPU-564757b6-4aa1-7a93-f029-41583adc74e4",
+      "samples": 37,
+      "sm_mhz": [
+        1410,
+        1410
+      ],
+      "memory_mhz": [
+        1593,
+        1593
+      ]
+    },
+    "4": {
+      "uuid": "GPU-1fa2ec27-d991-efcb-0b34-6341b8e6f5a9",
+      "samples": 37,
+      "sm_mhz": [
+        1410,
+        1410
+      ],
+      "memory_mhz": [
+        1593,
+        1593
+      ]
+    },
+    "5": {
+      "uuid": "GPU-b1ff0398-021a-2683-e161-f2fb4e1c2d64",
+      "samples": 37,
+      "sm_mhz": [
+        1410,
+        1410
+      ],
+      "memory_mhz": [
+        1593,
+        1593
+      ]
+    },
+    "6": {
+      "uuid": "GPU-a4fdc5f7-bdf7-6f81-e586-ff31e3fa2c0f",
+      "samples": 37,
+      "sm_mhz": [
+        1410,
+        1410
+      ],
+      "memory_mhz": [
+        1593,
+        1593
+      ]
+    },
+    "7": {
+      "uuid": "GPU-e993a4f7-9b9f-4991-efc6-d3028901255d",
+      "samples": 37,
+      "sm_mhz": [
+        1410,
+        1410
+      ],
+      "memory_mhz": [
+        1593,
+        1593
+      ]
+    }
+  }
+}

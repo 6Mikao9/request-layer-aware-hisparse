@@ -1,0 +1,24 @@
+{
+  "schema": "vllm-staged-admission-failure-v1",
+  "run_directory": "minimax-c4-auto-native32-ibb757fr",
+  "exit": 1,
+  "native_capacity_established": false,
+  "measured_decode_steps": 0,
+  "receipt": {
+    "event": "admission_stalled",
+    "reason": "staged SSD wave stalled on native admission with no pending transfer",
+    "offered": 32,
+    "admitted": 31,
+    "verified": 31,
+    "decode_barrier_released": false,
+    "initial_native_resident": 26,
+    "initial_native_host": 5,
+    "completed_eviction_pages": 1709,
+    "completed_eviction_pages_before_decode": null,
+    "requests_with_completed_eviction": 26
+  },
+  "receipt_source_sha256": "5d77921a322ee4865e99a24a09f2304dd2284f19474024bffb1ccd59bd50d157",
+  "hypothesis": "full-wave import barrier retains inflight hot reservations before first scheduling; actual terminal free/needs/reserved not captured in this run",
+  "next_reference": "same ordered cohort first31, approximate comparison with B32 only",
+  "diagnostic_flag_prepared": "VLLM_HMA_TERMINAL_ADMISSION_DEBUG=1; CPU tests only; no native allocator or failure protection removed"
+}

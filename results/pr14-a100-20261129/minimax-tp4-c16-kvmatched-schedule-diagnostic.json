@@ -1,0 +1,300 @@
+{
+  "run_id": "minimax-c4-kvmatched-diag16-wnzagjjt",
+  "mode": "startup and schedule diagnostic",
+  "valid_complete_performance": false,
+  "exit_code": 1,
+  "rejection": [
+    {
+      "event": "decode_dispatch_rejected",
+      "before_decode_ordinal": 248,
+      "pending_native_work_before": false,
+      "pending_native_work_after": true,
+      "device_and_host_free_before": null,
+      "device_and_host_free_after": {
+        "device": [
+          1
+        ],
+        "host": 476
+      },
+      "target_scheduled_count": 2,
+      "other_scheduled_count": 0,
+      "target_scheduled_token_histogram": {
+        "1": 2
+      },
+      "scheduler_max_num_scheduled_tokens": 2048,
+      "requests": [
+        {
+          "cohort_ordinal": 1,
+          "initial_placement": "native-resident",
+          "verified": true,
+          "scheduled_tokens": 1,
+          "after": {
+            "status": "RUNNING",
+            "computed_tokens": 11230,
+            "tokens_remaining": -1,
+            "in_flight_tokens": 2,
+            "preemptions": 0,
+            "host_import": false,
+            "host_import_pending": false
+          }
+        },
+        {
+          "cohort_ordinal": 2,
+          "initial_placement": "native-resident",
+          "verified": true,
+          "scheduled_tokens": 1,
+          "after": {
+            "status": "RUNNING",
+            "computed_tokens": 8657,
+            "tokens_remaining": -1,
+            "in_flight_tokens": 2,
+            "preemptions": 0,
+            "host_import": false,
+            "host_import_pending": false
+          }
+        },
+        {
+          "cohort_ordinal": 3,
+          "initial_placement": "native-resident",
+          "verified": true,
+          "scheduled_tokens": 0,
+          "after": {
+            "status": "RUNNING",
+            "computed_tokens": 9088,
+            "tokens_remaining": 0,
+            "in_flight_tokens": 1,
+            "preemptions": 0,
+            "host_import": false,
+            "host_import_pending": false
+          }
+        },
+        {
+          "cohort_ordinal": 4,
+          "initial_placement": "native-resident",
+          "verified": true,
+          "scheduled_tokens": 0,
+          "after": {
+            "status": "RUNNING",
+            "computed_tokens": 10283,
+            "tokens_remaining": 0,
+            "in_flight_tokens": 1,
+            "preemptions": 0,
+            "host_import": false,
+            "host_import_pending": false
+          }
+        },
+        {
+          "cohort_ordinal": 5,
+          "initial_placement": "native-resident",
+          "verified": true,
+          "scheduled_tokens": 0,
+          "after": {
+            "status": "RUNNING",
+            "computed_tokens": 9691,
+            "tokens_remaining": 0,
+            "in_flight_tokens": 1,
+            "preemptions": 0,
+            "host_import": false,
+            "host_import_pending": false
+          }
+        },
+        {
+          "cohort_ordinal": 6,
+          "initial_placement": "native-resident",
+          "verified": true,
+          "scheduled_tokens": 0,
+          "after": {
+            "status": "RUNNING",
+            "computed_tokens": 10267,
+            "tokens_remaining": 0,
+            "in_flight_tokens": 1,
+            "preemptions": 0,
+            "host_import": false,
+            "host_import_pending": false
+          }
+        },
+        {
+          "cohort_ordinal": 7,
+          "initial_placement": "native-resident",
+          "verified": true,
+          "scheduled_tokens": 0,
+          "after": {
+            "status": "RUNNING",
+            "computed_tokens": 10514,
+            "tokens_remaining": 0,
+            "in_flight_tokens": 1,
+            "preemptions": 0,
+            "host_import": false,
+            "host_import_pending": false
+          }
+        },
+        {
+          "cohort_ordinal": 8,
+          "initial_placement": "native-resident",
+          "verified": true,
+          "scheduled_tokens": 0,
+          "after": {
+            "status": "RUNNING",
+            "computed_tokens": 8670,
+            "tokens_remaining": 0,
+            "in_flight_tokens": 1,
+            "preemptions": 0,
+            "host_import": false,
+            "host_import_pending": false
+          }
+        },
+        {
+          "cohort_ordinal": 9,
+          "initial_placement": "native-resident",
+          "verified": true,
+          "scheduled_tokens": 0,
+          "after": {
+            "status": "RUNNING",
+            "computed_tokens": 8977,
+            "tokens_remaining": 0,
+            "in_flight_tokens": 1,
+            "preemptions": 0,
+            "host_import": false,
+            "host_import_pending": false
+          }
+        },
+        {
+          "cohort_ordinal": 10,
+          "initial_placement": "native-resident",
+          "verified": true,
+          "scheduled_tokens": 0,
+          "after": {
+            "status": "RUNNING",
+            "computed_tokens": 9991,
+            "tokens_remaining": 0,
+            "in_flight_tokens": 1,
+            "preemptions": 0,
+            "host_import": false,
+            "host_import_pending": false
+          }
+        },
+        {
+          "cohort_ordinal": 11,
+          "initial_placement": "native-resident",
+          "verified": true,
+          "scheduled_tokens": 0,
+          "after": {
+            "status": "RUNNING",
+            "computed_tokens": 12334,
+            "tokens_remaining": 0,
+            "in_flight_tokens": 1,
+            "preemptions": 0,
+            "host_import": false,
+            "host_import_pending": false
+          }
+        },
+        {
+          "cohort_ordinal": 12,
+          "initial_placement": "native-resident",
+          "verified": true,
+          "scheduled_tokens": 0,
+          "after": {
+            "status": "RUNNING",
+            "computed_tokens": 9315,
+            "tokens_remaining": 0,
+            "in_flight_tokens": 1,
+            "preemptions": 0,
+            "host_import": false,
+            "host_import_pending": false
+          }
+        },
+        {
+          "cohort_ordinal": 13,
+          "initial_placement": "native-resident",
+          "verified": true,
+          "scheduled_tokens": 0,
+          "after": {
+            "status": "RUNNING",
+            "computed_tokens": 11796,
+            "tokens_remaining": 0,
+            "in_flight_tokens": 1,
+            "preemptions": 0,
+            "host_import": false,
+            "host_import_pending": false
+          }
+        },
+        {
+          "cohort_ordinal": 14,
+          "initial_placement": "native-resident",
+          "verified": true,
+          "scheduled_tokens": 0,
+          "after": {
+            "status": "RUNNING",
+            "computed_tokens": 11727,
+            "tokens_remaining": 0,
+            "in_flight_tokens": 1,
+            "preemptions": 0,
+            "host_import": false,
+            "host_import_pending": false
+          }
+        },
+        {
+          "cohort_ordinal": 15,
+          "initial_placement": "native-host",
+          "verified": true,
+          "scheduled_tokens": 0,
+          "after": {
+            "status": "RUNNING",
+            "computed_tokens": 8766,
+            "tokens_remaining": 0,
+            "in_flight_tokens": 1,
+            "preemptions": 0,
+            "host_import": true,
+            "host_import_pending": false
+          }
+        },
+        {
+          "cohort_ordinal": 16,
+          "initial_placement": "native-host",
+          "verified": true,
+          "scheduled_tokens": 0,
+          "after": {
+            "status": "RUNNING",
+            "computed_tokens": 10946,
+            "tokens_remaining": 0,
+            "in_flight_tokens": 1,
+            "preemptions": 0,
+            "host_import": true,
+            "host_import_pending": false
+          }
+        }
+      ],
+      "offered": 16,
+      "admitted": 16,
+      "verified": 16,
+      "decode_barrier_released": true,
+      "initial_native_resident": 14,
+      "initial_native_host": 2,
+      "completed_eviction_pages": 650,
+      "completed_eviction_pages_before_decode": 650,
+      "requests_with_completed_eviction": 14
+    }
+  ],
+  "prompt_placement": [
+    {
+      "event": "prompt_placement",
+      "before_decode_ordinal": 1,
+      "placement": {
+        "requests": 16,
+        "resident_manager_pages": 446,
+        "host_only_manager_pages": 799,
+        "requests_with_host_only_pages": 16
+      },
+      "offered": 16,
+      "admitted": 16,
+      "verified": 16,
+      "decode_barrier_released": true,
+      "initial_native_resident": 14,
+      "initial_native_host": 2,
+      "completed_eviction_pages": 650,
+      "completed_eviction_pages_before_decode": 650,
+      "requests_with_completed_eviction": 14
+    }
+  ],
+  "note": "first247 rounds passed scheduler full-wave guard; interruption at248; not full worker Graph/performance receipt"
+}

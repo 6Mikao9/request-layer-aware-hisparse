@@ -1,0 +1,224 @@
+{
+  "arm": "A",
+  "tp_size": 4,
+  "batch": 8,
+  "warmup_steps": 32,
+  "steps": 256,
+  "rank_clocks_ms": [
+    {
+      "rank": 0,
+      "host_elapsed_ms": 5025.16558,
+      "cuda_elapsed_ms": 5026.10546875
+    },
+    {
+      "rank": 1,
+      "host_elapsed_ms": 5025.116607,
+      "cuda_elapsed_ms": 5026.13623046875
+    },
+    {
+      "rank": 2,
+      "host_elapsed_ms": 5025.175337,
+      "cuda_elapsed_ms": 5026.107421875
+    },
+    {
+      "rank": 3,
+      "host_elapsed_ms": 5025.065415,
+      "cuda_elapsed_ms": 5026.0859375
+    }
+  ],
+  "capacity_at_release": [
+    {
+      "page_size": 128,
+      "profiled_physical_main_rows": 149504,
+      "main_physical_bytes": 4596695040,
+      "main_mapped_bytes": 4596695040,
+      "logical_capacity_rows": 149504,
+      "logical_main_payload_bytes": 4592762880,
+      "active_hot_rows": 149504,
+      "active_logical_rows": 149504,
+      "active_level": null,
+      "index_device_bytes": 2298347520,
+      "host_capacity_rows": 0,
+      "host_main_bytes": 0,
+      "effective_host_ratio": null
+    },
+    {
+      "page_size": 128,
+      "profiled_physical_main_rows": 149504,
+      "main_physical_bytes": 4596695040,
+      "main_mapped_bytes": 4596695040,
+      "logical_capacity_rows": 149504,
+      "logical_main_payload_bytes": 4592762880,
+      "active_hot_rows": 149504,
+      "active_logical_rows": 149504,
+      "active_level": null,
+      "index_device_bytes": 2298347520,
+      "host_capacity_rows": 0,
+      "host_main_bytes": 0,
+      "effective_host_ratio": null
+    },
+    {
+      "page_size": 128,
+      "profiled_physical_main_rows": 149504,
+      "main_physical_bytes": 4596695040,
+      "main_mapped_bytes": 4596695040,
+      "logical_capacity_rows": 149504,
+      "logical_main_payload_bytes": 4592762880,
+      "active_hot_rows": 149504,
+      "active_logical_rows": 149504,
+      "active_level": null,
+      "index_device_bytes": 2298347520,
+      "host_capacity_rows": 0,
+      "host_main_bytes": 0,
+      "effective_host_ratio": null
+    },
+    {
+      "page_size": 128,
+      "profiled_physical_main_rows": 149504,
+      "main_physical_bytes": 4596695040,
+      "main_mapped_bytes": 4596695040,
+      "logical_capacity_rows": 149504,
+      "logical_main_payload_bytes": 4592762880,
+      "active_hot_rows": 149504,
+      "active_logical_rows": 149504,
+      "active_level": null,
+      "index_device_bytes": 2298347520,
+      "host_capacity_rows": 0,
+      "host_main_bytes": 0,
+      "effective_host_ratio": null
+    }
+  ],
+  "capacity_at_end": [
+    {
+      "page_size": 128,
+      "profiled_physical_main_rows": 149504,
+      "main_physical_bytes": 4596695040,
+      "main_mapped_bytes": 4596695040,
+      "logical_capacity_rows": 149504,
+      "logical_main_payload_bytes": 4592762880,
+      "active_hot_rows": 149504,
+      "active_logical_rows": 149504,
+      "active_level": null,
+      "index_device_bytes": 2298347520,
+      "host_capacity_rows": 0,
+      "host_main_bytes": 0,
+      "effective_host_ratio": null
+    },
+    {
+      "page_size": 128,
+      "profiled_physical_main_rows": 149504,
+      "main_physical_bytes": 4596695040,
+      "main_mapped_bytes": 4596695040,
+      "logical_capacity_rows": 149504,
+      "logical_main_payload_bytes": 4592762880,
+      "active_hot_rows": 149504,
+      "active_logical_rows": 149504,
+      "active_level": null,
+      "index_device_bytes": 2298347520,
+      "host_capacity_rows": 0,
+      "host_main_bytes": 0,
+      "effective_host_ratio": null
+    },
+    {
+      "page_size": 128,
+      "profiled_physical_main_rows": 149504,
+      "main_physical_bytes": 4596695040,
+      "main_mapped_bytes": 4596695040,
+      "logical_capacity_rows": 149504,
+      "logical_main_payload_bytes": 4592762880,
+      "active_hot_rows": 149504,
+      "active_logical_rows": 149504,
+      "active_level": null,
+      "index_device_bytes": 2298347520,
+      "host_capacity_rows": 0,
+      "host_main_bytes": 0,
+      "effective_host_ratio": null
+    },
+    {
+      "page_size": 128,
+      "profiled_physical_main_rows": 149504,
+      "main_physical_bytes": 4596695040,
+      "main_mapped_bytes": 4596695040,
+      "logical_capacity_rows": 149504,
+      "logical_main_payload_bytes": 4592762880,
+      "active_hot_rows": 149504,
+      "active_logical_rows": 149504,
+      "active_level": null,
+      "index_device_bytes": 2298347520,
+      "host_capacity_rows": 0,
+      "host_main_bytes": 0,
+      "effective_host_ratio": null
+    }
+  ],
+  "host_tokens_per_s": 407.54796850982,
+  "cuda_tokens_per_s": 407.4700537531985,
+  "client_outputs_verified": true,
+  "gpu_clocks": {
+    "0": {
+      "uuid": "GPU-21a1ae2e-55e9-4d4b-e3fc-b9692613582a",
+      "samples": 20,
+      "sm_mhz": [
+        1410,
+        1410
+      ],
+      "memory_mhz": [
+        1593,
+        1593
+      ]
+    },
+    "1": {
+      "uuid": "GPU-1a5160d6-a4e2-7c39-7183-a36d5275f0ad",
+      "samples": 20,
+      "sm_mhz": [
+        1410,
+        1410
+      ],
+      "memory_mhz": [
+        1593,
+        1593
+      ]
+    },
+    "2": {
+      "uuid": "GPU-659b37e4-6ff1-87d7-9b41-d9e84166a9fd",
+      "samples": 20,
+      "sm_mhz": [
+        1410,
+        1410
+      ],
+      "memory_mhz": [
+        1593,
+        1593
+      ]
+    },
+    "3": {
+      "uuid": "GPU-564757b6-4aa1-7a93-f029-41583adc74e4",
+      "samples": 20,
+      "sm_mhz": [
+        1410,
+        1410
+      ],
+      "memory_mhz": [
+        1593,
+        1593
+      ]
+    }
+  },
+  "config_pair_sha256": null,
+  "reference_arm": "B",
+  "independent_native_reference_verified": false,
+  "output_consistency": {
+    "status": "matching",
+    "tp_size_matches": true,
+    "identity_matches": true,
+    "proof_metadata_matches": true,
+    "outputs_match": true,
+    "matching_requests": 8,
+    "reference_requests": 8,
+    "observed_requests": 8,
+    "reference_arm": "B"
+  },
+  "source_run": "minimax4-short-resident-vh6yclvq/A",
+  "source_sha256": "e6f145fd655c99f672ccbc8ebf04d8c59784b1083e80d76fe5a5c16c594ddd1e",
+  "status": "fixed_batch_diagnostic",
+  "cuda_step_ms": 19.633344650268555
+}

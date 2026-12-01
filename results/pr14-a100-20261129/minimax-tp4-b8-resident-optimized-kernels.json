@@ -1,0 +1,37 @@
+{
+  "schema": "resident-optimized-graph-path-v1",
+  "scope": "diagnostic kernel-path evidence only; variable clocks exclude timing comparison",
+  "steps": [
+    34,
+    64
+  ],
+  "tp": 4,
+  "B": 8,
+  "arms": {
+    "D": {
+      "rank_steps": 124,
+      "fused_store_per_rank_step": [
+        60
+      ],
+      "cache_route_swap_per_rank_step": [
+        0
+      ],
+      "source": "minimax4-fused-profile-D-88edy9u4/nsys-D.nsys-rep",
+      "profiled_sm_mhz_range": [
+        1155,
+        1410
+      ]
+    },
+    "E": {
+      "rank_steps": 124,
+      "fused_store_per_rank_step": [
+        60
+      ],
+      "cache_route_swap_per_rank_step": [
+        0
+      ],
+      "source": "minimax4-resident-fused-ep7fci86/nsys-E.nsys-rep",
+      "fixed_sm_clock_qualification": "failed"
+    }
+  }
+}

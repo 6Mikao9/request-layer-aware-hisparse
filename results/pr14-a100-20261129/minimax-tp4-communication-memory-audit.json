@@ -1,0 +1,4757 @@
+{
+  "purpose": "startup-only expected stop before any weight load",
+  "phases": [
+    {
+      "stage": "sglang.bootstrap.maybe_init_shared_mooncake_transfer_engine.before",
+      "cuda_initialized": true,
+      "device": 3,
+      "free_bytes": 84647477248,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 0,
+      "reserved_bytes": 0
+    },
+    {
+      "stage": "sglang.bootstrap.maybe_init_shared_mooncake_transfer_engine.after",
+      "cuda_initialized": true,
+      "device": 3,
+      "free_bytes": 84647477248,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 0,
+      "reserved_bytes": 0
+    },
+    {
+      "stage": "sglang.bootstrap._init_parallel_groups.before",
+      "cuda_initialized": true,
+      "device": 3,
+      "free_bytes": 84647477248,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 0,
+      "reserved_bytes": 0
+    },
+    {
+      "stage": "sglang.bootstrap.init_distributed_environment.before",
+      "cuda_initialized": true,
+      "device": 3,
+      "free_bytes": 84647477248,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 0,
+      "reserved_bytes": 0
+    },
+    {
+      "stage": "torch.distributed.init_process_group.before",
+      "cuda_initialized": true,
+      "device": 3,
+      "free_bytes": 84647477248,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 0,
+      "reserved_bytes": 0
+    },
+    {
+      "stage": "torch.distributed.init_process_group.after",
+      "cuda_initialized": true,
+      "device": 3,
+      "free_bytes": 83772964864,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 0,
+      "reserved_bytes": 0
+    },
+    {
+      "stage": "sglang.parallel_state.init_world_group.before",
+      "cuda_initialized": true,
+      "device": 3,
+      "free_bytes": 83772964864,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 0,
+      "reserved_bytes": 0
+    },
+    {
+      "stage": "sglang.GroupCoordinator.__init__[world].before",
+      "cuda_initialized": true,
+      "device": 3,
+      "free_bytes": 83772964864,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 0,
+      "reserved_bytes": 0
+    },
+    {
+      "stage": "torch.distributed.new_group[world:device].before",
+      "cuda_initialized": true,
+      "device": 3,
+      "free_bytes": 83770867712,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 512,
+      "reserved_bytes": 2097152
+    },
+    {
+      "stage": "torch.distributed.new_group[world:device].after",
+      "cuda_initialized": true,
+      "device": 3,
+      "free_bytes": 83049447424,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 512,
+      "reserved_bytes": 2097152
+    },
+    {
+      "stage": "torch.distributed.new_group[world:cpu].before",
+      "cuda_initialized": true,
+      "device": 3,
+      "free_bytes": 83049447424,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 512,
+      "reserved_bytes": 2097152
+    },
+    {
+      "stage": "torch.distributed.new_group[world:cpu].after",
+      "cuda_initialized": true,
+      "device": 3,
+      "free_bytes": 83049447424,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 512,
+      "reserved_bytes": 2097152
+    },
+    {
+      "stage": "sglang.GroupCoordinator.__init__[world].after",
+      "cuda_initialized": true,
+      "device": 3,
+      "free_bytes": 83049447424,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 512,
+      "reserved_bytes": 2097152
+    },
+    {
+      "stage": "sglang.parallel_state.init_world_group.after",
+      "cuda_initialized": true,
+      "device": 3,
+      "free_bytes": 83049447424,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 512,
+      "reserved_bytes": 2097152
+    },
+    {
+      "stage": "sglang.bootstrap.init_distributed_environment.after",
+      "cuda_initialized": true,
+      "device": 3,
+      "free_bytes": 83049447424,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 512,
+      "reserved_bytes": 2097152
+    },
+    {
+      "stage": "sglang.bootstrap.initialize_model_parallel.before",
+      "cuda_initialized": true,
+      "device": 3,
+      "free_bytes": 83049447424,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 512,
+      "reserved_bytes": 2097152
+    },
+    {
+      "stage": "sglang.parallel_state.init_model_parallel_group[tp].before",
+      "cuda_initialized": true,
+      "device": 3,
+      "free_bytes": 83049447424,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 512,
+      "reserved_bytes": 2097152
+    },
+    {
+      "stage": "sglang.GroupCoordinator.__init__[tp].before",
+      "cuda_initialized": true,
+      "device": 3,
+      "free_bytes": 83049447424,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 512,
+      "reserved_bytes": 2097152
+    },
+    {
+      "stage": "torch.distributed.new_group[tp:device].before",
+      "cuda_initialized": true,
+      "device": 3,
+      "free_bytes": 83049447424,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 1024,
+      "reserved_bytes": 2097152
+    },
+    {
+      "stage": "torch.distributed.new_group[tp:device].after",
+      "cuda_initialized": true,
+      "device": 3,
+      "free_bytes": 82325929984,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 1024,
+      "reserved_bytes": 2097152
+    },
+    {
+      "stage": "torch.distributed.new_group[tp:cpu].before",
+      "cuda_initialized": true,
+      "device": 3,
+      "free_bytes": 82325929984,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 1024,
+      "reserved_bytes": 2097152
+    },
+    {
+      "stage": "torch.distributed.new_group[tp:cpu].after",
+      "cuda_initialized": true,
+      "device": 3,
+      "free_bytes": 82325929984,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 1024,
+      "reserved_bytes": 2097152
+    },
+    {
+      "stage": "sglang.srt.distributed.device_communicators.pynccl.PyNcclCommunicator.__init__.before",
+      "cuda_initialized": true,
+      "device": 3,
+      "free_bytes": 82325929984,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 1024,
+      "reserved_bytes": 2097152
+    },
+    {
+      "stage": "sglang.srt.distributed.device_communicators.pynccl.PyNcclCommunicator.__init__.after",
+      "cuda_initialized": true,
+      "device": 3,
+      "free_bytes": 81531109376,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 1024,
+      "reserved_bytes": 4194304
+    },
+    {
+      "stage": "sglang.GroupCoordinator.__init__[tp].after",
+      "cuda_initialized": true,
+      "device": 3,
+      "free_bytes": 81482874880,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4196864,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "sglang.parallel_state.init_model_parallel_group[tp].after",
+      "cuda_initialized": true,
+      "device": 3,
+      "free_bytes": 81482874880,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4196864,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "sglang.parallel_state.init_model_parallel_group[attn_cp].before",
+      "cuda_initialized": true,
+      "device": 3,
+      "free_bytes": 81482874880,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4196864,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "sglang.GroupCoordinator.__init__[attn_cp].before",
+      "cuda_initialized": true,
+      "device": 3,
+      "free_bytes": 81482874880,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4196864,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[attn_cp:device].before",
+      "cuda_initialized": true,
+      "device": 3,
+      "free_bytes": 81482874880,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4197376,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[attn_cp:device].after",
+      "cuda_initialized": true,
+      "device": 3,
+      "free_bytes": 81482874880,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4197376,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[attn_cp:cpu].before",
+      "cuda_initialized": true,
+      "device": 3,
+      "free_bytes": 81482874880,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4197376,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[attn_cp:cpu].after",
+      "cuda_initialized": true,
+      "device": 3,
+      "free_bytes": 81482874880,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4197376,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[attn_cp:device].before",
+      "cuda_initialized": true,
+      "device": 3,
+      "free_bytes": 81482874880,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4197376,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[attn_cp:device].after",
+      "cuda_initialized": true,
+      "device": 3,
+      "free_bytes": 81482874880,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4197376,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[attn_cp:cpu].before",
+      "cuda_initialized": true,
+      "device": 3,
+      "free_bytes": 81482874880,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4197376,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[attn_cp:cpu].after",
+      "cuda_initialized": true,
+      "device": 3,
+      "free_bytes": 81482874880,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4197376,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[attn_cp:device].before",
+      "cuda_initialized": true,
+      "device": 3,
+      "free_bytes": 81482874880,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4197376,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[attn_cp:device].after",
+      "cuda_initialized": true,
+      "device": 3,
+      "free_bytes": 81482874880,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4197376,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[attn_cp:cpu].before",
+      "cuda_initialized": true,
+      "device": 3,
+      "free_bytes": 81482874880,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4197376,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[attn_cp:cpu].after",
+      "cuda_initialized": true,
+      "device": 3,
+      "free_bytes": 81482874880,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4197376,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[attn_cp:device].before",
+      "cuda_initialized": true,
+      "device": 3,
+      "free_bytes": 81482874880,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4197376,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[attn_cp:device].after",
+      "cuda_initialized": true,
+      "device": 3,
+      "free_bytes": 80946003968,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4197376,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[attn_cp:cpu].before",
+      "cuda_initialized": true,
+      "device": 3,
+      "free_bytes": 80946003968,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4197376,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[attn_cp:cpu].after",
+      "cuda_initialized": true,
+      "device": 3,
+      "free_bytes": 80946003968,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4197376,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "sglang.GroupCoordinator.__init__[attn_cp].after",
+      "cuda_initialized": true,
+      "device": 3,
+      "free_bytes": 80946003968,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4197376,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "sglang.parallel_state.init_model_parallel_group[attn_cp].after",
+      "cuda_initialized": true,
+      "device": 3,
+      "free_bytes": 80946003968,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4197376,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "sglang.parallel_state.init_model_parallel_group[moe_dp].before",
+      "cuda_initialized": true,
+      "device": 3,
+      "free_bytes": 80946003968,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4197376,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "sglang.GroupCoordinator.__init__[moe_dp].before",
+      "cuda_initialized": true,
+      "device": 3,
+      "free_bytes": 80946003968,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4197376,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[moe_dp:device].before",
+      "cuda_initialized": true,
+      "device": 3,
+      "free_bytes": 80946003968,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4197888,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[moe_dp:device].after",
+      "cuda_initialized": true,
+      "device": 3,
+      "free_bytes": 80946003968,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4197888,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[moe_dp:cpu].before",
+      "cuda_initialized": true,
+      "device": 3,
+      "free_bytes": 80946003968,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4197888,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[moe_dp:cpu].after",
+      "cuda_initialized": true,
+      "device": 3,
+      "free_bytes": 80946003968,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4197888,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[moe_dp:device].before",
+      "cuda_initialized": true,
+      "device": 3,
+      "free_bytes": 80946003968,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4197888,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[moe_dp:device].after",
+      "cuda_initialized": true,
+      "device": 3,
+      "free_bytes": 80946003968,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4197888,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[moe_dp:cpu].before",
+      "cuda_initialized": true,
+      "device": 3,
+      "free_bytes": 80946003968,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4197888,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[moe_dp:cpu].after",
+      "cuda_initialized": true,
+      "device": 3,
+      "free_bytes": 80946003968,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4197888,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[moe_dp:device].before",
+      "cuda_initialized": true,
+      "device": 3,
+      "free_bytes": 80946003968,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4197888,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[moe_dp:device].after",
+      "cuda_initialized": true,
+      "device": 3,
+      "free_bytes": 80946003968,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4197888,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[moe_dp:cpu].before",
+      "cuda_initialized": true,
+      "device": 3,
+      "free_bytes": 80946003968,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4197888,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[moe_dp:cpu].after",
+      "cuda_initialized": true,
+      "device": 3,
+      "free_bytes": 80946003968,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4197888,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[moe_dp:device].before",
+      "cuda_initialized": true,
+      "device": 3,
+      "free_bytes": 80946003968,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4197888,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[moe_dp:device].after",
+      "cuda_initialized": true,
+      "device": 3,
+      "free_bytes": 80409133056,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4197888,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[moe_dp:cpu].before",
+      "cuda_initialized": true,
+      "device": 3,
+      "free_bytes": 80409133056,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4197888,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[moe_dp:cpu].after",
+      "cuda_initialized": true,
+      "device": 3,
+      "free_bytes": 80409133056,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4197888,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "sglang.GroupCoordinator.__init__[moe_dp].after",
+      "cuda_initialized": true,
+      "device": 3,
+      "free_bytes": 80409133056,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4197888,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "sglang.parallel_state.init_model_parallel_group[moe_dp].after",
+      "cuda_initialized": true,
+      "device": 3,
+      "free_bytes": 80409133056,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4197888,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "sglang.parallel_state.init_model_parallel_group[moe_ep].before",
+      "cuda_initialized": true,
+      "device": 3,
+      "free_bytes": 80409133056,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4197888,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "sglang.GroupCoordinator.__init__[moe_ep].before",
+      "cuda_initialized": true,
+      "device": 3,
+      "free_bytes": 80409133056,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4197888,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[moe_ep:device].before",
+      "cuda_initialized": true,
+      "device": 3,
+      "free_bytes": 80409133056,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4198400,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[moe_ep:device].after",
+      "cuda_initialized": true,
+      "device": 3,
+      "free_bytes": 80409133056,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4198400,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[moe_ep:cpu].before",
+      "cuda_initialized": true,
+      "device": 3,
+      "free_bytes": 80409133056,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4198400,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[moe_ep:cpu].after",
+      "cuda_initialized": true,
+      "device": 3,
+      "free_bytes": 80409133056,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4198400,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[moe_ep:device].before",
+      "cuda_initialized": true,
+      "device": 3,
+      "free_bytes": 80409133056,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4198400,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[moe_ep:device].after",
+      "cuda_initialized": true,
+      "device": 3,
+      "free_bytes": 80409133056,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4198400,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[moe_ep:cpu].before",
+      "cuda_initialized": true,
+      "device": 3,
+      "free_bytes": 80409133056,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4198400,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[moe_ep:cpu].after",
+      "cuda_initialized": true,
+      "device": 3,
+      "free_bytes": 80409133056,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4198400,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[moe_ep:device].before",
+      "cuda_initialized": true,
+      "device": 3,
+      "free_bytes": 80409133056,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4198400,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[moe_ep:device].after",
+      "cuda_initialized": true,
+      "device": 3,
+      "free_bytes": 80409133056,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4198400,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[moe_ep:cpu].before",
+      "cuda_initialized": true,
+      "device": 3,
+      "free_bytes": 80409133056,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4198400,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[moe_ep:cpu].after",
+      "cuda_initialized": true,
+      "device": 3,
+      "free_bytes": 80409133056,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4198400,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[moe_ep:device].before",
+      "cuda_initialized": true,
+      "device": 3,
+      "free_bytes": 80409133056,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4198400,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[moe_ep:device].after",
+      "cuda_initialized": true,
+      "device": 3,
+      "free_bytes": 79872262144,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4198400,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[moe_ep:cpu].before",
+      "cuda_initialized": true,
+      "device": 3,
+      "free_bytes": 79872262144,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4198400,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[moe_ep:cpu].after",
+      "cuda_initialized": true,
+      "device": 3,
+      "free_bytes": 79872262144,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4198400,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "sglang.GroupCoordinator.__init__[moe_ep].after",
+      "cuda_initialized": true,
+      "device": 3,
+      "free_bytes": 79872262144,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4198400,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "sglang.parallel_state.init_model_parallel_group[moe_ep].after",
+      "cuda_initialized": true,
+      "device": 3,
+      "free_bytes": 79872262144,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4198400,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "sglang.parallel_state.init_model_parallel_group[pp].before",
+      "cuda_initialized": true,
+      "device": 3,
+      "free_bytes": 79872262144,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4198400,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "sglang.GroupCoordinator.__init__[pp].before",
+      "cuda_initialized": true,
+      "device": 3,
+      "free_bytes": 79872262144,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4198400,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[pp:device].before",
+      "cuda_initialized": true,
+      "device": 3,
+      "free_bytes": 79872262144,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4198912,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[pp:device].after",
+      "cuda_initialized": true,
+      "device": 3,
+      "free_bytes": 79872262144,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4198912,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[pp:cpu].before",
+      "cuda_initialized": true,
+      "device": 3,
+      "free_bytes": 79872262144,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4198912,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[pp:cpu].after",
+      "cuda_initialized": true,
+      "device": 3,
+      "free_bytes": 79872262144,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4198912,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[pp:device].before",
+      "cuda_initialized": true,
+      "device": 3,
+      "free_bytes": 79872262144,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4198912,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[pp:device].after",
+      "cuda_initialized": true,
+      "device": 3,
+      "free_bytes": 79872262144,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4198912,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[pp:cpu].before",
+      "cuda_initialized": true,
+      "device": 3,
+      "free_bytes": 79872262144,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4198912,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[pp:cpu].after",
+      "cuda_initialized": true,
+      "device": 3,
+      "free_bytes": 79872262144,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4198912,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[pp:device].before",
+      "cuda_initialized": true,
+      "device": 3,
+      "free_bytes": 79872262144,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4198912,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[pp:device].after",
+      "cuda_initialized": true,
+      "device": 3,
+      "free_bytes": 79872262144,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4198912,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[pp:cpu].before",
+      "cuda_initialized": true,
+      "device": 3,
+      "free_bytes": 79872262144,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4198912,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[pp:cpu].after",
+      "cuda_initialized": true,
+      "device": 3,
+      "free_bytes": 79872262144,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4198912,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[pp:device].before",
+      "cuda_initialized": true,
+      "device": 3,
+      "free_bytes": 79872262144,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4198912,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[pp:device].after",
+      "cuda_initialized": true,
+      "device": 3,
+      "free_bytes": 79335391232,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4198912,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[pp:cpu].before",
+      "cuda_initialized": true,
+      "device": 3,
+      "free_bytes": 79335391232,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4198912,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[pp:cpu].after",
+      "cuda_initialized": true,
+      "device": 3,
+      "free_bytes": 79335391232,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4198912,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "sglang.GroupCoordinator.__init__[pp].after",
+      "cuda_initialized": true,
+      "device": 3,
+      "free_bytes": 79335391232,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4198912,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "sglang.parallel_state.init_model_parallel_group[pp].after",
+      "cuda_initialized": true,
+      "device": 3,
+      "free_bytes": 79335391232,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4198912,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "sglang.parallel_state.init_model_parallel_group[self_pp].before",
+      "cuda_initialized": true,
+      "device": 3,
+      "free_bytes": 79335391232,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4198912,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "sglang.GroupCoordinator.__init__[self_pp].before",
+      "cuda_initialized": true,
+      "device": 3,
+      "free_bytes": 79335391232,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4198912,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[self_pp:device].before",
+      "cuda_initialized": true,
+      "device": 3,
+      "free_bytes": 79335391232,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4199424,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[self_pp:device].after",
+      "cuda_initialized": true,
+      "device": 3,
+      "free_bytes": 79335391232,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4199424,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[self_pp:cpu].before",
+      "cuda_initialized": true,
+      "device": 3,
+      "free_bytes": 79335391232,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4199424,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[self_pp:cpu].after",
+      "cuda_initialized": true,
+      "device": 3,
+      "free_bytes": 79335391232,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4199424,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[self_pp:device].before",
+      "cuda_initialized": true,
+      "device": 3,
+      "free_bytes": 79335391232,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4199424,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[self_pp:device].after",
+      "cuda_initialized": true,
+      "device": 3,
+      "free_bytes": 79335391232,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4199424,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[self_pp:cpu].before",
+      "cuda_initialized": true,
+      "device": 3,
+      "free_bytes": 79335391232,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4199424,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[self_pp:cpu].after",
+      "cuda_initialized": true,
+      "device": 3,
+      "free_bytes": 79335391232,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4199424,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[self_pp:device].before",
+      "cuda_initialized": true,
+      "device": 3,
+      "free_bytes": 79335391232,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4199424,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[self_pp:device].after",
+      "cuda_initialized": true,
+      "device": 3,
+      "free_bytes": 79335391232,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4199424,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[self_pp:cpu].before",
+      "cuda_initialized": true,
+      "device": 3,
+      "free_bytes": 79335391232,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4199424,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[self_pp:cpu].after",
+      "cuda_initialized": true,
+      "device": 3,
+      "free_bytes": 79335391232,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4199424,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[self_pp:device].before",
+      "cuda_initialized": true,
+      "device": 3,
+      "free_bytes": 79335391232,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4199424,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[self_pp:device].after",
+      "cuda_initialized": true,
+      "device": 3,
+      "free_bytes": 78798520320,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4199424,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[self_pp:cpu].before",
+      "cuda_initialized": true,
+      "device": 3,
+      "free_bytes": 78798520320,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4199424,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[self_pp:cpu].after",
+      "cuda_initialized": true,
+      "device": 3,
+      "free_bytes": 78798520320,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4199424,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "sglang.GroupCoordinator.__init__[self_pp].after",
+      "cuda_initialized": true,
+      "device": 3,
+      "free_bytes": 78798520320,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4199424,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "sglang.parallel_state.init_model_parallel_group[self_pp].after",
+      "cuda_initialized": true,
+      "device": 3,
+      "free_bytes": 78798520320,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4199424,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "sglang.bootstrap.initialize_model_parallel.after",
+      "cuda_initialized": true,
+      "device": 3,
+      "free_bytes": 78798520320,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4199424,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "sglang.bootstrap._init_parallel_groups.after",
+      "cuda_initialized": true,
+      "device": 3,
+      "free_bytes": 78798520320,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4199424,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "sglang.bootstrap.init_parallel_runtime.after",
+      "cuda_initialized": true,
+      "device": 3,
+      "free_bytes": 78798520320,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4199424,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "sglang.bootstrap.measure_pre_model_load_memory.before",
+      "cuda_initialized": true,
+      "device": 3,
+      "free_bytes": 78798454784,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4199424,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "sglang.bootstrap.measure_pre_model_load_memory.after",
+      "cuda_initialized": true,
+      "device": 3,
+      "free_bytes": 78800551936,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4199424,
+      "reserved_bytes": 23068672
+    },
+    {
+      "stage": "sglang.srt.model_executor.model_runner.load_model.before",
+      "cuda_initialized": true,
+      "device": 3,
+      "free_bytes": 78800551936,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 12186624,
+      "reserved_bytes": 23068672
+    },
+    {
+      "stage": "sglang.bootstrap.maybe_init_shared_mooncake_transfer_engine.before",
+      "cuda_initialized": true,
+      "device": 0,
+      "free_bytes": 84647477248,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 0,
+      "reserved_bytes": 0
+    },
+    {
+      "stage": "sglang.bootstrap.maybe_init_shared_mooncake_transfer_engine.after",
+      "cuda_initialized": true,
+      "device": 0,
+      "free_bytes": 84647477248,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 0,
+      "reserved_bytes": 0
+    },
+    {
+      "stage": "sglang.bootstrap._init_parallel_groups.before",
+      "cuda_initialized": true,
+      "device": 0,
+      "free_bytes": 84647477248,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 0,
+      "reserved_bytes": 0
+    },
+    {
+      "stage": "sglang.bootstrap.init_distributed_environment.before",
+      "cuda_initialized": true,
+      "device": 0,
+      "free_bytes": 84647477248,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 0,
+      "reserved_bytes": 0
+    },
+    {
+      "stage": "torch.distributed.init_process_group.before",
+      "cuda_initialized": true,
+      "device": 0,
+      "free_bytes": 84647477248,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 0,
+      "reserved_bytes": 0
+    },
+    {
+      "stage": "torch.distributed.init_process_group.after",
+      "cuda_initialized": true,
+      "device": 0,
+      "free_bytes": 83772964864,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 0,
+      "reserved_bytes": 0
+    },
+    {
+      "stage": "sglang.parallel_state.init_world_group.before",
+      "cuda_initialized": true,
+      "device": 0,
+      "free_bytes": 83772964864,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 0,
+      "reserved_bytes": 0
+    },
+    {
+      "stage": "sglang.GroupCoordinator.__init__[world].before",
+      "cuda_initialized": true,
+      "device": 0,
+      "free_bytes": 83772964864,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 0,
+      "reserved_bytes": 0
+    },
+    {
+      "stage": "torch.distributed.new_group[world:device].before",
+      "cuda_initialized": true,
+      "device": 0,
+      "free_bytes": 83770867712,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 512,
+      "reserved_bytes": 2097152
+    },
+    {
+      "stage": "torch.distributed.new_group[world:device].after",
+      "cuda_initialized": true,
+      "device": 0,
+      "free_bytes": 83049447424,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 512,
+      "reserved_bytes": 2097152
+    },
+    {
+      "stage": "torch.distributed.new_group[world:cpu].before",
+      "cuda_initialized": true,
+      "device": 0,
+      "free_bytes": 83049447424,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 512,
+      "reserved_bytes": 2097152
+    },
+    {
+      "stage": "torch.distributed.new_group[world:cpu].after",
+      "cuda_initialized": true,
+      "device": 0,
+      "free_bytes": 83049447424,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 512,
+      "reserved_bytes": 2097152
+    },
+    {
+      "stage": "sglang.GroupCoordinator.__init__[world].after",
+      "cuda_initialized": true,
+      "device": 0,
+      "free_bytes": 83049447424,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 512,
+      "reserved_bytes": 2097152
+    },
+    {
+      "stage": "sglang.parallel_state.init_world_group.after",
+      "cuda_initialized": true,
+      "device": 0,
+      "free_bytes": 83049447424,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 512,
+      "reserved_bytes": 2097152
+    },
+    {
+      "stage": "sglang.bootstrap.init_distributed_environment.after",
+      "cuda_initialized": true,
+      "device": 0,
+      "free_bytes": 83049447424,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 512,
+      "reserved_bytes": 2097152
+    },
+    {
+      "stage": "sglang.bootstrap.initialize_model_parallel.before",
+      "cuda_initialized": true,
+      "device": 0,
+      "free_bytes": 83049447424,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 512,
+      "reserved_bytes": 2097152
+    },
+    {
+      "stage": "sglang.parallel_state.init_model_parallel_group[tp].before",
+      "cuda_initialized": true,
+      "device": 0,
+      "free_bytes": 83049447424,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 512,
+      "reserved_bytes": 2097152
+    },
+    {
+      "stage": "sglang.GroupCoordinator.__init__[tp].before",
+      "cuda_initialized": true,
+      "device": 0,
+      "free_bytes": 83049447424,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 512,
+      "reserved_bytes": 2097152
+    },
+    {
+      "stage": "torch.distributed.new_group[tp:device].before",
+      "cuda_initialized": true,
+      "device": 0,
+      "free_bytes": 83049447424,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 1024,
+      "reserved_bytes": 2097152
+    },
+    {
+      "stage": "torch.distributed.new_group[tp:device].after",
+      "cuda_initialized": true,
+      "device": 0,
+      "free_bytes": 82325929984,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 1024,
+      "reserved_bytes": 2097152
+    },
+    {
+      "stage": "torch.distributed.new_group[tp:cpu].before",
+      "cuda_initialized": true,
+      "device": 0,
+      "free_bytes": 82325929984,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 1024,
+      "reserved_bytes": 2097152
+    },
+    {
+      "stage": "torch.distributed.new_group[tp:cpu].after",
+      "cuda_initialized": true,
+      "device": 0,
+      "free_bytes": 82325929984,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 1024,
+      "reserved_bytes": 2097152
+    },
+    {
+      "stage": "sglang.srt.distributed.device_communicators.pynccl.PyNcclCommunicator.__init__.before",
+      "cuda_initialized": true,
+      "device": 0,
+      "free_bytes": 82325929984,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 1024,
+      "reserved_bytes": 2097152
+    },
+    {
+      "stage": "sglang.srt.distributed.device_communicators.pynccl.PyNcclCommunicator.__init__.after",
+      "cuda_initialized": true,
+      "device": 0,
+      "free_bytes": 81531109376,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 1024,
+      "reserved_bytes": 4194304
+    },
+    {
+      "stage": "sglang.GroupCoordinator.__init__[tp].after",
+      "cuda_initialized": true,
+      "device": 0,
+      "free_bytes": 81482874880,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4196864,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "sglang.parallel_state.init_model_parallel_group[tp].after",
+      "cuda_initialized": true,
+      "device": 0,
+      "free_bytes": 81482874880,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4196864,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "sglang.parallel_state.init_model_parallel_group[attn_cp].before",
+      "cuda_initialized": true,
+      "device": 0,
+      "free_bytes": 81482874880,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4196864,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "sglang.GroupCoordinator.__init__[attn_cp].before",
+      "cuda_initialized": true,
+      "device": 0,
+      "free_bytes": 81482874880,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4196864,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[attn_cp:device].before",
+      "cuda_initialized": true,
+      "device": 0,
+      "free_bytes": 81482874880,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4197376,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[attn_cp:device].after",
+      "cuda_initialized": true,
+      "device": 0,
+      "free_bytes": 80946003968,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4197376,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[attn_cp:cpu].before",
+      "cuda_initialized": true,
+      "device": 0,
+      "free_bytes": 80946003968,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4197376,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[attn_cp:cpu].after",
+      "cuda_initialized": true,
+      "device": 0,
+      "free_bytes": 80946003968,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4197376,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[attn_cp:device].before",
+      "cuda_initialized": true,
+      "device": 0,
+      "free_bytes": 80946003968,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4197888,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[attn_cp:device].after",
+      "cuda_initialized": true,
+      "device": 0,
+      "free_bytes": 80946003968,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4197888,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[attn_cp:cpu].before",
+      "cuda_initialized": true,
+      "device": 0,
+      "free_bytes": 80946003968,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4197888,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[attn_cp:cpu].after",
+      "cuda_initialized": true,
+      "device": 0,
+      "free_bytes": 80946003968,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4197888,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[attn_cp:device].before",
+      "cuda_initialized": true,
+      "device": 0,
+      "free_bytes": 80946003968,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4197888,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[attn_cp:device].after",
+      "cuda_initialized": true,
+      "device": 0,
+      "free_bytes": 80946003968,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4197888,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[attn_cp:cpu].before",
+      "cuda_initialized": true,
+      "device": 0,
+      "free_bytes": 80946003968,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4197888,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[attn_cp:cpu].after",
+      "cuda_initialized": true,
+      "device": 0,
+      "free_bytes": 80946003968,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4197888,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[attn_cp:device].before",
+      "cuda_initialized": true,
+      "device": 0,
+      "free_bytes": 80946003968,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4197888,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[attn_cp:device].after",
+      "cuda_initialized": true,
+      "device": 0,
+      "free_bytes": 80946003968,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4197888,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[attn_cp:cpu].before",
+      "cuda_initialized": true,
+      "device": 0,
+      "free_bytes": 80946003968,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4197888,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[attn_cp:cpu].after",
+      "cuda_initialized": true,
+      "device": 0,
+      "free_bytes": 80946003968,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4197888,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "sglang.GroupCoordinator.__init__[attn_cp].after",
+      "cuda_initialized": true,
+      "device": 0,
+      "free_bytes": 80946003968,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4197376,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "sglang.parallel_state.init_model_parallel_group[attn_cp].after",
+      "cuda_initialized": true,
+      "device": 0,
+      "free_bytes": 80946003968,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4197376,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "sglang.parallel_state.init_model_parallel_group[moe_dp].before",
+      "cuda_initialized": true,
+      "device": 0,
+      "free_bytes": 80946003968,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4197376,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "sglang.GroupCoordinator.__init__[moe_dp].before",
+      "cuda_initialized": true,
+      "device": 0,
+      "free_bytes": 80946003968,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4197376,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[moe_dp:device].before",
+      "cuda_initialized": true,
+      "device": 0,
+      "free_bytes": 80946003968,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4197888,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[moe_dp:device].after",
+      "cuda_initialized": true,
+      "device": 0,
+      "free_bytes": 80409133056,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4197888,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[moe_dp:cpu].before",
+      "cuda_initialized": true,
+      "device": 0,
+      "free_bytes": 80409133056,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4197888,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[moe_dp:cpu].after",
+      "cuda_initialized": true,
+      "device": 0,
+      "free_bytes": 80409133056,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4197888,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[moe_dp:device].before",
+      "cuda_initialized": true,
+      "device": 0,
+      "free_bytes": 80409133056,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4198400,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[moe_dp:device].after",
+      "cuda_initialized": true,
+      "device": 0,
+      "free_bytes": 80409133056,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4198400,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[moe_dp:cpu].before",
+      "cuda_initialized": true,
+      "device": 0,
+      "free_bytes": 80409133056,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4198400,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[moe_dp:cpu].after",
+      "cuda_initialized": true,
+      "device": 0,
+      "free_bytes": 80409133056,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4198400,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[moe_dp:device].before",
+      "cuda_initialized": true,
+      "device": 0,
+      "free_bytes": 80409133056,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4198400,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[moe_dp:device].after",
+      "cuda_initialized": true,
+      "device": 0,
+      "free_bytes": 80409133056,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4198400,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[moe_dp:cpu].before",
+      "cuda_initialized": true,
+      "device": 0,
+      "free_bytes": 80409133056,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4198400,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[moe_dp:cpu].after",
+      "cuda_initialized": true,
+      "device": 0,
+      "free_bytes": 80409133056,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4198400,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[moe_dp:device].before",
+      "cuda_initialized": true,
+      "device": 0,
+      "free_bytes": 80409133056,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4198400,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[moe_dp:device].after",
+      "cuda_initialized": true,
+      "device": 0,
+      "free_bytes": 80409133056,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4198400,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[moe_dp:cpu].before",
+      "cuda_initialized": true,
+      "device": 0,
+      "free_bytes": 80409133056,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4198400,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[moe_dp:cpu].after",
+      "cuda_initialized": true,
+      "device": 0,
+      "free_bytes": 80409133056,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4198400,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "sglang.GroupCoordinator.__init__[moe_dp].after",
+      "cuda_initialized": true,
+      "device": 0,
+      "free_bytes": 80409133056,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4197888,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "sglang.parallel_state.init_model_parallel_group[moe_dp].after",
+      "cuda_initialized": true,
+      "device": 0,
+      "free_bytes": 80409133056,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4197888,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "sglang.parallel_state.init_model_parallel_group[moe_ep].before",
+      "cuda_initialized": true,
+      "device": 0,
+      "free_bytes": 80409133056,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4197888,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "sglang.GroupCoordinator.__init__[moe_ep].before",
+      "cuda_initialized": true,
+      "device": 0,
+      "free_bytes": 80409133056,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4197888,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[moe_ep:device].before",
+      "cuda_initialized": true,
+      "device": 0,
+      "free_bytes": 80409133056,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4198400,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[moe_ep:device].after",
+      "cuda_initialized": true,
+      "device": 0,
+      "free_bytes": 79872262144,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4198400,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[moe_ep:cpu].before",
+      "cuda_initialized": true,
+      "device": 0,
+      "free_bytes": 79872262144,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4198400,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[moe_ep:cpu].after",
+      "cuda_initialized": true,
+      "device": 0,
+      "free_bytes": 79872262144,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4198400,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[moe_ep:device].before",
+      "cuda_initialized": true,
+      "device": 0,
+      "free_bytes": 79872262144,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4198912,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[moe_ep:device].after",
+      "cuda_initialized": true,
+      "device": 0,
+      "free_bytes": 79872262144,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4198912,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[moe_ep:cpu].before",
+      "cuda_initialized": true,
+      "device": 0,
+      "free_bytes": 79872262144,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4198912,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[moe_ep:cpu].after",
+      "cuda_initialized": true,
+      "device": 0,
+      "free_bytes": 79872262144,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4198912,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[moe_ep:device].before",
+      "cuda_initialized": true,
+      "device": 0,
+      "free_bytes": 79872262144,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4198912,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[moe_ep:device].after",
+      "cuda_initialized": true,
+      "device": 0,
+      "free_bytes": 79872262144,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4198912,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[moe_ep:cpu].before",
+      "cuda_initialized": true,
+      "device": 0,
+      "free_bytes": 79872262144,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4198912,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[moe_ep:cpu].after",
+      "cuda_initialized": true,
+      "device": 0,
+      "free_bytes": 79872262144,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4198912,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[moe_ep:device].before",
+      "cuda_initialized": true,
+      "device": 0,
+      "free_bytes": 79872262144,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4198912,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[moe_ep:device].after",
+      "cuda_initialized": true,
+      "device": 0,
+      "free_bytes": 79872262144,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4198912,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[moe_ep:cpu].before",
+      "cuda_initialized": true,
+      "device": 0,
+      "free_bytes": 79872262144,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4198912,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[moe_ep:cpu].after",
+      "cuda_initialized": true,
+      "device": 0,
+      "free_bytes": 79872262144,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4198912,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "sglang.GroupCoordinator.__init__[moe_ep].after",
+      "cuda_initialized": true,
+      "device": 0,
+      "free_bytes": 79872262144,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4198400,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "sglang.parallel_state.init_model_parallel_group[moe_ep].after",
+      "cuda_initialized": true,
+      "device": 0,
+      "free_bytes": 79872262144,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4198400,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "sglang.parallel_state.init_model_parallel_group[pp].before",
+      "cuda_initialized": true,
+      "device": 0,
+      "free_bytes": 79872262144,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4198400,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "sglang.GroupCoordinator.__init__[pp].before",
+      "cuda_initialized": true,
+      "device": 0,
+      "free_bytes": 79872262144,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4198400,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[pp:device].before",
+      "cuda_initialized": true,
+      "device": 0,
+      "free_bytes": 79872262144,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4198912,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[pp:device].after",
+      "cuda_initialized": true,
+      "device": 0,
+      "free_bytes": 79335391232,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4198912,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[pp:cpu].before",
+      "cuda_initialized": true,
+      "device": 0,
+      "free_bytes": 79335391232,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4198912,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[pp:cpu].after",
+      "cuda_initialized": true,
+      "device": 0,
+      "free_bytes": 79335391232,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4198912,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[pp:device].before",
+      "cuda_initialized": true,
+      "device": 0,
+      "free_bytes": 79335391232,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4199424,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[pp:device].after",
+      "cuda_initialized": true,
+      "device": 0,
+      "free_bytes": 79335391232,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4199424,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[pp:cpu].before",
+      "cuda_initialized": true,
+      "device": 0,
+      "free_bytes": 79335391232,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4199424,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[pp:cpu].after",
+      "cuda_initialized": true,
+      "device": 0,
+      "free_bytes": 79335391232,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4199424,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[pp:device].before",
+      "cuda_initialized": true,
+      "device": 0,
+      "free_bytes": 79335391232,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4199424,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[pp:device].after",
+      "cuda_initialized": true,
+      "device": 0,
+      "free_bytes": 79335391232,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4199424,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[pp:cpu].before",
+      "cuda_initialized": true,
+      "device": 0,
+      "free_bytes": 79335391232,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4199424,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[pp:cpu].after",
+      "cuda_initialized": true,
+      "device": 0,
+      "free_bytes": 79335391232,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4199424,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[pp:device].before",
+      "cuda_initialized": true,
+      "device": 0,
+      "free_bytes": 79335391232,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4199424,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[pp:device].after",
+      "cuda_initialized": true,
+      "device": 0,
+      "free_bytes": 79335391232,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4199424,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[pp:cpu].before",
+      "cuda_initialized": true,
+      "device": 0,
+      "free_bytes": 79335391232,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4199424,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[pp:cpu].after",
+      "cuda_initialized": true,
+      "device": 0,
+      "free_bytes": 79335391232,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4199424,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "sglang.GroupCoordinator.__init__[pp].after",
+      "cuda_initialized": true,
+      "device": 0,
+      "free_bytes": 79335391232,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4198912,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "sglang.parallel_state.init_model_parallel_group[pp].after",
+      "cuda_initialized": true,
+      "device": 0,
+      "free_bytes": 79335391232,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4198912,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "sglang.parallel_state.init_model_parallel_group[self_pp].before",
+      "cuda_initialized": true,
+      "device": 0,
+      "free_bytes": 79335391232,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4198912,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "sglang.GroupCoordinator.__init__[self_pp].before",
+      "cuda_initialized": true,
+      "device": 0,
+      "free_bytes": 79335391232,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4198912,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[self_pp:device].before",
+      "cuda_initialized": true,
+      "device": 0,
+      "free_bytes": 79335391232,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4199424,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[self_pp:device].after",
+      "cuda_initialized": true,
+      "device": 0,
+      "free_bytes": 78798520320,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4199424,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[self_pp:cpu].before",
+      "cuda_initialized": true,
+      "device": 0,
+      "free_bytes": 78798520320,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4199424,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[self_pp:cpu].after",
+      "cuda_initialized": true,
+      "device": 0,
+      "free_bytes": 78798520320,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4199424,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[self_pp:device].before",
+      "cuda_initialized": true,
+      "device": 0,
+      "free_bytes": 78798520320,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4199936,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[self_pp:device].after",
+      "cuda_initialized": true,
+      "device": 0,
+      "free_bytes": 78798520320,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4199936,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[self_pp:cpu].before",
+      "cuda_initialized": true,
+      "device": 0,
+      "free_bytes": 78798520320,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4199936,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[self_pp:cpu].after",
+      "cuda_initialized": true,
+      "device": 0,
+      "free_bytes": 78798520320,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4199936,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[self_pp:device].before",
+      "cuda_initialized": true,
+      "device": 0,
+      "free_bytes": 78798520320,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4199936,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[self_pp:device].after",
+      "cuda_initialized": true,
+      "device": 0,
+      "free_bytes": 78798520320,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4199936,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[self_pp:cpu].before",
+      "cuda_initialized": true,
+      "device": 0,
+      "free_bytes": 78798520320,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4199936,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[self_pp:cpu].after",
+      "cuda_initialized": true,
+      "device": 0,
+      "free_bytes": 78798520320,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4199936,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[self_pp:device].before",
+      "cuda_initialized": true,
+      "device": 0,
+      "free_bytes": 78798520320,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4199936,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[self_pp:device].after",
+      "cuda_initialized": true,
+      "device": 0,
+      "free_bytes": 78798520320,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4199936,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[self_pp:cpu].before",
+      "cuda_initialized": true,
+      "device": 0,
+      "free_bytes": 78798520320,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4199936,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[self_pp:cpu].after",
+      "cuda_initialized": true,
+      "device": 0,
+      "free_bytes": 78798520320,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4199936,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "sglang.GroupCoordinator.__init__[self_pp].after",
+      "cuda_initialized": true,
+      "device": 0,
+      "free_bytes": 78798520320,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4199424,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "sglang.parallel_state.init_model_parallel_group[self_pp].after",
+      "cuda_initialized": true,
+      "device": 0,
+      "free_bytes": 78798520320,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4199424,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "sglang.bootstrap.initialize_model_parallel.after",
+      "cuda_initialized": true,
+      "device": 0,
+      "free_bytes": 78798520320,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4199424,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "sglang.bootstrap._init_parallel_groups.after",
+      "cuda_initialized": true,
+      "device": 0,
+      "free_bytes": 78798520320,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4199424,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "sglang.bootstrap.init_parallel_runtime.after",
+      "cuda_initialized": true,
+      "device": 0,
+      "free_bytes": 78798520320,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4199424,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "sglang.bootstrap.measure_pre_model_load_memory.before",
+      "cuda_initialized": true,
+      "device": 0,
+      "free_bytes": 77914374144,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4199424,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "sglang.bootstrap.measure_pre_model_load_memory.after",
+      "cuda_initialized": true,
+      "device": 0,
+      "free_bytes": 78358511616,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4199424,
+      "reserved_bytes": 23068672
+    },
+    {
+      "stage": "sglang.srt.model_executor.model_runner.load_model.before",
+      "cuda_initialized": true,
+      "device": 0,
+      "free_bytes": 78358511616,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 12186624,
+      "reserved_bytes": 23068672
+    },
+    {
+      "stage": "sglang.bootstrap.maybe_init_shared_mooncake_transfer_engine.before",
+      "cuda_initialized": true,
+      "device": 1,
+      "free_bytes": 84647477248,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 0,
+      "reserved_bytes": 0
+    },
+    {
+      "stage": "sglang.bootstrap.maybe_init_shared_mooncake_transfer_engine.after",
+      "cuda_initialized": true,
+      "device": 1,
+      "free_bytes": 84647477248,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 0,
+      "reserved_bytes": 0
+    },
+    {
+      "stage": "sglang.bootstrap._init_parallel_groups.before",
+      "cuda_initialized": true,
+      "device": 1,
+      "free_bytes": 84647477248,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 0,
+      "reserved_bytes": 0
+    },
+    {
+      "stage": "sglang.bootstrap.init_distributed_environment.before",
+      "cuda_initialized": true,
+      "device": 1,
+      "free_bytes": 84647477248,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 0,
+      "reserved_bytes": 0
+    },
+    {
+      "stage": "torch.distributed.init_process_group.before",
+      "cuda_initialized": true,
+      "device": 1,
+      "free_bytes": 84647477248,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 0,
+      "reserved_bytes": 0
+    },
+    {
+      "stage": "torch.distributed.init_process_group.after",
+      "cuda_initialized": true,
+      "device": 1,
+      "free_bytes": 83621969920,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 0,
+      "reserved_bytes": 0
+    },
+    {
+      "stage": "sglang.parallel_state.init_world_group.before",
+      "cuda_initialized": true,
+      "device": 1,
+      "free_bytes": 83621969920,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 0,
+      "reserved_bytes": 0
+    },
+    {
+      "stage": "sglang.GroupCoordinator.__init__[world].before",
+      "cuda_initialized": true,
+      "device": 1,
+      "free_bytes": 83621969920,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 0,
+      "reserved_bytes": 0
+    },
+    {
+      "stage": "torch.distributed.new_group[world:device].before",
+      "cuda_initialized": true,
+      "device": 1,
+      "free_bytes": 83619872768,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 512,
+      "reserved_bytes": 2097152
+    },
+    {
+      "stage": "torch.distributed.new_group[world:device].after",
+      "cuda_initialized": true,
+      "device": 1,
+      "free_bytes": 82747457536,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 512,
+      "reserved_bytes": 2097152
+    },
+    {
+      "stage": "torch.distributed.new_group[world:cpu].before",
+      "cuda_initialized": true,
+      "device": 1,
+      "free_bytes": 82747457536,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 512,
+      "reserved_bytes": 2097152
+    },
+    {
+      "stage": "torch.distributed.new_group[world:cpu].after",
+      "cuda_initialized": true,
+      "device": 1,
+      "free_bytes": 82747457536,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 512,
+      "reserved_bytes": 2097152
+    },
+    {
+      "stage": "sglang.GroupCoordinator.__init__[world].after",
+      "cuda_initialized": true,
+      "device": 1,
+      "free_bytes": 82747457536,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 512,
+      "reserved_bytes": 2097152
+    },
+    {
+      "stage": "sglang.parallel_state.init_world_group.after",
+      "cuda_initialized": true,
+      "device": 1,
+      "free_bytes": 82747457536,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 512,
+      "reserved_bytes": 2097152
+    },
+    {
+      "stage": "sglang.bootstrap.init_distributed_environment.after",
+      "cuda_initialized": true,
+      "device": 1,
+      "free_bytes": 82747457536,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 512,
+      "reserved_bytes": 2097152
+    },
+    {
+      "stage": "sglang.bootstrap.initialize_model_parallel.before",
+      "cuda_initialized": true,
+      "device": 1,
+      "free_bytes": 82747457536,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 512,
+      "reserved_bytes": 2097152
+    },
+    {
+      "stage": "sglang.parallel_state.init_model_parallel_group[tp].before",
+      "cuda_initialized": true,
+      "device": 1,
+      "free_bytes": 82747457536,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 512,
+      "reserved_bytes": 2097152
+    },
+    {
+      "stage": "sglang.GroupCoordinator.__init__[tp].before",
+      "cuda_initialized": true,
+      "device": 1,
+      "free_bytes": 82747457536,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 512,
+      "reserved_bytes": 2097152
+    },
+    {
+      "stage": "torch.distributed.new_group[tp:device].before",
+      "cuda_initialized": true,
+      "device": 1,
+      "free_bytes": 82747457536,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 1024,
+      "reserved_bytes": 2097152
+    },
+    {
+      "stage": "torch.distributed.new_group[tp:device].after",
+      "cuda_initialized": true,
+      "device": 1,
+      "free_bytes": 81872945152,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 1024,
+      "reserved_bytes": 2097152
+    },
+    {
+      "stage": "torch.distributed.new_group[tp:cpu].before",
+      "cuda_initialized": true,
+      "device": 1,
+      "free_bytes": 81872945152,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 1024,
+      "reserved_bytes": 2097152
+    },
+    {
+      "stage": "torch.distributed.new_group[tp:cpu].after",
+      "cuda_initialized": true,
+      "device": 1,
+      "free_bytes": 81872945152,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 1024,
+      "reserved_bytes": 2097152
+    },
+    {
+      "stage": "sglang.srt.distributed.device_communicators.pynccl.PyNcclCommunicator.__init__.before",
+      "cuda_initialized": true,
+      "device": 1,
+      "free_bytes": 81872945152,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 1024,
+      "reserved_bytes": 2097152
+    },
+    {
+      "stage": "sglang.srt.distributed.device_communicators.pynccl.PyNcclCommunicator.__init__.after",
+      "cuda_initialized": true,
+      "device": 1,
+      "free_bytes": 80927129600,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 1024,
+      "reserved_bytes": 4194304
+    },
+    {
+      "stage": "sglang.GroupCoordinator.__init__[tp].after",
+      "cuda_initialized": true,
+      "device": 1,
+      "free_bytes": 80878895104,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4196864,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "sglang.parallel_state.init_model_parallel_group[tp].after",
+      "cuda_initialized": true,
+      "device": 1,
+      "free_bytes": 80878895104,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4196864,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "sglang.parallel_state.init_model_parallel_group[attn_cp].before",
+      "cuda_initialized": true,
+      "device": 1,
+      "free_bytes": 80878895104,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4196864,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "sglang.GroupCoordinator.__init__[attn_cp].before",
+      "cuda_initialized": true,
+      "device": 1,
+      "free_bytes": 80878895104,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4196864,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[attn_cp:device].before",
+      "cuda_initialized": true,
+      "device": 1,
+      "free_bytes": 80878895104,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4197376,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[attn_cp:device].after",
+      "cuda_initialized": true,
+      "device": 1,
+      "free_bytes": 80878895104,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4197376,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[attn_cp:cpu].before",
+      "cuda_initialized": true,
+      "device": 1,
+      "free_bytes": 80878895104,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4197376,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[attn_cp:cpu].after",
+      "cuda_initialized": true,
+      "device": 1,
+      "free_bytes": 80878895104,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4197376,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[attn_cp:device].before",
+      "cuda_initialized": true,
+      "device": 1,
+      "free_bytes": 80878895104,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4197376,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[attn_cp:device].after",
+      "cuda_initialized": true,
+      "device": 1,
+      "free_bytes": 80342024192,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4197376,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[attn_cp:cpu].before",
+      "cuda_initialized": true,
+      "device": 1,
+      "free_bytes": 80342024192,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4197376,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[attn_cp:cpu].after",
+      "cuda_initialized": true,
+      "device": 1,
+      "free_bytes": 80342024192,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4197376,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[attn_cp:device].before",
+      "cuda_initialized": true,
+      "device": 1,
+      "free_bytes": 80342024192,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4197888,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[attn_cp:device].after",
+      "cuda_initialized": true,
+      "device": 1,
+      "free_bytes": 80342024192,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4197888,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[attn_cp:cpu].before",
+      "cuda_initialized": true,
+      "device": 1,
+      "free_bytes": 80342024192,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4197888,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[attn_cp:cpu].after",
+      "cuda_initialized": true,
+      "device": 1,
+      "free_bytes": 80342024192,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4197888,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[attn_cp:device].before",
+      "cuda_initialized": true,
+      "device": 1,
+      "free_bytes": 80342024192,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4197888,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[attn_cp:device].after",
+      "cuda_initialized": true,
+      "device": 1,
+      "free_bytes": 80342024192,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4197888,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[attn_cp:cpu].before",
+      "cuda_initialized": true,
+      "device": 1,
+      "free_bytes": 80342024192,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4197888,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[attn_cp:cpu].after",
+      "cuda_initialized": true,
+      "device": 1,
+      "free_bytes": 80342024192,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4197888,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "sglang.GroupCoordinator.__init__[attn_cp].after",
+      "cuda_initialized": true,
+      "device": 1,
+      "free_bytes": 80342024192,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4197376,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "sglang.parallel_state.init_model_parallel_group[attn_cp].after",
+      "cuda_initialized": true,
+      "device": 1,
+      "free_bytes": 80342024192,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4197376,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "sglang.parallel_state.init_model_parallel_group[moe_dp].before",
+      "cuda_initialized": true,
+      "device": 1,
+      "free_bytes": 80342024192,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4197376,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "sglang.GroupCoordinator.__init__[moe_dp].before",
+      "cuda_initialized": true,
+      "device": 1,
+      "free_bytes": 80342024192,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4197376,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[moe_dp:device].before",
+      "cuda_initialized": true,
+      "device": 1,
+      "free_bytes": 80342024192,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4197888,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[moe_dp:device].after",
+      "cuda_initialized": true,
+      "device": 1,
+      "free_bytes": 80342024192,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4197888,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[moe_dp:cpu].before",
+      "cuda_initialized": true,
+      "device": 1,
+      "free_bytes": 80342024192,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4197888,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[moe_dp:cpu].after",
+      "cuda_initialized": true,
+      "device": 1,
+      "free_bytes": 80342024192,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4197888,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[moe_dp:device].before",
+      "cuda_initialized": true,
+      "device": 1,
+      "free_bytes": 80342024192,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4197888,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[moe_dp:device].after",
+      "cuda_initialized": true,
+      "device": 1,
+      "free_bytes": 79805153280,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4197888,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[moe_dp:cpu].before",
+      "cuda_initialized": true,
+      "device": 1,
+      "free_bytes": 79805153280,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4197888,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[moe_dp:cpu].after",
+      "cuda_initialized": true,
+      "device": 1,
+      "free_bytes": 79805153280,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4197888,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[moe_dp:device].before",
+      "cuda_initialized": true,
+      "device": 1,
+      "free_bytes": 79805153280,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4198400,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[moe_dp:device].after",
+      "cuda_initialized": true,
+      "device": 1,
+      "free_bytes": 79805153280,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4198400,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[moe_dp:cpu].before",
+      "cuda_initialized": true,
+      "device": 1,
+      "free_bytes": 79805153280,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4198400,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[moe_dp:cpu].after",
+      "cuda_initialized": true,
+      "device": 1,
+      "free_bytes": 79805153280,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4198400,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[moe_dp:device].before",
+      "cuda_initialized": true,
+      "device": 1,
+      "free_bytes": 79805153280,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4198400,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[moe_dp:device].after",
+      "cuda_initialized": true,
+      "device": 1,
+      "free_bytes": 79805153280,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4198400,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[moe_dp:cpu].before",
+      "cuda_initialized": true,
+      "device": 1,
+      "free_bytes": 79805153280,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4198400,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[moe_dp:cpu].after",
+      "cuda_initialized": true,
+      "device": 1,
+      "free_bytes": 79805153280,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4198400,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "sglang.GroupCoordinator.__init__[moe_dp].after",
+      "cuda_initialized": true,
+      "device": 1,
+      "free_bytes": 79805153280,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4197888,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "sglang.parallel_state.init_model_parallel_group[moe_dp].after",
+      "cuda_initialized": true,
+      "device": 1,
+      "free_bytes": 79805153280,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4197888,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "sglang.parallel_state.init_model_parallel_group[moe_ep].before",
+      "cuda_initialized": true,
+      "device": 1,
+      "free_bytes": 79805153280,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4197888,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "sglang.GroupCoordinator.__init__[moe_ep].before",
+      "cuda_initialized": true,
+      "device": 1,
+      "free_bytes": 79805153280,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4197888,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[moe_ep:device].before",
+      "cuda_initialized": true,
+      "device": 1,
+      "free_bytes": 79805153280,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4198400,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[moe_ep:device].after",
+      "cuda_initialized": true,
+      "device": 1,
+      "free_bytes": 79805153280,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4198400,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[moe_ep:cpu].before",
+      "cuda_initialized": true,
+      "device": 1,
+      "free_bytes": 79805153280,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4198400,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[moe_ep:cpu].after",
+      "cuda_initialized": true,
+      "device": 1,
+      "free_bytes": 79805153280,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4198400,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[moe_ep:device].before",
+      "cuda_initialized": true,
+      "device": 1,
+      "free_bytes": 79805153280,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4198400,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[moe_ep:device].after",
+      "cuda_initialized": true,
+      "device": 1,
+      "free_bytes": 79268282368,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4198400,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[moe_ep:cpu].before",
+      "cuda_initialized": true,
+      "device": 1,
+      "free_bytes": 79268282368,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4198400,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[moe_ep:cpu].after",
+      "cuda_initialized": true,
+      "device": 1,
+      "free_bytes": 79268282368,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4198400,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[moe_ep:device].before",
+      "cuda_initialized": true,
+      "device": 1,
+      "free_bytes": 79268282368,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4198912,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[moe_ep:device].after",
+      "cuda_initialized": true,
+      "device": 1,
+      "free_bytes": 79268282368,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4198912,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[moe_ep:cpu].before",
+      "cuda_initialized": true,
+      "device": 1,
+      "free_bytes": 79268282368,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4198912,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[moe_ep:cpu].after",
+      "cuda_initialized": true,
+      "device": 1,
+      "free_bytes": 79268282368,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4198912,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[moe_ep:device].before",
+      "cuda_initialized": true,
+      "device": 1,
+      "free_bytes": 79268282368,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4198912,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[moe_ep:device].after",
+      "cuda_initialized": true,
+      "device": 1,
+      "free_bytes": 79268282368,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4198912,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[moe_ep:cpu].before",
+      "cuda_initialized": true,
+      "device": 1,
+      "free_bytes": 79268282368,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4198912,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[moe_ep:cpu].after",
+      "cuda_initialized": true,
+      "device": 1,
+      "free_bytes": 79268282368,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4198912,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "sglang.GroupCoordinator.__init__[moe_ep].after",
+      "cuda_initialized": true,
+      "device": 1,
+      "free_bytes": 79268282368,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4198400,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "sglang.parallel_state.init_model_parallel_group[moe_ep].after",
+      "cuda_initialized": true,
+      "device": 1,
+      "free_bytes": 79268282368,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4198400,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "sglang.parallel_state.init_model_parallel_group[pp].before",
+      "cuda_initialized": true,
+      "device": 1,
+      "free_bytes": 79268282368,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4198400,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "sglang.GroupCoordinator.__init__[pp].before",
+      "cuda_initialized": true,
+      "device": 1,
+      "free_bytes": 79268282368,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4198400,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[pp:device].before",
+      "cuda_initialized": true,
+      "device": 1,
+      "free_bytes": 79268282368,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4198912,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[pp:device].after",
+      "cuda_initialized": true,
+      "device": 1,
+      "free_bytes": 79268282368,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4198912,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[pp:cpu].before",
+      "cuda_initialized": true,
+      "device": 1,
+      "free_bytes": 79268282368,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4198912,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[pp:cpu].after",
+      "cuda_initialized": true,
+      "device": 1,
+      "free_bytes": 79268282368,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4198912,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[pp:device].before",
+      "cuda_initialized": true,
+      "device": 1,
+      "free_bytes": 79268282368,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4198912,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[pp:device].after",
+      "cuda_initialized": true,
+      "device": 1,
+      "free_bytes": 78731411456,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4198912,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[pp:cpu].before",
+      "cuda_initialized": true,
+      "device": 1,
+      "free_bytes": 78731411456,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4198912,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[pp:cpu].after",
+      "cuda_initialized": true,
+      "device": 1,
+      "free_bytes": 78731411456,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4198912,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[pp:device].before",
+      "cuda_initialized": true,
+      "device": 1,
+      "free_bytes": 78731411456,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4199424,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[pp:device].after",
+      "cuda_initialized": true,
+      "device": 1,
+      "free_bytes": 78731411456,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4199424,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[pp:cpu].before",
+      "cuda_initialized": true,
+      "device": 1,
+      "free_bytes": 78731411456,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4199424,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[pp:cpu].after",
+      "cuda_initialized": true,
+      "device": 1,
+      "free_bytes": 78731411456,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4199424,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[pp:device].before",
+      "cuda_initialized": true,
+      "device": 1,
+      "free_bytes": 78731411456,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4199424,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[pp:device].after",
+      "cuda_initialized": true,
+      "device": 1,
+      "free_bytes": 78731411456,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4199424,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[pp:cpu].before",
+      "cuda_initialized": true,
+      "device": 1,
+      "free_bytes": 78731411456,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4199424,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[pp:cpu].after",
+      "cuda_initialized": true,
+      "device": 1,
+      "free_bytes": 78731411456,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4199424,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "sglang.GroupCoordinator.__init__[pp].after",
+      "cuda_initialized": true,
+      "device": 1,
+      "free_bytes": 78731411456,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4198912,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "sglang.parallel_state.init_model_parallel_group[pp].after",
+      "cuda_initialized": true,
+      "device": 1,
+      "free_bytes": 78731411456,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4198912,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "sglang.parallel_state.init_model_parallel_group[self_pp].before",
+      "cuda_initialized": true,
+      "device": 1,
+      "free_bytes": 78731411456,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4198912,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "sglang.GroupCoordinator.__init__[self_pp].before",
+      "cuda_initialized": true,
+      "device": 1,
+      "free_bytes": 78731411456,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4198912,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[self_pp:device].before",
+      "cuda_initialized": true,
+      "device": 1,
+      "free_bytes": 78731411456,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4199424,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[self_pp:device].after",
+      "cuda_initialized": true,
+      "device": 1,
+      "free_bytes": 78731411456,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4199424,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[self_pp:cpu].before",
+      "cuda_initialized": true,
+      "device": 1,
+      "free_bytes": 78731411456,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4199424,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[self_pp:cpu].after",
+      "cuda_initialized": true,
+      "device": 1,
+      "free_bytes": 78731411456,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4199424,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[self_pp:device].before",
+      "cuda_initialized": true,
+      "device": 1,
+      "free_bytes": 78731411456,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4199424,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[self_pp:device].after",
+      "cuda_initialized": true,
+      "device": 1,
+      "free_bytes": 78194540544,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4199424,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[self_pp:cpu].before",
+      "cuda_initialized": true,
+      "device": 1,
+      "free_bytes": 78194540544,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4199424,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[self_pp:cpu].after",
+      "cuda_initialized": true,
+      "device": 1,
+      "free_bytes": 78194540544,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4199424,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[self_pp:device].before",
+      "cuda_initialized": true,
+      "device": 1,
+      "free_bytes": 78194540544,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4199936,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[self_pp:device].after",
+      "cuda_initialized": true,
+      "device": 1,
+      "free_bytes": 78194540544,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4199936,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[self_pp:cpu].before",
+      "cuda_initialized": true,
+      "device": 1,
+      "free_bytes": 78194540544,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4199936,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[self_pp:cpu].after",
+      "cuda_initialized": true,
+      "device": 1,
+      "free_bytes": 78194540544,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4199936,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[self_pp:device].before",
+      "cuda_initialized": true,
+      "device": 1,
+      "free_bytes": 78194540544,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4199936,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[self_pp:device].after",
+      "cuda_initialized": true,
+      "device": 1,
+      "free_bytes": 78194540544,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4199936,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[self_pp:cpu].before",
+      "cuda_initialized": true,
+      "device": 1,
+      "free_bytes": 78194540544,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4199936,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[self_pp:cpu].after",
+      "cuda_initialized": true,
+      "device": 1,
+      "free_bytes": 78194540544,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4199936,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "sglang.GroupCoordinator.__init__[self_pp].after",
+      "cuda_initialized": true,
+      "device": 1,
+      "free_bytes": 78194540544,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4199424,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "sglang.parallel_state.init_model_parallel_group[self_pp].after",
+      "cuda_initialized": true,
+      "device": 1,
+      "free_bytes": 78194540544,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4199424,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "sglang.bootstrap.initialize_model_parallel.after",
+      "cuda_initialized": true,
+      "device": 1,
+      "free_bytes": 78194540544,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4199424,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "sglang.bootstrap._init_parallel_groups.after",
+      "cuda_initialized": true,
+      "device": 1,
+      "free_bytes": 78194540544,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4199424,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "sglang.bootstrap.init_parallel_runtime.after",
+      "cuda_initialized": true,
+      "device": 1,
+      "free_bytes": 78194540544,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4199424,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "sglang.bootstrap.measure_pre_model_load_memory.before",
+      "cuda_initialized": true,
+      "device": 1,
+      "free_bytes": 78194475008,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4199424,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "sglang.bootstrap.measure_pre_model_load_memory.after",
+      "cuda_initialized": true,
+      "device": 1,
+      "free_bytes": 78196572160,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4199424,
+      "reserved_bytes": 23068672
+    },
+    {
+      "stage": "sglang.srt.model_executor.model_runner.load_model.before",
+      "cuda_initialized": true,
+      "device": 1,
+      "free_bytes": 78196572160,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 12186624,
+      "reserved_bytes": 23068672
+    },
+    {
+      "stage": "sglang.bootstrap.maybe_init_shared_mooncake_transfer_engine.before",
+      "cuda_initialized": true,
+      "device": 2,
+      "free_bytes": 84647477248,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 0,
+      "reserved_bytes": 0
+    },
+    {
+      "stage": "sglang.bootstrap.maybe_init_shared_mooncake_transfer_engine.after",
+      "cuda_initialized": true,
+      "device": 2,
+      "free_bytes": 84647477248,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 0,
+      "reserved_bytes": 0
+    },
+    {
+      "stage": "sglang.bootstrap._init_parallel_groups.before",
+      "cuda_initialized": true,
+      "device": 2,
+      "free_bytes": 84647477248,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 0,
+      "reserved_bytes": 0
+    },
+    {
+      "stage": "sglang.bootstrap.init_distributed_environment.before",
+      "cuda_initialized": true,
+      "device": 2,
+      "free_bytes": 84647477248,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 0,
+      "reserved_bytes": 0
+    },
+    {
+      "stage": "torch.distributed.init_process_group.before",
+      "cuda_initialized": true,
+      "device": 2,
+      "free_bytes": 84647477248,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 0,
+      "reserved_bytes": 0
+    },
+    {
+      "stage": "torch.distributed.init_process_group.after",
+      "cuda_initialized": true,
+      "device": 2,
+      "free_bytes": 83621969920,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 0,
+      "reserved_bytes": 0
+    },
+    {
+      "stage": "sglang.parallel_state.init_world_group.before",
+      "cuda_initialized": true,
+      "device": 2,
+      "free_bytes": 83621969920,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 0,
+      "reserved_bytes": 0
+    },
+    {
+      "stage": "sglang.GroupCoordinator.__init__[world].before",
+      "cuda_initialized": true,
+      "device": 2,
+      "free_bytes": 83621969920,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 0,
+      "reserved_bytes": 0
+    },
+    {
+      "stage": "torch.distributed.new_group[world:device].before",
+      "cuda_initialized": true,
+      "device": 2,
+      "free_bytes": 83619872768,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 512,
+      "reserved_bytes": 2097152
+    },
+    {
+      "stage": "torch.distributed.new_group[world:device].after",
+      "cuda_initialized": true,
+      "device": 2,
+      "free_bytes": 82747457536,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 512,
+      "reserved_bytes": 2097152
+    },
+    {
+      "stage": "torch.distributed.new_group[world:cpu].before",
+      "cuda_initialized": true,
+      "device": 2,
+      "free_bytes": 82747457536,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 512,
+      "reserved_bytes": 2097152
+    },
+    {
+      "stage": "torch.distributed.new_group[world:cpu].after",
+      "cuda_initialized": true,
+      "device": 2,
+      "free_bytes": 82747457536,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 512,
+      "reserved_bytes": 2097152
+    },
+    {
+      "stage": "sglang.GroupCoordinator.__init__[world].after",
+      "cuda_initialized": true,
+      "device": 2,
+      "free_bytes": 82747457536,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 512,
+      "reserved_bytes": 2097152
+    },
+    {
+      "stage": "sglang.parallel_state.init_world_group.after",
+      "cuda_initialized": true,
+      "device": 2,
+      "free_bytes": 82747457536,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 512,
+      "reserved_bytes": 2097152
+    },
+    {
+      "stage": "sglang.bootstrap.init_distributed_environment.after",
+      "cuda_initialized": true,
+      "device": 2,
+      "free_bytes": 82747457536,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 512,
+      "reserved_bytes": 2097152
+    },
+    {
+      "stage": "sglang.bootstrap.initialize_model_parallel.before",
+      "cuda_initialized": true,
+      "device": 2,
+      "free_bytes": 82747457536,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 512,
+      "reserved_bytes": 2097152
+    },
+    {
+      "stage": "sglang.parallel_state.init_model_parallel_group[tp].before",
+      "cuda_initialized": true,
+      "device": 2,
+      "free_bytes": 82747457536,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 512,
+      "reserved_bytes": 2097152
+    },
+    {
+      "stage": "sglang.GroupCoordinator.__init__[tp].before",
+      "cuda_initialized": true,
+      "device": 2,
+      "free_bytes": 82747457536,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 512,
+      "reserved_bytes": 2097152
+    },
+    {
+      "stage": "torch.distributed.new_group[tp:device].before",
+      "cuda_initialized": true,
+      "device": 2,
+      "free_bytes": 82747457536,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 1024,
+      "reserved_bytes": 2097152
+    },
+    {
+      "stage": "torch.distributed.new_group[tp:device].after",
+      "cuda_initialized": true,
+      "device": 2,
+      "free_bytes": 81872945152,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 1024,
+      "reserved_bytes": 2097152
+    },
+    {
+      "stage": "torch.distributed.new_group[tp:cpu].before",
+      "cuda_initialized": true,
+      "device": 2,
+      "free_bytes": 81872945152,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 1024,
+      "reserved_bytes": 2097152
+    },
+    {
+      "stage": "torch.distributed.new_group[tp:cpu].after",
+      "cuda_initialized": true,
+      "device": 2,
+      "free_bytes": 81872945152,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 1024,
+      "reserved_bytes": 2097152
+    },
+    {
+      "stage": "sglang.srt.distributed.device_communicators.pynccl.PyNcclCommunicator.__init__.before",
+      "cuda_initialized": true,
+      "device": 2,
+      "free_bytes": 81872945152,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 1024,
+      "reserved_bytes": 2097152
+    },
+    {
+      "stage": "sglang.srt.distributed.device_communicators.pynccl.PyNcclCommunicator.__init__.after",
+      "cuda_initialized": true,
+      "device": 2,
+      "free_bytes": 80927129600,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 1024,
+      "reserved_bytes": 4194304
+    },
+    {
+      "stage": "sglang.GroupCoordinator.__init__[tp].after",
+      "cuda_initialized": true,
+      "device": 2,
+      "free_bytes": 80878895104,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4196864,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "sglang.parallel_state.init_model_parallel_group[tp].after",
+      "cuda_initialized": true,
+      "device": 2,
+      "free_bytes": 80878895104,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4196864,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "sglang.parallel_state.init_model_parallel_group[attn_cp].before",
+      "cuda_initialized": true,
+      "device": 2,
+      "free_bytes": 80878895104,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4196864,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "sglang.GroupCoordinator.__init__[attn_cp].before",
+      "cuda_initialized": true,
+      "device": 2,
+      "free_bytes": 80878895104,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4196864,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[attn_cp:device].before",
+      "cuda_initialized": true,
+      "device": 2,
+      "free_bytes": 80878895104,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4197376,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[attn_cp:device].after",
+      "cuda_initialized": true,
+      "device": 2,
+      "free_bytes": 80878895104,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4197376,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[attn_cp:cpu].before",
+      "cuda_initialized": true,
+      "device": 2,
+      "free_bytes": 80878895104,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4197376,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[attn_cp:cpu].after",
+      "cuda_initialized": true,
+      "device": 2,
+      "free_bytes": 80878895104,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4197376,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[attn_cp:device].before",
+      "cuda_initialized": true,
+      "device": 2,
+      "free_bytes": 80878895104,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4197376,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[attn_cp:device].after",
+      "cuda_initialized": true,
+      "device": 2,
+      "free_bytes": 80878895104,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4197376,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[attn_cp:cpu].before",
+      "cuda_initialized": true,
+      "device": 2,
+      "free_bytes": 80878895104,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4197376,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[attn_cp:cpu].after",
+      "cuda_initialized": true,
+      "device": 2,
+      "free_bytes": 80878895104,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4197376,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[attn_cp:device].before",
+      "cuda_initialized": true,
+      "device": 2,
+      "free_bytes": 80878895104,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4197376,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[attn_cp:device].after",
+      "cuda_initialized": true,
+      "device": 2,
+      "free_bytes": 80342024192,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4197376,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[attn_cp:cpu].before",
+      "cuda_initialized": true,
+      "device": 2,
+      "free_bytes": 80342024192,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4197376,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[attn_cp:cpu].after",
+      "cuda_initialized": true,
+      "device": 2,
+      "free_bytes": 80342024192,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4197376,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[attn_cp:device].before",
+      "cuda_initialized": true,
+      "device": 2,
+      "free_bytes": 80342024192,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4197888,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[attn_cp:device].after",
+      "cuda_initialized": true,
+      "device": 2,
+      "free_bytes": 80342024192,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4197888,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[attn_cp:cpu].before",
+      "cuda_initialized": true,
+      "device": 2,
+      "free_bytes": 80342024192,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4197888,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[attn_cp:cpu].after",
+      "cuda_initialized": true,
+      "device": 2,
+      "free_bytes": 80342024192,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4197888,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "sglang.GroupCoordinator.__init__[attn_cp].after",
+      "cuda_initialized": true,
+      "device": 2,
+      "free_bytes": 80342024192,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4197376,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "sglang.parallel_state.init_model_parallel_group[attn_cp].after",
+      "cuda_initialized": true,
+      "device": 2,
+      "free_bytes": 80342024192,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4197376,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "sglang.parallel_state.init_model_parallel_group[moe_dp].before",
+      "cuda_initialized": true,
+      "device": 2,
+      "free_bytes": 80342024192,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4197376,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "sglang.GroupCoordinator.__init__[moe_dp].before",
+      "cuda_initialized": true,
+      "device": 2,
+      "free_bytes": 80342024192,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4197376,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[moe_dp:device].before",
+      "cuda_initialized": true,
+      "device": 2,
+      "free_bytes": 80342024192,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4197888,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[moe_dp:device].after",
+      "cuda_initialized": true,
+      "device": 2,
+      "free_bytes": 80342024192,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4197888,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[moe_dp:cpu].before",
+      "cuda_initialized": true,
+      "device": 2,
+      "free_bytes": 80342024192,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4197888,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[moe_dp:cpu].after",
+      "cuda_initialized": true,
+      "device": 2,
+      "free_bytes": 80342024192,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4197888,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[moe_dp:device].before",
+      "cuda_initialized": true,
+      "device": 2,
+      "free_bytes": 80342024192,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4197888,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[moe_dp:device].after",
+      "cuda_initialized": true,
+      "device": 2,
+      "free_bytes": 80342024192,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4197888,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[moe_dp:cpu].before",
+      "cuda_initialized": true,
+      "device": 2,
+      "free_bytes": 80342024192,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4197888,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[moe_dp:cpu].after",
+      "cuda_initialized": true,
+      "device": 2,
+      "free_bytes": 80342024192,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4197888,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[moe_dp:device].before",
+      "cuda_initialized": true,
+      "device": 2,
+      "free_bytes": 80342024192,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4197888,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[moe_dp:device].after",
+      "cuda_initialized": true,
+      "device": 2,
+      "free_bytes": 79805153280,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4197888,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[moe_dp:cpu].before",
+      "cuda_initialized": true,
+      "device": 2,
+      "free_bytes": 79805153280,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4197888,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[moe_dp:cpu].after",
+      "cuda_initialized": true,
+      "device": 2,
+      "free_bytes": 79805153280,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4197888,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[moe_dp:device].before",
+      "cuda_initialized": true,
+      "device": 2,
+      "free_bytes": 79805153280,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4198400,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[moe_dp:device].after",
+      "cuda_initialized": true,
+      "device": 2,
+      "free_bytes": 79805153280,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4198400,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[moe_dp:cpu].before",
+      "cuda_initialized": true,
+      "device": 2,
+      "free_bytes": 79805153280,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4198400,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[moe_dp:cpu].after",
+      "cuda_initialized": true,
+      "device": 2,
+      "free_bytes": 79805153280,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4198400,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "sglang.GroupCoordinator.__init__[moe_dp].after",
+      "cuda_initialized": true,
+      "device": 2,
+      "free_bytes": 79805153280,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4197888,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "sglang.parallel_state.init_model_parallel_group[moe_dp].after",
+      "cuda_initialized": true,
+      "device": 2,
+      "free_bytes": 79805153280,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4197888,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "sglang.parallel_state.init_model_parallel_group[moe_ep].before",
+      "cuda_initialized": true,
+      "device": 2,
+      "free_bytes": 79805153280,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4197888,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "sglang.GroupCoordinator.__init__[moe_ep].before",
+      "cuda_initialized": true,
+      "device": 2,
+      "free_bytes": 79805153280,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4197888,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[moe_ep:device].before",
+      "cuda_initialized": true,
+      "device": 2,
+      "free_bytes": 79805153280,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4198400,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[moe_ep:device].after",
+      "cuda_initialized": true,
+      "device": 2,
+      "free_bytes": 79805153280,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4198400,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[moe_ep:cpu].before",
+      "cuda_initialized": true,
+      "device": 2,
+      "free_bytes": 79805153280,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4198400,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[moe_ep:cpu].after",
+      "cuda_initialized": true,
+      "device": 2,
+      "free_bytes": 79805153280,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4198400,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[moe_ep:device].before",
+      "cuda_initialized": true,
+      "device": 2,
+      "free_bytes": 79805153280,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4198400,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[moe_ep:device].after",
+      "cuda_initialized": true,
+      "device": 2,
+      "free_bytes": 79805153280,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4198400,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[moe_ep:cpu].before",
+      "cuda_initialized": true,
+      "device": 2,
+      "free_bytes": 79805153280,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4198400,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[moe_ep:cpu].after",
+      "cuda_initialized": true,
+      "device": 2,
+      "free_bytes": 79805153280,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4198400,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[moe_ep:device].before",
+      "cuda_initialized": true,
+      "device": 2,
+      "free_bytes": 79805153280,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4198400,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[moe_ep:device].after",
+      "cuda_initialized": true,
+      "device": 2,
+      "free_bytes": 79268282368,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4198400,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[moe_ep:cpu].before",
+      "cuda_initialized": true,
+      "device": 2,
+      "free_bytes": 79268282368,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4198400,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[moe_ep:cpu].after",
+      "cuda_initialized": true,
+      "device": 2,
+      "free_bytes": 79268282368,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4198400,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[moe_ep:device].before",
+      "cuda_initialized": true,
+      "device": 2,
+      "free_bytes": 79268282368,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4198912,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[moe_ep:device].after",
+      "cuda_initialized": true,
+      "device": 2,
+      "free_bytes": 79268282368,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4198912,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[moe_ep:cpu].before",
+      "cuda_initialized": true,
+      "device": 2,
+      "free_bytes": 79268282368,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4198912,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[moe_ep:cpu].after",
+      "cuda_initialized": true,
+      "device": 2,
+      "free_bytes": 79268282368,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4198912,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "sglang.GroupCoordinator.__init__[moe_ep].after",
+      "cuda_initialized": true,
+      "device": 2,
+      "free_bytes": 79268282368,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4198400,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "sglang.parallel_state.init_model_parallel_group[moe_ep].after",
+      "cuda_initialized": true,
+      "device": 2,
+      "free_bytes": 79268282368,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4198400,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "sglang.parallel_state.init_model_parallel_group[pp].before",
+      "cuda_initialized": true,
+      "device": 2,
+      "free_bytes": 79268282368,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4198400,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "sglang.GroupCoordinator.__init__[pp].before",
+      "cuda_initialized": true,
+      "device": 2,
+      "free_bytes": 79268282368,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4198400,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[pp:device].before",
+      "cuda_initialized": true,
+      "device": 2,
+      "free_bytes": 79268282368,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4198912,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[pp:device].after",
+      "cuda_initialized": true,
+      "device": 2,
+      "free_bytes": 79268282368,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4198912,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[pp:cpu].before",
+      "cuda_initialized": true,
+      "device": 2,
+      "free_bytes": 79268282368,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4198912,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[pp:cpu].after",
+      "cuda_initialized": true,
+      "device": 2,
+      "free_bytes": 79268282368,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4198912,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[pp:device].before",
+      "cuda_initialized": true,
+      "device": 2,
+      "free_bytes": 79268282368,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4198912,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[pp:device].after",
+      "cuda_initialized": true,
+      "device": 2,
+      "free_bytes": 79268282368,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4198912,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[pp:cpu].before",
+      "cuda_initialized": true,
+      "device": 2,
+      "free_bytes": 79268282368,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4198912,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[pp:cpu].after",
+      "cuda_initialized": true,
+      "device": 2,
+      "free_bytes": 79268282368,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4198912,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[pp:device].before",
+      "cuda_initialized": true,
+      "device": 2,
+      "free_bytes": 79268282368,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4198912,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[pp:device].after",
+      "cuda_initialized": true,
+      "device": 2,
+      "free_bytes": 78731411456,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4198912,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[pp:cpu].before",
+      "cuda_initialized": true,
+      "device": 2,
+      "free_bytes": 78731411456,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4198912,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[pp:cpu].after",
+      "cuda_initialized": true,
+      "device": 2,
+      "free_bytes": 78731411456,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4198912,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[pp:device].before",
+      "cuda_initialized": true,
+      "device": 2,
+      "free_bytes": 78731411456,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4199424,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[pp:device].after",
+      "cuda_initialized": true,
+      "device": 2,
+      "free_bytes": 78731411456,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4199424,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[pp:cpu].before",
+      "cuda_initialized": true,
+      "device": 2,
+      "free_bytes": 78731411456,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4199424,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[pp:cpu].after",
+      "cuda_initialized": true,
+      "device": 2,
+      "free_bytes": 78731411456,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4199424,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "sglang.GroupCoordinator.__init__[pp].after",
+      "cuda_initialized": true,
+      "device": 2,
+      "free_bytes": 78731411456,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4198912,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "sglang.parallel_state.init_model_parallel_group[pp].after",
+      "cuda_initialized": true,
+      "device": 2,
+      "free_bytes": 78731411456,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4198912,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "sglang.parallel_state.init_model_parallel_group[self_pp].before",
+      "cuda_initialized": true,
+      "device": 2,
+      "free_bytes": 78731411456,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4198912,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "sglang.GroupCoordinator.__init__[self_pp].before",
+      "cuda_initialized": true,
+      "device": 2,
+      "free_bytes": 78731411456,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4198912,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[self_pp:device].before",
+      "cuda_initialized": true,
+      "device": 2,
+      "free_bytes": 78731411456,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4199424,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[self_pp:device].after",
+      "cuda_initialized": true,
+      "device": 2,
+      "free_bytes": 78731411456,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4199424,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[self_pp:cpu].before",
+      "cuda_initialized": true,
+      "device": 2,
+      "free_bytes": 78731411456,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4199424,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[self_pp:cpu].after",
+      "cuda_initialized": true,
+      "device": 2,
+      "free_bytes": 78731411456,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4199424,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[self_pp:device].before",
+      "cuda_initialized": true,
+      "device": 2,
+      "free_bytes": 78731411456,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4199424,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[self_pp:device].after",
+      "cuda_initialized": true,
+      "device": 2,
+      "free_bytes": 78731411456,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4199424,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[self_pp:cpu].before",
+      "cuda_initialized": true,
+      "device": 2,
+      "free_bytes": 78731411456,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4199424,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[self_pp:cpu].after",
+      "cuda_initialized": true,
+      "device": 2,
+      "free_bytes": 78731411456,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4199424,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[self_pp:device].before",
+      "cuda_initialized": true,
+      "device": 2,
+      "free_bytes": 78731411456,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4199424,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[self_pp:device].after",
+      "cuda_initialized": true,
+      "device": 2,
+      "free_bytes": 78194540544,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4199424,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[self_pp:cpu].before",
+      "cuda_initialized": true,
+      "device": 2,
+      "free_bytes": 78194540544,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4199424,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[self_pp:cpu].after",
+      "cuda_initialized": true,
+      "device": 2,
+      "free_bytes": 78194540544,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4199424,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[self_pp:device].before",
+      "cuda_initialized": true,
+      "device": 2,
+      "free_bytes": 78194540544,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4199936,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[self_pp:device].after",
+      "cuda_initialized": true,
+      "device": 2,
+      "free_bytes": 78194540544,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4199936,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[self_pp:cpu].before",
+      "cuda_initialized": true,
+      "device": 2,
+      "free_bytes": 78194540544,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4199936,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "torch.distributed.new_group[self_pp:cpu].after",
+      "cuda_initialized": true,
+      "device": 2,
+      "free_bytes": 78194540544,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4199936,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "sglang.GroupCoordinator.__init__[self_pp].after",
+      "cuda_initialized": true,
+      "device": 2,
+      "free_bytes": 78194540544,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4199424,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "sglang.parallel_state.init_model_parallel_group[self_pp].after",
+      "cuda_initialized": true,
+      "device": 2,
+      "free_bytes": 78194540544,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4199424,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "sglang.bootstrap.initialize_model_parallel.after",
+      "cuda_initialized": true,
+      "device": 2,
+      "free_bytes": 78194540544,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4199424,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "sglang.bootstrap._init_parallel_groups.after",
+      "cuda_initialized": true,
+      "device": 2,
+      "free_bytes": 78194540544,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4199424,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "sglang.bootstrap.init_parallel_runtime.after",
+      "cuda_initialized": true,
+      "device": 2,
+      "free_bytes": 78194540544,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4199424,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "sglang.bootstrap.measure_pre_model_load_memory.before",
+      "cuda_initialized": true,
+      "device": 2,
+      "free_bytes": 78194475008,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4199424,
+      "reserved_bytes": 25165824
+    },
+    {
+      "stage": "sglang.bootstrap.measure_pre_model_load_memory.after",
+      "cuda_initialized": true,
+      "device": 2,
+      "free_bytes": 78196572160,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 4199424,
+      "reserved_bytes": 23068672
+    },
+    {
+      "stage": "sglang.srt.model_executor.model_runner.load_model.before",
+      "cuda_initialized": true,
+      "device": 2,
+      "free_bytes": 78196572160,
+      "total_bytes": 85093777408,
+      "allocated_bytes": 12186624,
+      "reserved_bytes": 23068672
+    }
+  ]
+}

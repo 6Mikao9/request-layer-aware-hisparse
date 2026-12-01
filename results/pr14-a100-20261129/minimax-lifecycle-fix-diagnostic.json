@@ -1,0 +1,1288 @@
+{
+  "lifecycle_clean": {
+    "batch": 31,
+    "tp": 4,
+    "fixed_context_length": 12928,
+    "launch_argv_sha256": "6cd02246bbabd308a1a3cd180df152ef25b5ae124dad3cb8669783be3054160a",
+    "pair_sha256": "067a90dbf76f1a4459c60029f6fb1f5eff2d0a4c2056875556130fc31eaa0029",
+    "imports": {
+      "rank_receipts": 124,
+      "host_only_layer_rows_per_rank": [
+        2726400,
+        2726400,
+        2726400,
+        2726400
+      ]
+    },
+    "placement": {
+      "initial_import_paths": {
+        "native_resident": 26,
+        "native_host": 5
+      },
+      "prompt_placement_snapshots": [
+        {
+          "before_decode_ordinal": 1,
+          "completed_eviction_pages": 1644,
+          "requests": 31,
+          "resident_manager_pages": 373,
+          "host_only_manager_pages": 1999,
+          "requests_with_host_only_pages": 30,
+          "before_dispatch_round": 1
+        },
+        {
+          "before_decode_ordinal": 100,
+          "completed_eviction_pages": 1720,
+          "requests": 31,
+          "resident_manager_pages": 297,
+          "host_only_manager_pages": 2075,
+          "requests_with_host_only_pages": 31,
+          "before_dispatch_round": 100
+        },
+        {
+          "before_decode_ordinal": 179,
+          "completed_eviction_pages": 1780,
+          "requests": 31,
+          "resident_manager_pages": 237,
+          "host_only_manager_pages": 2135,
+          "requests_with_host_only_pages": 31,
+          "before_dispatch_round": 179
+        },
+        {
+          "before_decode_ordinal": 305,
+          "completed_eviction_pages": 1842,
+          "requests": 31,
+          "resident_manager_pages": 176,
+          "host_only_manager_pages": 2196,
+          "requests_with_host_only_pages": 31,
+          "before_dispatch_round": 305
+        },
+        {
+          "before_decode_ordinal": 435,
+          "completed_eviction_pages": 1904,
+          "requests": 31,
+          "resident_manager_pages": 118,
+          "host_only_manager_pages": 2254,
+          "requests_with_host_only_pages": 31,
+          "before_dispatch_round": 435
+        }
+      ],
+      "first_snapshot_with_host_only_before_d_ordinal": 1,
+      "first_snapshot_with_mixed_prompt_before_d_ordinal": 1,
+      "final_confirmed_prompt_placement": null,
+      "completed_eviction_pages": 1904,
+      "pending_native_work_at_last_schedule": false,
+      "pending_native_work_after_output": false,
+      "scheduled_decode_steps": 520,
+      "placement_scope": "Imported prompt history in shared scheduler page tables. New decode KV and independent TP rank misses were not measured."
+    },
+    "graph": {
+      "schema": "native-variable-b-v1",
+      "scheduler_rounds": 520,
+      "actual_b_histogram": {
+        "3": 2,
+        "8": 2,
+        "12": 4,
+        "19": 4,
+        "23": 2,
+        "28": 2,
+        "31": 504
+      },
+      "spill_pending_rounds": 8,
+      "empty_round_schedule_ns": 0,
+      "scheduler_trace_span_ns": 19267976514,
+      "scheduled_d_tokens": 15872,
+      "per_request_d_tokens": 512,
+      "ranks": [
+        {
+          "rank": 0,
+          "startup_steps_excluded": 4,
+          "execution": [
+            {
+              "actual_b": 3,
+              "graph_bucket": 4,
+              "steps": 2
+            },
+            {
+              "actual_b": 8,
+              "graph_bucket": 8,
+              "steps": 2
+            },
+            {
+              "actual_b": 12,
+              "graph_bucket": 16,
+              "steps": 4
+            },
+            {
+              "actual_b": 19,
+              "graph_bucket": 31,
+              "steps": 4
+            },
+            {
+              "actual_b": 23,
+              "graph_bucket": 31,
+              "steps": 2
+            },
+            {
+              "actual_b": 28,
+              "graph_bucket": 31,
+              "steps": 2
+            },
+            {
+              "actual_b": 31,
+              "graph_bucket": null,
+              "steps": 1
+            },
+            {
+              "actual_b": 31,
+              "graph_bucket": 31,
+              "steps": 503
+            }
+          ]
+        },
+        {
+          "rank": 1,
+          "startup_steps_excluded": 4,
+          "execution": [
+            {
+              "actual_b": 3,
+              "graph_bucket": 4,
+              "steps": 2
+            },
+            {
+              "actual_b": 8,
+              "graph_bucket": 8,
+              "steps": 2
+            },
+            {
+              "actual_b": 12,
+              "graph_bucket": 16,
+              "steps": 4
+            },
+            {
+              "actual_b": 19,
+              "graph_bucket": 31,
+              "steps": 4
+            },
+            {
+              "actual_b": 23,
+              "graph_bucket": 31,
+              "steps": 2
+            },
+            {
+              "actual_b": 28,
+              "graph_bucket": 31,
+              "steps": 2
+            },
+            {
+              "actual_b": 31,
+              "graph_bucket": null,
+              "steps": 1
+            },
+            {
+              "actual_b": 31,
+              "graph_bucket": 31,
+              "steps": 503
+            }
+          ]
+        },
+        {
+          "rank": 2,
+          "startup_steps_excluded": 4,
+          "execution": [
+            {
+              "actual_b": 3,
+              "graph_bucket": 4,
+              "steps": 2
+            },
+            {
+              "actual_b": 8,
+              "graph_bucket": 8,
+              "steps": 2
+            },
+            {
+              "actual_b": 12,
+              "graph_bucket": 16,
+              "steps": 4
+            },
+            {
+              "actual_b": 19,
+              "graph_bucket": 31,
+              "steps": 4
+            },
+            {
+              "actual_b": 23,
+              "graph_bucket": 31,
+              "steps": 2
+            },
+            {
+              "actual_b": 28,
+              "graph_bucket": 31,
+              "steps": 2
+            },
+            {
+              "actual_b": 31,
+              "graph_bucket": null,
+              "steps": 1
+            },
+            {
+              "actual_b": 31,
+              "graph_bucket": 31,
+              "steps": 503
+            }
+          ]
+        },
+        {
+          "rank": 3,
+          "startup_steps_excluded": 4,
+          "execution": [
+            {
+              "actual_b": 3,
+              "graph_bucket": 4,
+              "steps": 2
+            },
+            {
+              "actual_b": 8,
+              "graph_bucket": 8,
+              "steps": 2
+            },
+            {
+              "actual_b": 12,
+              "graph_bucket": 16,
+              "steps": 4
+            },
+            {
+              "actual_b": 19,
+              "graph_bucket": 31,
+              "steps": 4
+            },
+            {
+              "actual_b": 23,
+              "graph_bucket": 31,
+              "steps": 2
+            },
+            {
+              "actual_b": 28,
+              "graph_bucket": 31,
+              "steps": 2
+            },
+            {
+              "actual_b": 31,
+              "graph_bucket": null,
+              "steps": 1
+            },
+            {
+              "actual_b": 31,
+              "graph_bucket": 31,
+              "steps": 503
+            }
+          ]
+        }
+      ]
+    },
+    "client": {
+      "measured_d_tokens": 7936,
+      "whole_window_seconds": 9.541776081,
+      "coalesced_updates": 0,
+      "observed_request_intervals": 7936,
+      "throughput_basis": "nominal_cohort_progress",
+      "actual_window_received_tokens": 8031,
+      "actual_window_received_tokens_s": 841.6672044936872,
+      "mean_wave_tpot_ms": 37.27256281640625,
+      "decode_tokens_per_second": 831.7109867839499,
+      "start_frontier_d_ordinal": 32,
+      "end_frontier_d_ordinal": 288
+    },
+    "accuracy": {
+      "status": "performance_only",
+      "divergent_requests": 31,
+      "first_differing_d_ordinal": 1,
+      "producer_auxiliary_differences": 0
+    },
+    "output_diversity": {
+      "window": "D33-D288",
+      "single_token_requests": 0,
+      "unique_per_request": {
+        "min": 15,
+        "median": 78,
+        "max": 154
+      },
+      "dominant_fraction_median": 0.0859375,
+      "total_output_lengths": [
+        512
+      ]
+    },
+    "input_source": "same ordered cohort and sealed prefix KV as previous C runs",
+    "qualification": "Corrected null sentinel plus request-lifecycle reset; original gather; diagnostic only. Independent same-backend native continuation unresolved; 29/31 full suffixes differ from forced-reset control.",
+    "source_report_sha256": "127b078b3ca9e99b732195a0bd3aaa28558bf0a7ef93d0a17ea8f5b88f00f69e",
+    "kv_storage_receipts": [
+      {
+        "cache_groups": [
+          {
+            "block_pool_id": null,
+            "block_size": 128,
+            "group_id": 0,
+            "hot_blocks_per_request": null,
+            "layer_names_count": 60,
+            "page_bytes": 3932160,
+            "role": "hisparse_source",
+            "spec": "UniformTypeKVCacheSpecs"
+          },
+          {
+            "block_pool_id": 0,
+            "block_size": 128,
+            "group_id": 1,
+            "hot_blocks_per_request": null,
+            "layer_names_count": 60,
+            "page_bytes": 1966080,
+            "role": "hisparse_indexer",
+            "spec": "UniformTypeKVCacheSpecs"
+          },
+          {
+            "block_pool_id": 0,
+            "block_size": 128,
+            "group_id": 2,
+            "hot_blocks_per_request": null,
+            "layer_names_count": 60,
+            "page_bytes": 3932160,
+            "role": "default",
+            "spec": "HiSparseResidentSpec"
+          },
+          {
+            "block_pool_id": 0,
+            "block_size": 128,
+            "group_id": 3,
+            "hot_blocks_per_request": 32,
+            "layer_names_count": 60,
+            "page_bytes": 3932160,
+            "role": "default",
+            "spec": "HiSparseHotSpec"
+          }
+        ],
+        "gpu_block_stride": 3932160,
+        "gpu_configured_bytes": 14769192960,
+        "gpu_kv_storage_bytes": 14769192960,
+        "gpu_num_blocks": 3756,
+        "gpu_role_backing_bytes": {
+          "hisparse_hot": 14769192960,
+          "hisparse_indexer": 14769192960,
+          "hisparse_resident": 14769192960
+        },
+        "gpu_storage_minus_configured_bytes": 0,
+        "hisparse_kv_staging_storage_bytes": {
+          "cuda:0": {
+            "bytes": 62914560,
+            "disjoint_extents": 1
+          }
+        },
+        "hisparse_metadata_storage_bytes": {
+          "cpu": {
+            "bytes": 960,
+            "disjoint_extents": 60
+          },
+          "cuda:0": {
+            "bytes": 1037748,
+            "disjoint_extents": 608
+          }
+        },
+        "host_block_stride": 3932160,
+        "host_num_blocks": 3111,
+        "host_shared_regions": [
+          {
+            "bytes": 12232949760,
+            "owner": 0
+          }
+        ],
+        "host_storage_visible_bytes": 12232949760,
+        "rank": 0
+      },
+      {
+        "cache_groups": [
+          {
+            "block_pool_id": null,
+            "block_size": 128,
+            "group_id": 0,
+            "hot_blocks_per_request": null,
+            "layer_names_count": 60,
+            "page_bytes": 3932160,
+            "role": "hisparse_source",
+            "spec": "UniformTypeKVCacheSpecs"
+          },
+          {
+            "block_pool_id": 0,
+            "block_size": 128,
+            "group_id": 1,
+            "hot_blocks_per_request": null,
+            "layer_names_count": 60,
+            "page_bytes": 1966080,
+            "role": "hisparse_indexer",
+            "spec": "UniformTypeKVCacheSpecs"
+          },
+          {
+            "block_pool_id": 0,
+            "block_size": 128,
+            "group_id": 2,
+            "hot_blocks_per_request": null,
+            "layer_names_count": 60,
+            "page_bytes": 3932160,
+            "role": "default",
+            "spec": "HiSparseResidentSpec"
+          },
+          {
+            "block_pool_id": 0,
+            "block_size": 128,
+            "group_id": 3,
+            "hot_blocks_per_request": 32,
+            "layer_names_count": 60,
+            "page_bytes": 3932160,
+            "role": "default",
+            "spec": "HiSparseHotSpec"
+          }
+        ],
+        "gpu_block_stride": 3932160,
+        "gpu_configured_bytes": 14769192960,
+        "gpu_kv_storage_bytes": 14769192960,
+        "gpu_num_blocks": 3756,
+        "gpu_role_backing_bytes": {
+          "hisparse_hot": 14769192960,
+          "hisparse_indexer": 14769192960,
+          "hisparse_resident": 14769192960
+        },
+        "gpu_storage_minus_configured_bytes": 0,
+        "hisparse_kv_staging_storage_bytes": {
+          "cuda:1": {
+            "bytes": 62914560,
+            "disjoint_extents": 1
+          }
+        },
+        "hisparse_metadata_storage_bytes": {
+          "cpu": {
+            "bytes": 960,
+            "disjoint_extents": 60
+          },
+          "cuda:1": {
+            "bytes": 1037748,
+            "disjoint_extents": 608
+          }
+        },
+        "host_block_stride": 3932160,
+        "host_num_blocks": 3111,
+        "host_shared_regions": [
+          {
+            "bytes": 12232949760,
+            "owner": 1
+          }
+        ],
+        "host_storage_visible_bytes": 12232949760,
+        "rank": 1
+      },
+      {
+        "cache_groups": [
+          {
+            "block_pool_id": null,
+            "block_size": 128,
+            "group_id": 0,
+            "hot_blocks_per_request": null,
+            "layer_names_count": 60,
+            "page_bytes": 3932160,
+            "role": "hisparse_source",
+            "spec": "UniformTypeKVCacheSpecs"
+          },
+          {
+            "block_pool_id": 0,
+            "block_size": 128,
+            "group_id": 1,
+            "hot_blocks_per_request": null,
+            "layer_names_count": 60,
+            "page_bytes": 1966080,
+            "role": "hisparse_indexer",
+            "spec": "UniformTypeKVCacheSpecs"
+          },
+          {
+            "block_pool_id": 0,
+            "block_size": 128,
+            "group_id": 2,
+            "hot_blocks_per_request": null,
+            "layer_names_count": 60,
+            "page_bytes": 3932160,
+            "role": "default",
+            "spec": "HiSparseResidentSpec"
+          },
+          {
+            "block_pool_id": 0,
+            "block_size": 128,
+            "group_id": 3,
+            "hot_blocks_per_request": 32,
+            "layer_names_count": 60,
+            "page_bytes": 3932160,
+            "role": "default",
+            "spec": "HiSparseHotSpec"
+          }
+        ],
+        "gpu_block_stride": 3932160,
+        "gpu_configured_bytes": 14769192960,
+        "gpu_kv_storage_bytes": 14769192960,
+        "gpu_num_blocks": 3756,
+        "gpu_role_backing_bytes": {
+          "hisparse_hot": 14769192960,
+          "hisparse_indexer": 14769192960,
+          "hisparse_resident": 14769192960
+        },
+        "gpu_storage_minus_configured_bytes": 0,
+        "hisparse_kv_staging_storage_bytes": {
+          "cuda:2": {
+            "bytes": 62914560,
+            "disjoint_extents": 1
+          }
+        },
+        "hisparse_metadata_storage_bytes": {
+          "cpu": {
+            "bytes": 960,
+            "disjoint_extents": 60
+          },
+          "cuda:2": {
+            "bytes": 1037748,
+            "disjoint_extents": 608
+          }
+        },
+        "host_block_stride": 3932160,
+        "host_num_blocks": 3111,
+        "host_shared_regions": [
+          {
+            "bytes": 12232949760,
+            "owner": 2
+          }
+        ],
+        "host_storage_visible_bytes": 12232949760,
+        "rank": 2
+      },
+      {
+        "cache_groups": [
+          {
+            "block_pool_id": null,
+            "block_size": 128,
+            "group_id": 0,
+            "hot_blocks_per_request": null,
+            "layer_names_count": 60,
+            "page_bytes": 3932160,
+            "role": "hisparse_source",
+            "spec": "UniformTypeKVCacheSpecs"
+          },
+          {
+            "block_pool_id": 0,
+            "block_size": 128,
+            "group_id": 1,
+            "hot_blocks_per_request": null,
+            "layer_names_count": 60,
+            "page_bytes": 1966080,
+            "role": "hisparse_indexer",
+            "spec": "UniformTypeKVCacheSpecs"
+          },
+          {
+            "block_pool_id": 0,
+            "block_size": 128,
+            "group_id": 2,
+            "hot_blocks_per_request": null,
+            "layer_names_count": 60,
+            "page_bytes": 3932160,
+            "role": "default",
+            "spec": "HiSparseResidentSpec"
+          },
+          {
+            "block_pool_id": 0,
+            "block_size": 128,
+            "group_id": 3,
+            "hot_blocks_per_request": 32,
+            "layer_names_count": 60,
+            "page_bytes": 3932160,
+            "role": "default",
+            "spec": "HiSparseHotSpec"
+          }
+        ],
+        "gpu_block_stride": 3932160,
+        "gpu_configured_bytes": 14769192960,
+        "gpu_kv_storage_bytes": 14769192960,
+        "gpu_num_blocks": 3756,
+        "gpu_role_backing_bytes": {
+          "hisparse_hot": 14769192960,
+          "hisparse_indexer": 14769192960,
+          "hisparse_resident": 14769192960
+        },
+        "gpu_storage_minus_configured_bytes": 0,
+        "hisparse_kv_staging_storage_bytes": {
+          "cuda:3": {
+            "bytes": 62914560,
+            "disjoint_extents": 1
+          }
+        },
+        "hisparse_metadata_storage_bytes": {
+          "cpu": {
+            "bytes": 960,
+            "disjoint_extents": 60
+          },
+          "cuda:3": {
+            "bytes": 1037748,
+            "disjoint_extents": 608
+          }
+        },
+        "host_block_stride": 3932160,
+        "host_num_blocks": 3111,
+        "host_shared_regions": [
+          {
+            "bytes": 12232949760,
+            "owner": 3
+          }
+        ],
+        "host_storage_visible_bytes": 12232949760,
+        "rank": 3
+      }
+    ]
+  },
+  "lifecycle_output_control": {
+    "reference": "sentinel-only B31, per-step LRU reset",
+    "candidate": "lifetime reset only; same gather",
+    "exact_requests": 2,
+    "requests": 31,
+    "per_request": [
+      {
+        "index": 0,
+        "first_difference": 27,
+        "lengths": [
+          512,
+          512
+        ]
+      },
+      {
+        "index": 1,
+        "first_difference": 47,
+        "lengths": [
+          512,
+          512
+        ]
+      },
+      {
+        "index": 2,
+        "first_difference": 107,
+        "lengths": [
+          512,
+          512
+        ]
+      },
+      {
+        "index": 3,
+        "first_difference": 34,
+        "lengths": [
+          512,
+          512
+        ]
+      },
+      {
+        "index": 4,
+        "first_difference": 33,
+        "lengths": [
+          512,
+          512
+        ]
+      },
+      {
+        "index": 5,
+        "first_difference": 59,
+        "lengths": [
+          512,
+          512
+        ]
+      },
+      {
+        "index": 6,
+        "first_difference": 75,
+        "lengths": [
+          512,
+          512
+        ]
+      },
+      {
+        "index": 7,
+        "first_difference": 52,
+        "lengths": [
+          512,
+          512
+        ]
+      },
+      {
+        "index": 8,
+        "first_difference": 15,
+        "lengths": [
+          512,
+          512
+        ]
+      },
+      {
+        "index": 9,
+        "first_difference": 42,
+        "lengths": [
+          512,
+          512
+        ]
+      },
+      {
+        "index": 10,
+        "first_difference": 485,
+        "lengths": [
+          512,
+          512
+        ]
+      },
+      {
+        "index": 11,
+        "first_difference": 319,
+        "lengths": [
+          512,
+          512
+        ]
+      },
+      {
+        "index": 12,
+        "first_difference": 32,
+        "lengths": [
+          512,
+          512
+        ]
+      },
+      {
+        "index": 13,
+        "first_difference": 54,
+        "lengths": [
+          512,
+          512
+        ]
+      },
+      {
+        "index": 14,
+        "first_difference": 22,
+        "lengths": [
+          512,
+          512
+        ]
+      },
+      {
+        "index": 15,
+        "first_difference": 5,
+        "lengths": [
+          512,
+          512
+        ]
+      },
+      {
+        "index": 16,
+        "first_difference": 37,
+        "lengths": [
+          512,
+          512
+        ]
+      },
+      {
+        "index": 17,
+        "first_difference": 19,
+        "lengths": [
+          512,
+          512
+        ]
+      },
+      {
+        "index": 18,
+        "first_difference": 63,
+        "lengths": [
+          512,
+          512
+        ]
+      },
+      {
+        "index": 19,
+        "first_difference": 37,
+        "lengths": [
+          512,
+          512
+        ]
+      },
+      {
+        "index": 20,
+        "first_difference": 20,
+        "lengths": [
+          512,
+          512
+        ]
+      },
+      {
+        "index": 21,
+        "first_difference": null,
+        "lengths": [
+          512,
+          512
+        ]
+      },
+      {
+        "index": 22,
+        "first_difference": 48,
+        "lengths": [
+          512,
+          512
+        ]
+      },
+      {
+        "index": 23,
+        "first_difference": 104,
+        "lengths": [
+          512,
+          512
+        ]
+      },
+      {
+        "index": 24,
+        "first_difference": 38,
+        "lengths": [
+          512,
+          512
+        ]
+      },
+      {
+        "index": 25,
+        "first_difference": 103,
+        "lengths": [
+          512,
+          512
+        ]
+      },
+      {
+        "index": 26,
+        "first_difference": 25,
+        "lengths": [
+          512,
+          512
+        ]
+      },
+      {
+        "index": 27,
+        "first_difference": 51,
+        "lengths": [
+          512,
+          512
+        ]
+      },
+      {
+        "index": 28,
+        "first_difference": null,
+        "lengths": [
+          512,
+          512
+        ]
+      },
+      {
+        "index": 29,
+        "first_difference": 166,
+        "lengths": [
+          512,
+          512
+        ]
+      },
+      {
+        "index": 30,
+        "first_difference": 163,
+        "lengths": [
+          512,
+          512
+        ]
+      }
+    ]
+  },
+  "opaque_op_gate": {
+    "status": "passed_correctness",
+    "scope": "synthetic A100 kernel and compiled alias gate",
+    "native_compile_fake_added": true,
+    "torch_version": "2.13.0+cu130",
+    "cuda_build": "13.0",
+    "cases": {
+      "native/logical128/eager/null0": {
+        "logical_block_size": 128,
+        "row_bytes": 512,
+        "graph": false,
+        "resident_null_block": 0,
+        "first_gather_blocks": 1,
+        "repeat_gather_blocks": 0,
+        "classification": "correct"
+      },
+      "native/logical128/eager/null128": {
+        "logical_block_size": 128,
+        "row_bytes": 512,
+        "graph": false,
+        "resident_null_block": 128,
+        "first_gather_blocks": 1,
+        "repeat_gather_blocks": 0,
+        "classification": "reproduced_wrong_routing"
+      },
+      "native/logical128/graph/null0": {
+        "logical_block_size": 128,
+        "row_bytes": 512,
+        "graph": true,
+        "resident_null_block": 0,
+        "first_gather_blocks": 1,
+        "repeat_gather_blocks": 0,
+        "classification": "correct"
+      },
+      "native/logical128/graph/null128": {
+        "logical_block_size": 128,
+        "row_bytes": 512,
+        "graph": true,
+        "resident_null_block": 128,
+        "first_gather_blocks": 1,
+        "repeat_gather_blocks": 0,
+        "classification": "reproduced_wrong_routing"
+      },
+      "native/logical1/eager/null0": {
+        "logical_block_size": 1,
+        "row_bytes": 512,
+        "graph": false,
+        "resident_null_block": 0,
+        "first_gather_blocks": 1,
+        "repeat_gather_blocks": 0,
+        "classification": "correct"
+      },
+      "native/logical1/eager/null128": {
+        "logical_block_size": 1,
+        "row_bytes": 512,
+        "graph": false,
+        "resident_null_block": 128,
+        "first_gather_blocks": 1,
+        "repeat_gather_blocks": 0,
+        "classification": "reproduced_wrong_routing"
+      },
+      "native/logical1/graph/null0": {
+        "logical_block_size": 1,
+        "row_bytes": 512,
+        "graph": true,
+        "resident_null_block": 0,
+        "first_gather_blocks": 1,
+        "repeat_gather_blocks": 0,
+        "classification": "correct"
+      },
+      "native/logical1/graph/null128": {
+        "logical_block_size": 1,
+        "row_bytes": 512,
+        "graph": true,
+        "resident_null_block": 128,
+        "first_gather_blocks": 1,
+        "repeat_gather_blocks": 0,
+        "classification": "reproduced_wrong_routing"
+      },
+      "native/compiler": {
+        "path": "native",
+        "compiled_fullgraph": true,
+        "exact_alias_read": true,
+        "changed_plan_verified": true,
+        "backing_bytes": 18874368,
+        "result_bytes": 1024,
+        "cuda_peak_extra_bytes": 1024,
+        "cuda_live_extra_bytes": 1024,
+        "whole_backing_allocation_not_observed": true,
+        "profiler_clone_copy_or_gather_events": {
+          "_C_cache_ops::hisparse_gather_compact": {
+            "count": 1,
+            "self_device_memory_bytes": 0
+          },
+          "(anonymous namespace)::hisparse_gather_compact_kernel(char const*, char*, int const*, int const*, int const*, long, long, int, long, long, long, int, int, int)": {
+            "count": 1,
+            "self_device_memory_bytes": 0
+          }
+        }
+      },
+      "row_parallel/logical128/eager/null0": {
+        "logical_block_size": 128,
+        "row_bytes": 512,
+        "graph": false,
+        "resident_null_block": 0,
+        "first_gather_blocks": 1,
+        "repeat_gather_blocks": 0,
+        "classification": "correct"
+      },
+      "row_parallel/logical128/eager/null128": {
+        "logical_block_size": 128,
+        "row_bytes": 512,
+        "graph": false,
+        "resident_null_block": 128,
+        "first_gather_blocks": 1,
+        "repeat_gather_blocks": 0,
+        "classification": "reproduced_wrong_routing"
+      },
+      "row_parallel/logical128/graph/null0": {
+        "logical_block_size": 128,
+        "row_bytes": 512,
+        "graph": true,
+        "resident_null_block": 0,
+        "first_gather_blocks": 1,
+        "repeat_gather_blocks": 0,
+        "classification": "correct"
+      },
+      "row_parallel/logical128/graph/null128": {
+        "logical_block_size": 128,
+        "row_bytes": 512,
+        "graph": true,
+        "resident_null_block": 128,
+        "first_gather_blocks": 1,
+        "repeat_gather_blocks": 0,
+        "classification": "reproduced_wrong_routing"
+      },
+      "row_parallel/logical1/eager/null0": {
+        "logical_block_size": 1,
+        "row_bytes": 512,
+        "graph": false,
+        "resident_null_block": 0,
+        "first_gather_blocks": 1,
+        "repeat_gather_blocks": 0,
+        "classification": "correct"
+      },
+      "row_parallel/logical1/eager/null128": {
+        "logical_block_size": 1,
+        "row_bytes": 512,
+        "graph": false,
+        "resident_null_block": 128,
+        "first_gather_blocks": 1,
+        "repeat_gather_blocks": 0,
+        "classification": "reproduced_wrong_routing"
+      },
+      "row_parallel/logical1/graph/null0": {
+        "logical_block_size": 1,
+        "row_bytes": 512,
+        "graph": true,
+        "resident_null_block": 0,
+        "first_gather_blocks": 1,
+        "repeat_gather_blocks": 0,
+        "classification": "correct"
+      },
+      "row_parallel/logical1/graph/null128": {
+        "logical_block_size": 1,
+        "row_bytes": 512,
+        "graph": true,
+        "resident_null_block": 128,
+        "first_gather_blocks": 1,
+        "repeat_gather_blocks": 0,
+        "classification": "reproduced_wrong_routing"
+      },
+      "row_parallel/compiler": {
+        "path": "row_parallel",
+        "compiled_fullgraph": true,
+        "exact_alias_read": true,
+        "changed_plan_verified": true,
+        "backing_bytes": 18874368,
+        "result_bytes": 1024,
+        "cuda_peak_extra_bytes": 1024,
+        "cuda_live_extra_bytes": 1024,
+        "whole_backing_allocation_not_observed": true,
+        "profiler_clone_copy_or_gather_events": {
+          "hisparse_bench::page_gather": {
+            "count": 1,
+            "self_device_memory_bytes": 0
+          }
+        }
+      }
+    }
+  },
+  "qualification": "Diagnostic only; independent native continuation not validated; divergence vs forced-cache-reset run remains under audit.",
+  "profiling_attempts": [
+    {
+      "run": "lifecycle-profile",
+      "result": "failed before model load: absent profiling wrapper"
+    },
+    {
+      "run": "lifecycle-profile-v2",
+      "result": "model completed, but no Nsight or hot-payload receipts: old wave entry point omitted hooks; not profiling evidence"
+    },
+    {
+      "run": "lifecycle-profile-v3",
+      "result": "complete; exit0; actual Nsight native 96-128 coverage; 12 hot-byte receipts (3 samples x4 ranks x60 layers), sampled430325760B and mismatches0; not exhaustive correctness"
+    }
+  ],
+  "lifecycle_profile": {
+    "qualification": "profiled diagnostic only, independent native continuation unverified; three hot-byte snapshots are not exhaustive",
+    "full_batch_steps": 31,
+    "graph_span_p50_ms": 36.310022,
+    "kernel_p50_ms": {
+      "attention_merge": 0.429728,
+      "index_score_topk": 4.205167,
+      "kv_resolve_gather": 1.189954,
+      "moe_expert_gemm": 19.410316,
+      "other_gemm_and_reduction": 7.209271,
+      "other_kernels": 3.858887,
+      "sparse_attention_main": 1.929734,
+      "tp_collective_named_kernels": 3.01412
+    },
+    "kv_separate_kernel_p50_ms": {
+      "resolve": 0.855778,
+      "gather": 0.336321
+    },
+    "critical_rank_counts": {
+      "1": 2,
+      "0": 12,
+      "3": 17
+    },
+    "scope": "per-step longest Graph rank; named kernel durations overlap and are not additive end-to-end contributions",
+    "snapshots": [
+      {
+        "rank": 0,
+        "dispatch": 1,
+        "batch": 31,
+        "selected_blocks": 29760,
+        "swap_blocks": 18130,
+        "nominal_payload_bytes": 1188167680,
+        "sampled_token_rows": 72520,
+        "compared_bytes": 37130240,
+        "differing_bytes": 0,
+        "bad_lease_entries": 1860,
+        "duplicate_lease_rows": 60
+      },
+      {
+        "rank": 0,
+        "dispatch": 128,
+        "batch": 31,
+        "selected_blocks": 29760,
+        "swap_blocks": 1,
+        "nominal_payload_bytes": 65536,
+        "sampled_token_rows": 70120,
+        "compared_bytes": 35901440,
+        "differing_bytes": 0,
+        "bad_lease_entries": 0,
+        "duplicate_lease_rows": 0
+      },
+      {
+        "rank": 0,
+        "dispatch": 96,
+        "batch": 31,
+        "selected_blocks": 29760,
+        "swap_blocks": 0,
+        "nominal_payload_bytes": 0,
+        "sampled_token_rows": 67480,
+        "compared_bytes": 34549760,
+        "differing_bytes": 0,
+        "bad_lease_entries": 1860,
+        "duplicate_lease_rows": 60
+      },
+      {
+        "rank": 1,
+        "dispatch": 1,
+        "batch": 31,
+        "selected_blocks": 29760,
+        "swap_blocks": 18130,
+        "nominal_payload_bytes": 1188167680,
+        "sampled_token_rows": 72520,
+        "compared_bytes": 37130240,
+        "differing_bytes": 0,
+        "bad_lease_entries": 1860,
+        "duplicate_lease_rows": 60
+      },
+      {
+        "rank": 1,
+        "dispatch": 128,
+        "batch": 31,
+        "selected_blocks": 29760,
+        "swap_blocks": 1,
+        "nominal_payload_bytes": 65536,
+        "sampled_token_rows": 70120,
+        "compared_bytes": 35901440,
+        "differing_bytes": 0,
+        "bad_lease_entries": 0,
+        "duplicate_lease_rows": 0
+      },
+      {
+        "rank": 1,
+        "dispatch": 96,
+        "batch": 31,
+        "selected_blocks": 29760,
+        "swap_blocks": 0,
+        "nominal_payload_bytes": 0,
+        "sampled_token_rows": 67480,
+        "compared_bytes": 34549760,
+        "differing_bytes": 0,
+        "bad_lease_entries": 1860,
+        "duplicate_lease_rows": 60
+      },
+      {
+        "rank": 2,
+        "dispatch": 1,
+        "batch": 31,
+        "selected_blocks": 29760,
+        "swap_blocks": 18130,
+        "nominal_payload_bytes": 1188167680,
+        "sampled_token_rows": 72520,
+        "compared_bytes": 37130240,
+        "differing_bytes": 0,
+        "bad_lease_entries": 1860,
+        "duplicate_lease_rows": 60
+      },
+      {
+        "rank": 2,
+        "dispatch": 128,
+        "batch": 31,
+        "selected_blocks": 29760,
+        "swap_blocks": 1,
+        "nominal_payload_bytes": 65536,
+        "sampled_token_rows": 70120,
+        "compared_bytes": 35901440,
+        "differing_bytes": 0,
+        "bad_lease_entries": 0,
+        "duplicate_lease_rows": 0
+      },
+      {
+        "rank": 2,
+        "dispatch": 96,
+        "batch": 31,
+        "selected_blocks": 29760,
+        "swap_blocks": 0,
+        "nominal_payload_bytes": 0,
+        "sampled_token_rows": 67480,
+        "compared_bytes": 34549760,
+        "differing_bytes": 0,
+        "bad_lease_entries": 1860,
+        "duplicate_lease_rows": 60
+      },
+      {
+        "rank": 3,
+        "dispatch": 1,
+        "batch": 31,
+        "selected_blocks": 29760,
+        "swap_blocks": 18130,
+        "nominal_payload_bytes": 1188167680,
+        "sampled_token_rows": 72520,
+        "compared_bytes": 37130240,
+        "differing_bytes": 0,
+        "bad_lease_entries": 1860,
+        "duplicate_lease_rows": 60
+      },
+      {
+        "rank": 3,
+        "dispatch": 128,
+        "batch": 31,
+        "selected_blocks": 29760,
+        "swap_blocks": 0,
+        "nominal_payload_bytes": 0,
+        "sampled_token_rows": 70120,
+        "compared_bytes": 35901440,
+        "differing_bytes": 0,
+        "bad_lease_entries": 0,
+        "duplicate_lease_rows": 0
+      },
+      {
+        "rank": 3,
+        "dispatch": 96,
+        "batch": 31,
+        "selected_blocks": 29760,
+        "swap_blocks": 0,
+        "nominal_payload_bytes": 0,
+        "sampled_token_rows": 67480,
+        "compared_bytes": 34549760,
+        "differing_bytes": 0,
+        "bad_lease_entries": 1860,
+        "duplicate_lease_rows": 60
+      }
+    ],
+    "sampled_hot_bytes": 430325760,
+    "differing_hot_bytes": 0,
+    "hot_lease_count_warning": "The nonzero/duplicate lease counts are an unqualified heuristic on partially populated tables, not proven illegal reads; selected address range and sampled hot payload pass. Must inspect row lease state before calling this corruption."
+  }
+}

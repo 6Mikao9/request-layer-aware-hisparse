@@ -1,0 +1,195 @@
+{
+  "schema": 1,
+  "scope": "TP4 B8 fixed-length diagnostic; output consistency pending",
+  "batch": 8,
+  "warm": 32,
+  "steps": 256,
+  "arms": {
+    "A": {
+      "whole_window_seconds": 5.026463093,
+      "whole_window_tokens_s": 407.44355665360496,
+      "per_request_tpot_sample_count": 8,
+      "per_request_tpot_p50_ms": 19.633286099609375,
+      "per_request_tpot_p95_ms": 19.635054438867186,
+      "batch": 8,
+      "warm": 32,
+      "steps": 256,
+      "measured_coalesced_updates": 0,
+      "coalesced_interior_boundaries": 0,
+      "observed_request_intervals": 2048,
+      "expected_request_intervals": 2048,
+      "request_itl_p50_ms": 19.574173000000002,
+      "request_itl_p95_ms": 21.0998555,
+      "wave_frontiers_complete": true,
+      "wave_tpot_p50_ms": 19.660843999999997,
+      "wave_tpot_p95_ms": 20.388393,
+      "whole_window_wave_tpot_ms": 19.63462145703125
+    },
+    "B": {
+      "whole_window_seconds": 7.005062596,
+      "whole_window_tokens_s": 292.3599856437314,
+      "per_request_tpot_sample_count": 8,
+      "per_request_tpot_p50_ms": 27.362330089843752,
+      "per_request_tpot_p95_ms": 27.3640420703125,
+      "batch": 8,
+      "warm": 32,
+      "steps": 256,
+      "measured_coalesced_updates": 0,
+      "coalesced_interior_boundaries": 0,
+      "observed_request_intervals": 2048,
+      "expected_request_intervals": 2048,
+      "request_itl_p50_ms": 27.281594,
+      "request_itl_p95_ms": 29.491408399999997,
+      "wave_frontiers_complete": true,
+      "wave_tpot_p50_ms": 27.283799000000002,
+      "wave_tpot_p95_ms": 29.2492335,
+      "whole_window_wave_tpot_ms": 27.363525765625
+    },
+    "D": {
+      "whole_window_seconds": 5.313228298,
+      "whole_window_tokens_s": 385.4530400605797,
+      "per_request_tpot_sample_count": 8,
+      "per_request_tpot_p50_ms": 20.753335873046876,
+      "per_request_tpot_p95_ms": 20.755323237109376,
+      "batch": 8,
+      "warm": 32,
+      "steps": 256,
+      "measured_coalesced_updates": 0,
+      "coalesced_interior_boundaries": 0,
+      "observed_request_intervals": 2048,
+      "expected_request_intervals": 2048,
+      "request_itl_p50_ms": 20.731493999999998,
+      "request_itl_p95_ms": 22.1344341,
+      "wave_frontiers_complete": true,
+      "wave_tpot_p50_ms": 20.7966755,
+      "wave_tpot_p95_ms": 21.345246,
+      "whole_window_wave_tpot_ms": 20.7547980390625
+    },
+    "E": {
+      "whole_window_seconds": 5.567693162,
+      "whole_window_tokens_s": 367.83636245937214,
+      "per_request_tpot_sample_count": 8,
+      "per_request_tpot_p50_ms": 21.746530347656247,
+      "per_request_tpot_p95_ms": 21.75061129667969,
+      "batch": 8,
+      "warm": 32,
+      "steps": 256,
+      "measured_coalesced_updates": 0,
+      "coalesced_interior_boundaries": 0,
+      "observed_request_intervals": 2048,
+      "expected_request_intervals": 2048,
+      "request_itl_p50_ms": 21.707698,
+      "request_itl_p95_ms": 23.2536728,
+      "wave_frontiers_complete": true,
+      "wave_tpot_p50_ms": 21.752575,
+      "wave_tpot_p95_ms": 22.486174499999997,
+      "whole_window_wave_tpot_ms": 21.748801414062502
+    },
+    "C": {
+      "whole_window_seconds": 3.59700985,
+      "whole_window_tokens_s": 569.3617992177586,
+      "per_request_tpot_sample_count": 8,
+      "per_request_tpot_p50_ms": 14.0508108125,
+      "per_request_tpot_p95_ms": 14.051044022265625,
+      "batch": 8,
+      "warm": 32,
+      "steps": 256,
+      "measured_coalesced_updates": 0,
+      "coalesced_interior_boundaries": 0,
+      "observed_request_intervals": 2048,
+      "expected_request_intervals": 2048,
+      "request_itl_p50_ms": 13.955769,
+      "request_itl_p95_ms": 15.448342199999997,
+      "wave_frontiers_complete": true,
+      "wave_tpot_p50_ms": 13.9544255,
+      "wave_tpot_p95_ms": 15.3881325,
+      "whole_window_wave_tpot_ms": 14.0508197265625
+    }
+  },
+  "C_evidence": {
+    "cache_mode": "hybrid",
+    "requests": 8,
+    "tp": 4,
+    "rank_imports": 32,
+    "full_batch_graph_steps_per_rank": null,
+    "host_only_layer_rows_per_rank": [
+      4554240,
+      4554240,
+      4554240,
+      4554240
+    ],
+    "startup_steps_excluded_per_rank": [],
+    "pure_decode_steps_per_rank": [],
+    "steady_graph_steps_after_32_per_rank": [],
+    "resolved_runtime": {
+      "async_scheduling": true,
+      "max_concurrent_batches": 2,
+      "num_lookahead_tokens": 0,
+      "cudagraph_mode": "FULL_DECODE_ONLY"
+    }
+  },
+  "C_output_comparison": {
+    "exact_match": false,
+    "divergent_requests": 8,
+    "first_differing_ordinal": 1,
+    "per_request": [
+      {
+        "index": 0,
+        "expected_tokens": 512,
+        "observed_tokens": 512,
+        "exact_match": false,
+        "first_differing_ordinal": 1
+      },
+      {
+        "index": 1,
+        "expected_tokens": 512,
+        "observed_tokens": 512,
+        "exact_match": false,
+        "first_differing_ordinal": 1
+      },
+      {
+        "index": 2,
+        "expected_tokens": 512,
+        "observed_tokens": 512,
+        "exact_match": false,
+        "first_differing_ordinal": 1
+      },
+      {
+        "index": 3,
+        "expected_tokens": 512,
+        "observed_tokens": 512,
+        "exact_match": false,
+        "first_differing_ordinal": 1
+      },
+      {
+        "index": 4,
+        "expected_tokens": 512,
+        "observed_tokens": 512,
+        "exact_match": false,
+        "first_differing_ordinal": 1
+      },
+      {
+        "index": 5,
+        "expected_tokens": 512,
+        "observed_tokens": 512,
+        "exact_match": false,
+        "first_differing_ordinal": 1
+      },
+      {
+        "index": 6,
+        "expected_tokens": 512,
+        "observed_tokens": 512,
+        "exact_match": false,
+        "first_differing_ordinal": 1
+      },
+      {
+        "index": 7,
+        "expected_tokens": 512,
+        "observed_tokens": 512,
+        "exact_match": false,
+        "first_differing_ordinal": 1
+      }
+    ]
+  },
+  "C_pair_sha256": "3b8e5fdab198f8baa7edd0fafb59e8e44f4ca83791ac92c881684b6990aef618"
+}

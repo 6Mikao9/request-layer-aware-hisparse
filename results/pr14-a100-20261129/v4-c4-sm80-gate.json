@@ -1,0 +1,17 @@
+{
+  "model_family": "DeepSeek-V4-Flash",
+  "backend": "vLLM r29 with pinned C4 overlay",
+  "scope": "single A100; C4 slot mapping, FP8 payload and BF16 RoPE readback across a page boundary",
+  "weights_loaded": false,
+  "first_attempt": {
+    "exit_code": 1,
+    "error": "Triton compiled the original on-disk slot-mapping signature instead of the overlay"
+  },
+  "second_attempt": {
+    "exit_code": 0,
+    "slot_kernel": "8e59b504b0c068a77abbba3a398a48f8de6a62f76df0965ddc3bd9473df7bfc3",
+    "graph_replays": 3,
+    "payload": 2.0,
+    "rope": 3.0
+  }
+}

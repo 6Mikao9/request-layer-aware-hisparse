@@ -1,0 +1,22 @@
+{
+  "status": "layout_arithmetic_only_not_implemented_or_GPU_validated",
+  "basis": "B24 measured fixed main+index budget. 60 MSA K/V256B each and index256B per token/rank, 128 padding,2MiB chunks; common physical pool hypothetical. SGL native A has a different allocation layout.",
+  "rows": [
+    {
+      "mode": "D",
+      "physical_budget_bytes": 12233867264,
+      "available_chunks": 5833,
+      "full_resident_logical_capacity": 262016,
+      "required_chunks_for_253824_rows": 5580,
+      "capacity_fit": true
+    },
+    {
+      "mode": "E",
+      "physical_budget_bytes": 12233867264,
+      "available_chunks": 5833,
+      "full_resident_logical_capacity": 253824,
+      "required_chunks_for_253824_rows": 5700,
+      "capacity_fit": true
+    }
+  ]
+}

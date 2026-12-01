@@ -1,0 +1,83 @@
+"""Private B1 TP4 -> TP8 file transport inside e739 native decode transfer commit."""
+import hashlib
+import io
+import json
+import math
+import os
+from pathlib import Path
+import torch
+
+def need(ok,msg):
+    if not ok:raise ValueError(msg)
+def sha(b):return hashlib.sha256(b).hexdigest()
+def ids_hash(ids):return sha(json.dumps(ids,separators=(",",":")).encode())
+def checked(path,h):
+    b=path.read_bytes();need(sha(b)==h,"changed handoff file: "+path.name);return b
+
+def restore(root,m,rank,ids,hpool,ipool,hrows,irows):
+    need(m["schema"]=="minimax-tp4-prefill-v1" and m["index_replicas_equal"] is True and
+         m["main_source_rank_for_tp8"]==[i//2 for i in range(8)] and 0<=rank<8,"unsupported producer geometry")
+    n=len(ids)
+    need(m["prompt_tokens"]==n and ids_hash(ids)==m["input_sha256"],"wrong prompt")
+    for ix in (hrows,irows):
+        need(ix.ndim==1 and len(ix)==n and len(ix.unique())==n and int(ix.min())>=0,"invalid assigned rows")
+    need(int(irows.min())>0,"padding in logical table")
+    src=f"rank-{rank//2}"; cursor=0
+    mapping=json.loads(checked(root/src/"mapping.json",m["files"][src+"/mapping.json"]))
+    need(mapping["worker_rank"]==rank//2 and mapping["layers_checked"]==list(range(60)),"source rank proof mismatch")
+    while cursor<n:
+        rel=f"{src}/chunk-{cursor:08d}"
+        key=rel+"/receipt.json"
+        r=json.loads(checked(root/key,m["files"][key]));count=r["count"]
+        need(type(count) is int and 0<count<=n-cursor and r["prefix"]==cursor and
+             r["input_chunk_sha256"]==ids_hash(ids[cursor:cursor+count]),"wrong chunk coverage")
+        for layer in range(60):
+            fk=f"layer-{layer:02d}.pt"
+            tensors=torch.load(io.BytesIO(checked(root/rel/fk,r["files"][fk])),weights_only=True,map_location="cpu")
+            for name,dest,loc in (("main_k",hpool.k_buffer[layer],hrows),("main_v",hpool.v_buffer[layer],hrows),
+                                  ("index_k",ipool.get_index_k_buffer(layer),irows)):
+                t=tensors[name]
+                need(t.device.type=="cpu" and t.shape==(count,1,128) and dest.shape[1:]==t.shape[1:] and
+                     t.dtype==dest.dtype==torch.bfloat16,"unsupported KV geometry or dtype")
+                if name=="index_k":need(sha(t.contiguous().view(torch.uint8).numpy().tobytes())==r["index_sha256"][layer],"index SHA mismatch")
+                ix=loc[cursor:cursor+count].to(device=dest.device,dtype=torch.int64)
+                dest.index_copy_(0,ix,t.to(dest.device))
+                need(torch.equal(dest.index_select(0,ix).cpu().view(torch.uint8),t.contiguous().view(torch.uint8)),"receiver KV readback mismatch")
+        cursor+=count
+    meta=json.loads(checked(root/"response-private.json",m["response_sha256"]))["meta_info"]
+    lp=meta["output_token_logprobs"]
+    need(len(lp)==1 and lp[0][1]==m["first_token_id"] and math.isfinite(lp[0][0]),"unbound prefill output")
+    return lp[0][1],lp[0][0]
+
+
+def commit(queue,dreq):
+    import torch.distributed as dist
+    s=queue.scheduler; q=dreq.req; rank=queue.tp_rank
+    need(dist.get_world_size(queue.gloo_group)==8,"requires TP8 group")
+    try:
+        from .import_wave import entry
+        e=entry(q.rid)
+        root=Path(e["manifest"]).parent
+        m=json.loads(checked(root/"manifest.json",e["sha"]))
+        need(sha((Path(s.model_config.model_path)/"config.json").read_bytes())==m["model_config_sha256"],"wrong receiver model config")
+        ids=list(q.origin_input_ids);n=len(ids);row=q.kv.req_pool_idx
+        c=s.hisparse_coordinator
+        need(c.is_m3_hisparse and not c.skip_io and c.device_buffer_size==4096 and c.page_size==128 and
+             queue.spec_algorithm.is_none() and not dreq.is_rebootstrap and not q.output_ids and
+             q.kv.kv_allocated_len==q.kv.kv_committed_len==n and
+             not q.return_sampling_mask and (not q.return_logprob or q.logprob.top_logprobs_num==0),"requires fresh B1 text-only handoff")
+        pool=c.token_to_kv_pool_allocator.get_kvcache()
+        need(sorted(pool.index_k_layer_id_mapping)==list(range(60)) and not pool.index_kv_layer_id_mapping,"unexpected index pool")
+        from benchmarks.minimax_native_tp8_capsule import restore_hisparse
+        token,lp=restore_hisparse(e,rank,ids,c.mem_pool_host,pool,c.req_to_host_pool[row,:n].cpu(),c.req_to_token_pool.req_to_token[row,:n])
+        state=(e["sha"],q.rid,n,token,lp,os.environ['MM_TP8_NATIVE_SHA'])
+        dest=Path(os.environ["MM_WAVE_EVENTS"])/q.rid
+        dest.mkdir(parents=True,exist_ok=True)
+        with (dest/f"import-rank-{rank}.json").open("x") as f:json.dump(dict(rank=rank,manifest=state[0],rid_sha256=sha(q.rid.encode()),rows=n,readback_layers=60,first_token=token,tp8_capsule_sha256=os.environ['MM_TP8_NATIVE_SHA']),f)
+        status=(True,state)
+    except Exception as e:
+        status=(False,type(e).__name__+": "+str(e))
+    votes=[None]*8;dist.all_gather_object(votes,status,group=queue.gloo_group)
+    if any(v!=votes[0] for v in votes) or not votes[0][0]:
+        raise RuntimeError("File handoff did not commit on all ranks: "+repr([v[1] if not v[0] else "ok" for v in votes]))
+    return token,lp

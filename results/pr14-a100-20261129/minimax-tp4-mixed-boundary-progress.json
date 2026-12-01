@@ -1,0 +1,975 @@
+{
+  "updated_utc": "2026-11-29T16:24:07.251281+00:00",
+  "settings": {
+    "model": "MiniMax-M3.1-Flash",
+    "tp": 4,
+    "devices": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "numa": 0,
+    "hot_rows": 4096,
+    "top_k": 2048,
+    "context_ceiling": 12928,
+    "decode_steps": 512,
+    "warm_steps": 32,
+    "measure_steps": 256,
+    "gpu_fraction": 0.94,
+    "max_total_tokens": null,
+    "native_overlap": true
+  },
+  "sglang": {
+    "D": {
+      "arm": "D",
+      "tp": 4,
+      "series_sha256": "ce0a52f268126b02d583cd2155b978d3ca78a439e1d84ff5be89f36e6b13b3cc",
+      "boundary_scope": "observed brackets on sorted nested cohorts; no inference for untested B",
+      "searched_from_B": 8,
+      "lower_B_outside_search": [
+        1,
+        7
+      ],
+      "attempted_B": [
+        8,
+        9,
+        10
+      ],
+      "observed_B": [
+        8,
+        9,
+        10
+      ],
+      "first_observed_mixed_B": null,
+      "nonmonotonic_observed": false,
+      "resident_B_above_first_mixed": [],
+      "brackets": [],
+      "boundary": null,
+      "trials": [
+        {
+          "wave_identity": "7e12ac5a4681feb6343231156675ed24d089376f92b3b57802c51b3b33b38b62",
+          "ordered_prompt_lengths": [
+            10982,
+            8409,
+            8841,
+            10036,
+            9444,
+            10020,
+            10267,
+            8423
+          ],
+          "batch": 8,
+          "placement": "all-resident",
+          "import_placement": "all-resident",
+          "first_decode": "all-resident",
+          "first_mixed_ordinal": null,
+          "ranks_first_mixed": [],
+          "highest_offload_rank_at_first_mixed": null,
+          "steady_states": [
+            "all-resident"
+          ],
+          "summary_kind": "complete.json",
+          "output_consistency": "matching",
+          "independent_native_reference_verified": false,
+          "matching_requests": 8,
+          "import_state": {
+            "ordinal": 0,
+            "level": 0,
+            "fill_pending": false,
+            "offloaded_layers": [],
+            "offloaded_units": 0,
+            "total_units": 60
+          },
+          "transition_trace": {
+            "first_decode": {
+              "ordinal": 1,
+              "level": 0,
+              "fill_pending": false,
+              "offloaded_layers": [],
+              "offloaded_units": 0,
+              "total_units": 60
+            },
+            "committed": [],
+            "complete_through": 512
+          },
+          "full_batch_graph_steps_per_rank": [
+            512,
+            512,
+            512,
+            512
+          ],
+          "window": {
+            "first": 33,
+            "last": 288,
+            "kind": "homogeneous-resident",
+            "segments": [
+              {
+                "first": 33,
+                "last": 288,
+                "level": 0,
+                "offloaded_layers": [],
+                "offloaded_units": 0,
+                "total_units": 60
+              }
+            ]
+          },
+          "cuda_max_rank_step_ms": 19.746368408203125,
+          "cuda_tokens_s": 405.13778709185857,
+          "client_cadence": {
+            "whole_window_tokens_s": 405.0743120287358,
+            "per_request_tpot_p50_ms": 19.747993083984376,
+            "per_request_tpot_p95_ms": 19.750736590234375
+          },
+          "gpu_clocks": {
+            "0": {
+              "samples": 20,
+              "sm_mhz": [
+                1410,
+                1410
+              ],
+              "memory_mhz": [
+                1593,
+                1593
+              ]
+            },
+            "1": {
+              "samples": 20,
+              "sm_mhz": [
+                1410,
+                1410
+              ],
+              "memory_mhz": [
+                1593,
+                1593
+              ]
+            },
+            "2": {
+              "samples": 20,
+              "sm_mhz": [
+                1410,
+                1410
+              ],
+              "memory_mhz": [
+                1593,
+                1593
+              ]
+            },
+            "3": {
+              "samples": 20,
+              "sm_mhz": [
+                1410,
+                1410
+              ],
+              "memory_mhz": [
+                1593,
+                1593
+              ]
+            }
+          }
+        },
+        {
+          "wave_identity": "8efde7c16393d6f8b87108cbef58ce01dc2e4e17a08264ec7898c835219bcf78",
+          "ordered_prompt_lengths": [
+            10982,
+            8409,
+            8841,
+            10036,
+            9444,
+            10020,
+            10267,
+            8423,
+            8730
+          ],
+          "batch": 9,
+          "placement": "all-resident",
+          "import_placement": "all-resident",
+          "first_decode": "all-resident",
+          "first_mixed_ordinal": null,
+          "ranks_first_mixed": [],
+          "highest_offload_rank_at_first_mixed": null,
+          "steady_states": [
+            "all-resident"
+          ],
+          "summary_kind": "complete.json",
+          "output_consistency": "no_reference",
+          "independent_native_reference_verified": false,
+          "matching_requests": null,
+          "import_state": {
+            "ordinal": 0,
+            "level": 0,
+            "fill_pending": false,
+            "offloaded_layers": [],
+            "offloaded_units": 0,
+            "total_units": 60
+          },
+          "transition_trace": {
+            "first_decode": {
+              "ordinal": 1,
+              "level": 0,
+              "fill_pending": false,
+              "offloaded_layers": [],
+              "offloaded_units": 0,
+              "total_units": 60
+            },
+            "committed": [],
+            "complete_through": 512
+          },
+          "full_batch_graph_steps_per_rank": [
+            512,
+            512,
+            512,
+            512
+          ],
+          "window": {
+            "first": 33,
+            "last": 288,
+            "kind": "homogeneous-resident",
+            "segments": [
+              {
+                "first": 33,
+                "last": 288,
+                "level": 0,
+                "offloaded_layers": [],
+                "offloaded_units": 0,
+                "total_units": 60
+              }
+            ]
+          },
+          "cuda_max_rank_step_ms": 20.896995544433594,
+          "cuda_tokens_s": 430.6839220433945,
+          "client_cadence": {
+            "whole_window_tokens_s": 430.72017229381186,
+            "per_request_tpot_p50_ms": 20.89261013671875,
+            "per_request_tpot_p95_ms": 20.89598220625
+          },
+          "gpu_clocks": {
+            "0": {
+              "samples": 21,
+              "sm_mhz": [
+                1410,
+                1410
+              ],
+              "memory_mhz": [
+                1593,
+                1593
+              ]
+            },
+            "1": {
+              "samples": 21,
+              "sm_mhz": [
+                1410,
+                1410
+              ],
+              "memory_mhz": [
+                1593,
+                1593
+              ]
+            },
+            "2": {
+              "samples": 21,
+              "sm_mhz": [
+                1410,
+                1410
+              ],
+              "memory_mhz": [
+                1593,
+                1593
+              ]
+            },
+            "3": {
+              "samples": 21,
+              "sm_mhz": [
+                1410,
+                1410
+              ],
+              "memory_mhz": [
+                1593,
+                1593
+              ]
+            }
+          }
+        },
+        {
+          "wave_identity": "3e92d1d34b4848761f0ac35e41db2a53b911e69f2d475dc7c791a7e561e50c0b",
+          "ordered_prompt_lengths": [
+            10982,
+            8409,
+            8841,
+            10036,
+            9444,
+            10020,
+            10267,
+            8423,
+            8730,
+            9744
+          ],
+          "batch": 10,
+          "placement": "all-resident",
+          "import_placement": "all-resident",
+          "first_decode": "all-resident",
+          "first_mixed_ordinal": null,
+          "ranks_first_mixed": [],
+          "highest_offload_rank_at_first_mixed": null,
+          "steady_states": [
+            "all-resident"
+          ],
+          "summary_kind": "complete.json",
+          "output_consistency": "no_reference",
+          "independent_native_reference_verified": false,
+          "matching_requests": null,
+          "import_state": {
+            "ordinal": 0,
+            "level": 0,
+            "fill_pending": false,
+            "offloaded_layers": [],
+            "offloaded_units": 0,
+            "total_units": 60
+          },
+          "transition_trace": {
+            "first_decode": {
+              "ordinal": 1,
+              "level": 0,
+              "fill_pending": false,
+              "offloaded_layers": [],
+              "offloaded_units": 0,
+              "total_units": 60
+            },
+            "committed": [],
+            "complete_through": 512
+          },
+          "full_batch_graph_steps_per_rank": [
+            512,
+            512,
+            512,
+            512
+          ],
+          "window": {
+            "first": 33,
+            "last": 288,
+            "kind": "homogeneous-resident",
+            "segments": [
+              {
+                "first": 33,
+                "last": 288,
+                "level": 0,
+                "offloaded_layers": [],
+                "offloaded_units": 0,
+                "total_units": 60
+              }
+            ]
+          },
+          "cuda_max_rank_step_ms": 21.93320083618164,
+          "cuda_tokens_s": 455.92980589972586,
+          "client_cadence": {
+            "whole_window_tokens_s": 455.82389318385555,
+            "per_request_tpot_p50_ms": 21.935385878906253,
+            "per_request_tpot_p95_ms": 21.939930193749998
+          },
+          "gpu_clocks": {
+            "0": {
+              "samples": 22,
+              "sm_mhz": [
+                1410,
+                1410
+              ],
+              "memory_mhz": [
+                1593,
+                1593
+              ]
+            },
+            "1": {
+              "samples": 22,
+              "sm_mhz": [
+                1410,
+                1410
+              ],
+              "memory_mhz": [
+                1593,
+                1593
+              ]
+            },
+            "2": {
+              "samples": 22,
+              "sm_mhz": [
+                1410,
+                1410
+              ],
+              "memory_mhz": [
+                1593,
+                1593
+              ]
+            },
+            "3": {
+              "samples": 22,
+              "sm_mhz": [
+                1410,
+                1410
+              ],
+              "memory_mhz": [
+                1593,
+                1593
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "E": {
+      "arm": "E",
+      "tp": 4,
+      "series_sha256": "903f3e681e7b34909ea693d34793d7093620190fe7a4aea364d8a1393325cd25",
+      "boundary_scope": "observed brackets on sorted nested cohorts; no inference for untested B",
+      "searched_from_B": 8,
+      "lower_B_outside_search": [
+        1,
+        7
+      ],
+      "attempted_B": [
+        8,
+        9,
+        10
+      ],
+      "observed_B": [
+        8,
+        9,
+        10
+      ],
+      "first_observed_mixed_B": 10,
+      "nonmonotonic_observed": false,
+      "resident_B_above_first_mixed": [],
+      "brackets": [
+        {
+          "resident_B": 9,
+          "mixed_B": 10,
+          "adjacent": true,
+          "interior_attempted_B": []
+        }
+      ],
+      "boundary": {
+        "previous_all_resident_B": 9,
+        "first_mixed_B": 10,
+        "first_mixed_ordinal": 225,
+        "ranks_first_mixed": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "highest_offload_rank_at_first_mixed": 0
+      },
+      "trials": [
+        {
+          "wave_identity": "7e12ac5a4681feb6343231156675ed24d089376f92b3b57802c51b3b33b38b62",
+          "ordered_prompt_lengths": [
+            10982,
+            8409,
+            8841,
+            10036,
+            9444,
+            10020,
+            10267,
+            8423
+          ],
+          "batch": 8,
+          "placement": "all-resident",
+          "import_placement": "all-resident",
+          "first_decode": "all-resident",
+          "first_mixed_ordinal": null,
+          "ranks_first_mixed": [],
+          "highest_offload_rank_at_first_mixed": null,
+          "steady_states": [
+            "all-resident"
+          ],
+          "summary_kind": "complete.json",
+          "output_consistency": "matching",
+          "independent_native_reference_verified": false,
+          "matching_requests": 8,
+          "import_state": {
+            "ordinal": 0,
+            "level": 0,
+            "fill_pending": false,
+            "offloaded_layers": [],
+            "offloaded_units": 0,
+            "total_units": 60
+          },
+          "transition_trace": {
+            "first_decode": {
+              "ordinal": 1,
+              "level": 0,
+              "fill_pending": false,
+              "offloaded_layers": [],
+              "offloaded_units": 0,
+              "total_units": 60
+            },
+            "committed": [],
+            "complete_through": 512
+          },
+          "full_batch_graph_steps_per_rank": [
+            512,
+            512,
+            512,
+            512
+          ],
+          "window": {
+            "first": 33,
+            "last": 288,
+            "kind": "homogeneous-resident",
+            "segments": [
+              {
+                "first": 33,
+                "last": 288,
+                "level": 0,
+                "offloaded_layers": [],
+                "offloaded_units": 0,
+                "total_units": 60
+              }
+            ]
+          },
+          "cuda_max_rank_step_ms": 19.678979873657227,
+          "cuda_tokens_s": 406.52513755090524,
+          "client_cadence": {
+            "whole_window_tokens_s": 406.4935361538522,
+            "per_request_tpot_p50_ms": 19.679091185546874,
+            "per_request_tpot_p95_ms": 19.6808885078125
+          },
+          "gpu_clocks": {
+            "0": {
+              "samples": 20,
+              "sm_mhz": [
+                1410,
+                1410
+              ],
+              "memory_mhz": [
+                1593,
+                1593
+              ]
+            },
+            "1": {
+              "samples": 20,
+              "sm_mhz": [
+                1410,
+                1410
+              ],
+              "memory_mhz": [
+                1593,
+                1593
+              ]
+            },
+            "2": {
+              "samples": 20,
+              "sm_mhz": [
+                1410,
+                1410
+              ],
+              "memory_mhz": [
+                1593,
+                1593
+              ]
+            },
+            "3": {
+              "samples": 20,
+              "sm_mhz": [
+                1410,
+                1410
+              ],
+              "memory_mhz": [
+                1593,
+                1593
+              ]
+            }
+          }
+        },
+        {
+          "wave_identity": "8efde7c16393d6f8b87108cbef58ce01dc2e4e17a08264ec7898c835219bcf78",
+          "ordered_prompt_lengths": [
+            10982,
+            8409,
+            8841,
+            10036,
+            9444,
+            10020,
+            10267,
+            8423,
+            8730
+          ],
+          "batch": 9,
+          "placement": "all-resident",
+          "import_placement": "all-resident",
+          "first_decode": "all-resident",
+          "first_mixed_ordinal": null,
+          "ranks_first_mixed": [],
+          "highest_offload_rank_at_first_mixed": null,
+          "steady_states": [
+            "all-resident"
+          ],
+          "summary_kind": "complete.json",
+          "output_consistency": "no_reference",
+          "independent_native_reference_verified": false,
+          "matching_requests": null,
+          "import_state": {
+            "ordinal": 0,
+            "level": 0,
+            "fill_pending": false,
+            "offloaded_layers": [],
+            "offloaded_units": 0,
+            "total_units": 60
+          },
+          "transition_trace": {
+            "first_decode": {
+              "ordinal": 1,
+              "level": 0,
+              "fill_pending": false,
+              "offloaded_layers": [],
+              "offloaded_units": 0,
+              "total_units": 60
+            },
+            "committed": [],
+            "complete_through": 512
+          },
+          "full_batch_graph_steps_per_rank": [
+            512,
+            512,
+            512,
+            512
+          ],
+          "window": {
+            "first": 33,
+            "last": 288,
+            "kind": "homogeneous-resident",
+            "segments": [
+              {
+                "first": 33,
+                "last": 288,
+                "level": 0,
+                "offloaded_layers": [],
+                "offloaded_units": 0,
+                "total_units": 60
+              }
+            ]
+          },
+          "cuda_max_rank_step_ms": 20.99104881286621,
+          "cuda_tokens_s": 428.7541837587247,
+          "client_cadence": {
+            "whole_window_tokens_s": 428.65123257113083,
+            "per_request_tpot_p50_ms": 20.99408756640625,
+            "per_request_tpot_p95_ms": 20.997389004687502
+          },
+          "gpu_clocks": {
+            "0": {
+              "samples": 21,
+              "sm_mhz": [
+                1410,
+                1410
+              ],
+              "memory_mhz": [
+                1593,
+                1593
+              ]
+            },
+            "1": {
+              "samples": 21,
+              "sm_mhz": [
+                1410,
+                1410
+              ],
+              "memory_mhz": [
+                1593,
+                1593
+              ]
+            },
+            "2": {
+              "samples": 21,
+              "sm_mhz": [
+                1410,
+                1410
+              ],
+              "memory_mhz": [
+                1593,
+                1593
+              ]
+            },
+            "3": {
+              "samples": 21,
+              "sm_mhz": [
+                1410,
+                1410
+              ],
+              "memory_mhz": [
+                1593,
+                1593
+              ]
+            }
+          }
+        },
+        {
+          "wave_identity": "3e92d1d34b4848761f0ac35e41db2a53b911e69f2d475dc7c791a7e561e50c0b",
+          "ordered_prompt_lengths": [
+            10982,
+            8409,
+            8841,
+            10036,
+            9444,
+            10020,
+            10267,
+            8423,
+            8730,
+            9744
+          ],
+          "batch": 10,
+          "placement": "mixed",
+          "import_placement": "all-resident",
+          "first_decode": "all-resident",
+          "first_mixed_ordinal": 225,
+          "ranks_first_mixed": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "highest_offload_rank_at_first_mixed": 0,
+          "steady_states": [
+            "all-resident",
+            "mixed"
+          ],
+          "summary_kind": "complete.json",
+          "output_consistency": "no_reference",
+          "independent_native_reference_verified": false,
+          "matching_requests": null,
+          "import_state": {
+            "ordinal": 0,
+            "level": 0,
+            "fill_pending": false,
+            "offloaded_layers": [],
+            "offloaded_units": 0,
+            "total_units": 60
+          },
+          "transition_trace": {
+            "first_decode": {
+              "ordinal": 1,
+              "level": 0,
+              "fill_pending": false,
+              "offloaded_layers": [],
+              "offloaded_units": 0,
+              "total_units": 60
+            },
+            "committed": [
+              {
+                "ordinal": 225,
+                "level": 1,
+                "fill_pending": false,
+                "offloaded_layers": [
+                  0,
+                  1,
+                  2,
+                  3,
+                  15,
+                  18,
+                  47,
+                  58
+                ],
+                "offloaded_units": 8,
+                "total_units": 60
+              }
+            ],
+            "complete_through": 512
+          },
+          "full_batch_graph_steps_per_rank": [
+            512,
+            512,
+            512,
+            512
+          ],
+          "window": {
+            "first": 33,
+            "last": 288,
+            "kind": "contains-transition",
+            "segments": [
+              {
+                "first": 33,
+                "last": 224,
+                "level": 0,
+                "offloaded_layers": [],
+                "offloaded_units": 0,
+                "total_units": 60
+              },
+              {
+                "first": 225,
+                "last": 288,
+                "level": 1,
+                "offloaded_layers": [
+                  0,
+                  1,
+                  2,
+                  3,
+                  15,
+                  18,
+                  47,
+                  58
+                ],
+                "offloaded_units": 8,
+                "total_units": 60
+              }
+            ]
+          },
+          "cuda_max_rank_step_ms": 22.69273567199707,
+          "cuda_tokens_s": 440.6696550182815,
+          "client_cadence": {
+            "whole_window_tokens_s": 440.59128927511426,
+            "per_request_tpot_p50_ms": 22.694772425781252,
+            "per_request_tpot_p95_ms": 22.69821836328125
+          },
+          "gpu_clocks": {
+            "0": {
+              "samples": 23,
+              "sm_mhz": [
+                1410,
+                1410
+              ],
+              "memory_mhz": [
+                1593,
+                1593
+              ]
+            },
+            "1": {
+              "samples": 23,
+              "sm_mhz": [
+                1410,
+                1410
+              ],
+              "memory_mhz": [
+                1593,
+                1593
+              ]
+            },
+            "2": {
+              "samples": 23,
+              "sm_mhz": [
+                1410,
+                1410
+              ],
+              "memory_mhz": [
+                1593,
+                1593
+              ]
+            },
+            "3": {
+              "samples": 23,
+              "sm_mhz": [
+                1410,
+                1410
+              ],
+              "memory_mhz": [
+                1593,
+                1593
+              ]
+            }
+          }
+        }
+      ]
+    }
+  },
+  "vllm": [
+    {
+      "batch": 8,
+      "tp": 4,
+      "fixed_context_length": 12928,
+      "launch_argv_sha256": "b79bfcb4de0d655182751a53a46a62dfb5e227496d4d20adbe37362d33a2d3ea",
+      "pair_sha256": "7a43d5e6aa20f4fdafb1192dc1a7f45e3b90b0a7ab6a2acbb12666b6457ff988",
+      "imports": {
+        "rank_receipts": 32,
+        "host_only_layer_rows_per_rank": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "placement": {
+        "initial_import_paths": {
+          "native_resident": 8,
+          "native_host": 0
+        },
+        "prompt_placement_snapshots": [
+          {
+            "before_decode_ordinal": 1,
+            "completed_eviction_pages": 0,
+            "requests": 8,
+            "resident_manager_pages": 601,
+            "host_only_manager_pages": 0,
+            "requests_with_host_only_pages": 0
+          }
+        ],
+        "first_snapshot_with_host_only_before_d_ordinal": null,
+        "first_snapshot_with_mixed_prompt_before_d_ordinal": null,
+        "final_confirmed_prompt_placement": {
+          "requests": 8,
+          "resident_manager_pages": 601,
+          "host_only_manager_pages": 0,
+          "requests_with_host_only_pages": 0
+        },
+        "completed_eviction_pages": 0,
+        "pending_native_work_at_last_schedule": false,
+        "pending_native_work_after_output": false,
+        "scheduled_decode_steps": 512,
+        "placement_scope": "Imported prompt history in shared scheduler page tables. New decode KV and independent TP rank misses were not measured."
+      },
+      "graph": {
+        "decode_steps_per_rank": [
+          512,
+          512,
+          512,
+          512
+        ],
+        "full_batch_graph_steps_per_rank": [
+          511,
+          511,
+          511,
+          511
+        ],
+        "post_warm_graph_steps_per_rank": [
+          480,
+          480,
+          480,
+          480
+        ],
+        "measured_first_d_ordinal": 33,
+        "measured_last_d_ordinal": 288,
+        "measured_full_graph_steps_per_rank": [
+          256,
+          256,
+          256,
+          256
+        ],
+        "excluded_startup_steps_per_rank": [
+          4,
+          4,
+          4,
+          4
+        ]
+      },
+      "client": {
+        "measured_d_tokens": 2048,
+        "whole_window_seconds": 5.038462858,
+        "coalesced_updates": 0,
+        "observed_request_intervals": 2048,
+        "mean_wave_tpot_ms": 19.6814955390625,
+        "decode_tokens_per_second": 406.47317599021585
+      },
+      "accuracy": {
+        "status": "performance_only",
+        "divergent_requests": 8,
+        "first_differing_d_ordinal": 1,
+        "producer_auxiliary_differences": 0
+      }
+    }
+  ],
+  "limits": [
+    "Independent native accuracy unresolved; vLLM differs from its P suffix.",
+    "C placement covers prompt history, not independently counted rank miss.",
+    "GPU KV pool bytes differ across engines under same fractional HBM budget.",
+    "E B10 window crosses a migration: not homogeneous mixed performance.",
+    "B1-7 not measured.",
+    "Next probes use coarse steps and binary refinement, not +1 scan."
+  ]
+}
