@@ -35,3 +35,7 @@ side-stream v2 **没有接近全驻留**：p50 与 serial 持平或略差，比 
 
 远端 trial：\`/mnt/adminserver-nfsrdma/liuyuntao-hisparse-experiments/glm51-glm53-adapt-20261201-agy/glm53-vllm/glm53-tp4-side-clean2-20261205-202853\`（logs/、out/）。
 运行窗口内第三方任务开始占用 GPU 0–3，窗口结束后未再启动本实验；容器均已退出。
+
+## 补充（2026-12-05 22:10）
+
+本文的 5% 差距是在 async scheduling 关闭时测得的。后续归因（[gap analysis](glm53-tp4-side-prefetch-gap-analysis-20261205.md)）显示该差距主要是同步调度的 GPU 空闲，不是卸载路径本身：开启 async 后 resident/serial/side 分别为 5.95/6.11/6.07 ms，fixed 与 resident 只差 2.0–2.7%，side 比 serial 快 42 µs。
