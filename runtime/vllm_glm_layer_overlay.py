@@ -147,7 +147,9 @@ def install():
     from runtime.vllm_glm_layer_policy import policy
     fixed = "VLLM_GLM_LAYER_CONFIG" in os.environ
     if fixed:
+        from runtime.vllm_glm_layer_runtime import side_mode
         policy()
+        side_mode()
     if os.environ.get("VLLM_PER_LAYER_CONFIG") or any(name in sys.modules for name in PINS):
         raise ValueError("install one GLM placement before importing vLLM")
     if not any(isinstance(finder, Finder) for finder in sys.meta_path):

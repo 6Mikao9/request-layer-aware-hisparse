@@ -1,4 +1,4 @@
-from contextlib import nullcontext
+from contextlib import contextmanager
 import importlib
 import os
 from pathlib import Path
@@ -46,7 +46,7 @@ class GlmLayerTest(unittest.TestCase):
             def __init__(self, logical, capacity):
                 self.logical_topk_indices = logical
                 self.max_decode_rows = capacity
-                self.current_group = NS(count=0)
+                self.current_group = NS(count=0, cache=lambda i: NS(runtime=NS(device=0)))
 
             def register_layer(self, actual, cfg, **kwargs):
                 group = self.current_group
@@ -56,7 +56,9 @@ class GlmLayerTest(unittest.TestCase):
         plan = placement.Placement("glm53", 6, frozenset([2, 3, 4]))
         root = Builder(object(), 4)
         fake = NS(SparseMLAIndexGroupBuilder=Builder)
-        with patch.dict("sys.modules", {"vllm.v1.attention.backends.mla.index_group": fake}), \
+        torch = NS(cuda=NS(Stream=lambda device: ("stream", device), Event=object))
+        with patch.dict("sys.modules", {"vllm.v1.attention.backends.mla.index_group": fake, "torch": torch}), \
+             patch.dict(os.environ, {"VLLM_GLM_SIDESTREAM": "2"}), \
              patch.object(placement, "policy", return_value=plan):
             registered = [route.LayerRegistration(root, f"model.layers.{i}.self_attn.attn").register_layer(
                 i in (0, 4), cfg) for i in range(6)]
@@ -66,6 +68,10 @@ class GlmLayerTest(unittest.TestCase):
         self.assertIsNot(registered[2][0], registered[4][0])
         self.assertIsNot(registered[4][0], registered[5][0])
         self.assertEqual([idx for group, idx in registered], [0, 1, 0, 1, 0, 0])
+        prefetch = registered[2][0]._glm_prefetch
+        self.assertEqual((prefetch.stream, prefetch.side_resolve, len(prefetch.layer_ready)),
+                         (root._glm_decode_stream, True, 2))
+        self.assertFalse(hasattr(registered[4][0], "_glm_prefetch"))
         self.assertTrue(all(b.logical_topk_indices is root.logical_topk_indices
                             for b in root._glm_layer_groups.values()))
 
@@ -116,7 +122,18 @@ class GlmLayerTest(unittest.TestCase):
             with self.assertRaises(ValueError):
                 overlay.patch_source(name, src + b"\n")
 
-    def test_side_gather_joins_only_at_each_consumer(self):
+    def test_side_mode_rejects_unknown_values(self):
+        for value, mode in ((None, 0), ("0", 0), ("1", 1), ("2", 2)):
+            with patch.dict(os.environ, {} if value is None else {"VLLM_GLM_SIDESTREAM": value}, clear=True):
+                self.assertEqual(route.side_mode(), mode)
+        for value in ("", "3", "true"):
+            with patch.dict(os.environ, {"VLLM_GLM_SIDESTREAM": value}), self.assertRaises(ValueError):
+                route.side_mode()
+
+    def test_side_resolve_runs_on_the_side_stream_after_the_owner_topk(self):
+        self.test_side_gather_joins_only_at_each_consumer(side_resolve=True)
+
+    def test_side_gather_joins_only_at_each_consumer(self, side_resolve=False):
         events = []
 
         def stream(name):
@@ -130,8 +147,16 @@ class GlmLayerTest(unittest.TestCase):
         event_ids = []
         compute = stream("compute")
         side = stream("side")
-        cuda = NS(Event=event, current_stream=lambda device: compute, stream=nullcontext)
-        prefetch = route.FollowerPrefetch(cuda, side)
+        current = [compute]
+
+        @contextmanager
+        def use(stream):
+            current.append(stream)
+            yield
+            current.pop()
+
+        cuda = NS(Event=event, current_stream=lambda device: current[-1], stream=use)
+        prefetch = route.FollowerPrefetch(cuda, side, side_resolve)
         prefetch.register_consumer()
         prefetch.register_consumer()
         indices = np.arange(12).reshape(6, 2)
@@ -140,7 +165,8 @@ class GlmLayerTest(unittest.TestCase):
         selected_rows = slice(2, 4)
         first = NS(runtime=NS(device=0, hot=NS(block_size=64), index_group=NS(shared_topk=shared),
                               _step_rows=lambda n: selected_rows,
-                              _resolve_residency=lambda **kw: events.append(("resolve", kw["shared_rows"])),
+                              _resolve_residency=lambda **kw: events.append(
+                                  ("resolve", current[-1].name, kw["shared_rows"])),
                               _swap_rows=lambda rows: events.append(("gather0", rows))),
                    source_block_table=object())
         second = NS(runtime=NS(_swap_rows=lambda rows: events.append(("gather1", rows))))
@@ -148,8 +174,9 @@ class GlmLayerTest(unittest.TestCase):
         topk = indices[:2]
         metadata = NS(block_size=64)
         prefetch.submit(group, topk, metadata)
-        self.assertEqual(events, [
-            ("resolve", selected_rows), ("compute", "record", 0), ("side", "wait", 0),
+        ready = [("compute", "record", 0), ("side", "wait", 0)]
+        self.assertEqual(events, (ready + [("resolve", "side", selected_rows)] if side_resolve
+                                  else [("resolve", "compute", selected_rows)] + ready) + [
             ("gather0", selected_rows), ("side", "record", 1),
             ("gather1", selected_rows), ("side", "record", 2),
         ])

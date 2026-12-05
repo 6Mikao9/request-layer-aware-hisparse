@@ -1,4 +1,4 @@
-"""Measure concurrent gather and compute in a GLM shortwave Nsight export."""
+"""Measure how much follower gather and resolve time runs beside compute in a GLM shortwave Nsight export."""
 
 import argparse
 from collections import defaultdict
@@ -54,7 +54,7 @@ def _calls(db, ranges):
     return calls
 
 
-def analyze(path, receipt, expected_gathers):
+def analyze(path, receipt, expected_gathers, expected_resolves=None):
     first, last = receipt["first"], receipt["last"]
     ranks = receipt["ranks"]
     if sorted(row["rank"] for row in ranks) != list(range(4)) or any(
@@ -70,7 +70,7 @@ def analyze(path, receipt, expected_gathers):
         names = dict(db.execute("SELECT id,value FROM StringIds"))
         kernels = defaultdict(list)
         rank_pid = {tid >> TID_BITS for _, _, tid in ranges.values()}
-        unmatched_gathers = 0
+        unmatched = 0
         for lo, hi, pid, device, context, stream, corr, node, name_id in db.execute(
             f"SELECT start,end,globalPid,deviceId,contextId,streamId,correlationId,graphNodeId,demangledName FROM {KERNEL}"
         ):
@@ -78,9 +78,10 @@ def analyze(path, receipt, expected_gathers):
                 continue
             name = names[name_id]
             gather = "hisparse_gather_compact_kernel" in name
+            resolve = "hisparse_resolve_residency_kernel" in name
             owner = calls.get((process, corr))
             if owner is None:
-                unmatched_gathers += int(gather)
+                unmatched += gather or resolve
                 continue
             if not 0 <= lo < hi:
                 raise ValueError("invalid GLM GPU kernel interval")
@@ -88,24 +89,30 @@ def analyze(path, receipt, expected_gathers):
             if api.startswith("cudaGraphLaunch") and not node:
                 raise ValueError(f"Graph kernel lacks node ID at {step}")
             collective = category(name, native=True) == "tp_collective_named_kernels"
-            kernels[step].append((lo, hi, device, context, stream, bool(node), gather, collective))
-    if unmatched_gathers:
-        raise ValueError(f"unattributed gather kernels: {unmatched_gathers}")
+            kernels[step].append((lo, hi, device, context, stream, bool(node), gather, collective, resolve))
+    if unmatched:
+        raise ValueError(f"unattributed gather or resolve kernels: {unmatched}")
     steps = []
     for key in sorted(ranges):
         rows = kernels[key]
         gather = [row for row in rows if row[6]]
-        compute = [row for row in rows if not row[6] and not row[7]]
+        resolve = [row[:2] for row in rows if row[8]]
+        compute = [row for row in rows if not row[6] and not row[7] and not row[8]]
         collective = [row for row in rows if row[7]]
-        if (len(gather) != expected_gathers or not compute or not any(row[5] for row in rows)
-                or len({row[2:4] for row in rows}) != 1):
+        if (len(gather) != expected_gathers or expected_resolves not in (None, len(resolve))
+                or not compute or not any(row[5] for row in rows) or len({row[2:4] for row in rows}) != 1):
             raise ValueError(f"unexpected GLM GPU work for rank/step {key}")
         intervals = [row[:2] for row in gather]
         gather_ns = _length(_union(intervals))
-        overlap_ns = intersection_ns(intervals, [row[:2] for row in compute + collective])
+        beside = [row[:2] for row in compute + collective]
+        overlap_ns = intersection_ns(intervals, beside)
+        # A resolve on the compute stream has nothing beside it. One on the side stream is covered like a gather.
+        resolve_ns = _length(_union(resolve))
         steps.append(dict(rank=key[0], ordinal=key[1], device_id=rows[0][2],
                           gpu_span_ns=max(row[1] for row in rows)-min(row[0] for row in rows),
                           gather_ns=gather_ns, overlap_ns=overlap_ns, uncovered_ns=gather_ns-overlap_ns,
+                          resolves=len(resolve), resolve_ns=resolve_ns,
+                          resolve_uncovered_ns=resolve_ns-intersection_ns(resolve, beside),
                           compute_overlap_ns=intersection_ns(intervals, [row[:2] for row in compute]),
                           collective_overlap_ns=intersection_ns(intervals, [row[:2] for row in collective]),
                           gather_streams=sorted({row[4] for row in gather}),
@@ -119,7 +126,8 @@ def analyze(path, receipt, expected_gathers):
     return dict(first=first, last=last, rank_steps=len(steps), gathers_per_rank_step=expected_gathers,
                 overlap_fraction=sum(row["overlap_ns"] for row in steps) / sum(row["gather_ns"] for row in steps),
                 longest_rank_p50_us={key.removesuffix("_ns"): median(row[key] for row in critical) / 1e3
-                                     for key in ("gpu_span_ns", "gather_ns", "overlap_ns", "uncovered_ns")},
+                                     for key in ("gpu_span_ns", "gather_ns", "overlap_ns", "uncovered_ns",
+                                                 "resolve_ns", "resolve_uncovered_ns")},
                 steps=steps)
 
 
@@ -129,10 +137,11 @@ def main():
     parser.add_argument("receipt", type=Path)
     parser.add_argument("output", type=Path)
     parser.add_argument("--gathers", type=int, required=True)
+    parser.add_argument("--resolves", type=int, help="also require this many resolve kernels per rank and step")
     args = parser.parse_args()
-    if args.gathers <= 0:
-        parser.error("positive gather count required")
-    result = analyze(args.sqlite, json.loads(args.receipt.read_bytes())["profile"], args.gathers)
+    if args.gathers <= 0 or (args.resolves is not None and args.resolves <= 0):
+        parser.error("positive gather and resolve counts required")
+    result = analyze(args.sqlite, json.loads(args.receipt.read_bytes())["profile"], args.gathers, args.resolves)
     with args.output.open("x", encoding="utf-8") as stream:
         json.dump(result, stream, indent=2)
         stream.write("\n")
