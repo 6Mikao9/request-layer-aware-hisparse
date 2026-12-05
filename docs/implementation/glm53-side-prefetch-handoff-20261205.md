@@ -1,6 +1,6 @@
 # GLM-5.3 TP4 side-stream prefetch handoff
 
-The first clean shortwave produced identical output tokens across the serial, side-stream, and HMA all-pages-resident arms. Side-stream prefetch showed no measured speedup in this single run per arm. CUDA graph replay and overlap still need a successful matched profile.
+The first clean shortwave produced identical output tokens across the serial, side-stream, and HMA all-pages-resident arms. The side-stream profile verified Graph4 replay and **88.3% gather overlap**. The single clean run per arm showed no decode speedup.
 
 ## Clean shortwave
 
@@ -12,7 +12,7 @@ All arms used the GLM-5.3-W4A8 14-layer checkpoint on four A100 GPUs, with TP4, 
 | Fixed S6, side-stream v2 | 11.005364 | 12.625465 | 355.9653 |
 | HMA all pages resident | 10.4082 | 12.1022 | 381.82 |
 
-All 640 generated tokens matched across the three arms. The side-stream arm was 0.040 ms higher at p50 and 0.496 ms higher at p95, with 1.9% lower measured throughput than serial. One run per arm gives no estimate of run-to-run variance. The resident reference has a different placement, so its timing cannot isolate the cost of moving the same rows.
+All 640 generated tokens matched across the three arms. The side-stream arm was 0.040 ms higher at p50 and 0.496 ms higher at p95, with 1.9% lower measured throughput than serial. Its p50 was 0.597 ms, or 5.7%, above the all-pages-resident arm. One run per arm gives no estimate of run-to-run variance. The resident reference has a different placement, so its timing cannot isolate the cost of moving the same rows. [Clean summary](../../results/glm53-tp4-side-prefetch-20261205/clean-summary.json)
 
 The [offline harness](../../benchmarks/vllm_glm_shortwave_decode.py) measures elapsed wall time between vLLM engine-step outputs. It requires all four requests to advance together at every ordinal from the D32 anchor through D128. This yields 96 intervals and 384 measured output tokens. The clean path leaves the per-step GPU synchronization and worker instrumentation disabled. Step p50 and p95 describe client-visible output cadence. Throughput divides 384 by the full elapsed window. The harness verifies the output cohort, while the configured graph bucket needs separate replay evidence.
 
@@ -33,8 +33,8 @@ The repository provides the runtime, timing harness, and profile analysis. The s
 3. Launch the fixed S6 receiver with `VLLM_GLM_SIDESTREAM=0` for serial and `VLLM_GLM_SIDESTREAM=1` for side-stream. Use the kit's HMA all-pages-resident receiver for the resident reference. Give each arm a fresh output directory, use the same sealed inputs and settings listed above, and leave `VLLM_GLM_SHORTWAVE_PROFILE` unset for clean timing. Check the placement receipts and terminal token comparison before accepting the timing.
 4. Run a separate profiled twin with the same receiver configuration. Enable `VLLM_GLM_SHORTWAVE_PROFILE=1` and set the `LLM` option `worker_extension_cls="benchmarks.vllm_glm_shortwave_decode.ShortwaveProfileWorker"`. Wrap the receiver with Nsight Systems using `--wait=all --trace=cuda,nvtx --sample=none --cpuctxsw=none --cuda-graph-trace=node --capture-range=cudaProfilerApi --capture-range-end=stop`. The named worker calls bracket D64–D80. Export the capture to SQLite and use `python -m benchmarks.nsys_glm_side_overlap TRACE.sqlite shortwave-decode-timing.json overlap.json --gathers 6`. Use clean runs for throughput and step percentiles.
 
-## Profile trial and next comparison
+## Nsight result
 
-The first capture attempt failed because the executable mount used the wrong directory. A second attempt reached the receiver, where the worker RPC rejected a serialized callable. The retry uses named methods on the worker extension. Neither failed attempt yielded a usable trace.
+The first two attempts failed during profiler setup and worker RPC serialization. Mounting the profiler's installation directory and using the named worker extension fixed both. The successful D64–D80 run matched all 640 clean output tokens. Each rank recorded 17 B4 Graph4 dispatches. CUDA node attribution found six captured compact gathers per rank and step, 408 total. The gather stream overlapped non-collective compute for 88.3% of the total gather duration across all 68 rank-step pairs. At each step's longest GPU-span rank, the medians were 67.9 µs gather time, 59.5 µs overlapping time, and 7.8 µs without concurrent attributed kernels. These are GPU interval measurements. Clean TPOT remains the measure of elapsed decode time. [Rank-step overlap data](../../results/glm53-tp4-side-prefetch-20261205/profile-overlap.json)
 
-With a valid matched trace, measure actual gather activity and how much of it overlaps compute on each rank. If the trace shows a late follower wait behind queued gathers, test one fixed-S6 queue change that bounds the number of gathers in flight, with identical placement, workload, and output checks. Compare it against the current side-stream implementation and serial using repeated clean shortwaves.
+The remaining 7.8 µs of non-overlapping gather is small compared with the 597 µs clean p50 gap to resident. For this B4 point, compare matched serial, side, and resident timelines for resolve, event waits and decode gaps before tuning gather queue depth. For launch or bandwidth optimization, use a workload with higher measured miss traffic. Keep identical placement and output checks between fixed-S6 arms, and keep per-step swap counts and the raw Nsight capture in the private kit.

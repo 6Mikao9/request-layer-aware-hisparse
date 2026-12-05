@@ -1,0 +1,1581 @@
+{
+  "first": 64,
+  "last": 80,
+  "rank_steps": 68,
+  "gathers_per_rank_step": 6,
+  "overlap_fraction": 0.8825680420890927,
+  "longest_rank_p50_us": {
+    "gpu_span": 11314.246,
+    "gather": 67.934,
+    "overlap": 59.455,
+    "uncovered": 7.839
+  },
+  "steps": [
+    {
+      "rank": 0,
+      "ordinal": 64,
+      "device_id": 0,
+      "gpu_span_ns": 16714314,
+      "gather_ns": 56734,
+      "overlap_ns": 50047,
+      "uncovered_ns": 6687,
+      "compute_overlap_ns": 50047,
+      "collective_overlap_ns": 0,
+      "gather_streams": [
+        19
+      ],
+      "graph_streams": [
+        19,
+        150,
+        151,
+        152,
+        156,
+        162
+      ],
+      "captured_gathers": 6
+    },
+    {
+      "rank": 0,
+      "ordinal": 65,
+      "device_id": 0,
+      "gpu_span_ns": 12742538,
+      "gather_ns": 68543,
+      "overlap_ns": 60447,
+      "uncovered_ns": 8096,
+      "compute_overlap_ns": 60447,
+      "collective_overlap_ns": 0,
+      "gather_streams": [
+        19
+      ],
+      "graph_streams": [
+        19,
+        150,
+        151,
+        152,
+        156,
+        162
+      ],
+      "captured_gathers": 6
+    },
+    {
+      "rank": 0,
+      "ordinal": 66,
+      "device_id": 0,
+      "gpu_span_ns": 12815721,
+      "gather_ns": 65629,
+      "overlap_ns": 58621,
+      "uncovered_ns": 7008,
+      "compute_overlap_ns": 58621,
+      "collective_overlap_ns": 0,
+      "gather_streams": [
+        19
+      ],
+      "graph_streams": [
+        19,
+        150,
+        151,
+        152,
+        156,
+        162
+      ],
+      "captured_gathers": 6
+    },
+    {
+      "rank": 0,
+      "ordinal": 67,
+      "device_id": 0,
+      "gpu_span_ns": 13056291,
+      "gather_ns": 71006,
+      "overlap_ns": 64350,
+      "uncovered_ns": 6656,
+      "compute_overlap_ns": 64350,
+      "collective_overlap_ns": 0,
+      "gather_streams": [
+        19
+      ],
+      "graph_streams": [
+        19,
+        150,
+        151,
+        152,
+        156,
+        162
+      ],
+      "captured_gathers": 6
+    },
+    {
+      "rank": 0,
+      "ordinal": 68,
+      "device_id": 0,
+      "gpu_span_ns": 12581679,
+      "gather_ns": 67135,
+      "overlap_ns": 58111,
+      "uncovered_ns": 9024,
+      "compute_overlap_ns": 58111,
+      "collective_overlap_ns": 0,
+      "gather_streams": [
+        19
+      ],
+      "graph_streams": [
+        19,
+        150,
+        151,
+        152,
+        156,
+        162
+      ],
+      "captured_gathers": 6
+    },
+    {
+      "rank": 0,
+      "ordinal": 69,
+      "device_id": 0,
+      "gpu_span_ns": 12038299,
+      "gather_ns": 66173,
+      "overlap_ns": 58460,
+      "uncovered_ns": 7713,
+      "compute_overlap_ns": 58460,
+      "collective_overlap_ns": 0,
+      "gather_streams": [
+        19
+      ],
+      "graph_streams": [
+        19,
+        150,
+        151,
+        152,
+        156,
+        162
+      ],
+      "captured_gathers": 6
+    },
+    {
+      "rank": 0,
+      "ordinal": 70,
+      "device_id": 0,
+      "gpu_span_ns": 11385547,
+      "gather_ns": 73055,
+      "overlap_ns": 65182,
+      "uncovered_ns": 7873,
+      "compute_overlap_ns": 65182,
+      "collective_overlap_ns": 0,
+      "gather_streams": [
+        19
+      ],
+      "graph_streams": [
+        19,
+        150,
+        151,
+        152,
+        156,
+        162
+      ],
+      "captured_gathers": 6
+    },
+    {
+      "rank": 0,
+      "ordinal": 71,
+      "device_id": 0,
+      "gpu_span_ns": 11187056,
+      "gather_ns": 70686,
+      "overlap_ns": 63005,
+      "uncovered_ns": 7681,
+      "compute_overlap_ns": 63005,
+      "collective_overlap_ns": 0,
+      "gather_streams": [
+        19
+      ],
+      "graph_streams": [
+        19,
+        150,
+        151,
+        152,
+        156,
+        162
+      ],
+      "captured_gathers": 6
+    },
+    {
+      "rank": 0,
+      "ordinal": 72,
+      "device_id": 0,
+      "gpu_span_ns": 10954486,
+      "gather_ns": 65021,
+      "overlap_ns": 57149,
+      "uncovered_ns": 7872,
+      "compute_overlap_ns": 57149,
+      "collective_overlap_ns": 0,
+      "gather_streams": [
+        19
+      ],
+      "graph_streams": [
+        19,
+        150,
+        151,
+        152,
+        156,
+        162
+      ],
+      "captured_gathers": 6
+    },
+    {
+      "rank": 0,
+      "ordinal": 73,
+      "device_id": 0,
+      "gpu_span_ns": 10743963,
+      "gather_ns": 61215,
+      "overlap_ns": 54207,
+      "uncovered_ns": 7008,
+      "compute_overlap_ns": 54207,
+      "collective_overlap_ns": 0,
+      "gather_streams": [
+        19
+      ],
+      "graph_streams": [
+        19,
+        150,
+        151,
+        152,
+        156,
+        162
+      ],
+      "captured_gathers": 6
+    },
+    {
+      "rank": 0,
+      "ordinal": 74,
+      "device_id": 0,
+      "gpu_span_ns": 10564031,
+      "gather_ns": 67166,
+      "overlap_ns": 59294,
+      "uncovered_ns": 7872,
+      "compute_overlap_ns": 59294,
+      "collective_overlap_ns": 0,
+      "gather_streams": [
+        19
+      ],
+      "graph_streams": [
+        19,
+        150,
+        151,
+        152,
+        156,
+        162
+      ],
+      "captured_gathers": 6
+    },
+    {
+      "rank": 0,
+      "ordinal": 75,
+      "device_id": 0,
+      "gpu_span_ns": 10366724,
+      "gather_ns": 74046,
+      "overlap_ns": 66110,
+      "uncovered_ns": 7936,
+      "compute_overlap_ns": 66110,
+      "collective_overlap_ns": 0,
+      "gather_streams": [
+        19
+      ],
+      "graph_streams": [
+        19,
+        150,
+        151,
+        152,
+        156,
+        162
+      ],
+      "captured_gathers": 6
+    },
+    {
+      "rank": 0,
+      "ordinal": 76,
+      "device_id": 0,
+      "gpu_span_ns": 10196553,
+      "gather_ns": 61727,
+      "overlap_ns": 54784,
+      "uncovered_ns": 6943,
+      "compute_overlap_ns": 54784,
+      "collective_overlap_ns": 0,
+      "gather_streams": [
+        19
+      ],
+      "graph_streams": [
+        19,
+        150,
+        151,
+        152,
+        156,
+        162
+      ],
+      "captured_gathers": 6
+    },
+    {
+      "rank": 0,
+      "ordinal": 77,
+      "device_id": 0,
+      "gpu_span_ns": 10148585,
+      "gather_ns": 66431,
+      "overlap_ns": 57375,
+      "uncovered_ns": 9056,
+      "compute_overlap_ns": 57375,
+      "collective_overlap_ns": 0,
+      "gather_streams": [
+        19
+      ],
+      "graph_streams": [
+        19,
+        150,
+        151,
+        152,
+        156,
+        162
+      ],
+      "captured_gathers": 6
+    },
+    {
+      "rank": 0,
+      "ordinal": 78,
+      "device_id": 0,
+      "gpu_span_ns": 9996237,
+      "gather_ns": 62717,
+      "overlap_ns": 54908,
+      "uncovered_ns": 7809,
+      "compute_overlap_ns": 54908,
+      "collective_overlap_ns": 0,
+      "gather_streams": [
+        19
+      ],
+      "graph_streams": [
+        19,
+        150,
+        151,
+        152,
+        156,
+        162
+      ],
+      "captured_gathers": 6
+    },
+    {
+      "rank": 0,
+      "ordinal": 79,
+      "device_id": 0,
+      "gpu_span_ns": 10048428,
+      "gather_ns": 64542,
+      "overlap_ns": 55614,
+      "uncovered_ns": 8928,
+      "compute_overlap_ns": 55614,
+      "collective_overlap_ns": 0,
+      "gather_streams": [
+        19
+      ],
+      "graph_streams": [
+        19,
+        150,
+        151,
+        152,
+        156,
+        162
+      ],
+      "captured_gathers": 6
+    },
+    {
+      "rank": 0,
+      "ordinal": 80,
+      "device_id": 0,
+      "gpu_span_ns": 9942862,
+      "gather_ns": 65759,
+      "overlap_ns": 57982,
+      "uncovered_ns": 7777,
+      "compute_overlap_ns": 57982,
+      "collective_overlap_ns": 0,
+      "gather_streams": [
+        19
+      ],
+      "graph_streams": [
+        19,
+        150,
+        151,
+        152,
+        156,
+        162
+      ],
+      "captured_gathers": 6
+    },
+    {
+      "rank": 1,
+      "ordinal": 64,
+      "device_id": 1,
+      "gpu_span_ns": 16717570,
+      "gather_ns": 58783,
+      "overlap_ns": 50751,
+      "uncovered_ns": 8032,
+      "compute_overlap_ns": 50751,
+      "collective_overlap_ns": 0,
+      "gather_streams": [
+        19
+      ],
+      "graph_streams": [
+        19,
+        150,
+        151,
+        152,
+        156,
+        162
+      ],
+      "captured_gathers": 6
+    },
+    {
+      "rank": 1,
+      "ordinal": 65,
+      "device_id": 1,
+      "gpu_span_ns": 12752794,
+      "gather_ns": 71133,
+      "overlap_ns": 64220,
+      "uncovered_ns": 6913,
+      "compute_overlap_ns": 64220,
+      "collective_overlap_ns": 0,
+      "gather_streams": [
+        19
+      ],
+      "graph_streams": [
+        19,
+        150,
+        151,
+        152,
+        156,
+        162
+      ],
+      "captured_gathers": 6
+    },
+    {
+      "rank": 1,
+      "ordinal": 66,
+      "device_id": 1,
+      "gpu_span_ns": 12812121,
+      "gather_ns": 64702,
+      "overlap_ns": 57854,
+      "uncovered_ns": 6848,
+      "compute_overlap_ns": 57854,
+      "collective_overlap_ns": 0,
+      "gather_streams": [
+        19
+      ],
+      "graph_streams": [
+        19,
+        150,
+        151,
+        152,
+        156,
+        162
+      ],
+      "captured_gathers": 6
+    },
+    {
+      "rank": 1,
+      "ordinal": 67,
+      "device_id": 1,
+      "gpu_span_ns": 13063249,
+      "gather_ns": 73566,
+      "overlap_ns": 66717,
+      "uncovered_ns": 6849,
+      "compute_overlap_ns": 66717,
+      "collective_overlap_ns": 0,
+      "gather_streams": [
+        19
+      ],
+      "graph_streams": [
+        19,
+        150,
+        151,
+        152,
+        156,
+        162
+      ],
+      "captured_gathers": 6
+    },
+    {
+      "rank": 1,
+      "ordinal": 68,
+      "device_id": 1,
+      "gpu_span_ns": 12478467,
+      "gather_ns": 65118,
+      "overlap_ns": 55997,
+      "uncovered_ns": 9121,
+      "compute_overlap_ns": 55997,
+      "collective_overlap_ns": 0,
+      "gather_streams": [
+        19
+      ],
+      "graph_streams": [
+        19,
+        150,
+        151,
+        152,
+        156,
+        162
+      ],
+      "captured_gathers": 6
+    },
+    {
+      "rank": 1,
+      "ordinal": 69,
+      "device_id": 1,
+      "gpu_span_ns": 12031568,
+      "gather_ns": 66141,
+      "overlap_ns": 58204,
+      "uncovered_ns": 7937,
+      "compute_overlap_ns": 58204,
+      "collective_overlap_ns": 0,
+      "gather_streams": [
+        19
+      ],
+      "graph_streams": [
+        19,
+        150,
+        151,
+        152,
+        156,
+        162
+      ],
+      "captured_gathers": 6
+    },
+    {
+      "rank": 1,
+      "ordinal": 70,
+      "device_id": 1,
+      "gpu_span_ns": 11322086,
+      "gather_ns": 72894,
+      "overlap_ns": 63454,
+      "uncovered_ns": 9440,
+      "compute_overlap_ns": 63454,
+      "collective_overlap_ns": 0,
+      "gather_streams": [
+        19
+      ],
+      "graph_streams": [
+        19,
+        150,
+        151,
+        152,
+        156,
+        162
+      ],
+      "captured_gathers": 6
+    },
+    {
+      "rank": 1,
+      "ordinal": 71,
+      "device_id": 1,
+      "gpu_span_ns": 11121005,
+      "gather_ns": 71549,
+      "overlap_ns": 64669,
+      "uncovered_ns": 6880,
+      "compute_overlap_ns": 64669,
+      "collective_overlap_ns": 0,
+      "gather_streams": [
+        19
+      ],
+      "graph_streams": [
+        19,
+        150,
+        151,
+        152,
+        156,
+        162
+      ],
+      "captured_gathers": 6
+    },
+    {
+      "rank": 1,
+      "ordinal": 72,
+      "device_id": 1,
+      "gpu_span_ns": 10955825,
+      "gather_ns": 64382,
+      "overlap_ns": 56447,
+      "uncovered_ns": 7935,
+      "compute_overlap_ns": 56447,
+      "collective_overlap_ns": 0,
+      "gather_streams": [
+        19
+      ],
+      "graph_streams": [
+        19,
+        150,
+        151,
+        152,
+        156,
+        162
+      ],
+      "captured_gathers": 6
+    },
+    {
+      "rank": 1,
+      "ordinal": 73,
+      "device_id": 1,
+      "gpu_span_ns": 10690649,
+      "gather_ns": 59519,
+      "overlap_ns": 52511,
+      "uncovered_ns": 7008,
+      "compute_overlap_ns": 52511,
+      "collective_overlap_ns": 0,
+      "gather_streams": [
+        19
+      ],
+      "graph_streams": [
+        19,
+        150,
+        151,
+        152,
+        156,
+        162
+      ],
+      "captured_gathers": 6
+    },
+    {
+      "rank": 1,
+      "ordinal": 74,
+      "device_id": 1,
+      "gpu_span_ns": 10567709,
+      "gather_ns": 64157,
+      "overlap_ns": 55357,
+      "uncovered_ns": 8800,
+      "compute_overlap_ns": 55357,
+      "collective_overlap_ns": 0,
+      "gather_streams": [
+        19
+      ],
+      "graph_streams": [
+        19,
+        150,
+        151,
+        152,
+        156,
+        162
+      ],
+      "captured_gathers": 6
+    },
+    {
+      "rank": 1,
+      "ordinal": 75,
+      "device_id": 1,
+      "gpu_span_ns": 10327589,
+      "gather_ns": 74301,
+      "overlap_ns": 65086,
+      "uncovered_ns": 9215,
+      "compute_overlap_ns": 65086,
+      "collective_overlap_ns": 0,
+      "gather_streams": [
+        19
+      ],
+      "graph_streams": [
+        19,
+        150,
+        151,
+        152,
+        156,
+        162
+      ],
+      "captured_gathers": 6
+    },
+    {
+      "rank": 1,
+      "ordinal": 76,
+      "device_id": 1,
+      "gpu_span_ns": 10197929,
+      "gather_ns": 62207,
+      "overlap_ns": 55294,
+      "uncovered_ns": 6913,
+      "compute_overlap_ns": 55294,
+      "collective_overlap_ns": 0,
+      "gather_streams": [
+        19
+      ],
+      "graph_streams": [
+        19,
+        150,
+        151,
+        152,
+        156,
+        162
+      ],
+      "captured_gathers": 6
+    },
+    {
+      "rank": 1,
+      "ordinal": 77,
+      "device_id": 1,
+      "gpu_span_ns": 10146474,
+      "gather_ns": 67615,
+      "overlap_ns": 58557,
+      "uncovered_ns": 9058,
+      "compute_overlap_ns": 58557,
+      "collective_overlap_ns": 0,
+      "gather_streams": [
+        19
+      ],
+      "graph_streams": [
+        19,
+        150,
+        151,
+        152,
+        156,
+        162
+      ],
+      "captured_gathers": 6
+    },
+    {
+      "rank": 1,
+      "ordinal": 78,
+      "device_id": 1,
+      "gpu_span_ns": 9956272,
+      "gather_ns": 63262,
+      "overlap_ns": 56446,
+      "uncovered_ns": 6816,
+      "compute_overlap_ns": 56446,
+      "collective_overlap_ns": 0,
+      "gather_streams": [
+        19
+      ],
+      "graph_streams": [
+        19,
+        150,
+        151,
+        152,
+        156,
+        162
+      ],
+      "captured_gathers": 6
+    },
+    {
+      "rank": 1,
+      "ordinal": 79,
+      "device_id": 1,
+      "gpu_span_ns": 10008431,
+      "gather_ns": 64606,
+      "overlap_ns": 56542,
+      "uncovered_ns": 8064,
+      "compute_overlap_ns": 56542,
+      "collective_overlap_ns": 0,
+      "gather_streams": [
+        19
+      ],
+      "graph_streams": [
+        19,
+        150,
+        151,
+        152,
+        156,
+        162
+      ],
+      "captured_gathers": 6
+    },
+    {
+      "rank": 1,
+      "ordinal": 80,
+      "device_id": 1,
+      "gpu_span_ns": 9943793,
+      "gather_ns": 64446,
+      "overlap_ns": 56670,
+      "uncovered_ns": 7776,
+      "compute_overlap_ns": 56670,
+      "collective_overlap_ns": 0,
+      "gather_streams": [
+        19
+      ],
+      "graph_streams": [
+        19,
+        150,
+        151,
+        152,
+        156,
+        162
+      ],
+      "captured_gathers": 6
+    },
+    {
+      "rank": 2,
+      "ordinal": 64,
+      "device_id": 2,
+      "gpu_span_ns": 17187763,
+      "gather_ns": 62206,
+      "overlap_ns": 54334,
+      "uncovered_ns": 7872,
+      "compute_overlap_ns": 54334,
+      "collective_overlap_ns": 0,
+      "gather_streams": [
+        19
+      ],
+      "graph_streams": [
+        19,
+        150,
+        151,
+        152,
+        156,
+        162
+      ],
+      "captured_gathers": 6
+    },
+    {
+      "rank": 2,
+      "ordinal": 65,
+      "device_id": 2,
+      "gpu_span_ns": 13238166,
+      "gather_ns": 68414,
+      "overlap_ns": 61598,
+      "uncovered_ns": 6816,
+      "compute_overlap_ns": 61598,
+      "collective_overlap_ns": 0,
+      "gather_streams": [
+        19
+      ],
+      "graph_streams": [
+        19,
+        150,
+        151,
+        152,
+        156,
+        162
+      ],
+      "captured_gathers": 6
+    },
+    {
+      "rank": 2,
+      "ordinal": 66,
+      "device_id": 2,
+      "gpu_span_ns": 13427538,
+      "gather_ns": 70365,
+      "overlap_ns": 63293,
+      "uncovered_ns": 7072,
+      "compute_overlap_ns": 63293,
+      "collective_overlap_ns": 0,
+      "gather_streams": [
+        19
+      ],
+      "graph_streams": [
+        19,
+        150,
+        151,
+        152,
+        156,
+        162
+      ],
+      "captured_gathers": 6
+    },
+    {
+      "rank": 2,
+      "ordinal": 67,
+      "device_id": 2,
+      "gpu_span_ns": 13642540,
+      "gather_ns": 73278,
+      "overlap_ns": 66494,
+      "uncovered_ns": 6784,
+      "compute_overlap_ns": 66494,
+      "collective_overlap_ns": 0,
+      "gather_streams": [
+        19
+      ],
+      "graph_streams": [
+        19,
+        150,
+        151,
+        152,
+        156,
+        162
+      ],
+      "captured_gathers": 6
+    },
+    {
+      "rank": 2,
+      "ordinal": 68,
+      "device_id": 2,
+      "gpu_span_ns": 13077115,
+      "gather_ns": 69278,
+      "overlap_ns": 59997,
+      "uncovered_ns": 9281,
+      "compute_overlap_ns": 59997,
+      "collective_overlap_ns": 0,
+      "gather_streams": [
+        19
+      ],
+      "graph_streams": [
+        19,
+        150,
+        151,
+        152,
+        156,
+        162
+      ],
+      "captured_gathers": 6
+    },
+    {
+      "rank": 2,
+      "ordinal": 69,
+      "device_id": 2,
+      "gpu_span_ns": 12529736,
+      "gather_ns": 68416,
+      "overlap_ns": 61472,
+      "uncovered_ns": 6944,
+      "compute_overlap_ns": 61472,
+      "collective_overlap_ns": 0,
+      "gather_streams": [
+        19
+      ],
+      "graph_streams": [
+        19,
+        150,
+        151,
+        152,
+        156,
+        162
+      ],
+      "captured_gathers": 6
+    },
+    {
+      "rank": 2,
+      "ordinal": 70,
+      "device_id": 2,
+      "gpu_span_ns": 11807802,
+      "gather_ns": 71774,
+      "overlap_ns": 62366,
+      "uncovered_ns": 9408,
+      "compute_overlap_ns": 62366,
+      "collective_overlap_ns": 0,
+      "gather_streams": [
+        19
+      ],
+      "graph_streams": [
+        19,
+        150,
+        151,
+        152,
+        156,
+        162
+      ],
+      "captured_gathers": 6
+    },
+    {
+      "rank": 2,
+      "ordinal": 71,
+      "device_id": 2,
+      "gpu_span_ns": 11539712,
+      "gather_ns": 70143,
+      "overlap_ns": 62014,
+      "uncovered_ns": 8129,
+      "compute_overlap_ns": 62014,
+      "collective_overlap_ns": 0,
+      "gather_streams": [
+        19
+      ],
+      "graph_streams": [
+        19,
+        150,
+        151,
+        152,
+        156,
+        162
+      ],
+      "captured_gathers": 6
+    },
+    {
+      "rank": 2,
+      "ordinal": 72,
+      "device_id": 2,
+      "gpu_span_ns": 11314246,
+      "gather_ns": 65246,
+      "overlap_ns": 57662,
+      "uncovered_ns": 7584,
+      "compute_overlap_ns": 57662,
+      "collective_overlap_ns": 0,
+      "gather_streams": [
+        19
+      ],
+      "graph_streams": [
+        19,
+        150,
+        151,
+        152,
+        156,
+        162
+      ],
+      "captured_gathers": 6
+    },
+    {
+      "rank": 2,
+      "ordinal": 73,
+      "device_id": 2,
+      "gpu_span_ns": 11071436,
+      "gather_ns": 58397,
+      "overlap_ns": 51486,
+      "uncovered_ns": 6911,
+      "compute_overlap_ns": 51486,
+      "collective_overlap_ns": 0,
+      "gather_streams": [
+        19
+      ],
+      "graph_streams": [
+        19,
+        150,
+        151,
+        152,
+        156,
+        162
+      ],
+      "captured_gathers": 6
+    },
+    {
+      "rank": 2,
+      "ordinal": 74,
+      "device_id": 2,
+      "gpu_span_ns": 10878353,
+      "gather_ns": 67359,
+      "overlap_ns": 59455,
+      "uncovered_ns": 7904,
+      "compute_overlap_ns": 59455,
+      "collective_overlap_ns": 0,
+      "gather_streams": [
+        19
+      ],
+      "graph_streams": [
+        19,
+        150,
+        151,
+        152,
+        156,
+        162
+      ],
+      "captured_gathers": 6
+    },
+    {
+      "rank": 2,
+      "ordinal": 75,
+      "device_id": 2,
+      "gpu_span_ns": 10647607,
+      "gather_ns": 74814,
+      "overlap_ns": 65342,
+      "uncovered_ns": 9472,
+      "compute_overlap_ns": 65342,
+      "collective_overlap_ns": 0,
+      "gather_streams": [
+        19
+      ],
+      "graph_streams": [
+        19,
+        150,
+        151,
+        152,
+        156,
+        162
+      ],
+      "captured_gathers": 6
+    },
+    {
+      "rank": 2,
+      "ordinal": 76,
+      "device_id": 2,
+      "gpu_span_ns": 10471227,
+      "gather_ns": 60543,
+      "overlap_ns": 53631,
+      "uncovered_ns": 6912,
+      "compute_overlap_ns": 53631,
+      "collective_overlap_ns": 0,
+      "gather_streams": [
+        19
+      ],
+      "graph_streams": [
+        19,
+        150,
+        151,
+        152,
+        156,
+        162
+      ],
+      "captured_gathers": 6
+    },
+    {
+      "rank": 2,
+      "ordinal": 77,
+      "device_id": 2,
+      "gpu_span_ns": 10427708,
+      "gather_ns": 67934,
+      "overlap_ns": 58014,
+      "uncovered_ns": 9920,
+      "compute_overlap_ns": 58014,
+      "collective_overlap_ns": 0,
+      "gather_streams": [
+        19
+      ],
+      "graph_streams": [
+        19,
+        150,
+        151,
+        152,
+        156,
+        162
+      ],
+      "captured_gathers": 6
+    },
+    {
+      "rank": 2,
+      "ordinal": 78,
+      "device_id": 2,
+      "gpu_span_ns": 10221025,
+      "gather_ns": 61984,
+      "overlap_ns": 55008,
+      "uncovered_ns": 6976,
+      "compute_overlap_ns": 55008,
+      "collective_overlap_ns": 0,
+      "gather_streams": [
+        19
+      ],
+      "graph_streams": [
+        19,
+        150,
+        151,
+        152,
+        156,
+        162
+      ],
+      "captured_gathers": 6
+    },
+    {
+      "rank": 2,
+      "ordinal": 79,
+      "device_id": 2,
+      "gpu_span_ns": 10265888,
+      "gather_ns": 64671,
+      "overlap_ns": 56832,
+      "uncovered_ns": 7839,
+      "compute_overlap_ns": 56832,
+      "collective_overlap_ns": 0,
+      "gather_streams": [
+        19
+      ],
+      "graph_streams": [
+        19,
+        150,
+        151,
+        152,
+        156,
+        162
+      ],
+      "captured_gathers": 6
+    },
+    {
+      "rank": 2,
+      "ordinal": 80,
+      "device_id": 2,
+      "gpu_span_ns": 10166370,
+      "gather_ns": 64671,
+      "overlap_ns": 56544,
+      "uncovered_ns": 8127,
+      "compute_overlap_ns": 56544,
+      "collective_overlap_ns": 0,
+      "gather_streams": [
+        19
+      ],
+      "graph_streams": [
+        19,
+        150,
+        151,
+        152,
+        156,
+        162
+      ],
+      "captured_gathers": 6
+    },
+    {
+      "rank": 3,
+      "ordinal": 64,
+      "device_id": 3,
+      "gpu_span_ns": 16725289,
+      "gather_ns": 61951,
+      "overlap_ns": 54048,
+      "uncovered_ns": 7903,
+      "compute_overlap_ns": 54048,
+      "collective_overlap_ns": 0,
+      "gather_streams": [
+        19
+      ],
+      "graph_streams": [
+        19,
+        150,
+        151,
+        152,
+        156,
+        162
+      ],
+      "captured_gathers": 6
+    },
+    {
+      "rank": 3,
+      "ordinal": 65,
+      "device_id": 3,
+      "gpu_span_ns": 12736666,
+      "gather_ns": 72862,
+      "overlap_ns": 65790,
+      "uncovered_ns": 7072,
+      "compute_overlap_ns": 65790,
+      "collective_overlap_ns": 0,
+      "gather_streams": [
+        19
+      ],
+      "graph_streams": [
+        19,
+        150,
+        151,
+        152,
+        156,
+        162
+      ],
+      "captured_gathers": 6
+    },
+    {
+      "rank": 3,
+      "ordinal": 66,
+      "device_id": 3,
+      "gpu_span_ns": 13056564,
+      "gather_ns": 70494,
+      "overlap_ns": 63102,
+      "uncovered_ns": 7392,
+      "compute_overlap_ns": 63102,
+      "collective_overlap_ns": 0,
+      "gather_streams": [
+        19
+      ],
+      "graph_streams": [
+        19,
+        150,
+        151,
+        152,
+        156,
+        162
+      ],
+      "captured_gathers": 6
+    },
+    {
+      "rank": 3,
+      "ordinal": 67,
+      "device_id": 3,
+      "gpu_span_ns": 13063507,
+      "gather_ns": 73279,
+      "overlap_ns": 66303,
+      "uncovered_ns": 6976,
+      "compute_overlap_ns": 66303,
+      "collective_overlap_ns": 0,
+      "gather_streams": [
+        19
+      ],
+      "graph_streams": [
+        19,
+        150,
+        151,
+        152,
+        156,
+        162
+      ],
+      "captured_gathers": 6
+    },
+    {
+      "rank": 3,
+      "ordinal": 68,
+      "device_id": 3,
+      "gpu_span_ns": 12582558,
+      "gather_ns": 67295,
+      "overlap_ns": 58047,
+      "uncovered_ns": 9248,
+      "compute_overlap_ns": 58047,
+      "collective_overlap_ns": 0,
+      "gather_streams": [
+        19
+      ],
+      "graph_streams": [
+        19,
+        150,
+        151,
+        152,
+        156,
+        162
+      ],
+      "captured_gathers": 6
+    },
+    {
+      "rank": 3,
+      "ordinal": 69,
+      "device_id": 3,
+      "gpu_span_ns": 12029929,
+      "gather_ns": 71646,
+      "overlap_ns": 63838,
+      "uncovered_ns": 7808,
+      "compute_overlap_ns": 63838,
+      "collective_overlap_ns": 0,
+      "gather_streams": [
+        19
+      ],
+      "graph_streams": [
+        19,
+        150,
+        151,
+        152,
+        156,
+        162
+      ],
+      "captured_gathers": 6
+    },
+    {
+      "rank": 3,
+      "ordinal": 70,
+      "device_id": 3,
+      "gpu_span_ns": 11397525,
+      "gather_ns": 71487,
+      "overlap_ns": 61759,
+      "uncovered_ns": 9728,
+      "compute_overlap_ns": 61759,
+      "collective_overlap_ns": 0,
+      "gather_streams": [
+        19
+      ],
+      "graph_streams": [
+        19,
+        150,
+        151,
+        152,
+        156,
+        162
+      ],
+      "captured_gathers": 6
+    },
+    {
+      "rank": 3,
+      "ordinal": 71,
+      "device_id": 3,
+      "gpu_span_ns": 11188282,
+      "gather_ns": 72574,
+      "overlap_ns": 65726,
+      "uncovered_ns": 6848,
+      "compute_overlap_ns": 65726,
+      "collective_overlap_ns": 0,
+      "gather_streams": [
+        19
+      ],
+      "graph_streams": [
+        19,
+        150,
+        151,
+        152,
+        156,
+        162
+      ],
+      "captured_gathers": 6
+    },
+    {
+      "rank": 3,
+      "ordinal": 72,
+      "device_id": 3,
+      "gpu_span_ns": 10958239,
+      "gather_ns": 65183,
+      "overlap_ns": 57215,
+      "uncovered_ns": 7968,
+      "compute_overlap_ns": 57215,
+      "collective_overlap_ns": 0,
+      "gather_streams": [
+        19
+      ],
+      "graph_streams": [
+        19,
+        150,
+        151,
+        152,
+        156,
+        162
+      ],
+      "captured_gathers": 6
+    },
+    {
+      "rank": 3,
+      "ordinal": 73,
+      "device_id": 3,
+      "gpu_span_ns": 10751299,
+      "gather_ns": 57246,
+      "overlap_ns": 50493,
+      "uncovered_ns": 6753,
+      "compute_overlap_ns": 50493,
+      "collective_overlap_ns": 0,
+      "gather_streams": [
+        19
+      ],
+      "graph_streams": [
+        19,
+        150,
+        151,
+        152,
+        156,
+        162
+      ],
+      "captured_gathers": 6
+    },
+    {
+      "rank": 3,
+      "ordinal": 74,
+      "device_id": 3,
+      "gpu_span_ns": 10571079,
+      "gather_ns": 68192,
+      "overlap_ns": 60128,
+      "uncovered_ns": 8064,
+      "compute_overlap_ns": 60128,
+      "collective_overlap_ns": 0,
+      "gather_streams": [
+        19
+      ],
+      "graph_streams": [
+        19,
+        150,
+        151,
+        152,
+        156,
+        162
+      ],
+      "captured_gathers": 6
+    },
+    {
+      "rank": 3,
+      "ordinal": 75,
+      "device_id": 3,
+      "gpu_span_ns": 10376363,
+      "gather_ns": 76991,
+      "overlap_ns": 68927,
+      "uncovered_ns": 8064,
+      "compute_overlap_ns": 68927,
+      "collective_overlap_ns": 0,
+      "gather_streams": [
+        19
+      ],
+      "graph_streams": [
+        19,
+        150,
+        151,
+        152,
+        156,
+        162
+      ],
+      "captured_gathers": 6
+    },
+    {
+      "rank": 3,
+      "ordinal": 76,
+      "device_id": 3,
+      "gpu_span_ns": 10198062,
+      "gather_ns": 62783,
+      "overlap_ns": 54846,
+      "uncovered_ns": 7937,
+      "compute_overlap_ns": 54846,
+      "collective_overlap_ns": 0,
+      "gather_streams": [
+        19
+      ],
+      "graph_streams": [
+        19,
+        150,
+        151,
+        152,
+        156,
+        162
+      ],
+      "captured_gathers": 6
+    },
+    {
+      "rank": 3,
+      "ordinal": 77,
+      "device_id": 3,
+      "gpu_span_ns": 10148080,
+      "gather_ns": 67519,
+      "overlap_ns": 59455,
+      "uncovered_ns": 8064,
+      "compute_overlap_ns": 59455,
+      "collective_overlap_ns": 0,
+      "gather_streams": [
+        19
+      ],
+      "graph_streams": [
+        19,
+        150,
+        151,
+        152,
+        156,
+        162
+      ],
+      "captured_gathers": 6
+    },
+    {
+      "rank": 3,
+      "ordinal": 78,
+      "device_id": 3,
+      "gpu_span_ns": 9961588,
+      "gather_ns": 61952,
+      "overlap_ns": 54176,
+      "uncovered_ns": 7776,
+      "compute_overlap_ns": 54176,
+      "collective_overlap_ns": 0,
+      "gather_streams": [
+        19
+      ],
+      "graph_streams": [
+        19,
+        150,
+        151,
+        152,
+        156,
+        162
+      ],
+      "captured_gathers": 6
+    },
+    {
+      "rank": 3,
+      "ordinal": 79,
+      "device_id": 3,
+      "gpu_span_ns": 10052625,
+      "gather_ns": 63712,
+      "overlap_ns": 55584,
+      "uncovered_ns": 8128,
+      "compute_overlap_ns": 55584,
+      "collective_overlap_ns": 0,
+      "gather_streams": [
+        19
+      ],
+      "graph_streams": [
+        19,
+        150,
+        151,
+        152,
+        156,
+        162
+      ],
+      "captured_gathers": 6
+    },
+    {
+      "rank": 3,
+      "ordinal": 80,
+      "device_id": 3,
+      "gpu_span_ns": 9948755,
+      "gather_ns": 63070,
+      "overlap_ns": 54719,
+      "uncovered_ns": 8351,
+      "compute_overlap_ns": 54719,
+      "collective_overlap_ns": 0,
+      "gather_streams": [
+        19
+      ],
+      "graph_streams": [
+        19,
+        150,
+        151,
+        152,
+        156,
+        162
+      ],
+      "captured_gathers": 6
+    }
+  ],
+  "profile_graph_bucket_verified": 4,
+  "tokens_equal_to_clean": 640
+}
