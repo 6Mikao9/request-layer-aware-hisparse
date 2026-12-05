@@ -25,7 +25,7 @@ def _require(db, table, *fields):
     return columns
 
 
-def _ranges(db, first, last, tp_size, batch, native=None):
+def _ranges(db, first, last, tp_size, batch, native=None, *, label_pattern=None):
     columns = _require(db, "NVTX_EVENTS", "start", "end", "globalTid")
     if "text" in columns and "textId" in columns:
         label = "COALESCE(NULLIF(v.text, ''), n.value)"
@@ -38,8 +38,9 @@ def _ranges(db, first, last, tp_size, batch, native=None):
     join = "LEFT JOIN StringIds n ON v.textId=n.id" if "textId" in columns else ""
     rows = db.execute(f"SELECT {label}, v.start, v.end, v.globalTid FROM NVTX_EVENTS v {join}")
     selected, rank_threads = {}, {}
+    pattern = label_pattern or (NATIVE_LABEL if native is not None else LABEL)
     for text, start, end, tid in rows:
-        match = (NATIVE_LABEL if native is not None else LABEL).fullmatch(text or "")
+        match = pattern.fullmatch(text or "")
         if match is None:
             continue
         rank, step, actual_batch, *depth = map(int, match.groups())

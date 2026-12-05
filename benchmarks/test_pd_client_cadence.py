@@ -2,7 +2,39 @@ import json
 
 import pytest
 
-from benchmarks.pd_client_cadence import paired_clean_windows, summarize
+from benchmarks.pd_client_cadence import paired_clean_windows, summarize, summarize_fixed_window
+
+
+def test_fixed_window_uses_latest_of_four_arrivals_for_exact_ordinal_window():
+    ms = 1_000_000
+    trace = {
+        request: [(d, ms * (d + request + d // 8)) for d in range(1, 161)]
+        for request in range(4)
+    }
+    result = summarize_fixed_window(trace, batch=4, warm=32, steps=96)
+    assert result["frontier_ns"][0] == 39 * ms
+    assert result["frontier_ns"][-1] == 147 * ms
+    assert result["nominal_progress_tokens"] == 384
+    assert result["whole_window_tokens_s"] == pytest.approx(384 / 0.108)
+    assert result["wave_tpot_p50_ms"] == 1
+    assert result["wave_tpot_p95_ms"] == 2
+
+
+@pytest.mark.parametrize(("events", "message"), [
+    ([(2, 2), (3, 3), (4, 4)], "individually timed"),
+    ([(1, 1), (2, 2), (4, 4)], "individually timed"),
+    ([(1, 1), (2, 2), (3, 2), (4, 4)], "same timestamp"),
+    ([(1, 1), (2, 2.5), (3, 3), (4, 4)], "integer client nanoseconds"),
+    ([(1, 1), (2, 2), (3, 3)], "incomplete client measurement"),
+])
+def test_fixed_window_rejects_unresolved_arrivals(events, message):
+    with pytest.raises(ValueError, match=message):
+        summarize_fixed_window({0: events}, batch=1, warm=2, steps=2)
+
+
+def test_fixed_window_rejects_a_partial_cohort():
+    with pytest.raises(ValueError, match="declared batch"):
+        summarize_fixed_window({0: [(1, 1), (2, 2)]}, batch=4, warm=1, steps=1)
 
 
 def test_paired_clean_windows_suppress_keys_and_absolute_times():

@@ -107,6 +107,34 @@ def summarize(events_by_rid, warm, steps):
     }
 
 
+def summarize_fixed_window(events_by_rid, *, batch, warm, steps):
+    """Require complete, resolved client arrivals for a fixed decode window.
+
+    Each request supplies (cumulative fresh D ordinal, client nanoseconds)
+    pairs on a shared monotonic clock. D<warm> is the anchor, so D32..D128
+    contains 96 timed intervals. The client frontier is the latest arrival
+    at each ordinal. Scheduler batch size and graph replay need separate proof.
+    """
+    if type(batch) is not int or batch < 1 or len(events_by_rid) != batch:
+        raise ValueError("client trace must cover the declared batch")
+    if type(warm) is not int or warm < 1 or type(steps) is not int or steps < 1:
+        raise ValueError("invalid fixed decode window")
+    for events in events_by_rid.values():
+        previous_ns = None
+        for ordinal, ns in events:
+            if type(ns) is not int or ns < 0:
+                raise ValueError("expected nonnegative integer client nanoseconds")
+            if type(ordinal) is not int:
+                raise ValueError("expected integer client token ordinals")
+            if warm < ordinal <= warm + steps and ns == previous_ns:
+                raise ValueError("unresolved client arrivals at the same timestamp")
+            previous_ns = ns
+    result = summarize(events_by_rid, warm, steps)
+    if not result["wave_frontiers_complete"]:
+        raise ValueError("fixed window requires individually timed arrivals at every ordinal")
+    return result
+
+
 def paired_clean_windows(sglang_events, vllm_events, *, batch, warm, steps):
     """Compare one common window without exposing request keys or timestamps.
 
