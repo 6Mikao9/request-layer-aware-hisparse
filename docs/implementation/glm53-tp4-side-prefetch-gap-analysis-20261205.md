@@ -62,3 +62,11 @@ TP8 fixed-wave 的 clean 已经开 async（handoff 记录），所以 TP8 倒序
 - async：`$ROOT/glm53-tp4-async2-20261205-214927`、`$ROOT/glm53-tp4-async3-20261205-215911`
 - 分析脚本：`/tmp/glm53_attr.py`（Nsight SQLite → 每步 GPU span/busy/分类；本次未入库）
 - 全部容器已退出；GPU 0–3 空闲。
+
+## 后续实验协议（自 2026-12-05 起默认执行）
+
+- **所有 clean 对比默认 async scheduling = 开启（overlap scheduling）**，三臂同一开关；只有专门诊断“同步调度开销”时才关，并在结果里标注 sync，不与 async 结果混表。
+- 报告必须附引擎参数证据（\`'async_scheduling': True\`）、tokens 逐 token 相同证据、B/Graph 桶和实测 p50/p95/吞吐。
+- 旧 TP4 kit 的 launcher 不透传 \`VLLM_GLM_ASYNC\`；若不补这一行，async 设置不会进入容器，测到的仍是 sync（本轮已踩过）。
+- 固定设置沿用：14L、TP4、S6 倒序 \`[4,5,8,9,12,13]\`、B4/Graph4、4 条封存 P、160 D token、host pool 8 GiB、NUMA0。
+- 已冻结可直接用的 async kit：\`$ROOT/glm53-tp4-async-kit-r1\`（见该目录 README；本轮 async 结果由此配置产生）。
