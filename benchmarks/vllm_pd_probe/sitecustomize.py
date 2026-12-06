@@ -71,3 +71,13 @@ if os.environ.get("VLLM_DSV4_PD_ABI") in ("c4-v1", "resident-sm80"):
 if os.environ.get("VLLM_GLM_PD_INDEXER") == "sm80-tail-v1":
     from benchmarks.vllm_glm_indexer_sm80 import Finder
     sys.meta_path.insert(0, Finder())
+
+# Last, so the GLM dynamic finder delegates to the hooks above. Python only
+# warns on a sitecustomize error, so exit rather than run a native arm silently.
+if os.environ.get("VLLM_GLM_DYNAMIC_CONFIG"):
+    try:
+        from runtime.vllm_glm_dynamic_overlay import install as install_glm_dynamic
+        install_glm_dynamic()
+    except Exception as exc:
+        sys.stderr.write(f"GLM dynamic tiers failed to install: {exc!r}\n")
+        os._exit(78)

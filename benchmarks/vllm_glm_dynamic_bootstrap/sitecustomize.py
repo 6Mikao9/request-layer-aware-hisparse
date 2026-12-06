@@ -1,7 +1,11 @@
-"""Auto-install the GLM dynamic overlay for any process that sets the env."""
-import os
+"""Entry for launches that do not already put benchmarks/vllm_pd_probe first.
 
-if os.environ.get("VLLM_GLM_DYNAMIC_CONFIG") and not os.environ.get("VLLM_GLM_DYNAMIC_INSTALLED"):
-    os.environ["VLLM_GLM_DYNAMIC_INSTALLED"] = "1"
-    from runtime.vllm_glm_dynamic_overlay import install
-    install()
+Only one sitecustomize runs per interpreter. This one runs the r29 PD probe
+hooks, which install GLM dynamic tiers last when the manifest is set.
+"""
+import importlib.util
+from pathlib import Path
+
+_probe = Path(__file__).resolve().parents[1] / "vllm_pd_probe" / "sitecustomize.py"
+_spec = importlib.util.spec_from_file_location("vllm_pd_probe_sitecustomize", _probe)
+_spec.loader.exec_module(importlib.util.module_from_spec(_spec))

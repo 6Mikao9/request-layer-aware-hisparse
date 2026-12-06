@@ -29,7 +29,9 @@ def replace(src, old, new):
     return src.replace(old, new)
 
 
-def patch_source(name, raw):
+def patch_source(name, raw, *, runtime="runtime.vllm_glm_layer_runtime"):
+    """Patch one pinned module. ``runtime`` provides LayerRegistration,
+    stage_at_resident_owner and early_result to the patched modules."""
     if hashlib.sha256(raw).hexdigest() != PINS[name]:
         raise ValueError(f"unexpected vLLM GLM source revision for {name}")
     src = raw.decode("utf-8")
@@ -66,7 +68,7 @@ def patch_source(name, raw):
                       '                extra_impl_args["index_group_builder"] = index_group_builder',
                       '                if self.attn_backend.get_name() != "FLASHMLA_SPARSE":\n'
                       '                    raise ValueError("GLM placement requires the pinned sparse MLA backend")\n'
-                      '                from runtime.vllm_glm_layer_runtime import LayerRegistration\n'
+                      f'                from {runtime} import LayerRegistration\n'
                       '                extra_impl_args["index_group_builder"] = LayerRegistration(index_group_builder, prefix)')
     elif name == COMMON:
         # The pinned SM80 sparse backend may have no dense prefill backend.
@@ -84,7 +86,7 @@ def patch_source(name, raw):
     elif name == FLASH:
         begin = src.index("    def _forward_bf16_kv(")
         at = src.index("        index_group = self.index_group\n", begin)
-        src = (src[:at] + "        from runtime.vllm_glm_layer_runtime import stage_at_resident_owner\n"
+        src = (src[:at] + f"        from {runtime} import stage_at_resident_owner\n"
                "        stage_at_resident_owner(self.index_group, self.index_group_index, topk_indices, attn_metadata)\n"
                + src[at:])
     else:
@@ -94,7 +96,7 @@ def patch_source(name, raw):
                       "                if self._glm_offloaded")
         begin = src.index("    def convert_decode_logical_to_physical_topk(")
         at = src.index("        num_tokens = logical_topk_indices.shape[0]", begin)
-        src = (src[:at] + "        from runtime.vllm_glm_layer_runtime import early_result\n"
+        src = (src[:at] + f"        from {runtime} import early_result\n"
                "        ready = early_result(self, layer_index, logical_topk_indices, attn_metadata, return_valid_counts)\n"
                "        if ready is not None:\n"
                "            return ready\n" + src[at:])

@@ -1,155 +1,224 @@
-"""GLM-5.3 78-layer 64-token dynamic per-layer offload policy (follower tiers -> post-S57 owner tiers)."""
+"""CPU policy for allocator-driven GLM-5.3 tier transitions.
+
+Tier i offloads the first ``tiers[i]`` layers of the frozen order. Tranche t is
+the layer set added between tier t and tier t + 1, so tranches can differ in
+size. One scheduler owns this state and commits only after migration verifies.
+"""
 from dataclasses import dataclass
-from hashlib import sha256
-import json
-
-GLM53_LAYERS = 78
-GLM53_OWNERS = (0, 1, 2, *range(6, 78, 4))
-GLM53_GROUPS = [[0], [1], *[list(range(start, start + 4)) for start in range(2, 78, 4)]]
-DEFAULT_TIERS = (0, 19, 38, 57, 65, 73, 78)
 
 
-def default_glm53_order(owner_miss_rates=None):
-    """Order 57 followers group-tail first, then 21 owners (tail owners/singletons carefully ordered)."""
-    from runtime.vllm_layer_policy import reverse_shared_followers_order
-    followers = list(reverse_shared_followers_order(GLM53_GROUPS, layer_count=GLM53_LAYERS))
-    assert len(followers) == 57
-    if owner_miss_rates is None:
-        owner_miss_rates = {o: 0.0 for o in GLM53_OWNERS}
-    # Keep final 3-layer owner (74 -> owns 74,75,76,77) and singleton owners explicit:
-    # Sort owners ascending by miss rate, breaking ties cleanly (leave final group [74..77] and singletons tracked).
-    owners = sorted(GLM53_OWNERS, key=lambda o: (owner_miss_rates.get(o, 0.0), o))
-    return tuple(followers + owners)
+def _nonnegative(value, name):
+    if type(value) is not int or value < 0:
+        raise ValueError(f"{name} must be a nonnegative integer")
 
 
-@dataclass
-class GlmDynamicState:
-    tiers: tuple[int, ...]
-    layer_order: tuple[int, ...]
-    tier_index: int = 0
-    epoch: int = 0
-    steps_below_low: int = 0
-    dwell_steps: int = 4
-    low_watermark_blocks: int = 128
+@dataclass(frozen=True)
+class Pressure:
+    """Quantities share one allocator block unit and are indexed by tranche.
 
-    def active_count(self) -> int:
-        return self.tiers[self.tier_index]
+    A reclaim value counts blocks released by unloading the tranche. Activation
+    counts the hot blocks needed before old backing is released, peak the part
+    that must already be free. Restore counts destination blocks of a tranche.
+    """
 
-    def offload_layers(self) -> tuple[int, ...]:
-        return tuple(sorted(self.layer_order[:self.active_count()]))
+    free_blocks: int
+    required_blocks: int
+    reclaimable_blocks_by_tranche: tuple[int, ...]
+    restore_blocks_by_tranche: tuple[int, ...]
+    pending_transfer: bool = False
+    hot_activation_blocks_by_tranche: tuple[int, ...] | None = None
+    hot_activation_peak_by_tranche: tuple[int, ...] | None = None
 
-    def owner_status(self) -> dict:
-        off = set(self.offload_layers())
-        res_owner_off_follower = []
-        cross_tier_groups = []
-        for g in GLM53_GROUPS:
-            owner = g[0]
-            followers = g[1:]
-            off_f = [x for x in followers if x in off]
-            if owner not in off and off_f:
-                res_owner_off_follower.append(dict(owner=owner, offloaded_followers=off_f))
-            if owner in off and any(x not in off for x in followers):
-                cross_tier_groups.append(dict(owner=owner, resident_followers=[x for x in followers if x not in off]))
-        return dict(
-            S=self.active_count(),
-            resident_owners=sorted(set(GLM53_OWNERS) - off),
-            offloaded_owners=sorted(set(GLM53_OWNERS) & off),
-            singleton_owners_offloaded=[o for o in (0, 1) if o in off],
-            final_three_layers_offloaded=[l for l in (75, 76, 77) if l in off],
-            resident_owner_with_offloaded_followers=res_owner_off_follower,
-            cross_tier_owner_offloaded_before_all_followers=cross_tier_groups,
-        )
-
-    def step_demand(self, free_blocks: int, deficit_blocks: int, *, verified_host_callback=None) -> tuple[int, str]:
-        """Advance or recover tier monotonically with dwell hysteresis and verified-host gate."""
-        if deficit_blocks > 0 and self.tier_index + 1 < len(self.tiers):
-            new_idx = self.tier_index + 1
-            new_layers = tuple(sorted(self.layer_order[self.tiers[self.tier_index]:self.tiers[new_idx]]))
-            if callable(verified_host_callback):
-                verified_host_callback(new_layers)
-            self.tier_index = new_idx
-            self.epoch += 1
-            self.steps_below_low = 0
-            return self.active_count(), "scale_up"
-        if deficit_blocks == 0 and free_blocks >= self.low_watermark_blocks and self.tier_index > 0:
-            self.steps_below_low += 1
-            if self.steps_below_low >= self.dwell_steps:
-                self.tier_index -= 1
-                self.epoch += 1
-                self.steps_below_low = 0
-                return self.active_count(), "scale_down"
-            return self.active_count(), "dwell"
-        self.steps_below_low = 0
-        return self.active_count(), "steady"
-
-    def receipt(self) -> dict:
-        payload = dict(
-            schema="glm53-dynamic-policy-v1",
-            layers=GLM53_LAYERS,
-            tiers=list(self.tiers),
-            layer_order=list(self.layer_order),
-        )
-        sha = sha256(json.dumps(payload, separators=(",", ":")).encode()).hexdigest()
-        return {**payload, "policy_sha256": sha, "epoch": self.epoch, "active_S": self.active_count()}
+    def __post_init__(self):
+        _nonnegative(self.free_blocks, "free_blocks")
+        _nonnegative(self.required_blocks, "required_blocks")
+        if type(self.pending_transfer) is not bool:
+            raise ValueError("pending_transfer must be boolean")
+        count = len(self.reclaimable_blocks_by_tranche)
+        for name in ("reclaimable_blocks_by_tranche", "restore_blocks_by_tranche",
+                     "hot_activation_blocks_by_tranche", "hot_activation_peak_by_tranche"):
+            raw = getattr(self, name)
+            if name == "hot_activation_peak_by_tranche" and raw is None:
+                raw = self.hot_activation_blocks_by_tranche
+            values = (0,) * count if raw is None else tuple(raw)
+            if len(values) != count:
+                raise ValueError(f"{name} must contain {count} counts")
+            for value in values:
+                _nonnegative(value, name)
+            object.__setattr__(self, name, values)
+        if any(peak > cost for peak, cost in zip(self.hot_activation_peak_by_tranche,
+                                                 self.hot_activation_blocks_by_tranche)):
+            raise ValueError("hot activation peak cannot exceed total activation cost")
 
 
-GLM53_OWNERS = (0, 1, 2, *range(6, 78, 4))
+@dataclass(frozen=True)
+class Decision:
+    reason: str
+    tier: int
+    target: int
+    offload_layers: tuple[int, ...]
+    epoch: int | None = None
+    projected_fit_tier: int | None = None
 
 
-class GlmGearPolicy:
-    """Monotonic gear controller over explicit tier boundaries."""
+class TierPolicy:
+    """Up by at most ``max_up_tiers`` frozen tiers on deficit, down one tier after dwell."""
 
-    def __init__(self, *, tiers, layer_order, group_size=1, dwell_steps=16, low_watermark_blocks=128, reserve_blocks=32):
-        self.tiers = tuple(tiers)
-        self.layer_order = tuple(layer_order)
-        if type(group_size) is not int or not 1 <= group_size <= 4:
-            raise ValueError("group_size must be 1..4")
-        self.group_size = group_size
-        if (len(self.layer_order) != 78 or sorted(self.layer_order) != list(range(78))):
-            raise ValueError("layer_order must be a 78-layer permutation")
-        if (len(self.tiers) < 2 or self.tiers[0] < 1 or any(a >= b for a, b in zip(self.tiers, self.tiers[1:]))
-                or self.tiers[-1] > 78):
-            raise ValueError("invalid gear tier boundaries")
-        if dwell_steps < 1 or low_watermark_blocks < 0 or reserve_blocks < 0:
-            raise ValueError("invalid gear hysteresis")
-        self.dwell_steps = dwell_steps
-        self.low_watermark_blocks = low_watermark_blocks
+    def __init__(self, layer_order, tiers, *, initial_tier=0, max_up_tiers=2, reserve_blocks=0,
+                 low_watermark_blocks=0, dwell_steps=3):
+        order, tiers = tuple(layer_order), tuple(tiers)
+        if (any(type(layer) is not int for layer in order) or sorted(order) != list(range(len(order)))
+                or not tiers or any(type(v) is not int for v in tiers) or tiers[0] != 0
+                or tiers[-1] != len(order) or any(a >= b for a, b in zip(tiers, tiers[1:]))):
+            raise ValueError("tiers must partition a complete layer order from S0 to all layers")
+        if type(initial_tier) is not int or not 0 <= initial_tier < len(tiers):
+            raise ValueError("initial_tier must name a frozen tier")
+        if type(max_up_tiers) is not int or max_up_tiers not in (1, 2):
+            raise ValueError("max_up_tiers must be 1 or 2")
+        _nonnegative(reserve_blocks, "reserve_blocks")
+        _nonnegative(low_watermark_blocks, "low_watermark_blocks")
+        _nonnegative(dwell_steps, "dwell_steps")
+        if not dwell_steps:
+            raise ValueError("dwell_steps must be positive")
+        self._layer_order = order
+        self._tiers = tiers
+        self._max_up = max_up_tiers
+        self._tier = initial_tier
+        self._epoch = 0
+        self._last_proposed_epoch = 0
+        self._pending = None
+        self._low_steps = 0
         self.reserve_blocks = reserve_blocks
-        self.index = 0
-        self.epoch = 0
-        self.low_steps = 0
+        self.low_watermark_blocks = low_watermark_blocks
+        self.dwell_steps = dwell_steps
 
     @property
-    def active_layers(self):
-        return self.tiers[self.index]
+    def layer_order(self):
+        return self._layer_order
+
+    @property
+    def tiers(self):
+        return self._tiers
 
     @property
     def tranches(self):
-        order = self.layer_order
-        size = self.group_size
-        return tuple(frozenset(order[start:start + size]) for start in range(0, 78, size))
+        return len(self._tiers) - 1
 
-    def gear_layers(self):
-        return tuple(sorted(self.layer_order[:self.active_layers]))
+    @property
+    def tier(self):
+        return self._tier
 
-    def offload_layers(self):
-        return self.gear_layers()
+    @property
+    def active_layers(self):
+        return self._tiers[self._tier]
 
-    def step(self, *, deficit_blocks, free_blocks):
-        if deficit_blocks > 0 and self.index + 1 < len(self.tiers) - 1:
-            self.index += 1
-            self.epoch += 1
-            self.low_steps = 0
-            return "scale_up", self.active_layers
-        if deficit_blocks == 0 and free_blocks >= self.low_watermark_blocks and self.index > 0:
-            self.low_steps += 1
-            if self.low_steps >= self.dwell_steps:
-                self.index -= 1
-                self.epoch += 1
-                self.low_steps = 0
-                return "scale_down", self.active_layers
-        return "hold", self.active_layers
+    @property
+    def epoch(self):
+        return self._epoch
 
-    def snapshot(self):
-        return dict(tier_index=self.index, S=self.active_layers, epoch=self.epoch,
-                    offload_layers=list(self.offload_layers()), tiers=list(self.tiers))
+    @property
+    def pending(self):
+        return self._pending
+
+    def tranche_layers(self, tranche):
+        return self._layer_order[self._tiers[tranche]:self._tiers[tranche + 1]]
+
+    def offload_layers(self, tier=None):
+        return tuple(sorted(self._layer_order[:self._tiers[self._tier if tier is None else tier]]))
+
+    def reset_restore_dwell(self):
+        """Any real allocation pressure ends the consecutive low-pressure run."""
+        self._low_steps = 0
+
+    def _decision(self, reason, tier, *, epoch=None, fit=None):
+        return Decision(reason, tier, self._tiers[tier], self.offload_layers(tier), epoch, fit)
+
+    def _propose(self, reason, tier, *, fit=None):
+        self._low_steps = 0
+        self._last_proposed_epoch += 1
+        self._pending = self._decision(reason, tier, epoch=self._last_proposed_epoch, fit=fit)
+        return self._pending
+
+    def hold(self):
+        """Decision for a same-layout control that never changes tier."""
+        return self._decision("tier_held", self._tier)
+
+    def force(self, tier, reason="forced_plan"):
+        """Propose one frozen tier from the controlled closed-loop plan."""
+        if self._pending is not None:
+            raise ValueError("a forced tier requires no pending proposal")
+        if type(tier) is not int or not 0 <= tier < len(self._tiers) or tier == self._tier:
+            raise ValueError("forced tier must be a different frozen tier")
+        if tier < self._tier - 1:
+            raise ValueError("restoration moves down one tier at a time")
+        return self._propose(reason, tier)
+
+    def propose(self, pressure):
+        if len(pressure.reclaimable_blocks_by_tranche) != self.tranches:
+            raise ValueError("allocator tranche counts must match the frozen tiers")
+        current = self._tier
+        if self._pending is not None:
+            return self._decision("proposal_pending", current)
+        if pressure.pending_transfer:
+            self._low_steps = 0
+            return self._decision("transfer_pending", current)
+        free = pressure.free_blocks
+        # A fixed reserve is restoration hysteresis, not a measured future
+        # allocation. It must not buy another tier.
+        needed = pressure.required_blocks
+        if needed == 0 and free < self.reserve_blocks:
+            self._low_steps = 0
+            return self._decision("reserve_shortfall_without_demand", current)
+        if free < needed:
+            self._low_steps = 0
+            if current == self.tranches:
+                return self._decision("at_maximum", current)
+            projected, fit, reachable = free, None, current
+            for tranche in range(current, self.tranches):
+                cost = pressure.hot_activation_blocks_by_tranche[tranche]
+                if projected < pressure.hot_activation_peak_by_tranche[tranche]:
+                    break
+                net = pressure.reclaimable_blocks_by_tranche[tranche] - cost
+                if net <= 0:
+                    break
+                projected += net
+                reachable = tranche + 1
+                if projected >= needed:
+                    fit = reachable
+                    break
+            if reachable == current:
+                return self._decision("no_feasible_reclaim", current)
+            return self._propose("allocator_pressure", min(reachable, current + self._max_up), fit=fit)
+        if not current:
+            self._low_steps = 0
+            return self._decision("at_minimum", current)
+        spare = free - needed - self.reserve_blocks
+        if spare < self.low_watermark_blocks:
+            self._low_steps = 0
+            return self._decision("above_low_watermark", current)
+        # Keep the low-pressure margin after allocating the restored pages.
+        if spare - pressure.restore_blocks_by_tranche[current - 1] < self.low_watermark_blocks:
+            self._low_steps = 0
+            return self._decision("restore_capacity_unavailable", current)
+        self._low_steps += 1
+        if self._low_steps < self.dwell_steps:
+            return self._decision("restore_dwell", current)
+        return self._propose("pressure_relieved", current - 1)
+
+    def _require_proposal(self, epoch):
+        if type(epoch) is not int or self._pending is None or self._pending.epoch != epoch:
+            raise ValueError("transition epoch does not match the pending proposal")
+
+    def commit(self, epoch, *, migration_complete):
+        self._require_proposal(epoch)
+        if migration_complete is not True:
+            raise ValueError("transition requires verified migration before commit")
+        decision = self._pending
+        self._tier = decision.tier
+        self._epoch = epoch
+        self._pending = None
+        return decision
+
+    def abort(self, epoch):
+        self._require_proposal(epoch)
+        self._pending = None
