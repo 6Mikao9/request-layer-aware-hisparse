@@ -4,12 +4,21 @@ import os
 from runtime.vllm_glm_layer_policy import check_config
 
 
+def side_mode():
+    """0 stages natively, 1 moves the follower gathers to the side stream, 2 moves their resolve there too."""
+    value = os.environ.get("VLLM_GLM_SIDESTREAM", "0")
+    if value not in ("0", "1", "2"):
+        raise ValueError("VLLM_GLM_SIDESTREAM must be 0, 1 or 2")
+    return int(value)
+
+
 class FollowerPrefetch:
     """Resolve once and wait separately at each attention consumer."""
 
-    def __init__(self, cuda, stream):
+    def __init__(self, cuda, stream, side_resolve=False):
         self.cuda = cuda
         self.stream = stream
+        self.side_resolve = side_resolve
         self.plan_ready = cuda.Event()
         self.layer_ready = []
         self.remaining = 0
@@ -27,22 +36,33 @@ class FollowerPrefetch:
         if leader.source_block_table is None or runtime.hot.block_size != metadata.block_size:
             raise RuntimeError("GLM follower prefetch needs a bound native KV layout")
         rows = runtime._step_rows(topk.shape[0])
-        runtime._resolve_residency(
-            resident=leader,
-            req_id_per_token=group.request_ids[:topk.shape[0]],
-            block_table=leader.source_block_table,
-            topk_indices=topk,
-            block_size=metadata.block_size,
-            source_block_size=metadata.block_size,
-            return_valid_counts=True,
-            shared_rows=rows,
-        )
+
+        def resolve():
+            runtime._resolve_residency(
+                resident=leader,
+                req_id_per_token=group.request_ids[:topk.shape[0]],
+                block_table=leader.source_block_table,
+                topk_indices=topk,
+                block_size=metadata.block_size,
+                source_block_size=metadata.block_size,
+                return_valid_counts=True,
+                shared_rows=rows,
+            )
+
+        if not self.side_resolve:
+            resolve()
         shared = runtime.index_group.shared_topk
         self.indices = shared.physical_topk_indices[rows]
         self.counts = shared.valid_topk_counts[rows]
         self.plan_ready.record(self.cuda.current_stream(runtime.device))
         with self.cuda.stream(self.stream):
             self.stream.wait_event(self.plan_ready)
+            if self.side_resolve:
+                # The resolve reads the owner's Top-K and this group's slot state.
+                # The compute stream next writes them at the next owner's indexer
+                # and in the post-forward invalidation. Both follow the waits of
+                # this group's consumers, which follow the resolve on this stream.
+                resolve()
             for cache, ready in zip(group.caches, self.layer_ready):
                 cache.runtime._swap_rows(rows)
                 ready.record(self.stream)
@@ -94,14 +114,15 @@ class LayerRegistration:
             leader = groups[owner, False].current_group
             leader._glm_hot_followers = group
             group._glm_resident_owner = True
-            if os.environ.get("VLLM_GLM_SIDESTREAM") == "1":
+            mode = side_mode()
+            if mode:
                 from torch import cuda
 
                 if not hasattr(self.backbone, "_glm_decode_stream"):
                     device = group.cache(0).runtime.device
                     self.backbone._glm_decode_stream = cuda.Stream(device=device)
                 if not hasattr(group, "_glm_prefetch"):
-                    group._glm_prefetch = FollowerPrefetch(cuda, self.backbone._glm_decode_stream)
+                    group._glm_prefetch = FollowerPrefetch(cuda, self.backbone._glm_decode_stream, mode == 2)
                 group._glm_prefetch.register_consumer()
         return group, idx
 
