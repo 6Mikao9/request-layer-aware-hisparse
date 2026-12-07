@@ -3,7 +3,7 @@
  "model": "dsa",
  "mode": "steady",
  "layers": {
-  "eviction_order": "by_miss_rate",
+  "eviction_order": "by_layer_id",
   "granularity": 8,
   "always_offload": [],
   "pinned_resident": [0]

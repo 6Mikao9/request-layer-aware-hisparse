@@ -15,6 +15,7 @@ from .policy import StaticPolicy, validate_capacity
 SPAWN_ENV = "_REQUEST_LAYER_HISPARSE_LAUNCH"
 SM80_ENV = "EKV_MINIMAX_SM80_BF16"  # Required by the unchanged vendored adapter.
 SM80_SHA256 = "207df72e8294982f5153a236043871f38a26b37338c543d9c8322fd56d0c2bf0"
+SM80_MARLIN_SHA256 = "a59dd271006beb0377dc927a563ca8d489e80c03050e4281a8dbcadee86cc0cf"
 SPLIT_COPY_MODE = "static_layer_split_copy"
 SPLIT_DECODE_GRAPH = {"decode": {"backend": "full", "bs": [1, 2]}, "prefill": {"backend": "disabled"}}
 
@@ -38,6 +39,7 @@ class LaunchPlan:
     study_config_sha256: str | None = None
     elastic_config_path: str | None = None
     elastic_config_sha256: str | None = None
+    sm80_marlin_extension: str | None = None
 
 
 def strict_object(pairs):
@@ -142,7 +144,8 @@ def check_study_execution(argv):
     """
     flags = {arg.partition("=")[0] for arg in argv}
     forbidden = {"--config", "--enable-two-batch-overlap", "--enable-single-batch-overlap", "--enable-pdmux"}
-    if not {"--disable-overlap-schedule", "--disable-radix-cache"}.issubset(argv) or flags & forbidden:
+    pd_decode = flag_value(argv, "--disaggregation-mode") == "decode"
+    if "--disable-radix-cache" not in flags or (not pd_decode and "--disable-overlap-schedule" not in flags) or flags & forbidden:
         raise ValueError("Shared-arena arms require --disable-overlap-schedule, --disable-radix-cache "
                          "and no config/overlap overrides")
     if (flag_value(argv, "--disaggregation-mode") not in (None, "null")
@@ -179,7 +182,8 @@ def check_elastic_execution(argv, model):
     flags = {arg.partition("=")[0] for arg in argv}
     forbidden = {"--config", "--enable-two-batch-overlap", "--enable-single-batch-overlap", "--enable-pdmux",
                  "--enable-mixed-chunk"}
-    if not {"--disable-overlap-schedule", "--disable-radix-cache"}.issubset(argv) or flags & forbidden:
+    pd_decode = flag_value(argv, "--disaggregation-mode") == "decode"
+    if "--disable-radix-cache" not in flags or (not pd_decode and "--disable-overlap-schedule" not in flags) or flags & forbidden:
         raise ValueError("Elastic layers require --disable-overlap-schedule, --disable-radix-cache and no "
                          "config, overlap, PD multiplexing or mixed-chunk overrides")
     if (flag_value(argv, "--disaggregation-mode") not in (None, "null", "decode")
@@ -203,6 +207,10 @@ def check_plan(plan, policy, request_config=None, study_config=None, elastic_con
         raise ValueError("The launcher requires explicit TP4 or TP8")
     if type(plan.sm80_bf16_projections) is not bool:
         raise ValueError("Invalid SM80 projection selection")
+    if plan.sm80_marlin_extension is not None:
+        if (plan.sm80_bf16_projections or type(plan.sm80_marlin_extension) is not str
+                or not Path(plan.sm80_marlin_extension).is_absolute()):
+            raise ValueError("SM80 Marlin requires an absolute extension path and excludes BF16")
     validate_capacity(plan.hmax, plan.hmax, plan.top_k, 1)
     if (plan.elastic_config_path is None) != (plan.elastic_config_sha256 is None):
         raise ValueError("Incomplete frozen elastic configuration identity")
@@ -297,7 +305,9 @@ def resolve(argv):
                                 help="hisparse-study-config-v1 arm (all-default selects stock HiSparse)")
     policy_options.add_argument("--hisparse-elastic-config", type=Path, metavar="PATH",
                                 help="hisparse-elastic-v1: pressure-driven per-layer offload (issue #13)")
-    parser.add_argument("--sm80-bf16-projections", action="store_true")
+    projections = parser.add_mutually_exclusive_group()
+    projections.add_argument("--sm80-bf16-projections", action="store_true")
+    projections.add_argument("--sm80-marlin-projections", type=Path, metavar="PATH")
     diagnostics = parser.add_mutually_exclusive_group()
     diagnostics.add_argument("--shadow-identity", type=Path, metavar="DIRECTORY")
     diagnostics.add_argument("--selection-oracle", type=Path, metavar="DIRECTORY")
@@ -373,12 +383,18 @@ def resolve(argv):
         if options.split_copy_config is not None:
             check_split_execution(sglang_argv)
             split_config = canonical_split_config(read_split_copy_config(options.split_copy_config))
+        marlin_extension = options.sm80_marlin_projections
+        if marlin_extension is not None:
+            marlin_extension = marlin_extension.resolve(strict=True)
+            if not marlin_extension.is_file():
+                raise ValueError("SM80 Marlin extension must be a file")
         plan = LaunchPlan(int(tp), hisparse["device_buffer_size"], hisparse["top_k"],
                           options.sm80_bf16_projections, path, digest,
                           str(diagnostic) if options.shadow_identity is not None else None,
                           str(diagnostic) if options.selection_oracle is not None else None,
                           split_config, options.six_layer_timing, options.six_layer_state,
-                          request_path, request_digest, study_path, study_digest, elastic_path, elastic_digest)
+                          request_path, request_digest, study_path, study_digest, elastic_path, elastic_digest,
+                          str(marlin_extension) if marlin_extension is not None else None)
         check_plan(plan, policy, request_config, study_config, elastic_config)
     except (OSError, TypeError, ValueError) as error:
         parser.error(str(error))
@@ -386,6 +402,9 @@ def resolve(argv):
 
 
 def install_for_process(plan):
+    if os.environ.get("MINIMAX_GPU_KV_BUDGET_BYTES"):
+        from benchmarks.minimax_kv_budget import install as install_byte_budget
+        install_byte_budget()
     if (plan.policy_path is None) != (plan.policy_sha256 is None):
         raise ValueError("Incomplete frozen policy identity")
     policy = read_policy(plan.policy_path, plan.policy_sha256)[0] if plan.policy_path is not None else None
@@ -402,10 +421,24 @@ def install_for_process(plan):
         from .elastic_config import read as read_elastic_config
         elastic_config = read_elastic_config(plan.elastic_config_path, plan.elastic_config_sha256)[0]
     split_config = check_plan(plan, policy, request_config, study_config, elastic_config)
-    if plan.sm80_bf16_projections:
+    if plan.sm80_bf16_projections or plan.sm80_marlin_extension is not None:
         source = Path(__file__).with_name("compat") / "minimax_sm80.py"
         if sha256(source.read_bytes()).hexdigest() != SM80_SHA256:
             raise RuntimeError("Vendored SM80 adapter SHA-256 differs")
+    if plan.sm80_marlin_extension is not None:
+        source = Path(__file__).with_name("compat") / "minimax_sm80_marlin.py"
+        if sha256(source.read_bytes()).hexdigest() != SM80_MARLIN_SHA256:
+            raise RuntimeError("Validated SM80 Marlin adapter SHA-256 differs")
+    adapter = sys.modules.get(f"{__package__}.compat.minimax_sm80")
+    config = getattr(adapter, "MiniMaxM3Nvfp4Config", None)
+    if getattr(config, "_ekv_sm80_patch", False):
+        active_marlin = getattr(config, "_hisparse_sm80_marlin_extension", None)
+        if (active_marlin != plan.sm80_marlin_extension
+                or (active_marlin is None and not plan.sm80_bf16_projections)):
+            raise RuntimeError("Requested SM80 projection mode differs from the installed backend")
+    if os.environ.get("HISPARSE_MODEL_STORAGE_DIR"):
+        from benchmarks.model_storage_post_load import install_import_hook
+        install_import_hook()
 
     if elastic_config is not None:
         from .elastic_device import install
@@ -435,13 +468,21 @@ def install_for_process(plan):
         import sglang
         from .hook import verify_sources
         verify_sources(Path(sglang.__file__).resolve().parent)
-    if plan.sm80_bf16_projections:
+    if plan.sm80_marlin_extension is not None:
+        from .compat.minimax_sm80_marlin_install import install as install_marlin
+        install_marlin(plan.sm80_marlin_extension)
+    elif plan.sm80_bf16_projections:
         os.environ[SM80_ENV] = "1"
         from .compat.minimax_sm80 import install as install_sm80
         install_sm80()
     if plan.six_layer_timing:
         from .six_layer_timing_markers import install as install_timing_markers
         install_timing_markers(snapshot_state=plan.six_layer_state)
+    if os.environ.get("MM_SGL_NATIVE_SELECTION") == "1":
+        if elastic_config is not None:
+            raise ValueError("native selection diagnostic requires stock HiSparse")
+        from benchmarks.minimax_sgl_selection import install as install_selection
+        install_selection()
 
 
 def install_spawned_worker():

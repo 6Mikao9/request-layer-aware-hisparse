@@ -50,6 +50,19 @@ class LayoutTests(unittest.TestCase):
         resident = layout.chunks_needed(tokens=4096, hot_rows=64, offloaded=frozenset())
         self.assertLess(both, hot + resident)          # the straddling chunk is counted once
 
+    def test_smooth_base_anchors_are_charged_once_per_buffer(self):
+        layout = self.layout()
+        state = dict(tokens=128, hot_rows=32, offloaded=frozenset())
+        before = layout.chunks_needed(**state)
+        cap = layout.max_tokens_for(before, hot_rows=32, offloaded=frozenset())
+        layout.base_anchor_layers = frozenset({0, 1})
+        self.assertEqual(layout.chunks_needed(**state), before + 4)  # separate K/V for two layers
+        self.assertLess(layout.max_tokens_for(before, hot_rows=32, offloaded=frozenset()), cap)
+        off = dict(state, offloaded=frozenset({0, 1}))
+        anchored = layout.chunks_needed(**off)
+        layout.base_anchor_layers = frozenset()
+        self.assertEqual(layout.chunks_needed(**off), anchored)  # already in hot backing
+
 
 @unittest.skipIf(torch is None, "torch is not installed")
 class ElasticMemoryTests(unittest.TestCase):
@@ -98,6 +111,29 @@ class ElasticMemoryTests(unittest.TestCase):
         with self.assertRaises(MemoryError):
             mem.resize(tokens=256, hot_rows=32, offloaded=frozenset())
         self.assertEqual(mem.used_chunks, 0)
+
+    def test_smooth_base_stays_mapped_across_offload_and_backfill(self):
+        mem = self.memory(physical=54)
+        mem.configure_base_anchors({0, 1})
+        mem.resize(tokens=64, hot_rows=32, offloaded=frozenset())
+        anchors = {name: mem.buffers[name].chunks[0] for name in ("k0", "v0", "k1", "v1")}
+        self.assertEqual(len(set(anchors.values())), 4)  # no aliasing padding writes
+        self.assertNotIn(None, anchors.values())
+        self.assertIsNone(mem.buffers["k2"].chunks[0])  # unmanaged resident unchanged
+        mem.view("k0")[0] = 9
+        for off, filling in (({0}, ()), ({0}, (0,)), (set(), ())):
+            mem.resize(tokens=64, hot_rows=32, offloaded=off, filling=filling, keep_stale=False)
+            mem.check()
+            self.assertEqual({n: mem.buffers[n].chunks[0] for n in anchors}, anchors)
+            self.assertTrue(bool((mem.view("k0")[0] == 9).all()))
+            self.assertLessEqual(mem.used_chunks, 54)
+        with self.assertRaisesRegex(RuntimeError, "before the first resize"):
+            mem.configure_base_anchors({2})
+
+    def test_base_anchor_configuration_rejects_unregistered_layers(self):
+        mem = self.memory()
+        with self.assertRaisesRegex(ValueError, "unregistered"):
+            mem.configure_base_anchors({99})
 
 
 if __name__ == "__main__":

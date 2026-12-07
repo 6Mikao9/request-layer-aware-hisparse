@@ -1,0 +1,185 @@
+{
+  "schema": "minimax-fixed8-writeback-ablation-v1",
+  "tp_size": 8,
+  "batch": 32,
+  "ordinals": [
+    33,
+    288
+  ],
+  "gpu_kv_target_bytes": 43352326144,
+  "wave_identity_sha256": "c1ea311fde2b1789f6e0ebc8772974365cc505a6b3d828d741664a11dba8ced6",
+  "capsule_sha256": "9e51039e9a8606f487f08c87911d2276e692353aa117f1aa9d4c99b474e682b8",
+  "writeback_features_enabled_together": [
+    "allocated_host_writeback",
+    "batched_writeback"
+  ],
+  "offloaded_layers": [
+    0,
+    1,
+    2,
+    3,
+    15,
+    18,
+    47,
+    58
+  ],
+  "slowest_rank_step": {
+    "cuda": {
+      "t8_step_ms": 36.41040802001953,
+      "t8_wb_step_ms": 36.121219635009766,
+      "t8_wb_minus_t8_ms": -0.2891883850097656,
+      "t8_wb_over_t8": 0.992057535173713,
+      "fractional_change": -0.007942464826287066
+    },
+    "host": {
+      "t8_step_ms": 36.40504442578125,
+      "t8_wb_step_ms": 36.1229440390625,
+      "t8_wb_minus_t8_ms": -0.2821003867187457,
+      "t8_wb_over_t8": 0.9922510632477358,
+      "fractional_change": -0.007748936752264157
+    }
+  },
+  "actual_equal_pool_capacity": {
+    "release": {
+      "device_main_and_index_bytes": [
+        43352326144,
+        43352326144,
+        43352326144,
+        43352326144,
+        43352326144,
+        43352326144,
+        43352326144,
+        43352326144
+      ],
+      "host_main_bytes": [
+        43352064000,
+        43352064000,
+        43352064000,
+        43352064000,
+        43352064000,
+        43352064000,
+        43352064000,
+        43352064000
+      ],
+      "active_logical_rows": [
+        1015680,
+        1015680,
+        1015680,
+        1015680,
+        1015680,
+        1015680,
+        1015680,
+        1015680
+      ],
+      "active_hot_rows": [
+        145664,
+        145664,
+        145664,
+        145664,
+        145664,
+        145664,
+        145664,
+        145664
+      ]
+    },
+    "end": {
+      "device_main_and_index_bytes": [
+        43352326144,
+        43352326144,
+        43352326144,
+        43352326144,
+        43352326144,
+        43352326144,
+        43352326144,
+        43352326144
+      ],
+      "host_main_bytes": [
+        43352064000,
+        43352064000,
+        43352064000,
+        43352064000,
+        43352064000,
+        43352064000,
+        43352064000,
+        43352064000
+      ],
+      "active_logical_rows": [
+        1015680,
+        1015680,
+        1015680,
+        1015680,
+        1015680,
+        1015680,
+        1015680,
+        1015680
+      ],
+      "active_hot_rows": [
+        168960,
+        168960,
+        168960,
+        168960,
+        168960,
+        168960,
+        168960,
+        168960
+      ]
+    }
+  },
+  "policy_pair_sha256": {
+    "T8": "5f07d5bba2680d3f729a8f34ed2739fe5f8e44d7d96f0b225e6cb4d5964bdd12",
+    "T8-WB": "26138c05e11ca1ff922ae63ff6a07bca1610f6ccc33b4dde761494d5d46fdfcd"
+  },
+  "summary_sha256": {
+    "T8": "9e958e05cc0d3902976d1aedb4053a99723f72ac92b5ceafacacda4995a1ebcd",
+    "T8-WB": "535599af97efbd23fa9ec3f80095d0e2e4a74eb961b723995edf621fb041085d"
+  },
+  "cross_arm_suffix_comparison": {
+    "compared_requests": 32,
+    "exact_decode_suffix_matches": 1,
+    "differing_decode_suffixes": 31,
+    "first_divergence_by_decode_ordinal": {
+      "44": 1,
+      "52": 2,
+      "55": 1,
+      "60": 1,
+      "75": 1,
+      "77": 1,
+      "80": 1,
+      "82": 1,
+      "83": 1,
+      "89": 1,
+      "90": 1,
+      "92": 1,
+      "98": 1,
+      "103": 1,
+      "105": 3,
+      "110": 1,
+      "118": 1,
+      "119": 1,
+      "123": 1,
+      "138": 1,
+      "148": 1,
+      "175": 1,
+      "179": 2,
+      "227": 1,
+      "242": 1,
+      "287": 1,
+      "498": 1
+    }
+  },
+  "native_reference_output_consistency": {
+    "T8": {
+      "status": "suffix_mismatch",
+      "matching_requests": 0,
+      "independent_native_reference_verified": false
+    },
+    "T8-WB": {
+      "status": "suffix_mismatch",
+      "matching_requests": 1,
+      "independent_native_reference_verified": false
+    }
+  },
+  "scope": "One fixed wave per arm. No confidence interval or automatic-serving throughput.",
+  "attribution": "Combined switch effect; individual feature contributions are not identified.",
+  "logit_parity_measured": false
+}

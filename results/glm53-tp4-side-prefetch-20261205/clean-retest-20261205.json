@@ -1,0 +1,208 @@
+{
+  "date": "2026-12-05",
+  "host": "A100 8x, GPU 0-3",
+  "model": "GLM-5.3-W4A8 14-layer checkpoint",
+  "config": {
+    "tp": 4,
+    "batch": 4,
+    "graph_bucket": 4,
+    "concurrency": 4,
+    "decode_tokens_per_request": 160,
+    "measurement_ordinals": [
+      32,
+      128
+    ],
+    "gpu_kv_bytes_per_rank": 805306368,
+    "shared_host_pool_gib": 8,
+    "numa_node": 0,
+    "async_scheduling": false,
+    "offload_layers": [
+      4,
+      5,
+      8,
+      9,
+      12,
+      13
+    ],
+    "placement": {
+      "full": [
+        0,
+        1,
+        2,
+        3,
+        6,
+        7,
+        10,
+        11
+      ],
+      "host": [
+        4,
+        5,
+        8,
+        9,
+        12,
+        13
+      ],
+      "index": [
+        0,
+        1,
+        2,
+        6,
+        10
+      ],
+      "resident": [
+        4,
+        5,
+        8,
+        9,
+        12,
+        13
+      ],
+      "hot": [
+        4,
+        5,
+        8,
+        9,
+        12,
+        13
+      ]
+    }
+  },
+  "protocol": "offline engine-step output cadence; clean runs, VLLM_GLM_SHORTWAVE_PROFILE unset; fresh container per run",
+  "trial_dir": "/mnt/adminserver-nfsrdma/liuyuntao-hisparse-experiments/glm51-glm53-adapt-20261201-agy/glm53-vllm/glm53-tp4-side-clean2-20261205-202853",
+  "runs": [
+    {
+      "arm": "side",
+      "run": "prior",
+      "p50_ms": 11.005364,
+      "p95_ms": 12.625465,
+      "decode_tokens_s": 355.9653,
+      "stage": "shared-p-shortwave-Cp7JQVTA"
+    },
+    {
+      "arm": "side",
+      "run": "r1",
+      "p50_ms": 10.932716,
+      "p95_ms": 11.964155,
+      "decode_tokens_s": 364.7045,
+      "stage": "shared-p-shortwave-48R6GUMc"
+    },
+    {
+      "arm": "side",
+      "run": "r2",
+      "p50_ms": 11.316686,
+      "p95_ms": 12.260223,
+      "decode_tokens_s": 353.7985,
+      "stage": "shared-p-shortwave-kXYbzGG4",
+      "note": "elevated; no global interference detected"
+    },
+    {
+      "arm": "side",
+      "run": "r3",
+      "p50_ms": 11.232771,
+      "p95_ms": 12.705764,
+      "decode_tokens_s": 353.6307,
+      "stage": "shared-p-shortwave-eIlWl0DU",
+      "note": "elevated; no global interference detected"
+    },
+    {
+      "arm": "side",
+      "run": "r4",
+      "p50_ms": 10.971147,
+      "p95_ms": 12.156677,
+      "decode_tokens_s": 360.5142,
+      "stage": "shared-p-shortwave-vthm2MFC"
+    },
+    {
+      "arm": "side",
+      "run": "r5",
+      "p50_ms": 16.590868,
+      "p95_ms": 23.76093,
+      "decode_tokens_s": 224.725,
+      "stage": "shared-p-shortwave-A4IWtKO4",
+      "note": "contaminated: third-party job took GPU 0-3 around 21:00; excluded"
+    },
+    {
+      "arm": "serial",
+      "run": "prior",
+      "p50_ms": 10.965061,
+      "p95_ms": 12.129112,
+      "decode_tokens_s": 362.8722,
+      "stage": "shared-p-shortwave-P368aIzh"
+    },
+    {
+      "arm": "serial",
+      "run": "r1",
+      "p50_ms": 10.927805,
+      "p95_ms": 12.178723,
+      "decode_tokens_s": 363.4833,
+      "stage": "shared-p-shortwave-X7thbgEr"
+    },
+    {
+      "arm": "serial",
+      "run": "r2",
+      "p50_ms": 10.946494,
+      "p95_ms": 11.729975,
+      "decode_tokens_s": 364.781,
+      "stage": "shared-p-shortwave-YY7zN91U"
+    },
+    {
+      "arm": "serial",
+      "run": "r3",
+      "p50_ms": 10.901488,
+      "p95_ms": 12.094886,
+      "decode_tokens_s": 365.5192,
+      "stage": "shared-p-shortwave-ojoxnI2Y"
+    },
+    {
+      "arm": "resident",
+      "run": "prior",
+      "p50_ms": 10.408219,
+      "p95_ms": 12.102167,
+      "decode_tokens_s": 381.8188,
+      "stage": "shared-p-shortwave-eYij0oU8"
+    },
+    {
+      "arm": "resident",
+      "run": "r1",
+      "p50_ms": 10.393939,
+      "p95_ms": 12.168501,
+      "decode_tokens_s": 381.5035,
+      "stage": "shared-p-shortwave-2aKnm6Lg"
+    },
+    {
+      "arm": "resident",
+      "run": "r2",
+      "p50_ms": 10.46848,
+      "p95_ms": 12.170818,
+      "decode_tokens_s": 379.2842,
+      "stage": "shared-p-shortwave-jAgAPsF0"
+    }
+  ],
+  "arm_medians": {
+    "resident": 10.408219,
+    "serial": 10.946494,
+    "side": 10.971147
+  },
+  "gaps": {
+    "serial_vs_resident_ms": 0.538275,
+    "serial_vs_resident_pct": 5.17,
+    "side_vs_resident_ms": 0.562928,
+    "side_vs_resident_pct": 5.41,
+    "side_vs_serial_ms": 0.024653,
+    "side_vs_serial_pct": 0.23
+  },
+  "validity": {
+    "all_tokens_identical": true,
+    "tokens_sha256": "bcf5e5d2f8650c1b",
+    "generated_tokens_per_arm": 640,
+    "fixed_arms_host_only_rows": 638976,
+    "resident_host_only_rows": 0
+  },
+  "findings": [
+    "side-stream v2 does not approach HMA all-pages-resident: median p50 10.97 vs 10.41 ms (+5.4%).",
+    "side is not faster than serial: +0.02 ms at median; +0.33/-0.37 ms in 2 of 5 samples.",
+    "gather is already 88.3% overlapped in the profile (67.9 us gather, 59.5 us overlap, 7.8 us uncovered per rank-step); it cannot explain the ~0.54 ms gap.",
+    "remaining gap must be non-copy cost of the fixed offload path (per-step residency resolve, host page tables, extra groups, CPU/event overhead); attribution pending."
+  ]
+}

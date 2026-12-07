@@ -1,0 +1,183 @@
+{
+  "arm": "B",
+  "tp_size": 4,
+  "batch": 8,
+  "warmup_steps": 32,
+  "steps": 256,
+  "rank_clocks_ms": [
+    {
+      "rank": 0,
+      "host_elapsed_ms": 7003.445116,
+      "cuda_elapsed_ms": 7004.09228515625
+    },
+    {
+      "rank": 1,
+      "host_elapsed_ms": 7003.973309,
+      "cuda_elapsed_ms": 7004.142578125
+    },
+    {
+      "rank": 2,
+      "host_elapsed_ms": 7003.661458,
+      "cuda_elapsed_ms": 7004.09033203125
+    },
+    {
+      "rank": 3,
+      "host_elapsed_ms": 7003.47967,
+      "cuda_elapsed_ms": 7004.06982421875
+    }
+  ],
+  "capacity_at_release": [
+    {
+      "page_size": 128,
+      "profiled_physical_main_rows": 112128,
+      "main_physical_bytes": 3448504320,
+      "main_mapped_bytes": 3448504320,
+      "logical_capacity_rows": 224256,
+      "logical_main_payload_bytes": 6889144320,
+      "active_hot_rows": 112128,
+      "active_logical_rows": 224256,
+      "active_level": null,
+      "index_device_bytes": 3446538240,
+      "host_capacity_rows": 224384,
+      "host_main_bytes": 6893076480,
+      "effective_host_ratio": 2
+    },
+    {
+      "page_size": 128,
+      "profiled_physical_main_rows": 112128,
+      "main_physical_bytes": 3448504320,
+      "main_mapped_bytes": 3448504320,
+      "logical_capacity_rows": 224256,
+      "logical_main_payload_bytes": 6889144320,
+      "active_hot_rows": 112128,
+      "active_logical_rows": 224256,
+      "active_level": null,
+      "index_device_bytes": 3446538240,
+      "host_capacity_rows": 224384,
+      "host_main_bytes": 6893076480,
+      "effective_host_ratio": 2
+    },
+    {
+      "page_size": 128,
+      "profiled_physical_main_rows": 112128,
+      "main_physical_bytes": 3448504320,
+      "main_mapped_bytes": 3448504320,
+      "logical_capacity_rows": 224256,
+      "logical_main_payload_bytes": 6889144320,
+      "active_hot_rows": 112128,
+      "active_logical_rows": 224256,
+      "active_level": null,
+      "index_device_bytes": 3446538240,
+      "host_capacity_rows": 224384,
+      "host_main_bytes": 6893076480,
+      "effective_host_ratio": 2
+    },
+    {
+      "page_size": 128,
+      "profiled_physical_main_rows": 112128,
+      "main_physical_bytes": 3448504320,
+      "main_mapped_bytes": 3448504320,
+      "logical_capacity_rows": 224256,
+      "logical_main_payload_bytes": 6889144320,
+      "active_hot_rows": 112128,
+      "active_logical_rows": 224256,
+      "active_level": null,
+      "index_device_bytes": 3446538240,
+      "host_capacity_rows": 224384,
+      "host_main_bytes": 6893076480,
+      "effective_host_ratio": 2
+    }
+  ],
+  "capacity_at_end": [
+    {
+      "page_size": 128,
+      "profiled_physical_main_rows": 112128,
+      "main_physical_bytes": 3448504320,
+      "main_mapped_bytes": 3448504320,
+      "logical_capacity_rows": 224256,
+      "logical_main_payload_bytes": 6889144320,
+      "active_hot_rows": 112128,
+      "active_logical_rows": 224256,
+      "active_level": null,
+      "index_device_bytes": 3446538240,
+      "host_capacity_rows": 224384,
+      "host_main_bytes": 6893076480,
+      "effective_host_ratio": 2
+    },
+    {
+      "page_size": 128,
+      "profiled_physical_main_rows": 112128,
+      "main_physical_bytes": 3448504320,
+      "main_mapped_bytes": 3448504320,
+      "logical_capacity_rows": 224256,
+      "logical_main_payload_bytes": 6889144320,
+      "active_hot_rows": 112128,
+      "active_logical_rows": 224256,
+      "active_level": null,
+      "index_device_bytes": 3446538240,
+      "host_capacity_rows": 224384,
+      "host_main_bytes": 6893076480,
+      "effective_host_ratio": 2
+    },
+    {
+      "page_size": 128,
+      "profiled_physical_main_rows": 112128,
+      "main_physical_bytes": 3448504320,
+      "main_mapped_bytes": 3448504320,
+      "logical_capacity_rows": 224256,
+      "logical_main_payload_bytes": 6889144320,
+      "active_hot_rows": 112128,
+      "active_logical_rows": 224256,
+      "active_level": null,
+      "index_device_bytes": 3446538240,
+      "host_capacity_rows": 224384,
+      "host_main_bytes": 6893076480,
+      "effective_host_ratio": 2
+    },
+    {
+      "page_size": 128,
+      "profiled_physical_main_rows": 112128,
+      "main_physical_bytes": 3448504320,
+      "main_mapped_bytes": 3448504320,
+      "logical_capacity_rows": 224256,
+      "logical_main_payload_bytes": 6889144320,
+      "active_hot_rows": 112128,
+      "active_logical_rows": 224256,
+      "active_level": null,
+      "index_device_bytes": 3446538240,
+      "host_capacity_rows": 224384,
+      "host_main_bytes": 6893076480,
+      "effective_host_ratio": 2
+    }
+  ],
+  "host_tokens_per_s": 292.40545468218033,
+  "cuda_tokens_per_s": 292.39838811908464,
+  "profile_range": null,
+  "independent_native_reference_verified": false,
+  "identity": "7e12ac5a4681feb6343231156675ed24d089376f92b3b57802c51b3b33b38b62",
+  "source_run": "minimax4-short-stock-1aen6jzl",
+  "source_summary_sha256": "0c662c44957ff1badef06031c86035db7b09b9adb63fd7e52cc7e64d7d56b34d",
+  "status": "diagnostic_only_output_consistency_pending",
+  "prompt_tokens_total": 76422,
+  "prompt_tokens_min": 8409,
+  "prompt_tokens_max": 10982,
+  "decode_tokens_per_request": 512,
+  "graph_return_counts": [
+    513,
+    513,
+    513,
+    513
+  ],
+  "cuda_step_ms": 27.35993194580078,
+  "memory_fraction": 0.94,
+  "physical_devices": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "numa": 0,
+  "native_overlap": true,
+  "virtual_pd": true,
+  "total_token_cap": null
+}

@@ -1,0 +1,474 @@
+{
+  "run_id": "minimax-c4-auto-native16-x4vc4a_6",
+  "result": {
+    "batch": 16,
+    "tp": 4,
+    "fixed_context_length": 12928,
+    "launch_argv_sha256": "5147d2ef05975c594cbfdd4112be5ac8545642e6d4f555607ca6e988fcf91082",
+    "pair_sha256": "a8647af75cb5a3cd280d611b4cb38e0df91aea7d314a5b1ebfafc2dbc472d65a",
+    "imports": {
+      "rank_receipts": 64,
+      "host_only_layer_rows_per_rank": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "placement": {
+      "initial_import_paths": {
+        "native_resident": 16,
+        "native_host": 0
+      },
+      "prompt_placement_snapshots": [
+        {
+          "before_decode_ordinal": 1,
+          "completed_eviction_pages": 0,
+          "requests": 16,
+          "resident_manager_pages": 1245,
+          "host_only_manager_pages": 0,
+          "requests_with_host_only_pages": 0,
+          "before_dispatch_round": 1
+        }
+      ],
+      "first_snapshot_with_host_only_before_d_ordinal": null,
+      "first_snapshot_with_mixed_prompt_before_d_ordinal": null,
+      "final_confirmed_prompt_placement": {
+        "requests": 16,
+        "resident_manager_pages": 1245,
+        "host_only_manager_pages": 0,
+        "requests_with_host_only_pages": 0
+      },
+      "completed_eviction_pages": 0,
+      "pending_native_work_at_last_schedule": false,
+      "pending_native_work_after_output": false,
+      "scheduled_decode_steps": 512,
+      "placement_scope": "Imported prompt history in shared scheduler page tables. New decode KV and independent TP rank misses were not measured."
+    },
+    "graph": {
+      "schema": "native-variable-b-v1",
+      "scheduler_rounds": 512,
+      "actual_b_histogram": {
+        "16": 512
+      },
+      "spill_pending_rounds": 0,
+      "empty_round_schedule_ns": 0,
+      "scheduler_trace_span_ns": 13684784389,
+      "scheduled_d_tokens": 8192,
+      "per_request_d_tokens": 512,
+      "ranks": [
+        {
+          "rank": 0,
+          "startup_steps_excluded": 4,
+          "execution": [
+            {
+              "actual_b": 16,
+              "graph_bucket": null,
+              "steps": 1
+            },
+            {
+              "actual_b": 16,
+              "graph_bucket": 16,
+              "steps": 511
+            }
+          ]
+        },
+        {
+          "rank": 1,
+          "startup_steps_excluded": 4,
+          "execution": [
+            {
+              "actual_b": 16,
+              "graph_bucket": null,
+              "steps": 1
+            },
+            {
+              "actual_b": 16,
+              "graph_bucket": 16,
+              "steps": 511
+            }
+          ]
+        },
+        {
+          "rank": 2,
+          "startup_steps_excluded": 4,
+          "execution": [
+            {
+              "actual_b": 16,
+              "graph_bucket": null,
+              "steps": 1
+            },
+            {
+              "actual_b": 16,
+              "graph_bucket": 16,
+              "steps": 511
+            }
+          ]
+        },
+        {
+          "rank": 3,
+          "startup_steps_excluded": 4,
+          "execution": [
+            {
+              "actual_b": 16,
+              "graph_bucket": null,
+              "steps": 1
+            },
+            {
+              "actual_b": 16,
+              "graph_bucket": 16,
+              "steps": 511
+            }
+          ]
+        }
+      ]
+    },
+    "client": {
+      "measured_d_tokens": 4096,
+      "whole_window_seconds": 6.75537456,
+      "coalesced_updates": 0,
+      "observed_request_intervals": 4096,
+      "throughput_basis": "nominal_cohort_progress",
+      "actual_window_received_tokens": 4096,
+      "actual_window_received_tokens_s": 606.3320343853738,
+      "mean_wave_tpot_ms": 26.388181875,
+      "decode_tokens_per_second": 606.3320343853738,
+      "start_frontier_d_ordinal": 32,
+      "end_frontier_d_ordinal": 288
+    },
+    "accuracy": {
+      "status": "performance_only",
+      "divergent_requests": 16,
+      "first_differing_d_ordinal": 1,
+      "producer_auxiliary_differences": 0
+    }
+  },
+  "source_manifest_sha256": "124484808b3ac4339ea1265d01dbf8f1c5b876544c184f5ee8e718f0b9d24e26",
+  "output_comparison": {
+    "old_auto_vs_new_auto_same512": 4,
+    "new_auto_vs_matched_same512": 0,
+    "requests": 16
+  },
+  "storage": [
+    {
+      "cache_groups": [
+        {
+          "block_pool_id": null,
+          "block_size": 128,
+          "group_id": 0,
+          "hot_blocks_per_request": null,
+          "layer_names_count": 60,
+          "page_bytes": 3932160,
+          "role": "hisparse_source",
+          "spec": "UniformTypeKVCacheSpecs"
+        },
+        {
+          "block_pool_id": 0,
+          "block_size": 128,
+          "group_id": 1,
+          "hot_blocks_per_request": null,
+          "layer_names_count": 60,
+          "page_bytes": 1966080,
+          "role": "hisparse_indexer",
+          "spec": "UniformTypeKVCacheSpecs"
+        },
+        {
+          "block_pool_id": 0,
+          "block_size": 128,
+          "group_id": 2,
+          "hot_blocks_per_request": null,
+          "layer_names_count": 60,
+          "page_bytes": 3932160,
+          "role": "default",
+          "spec": "HiSparseResidentSpec"
+        },
+        {
+          "block_pool_id": 0,
+          "block_size": 128,
+          "group_id": 3,
+          "hot_blocks_per_request": 32,
+          "layer_names_count": 60,
+          "page_bytes": 3932160,
+          "role": "default",
+          "spec": "HiSparseHotSpec"
+        }
+      ],
+      "gpu_block_stride": 3932160,
+      "gpu_configured_bytes": 14615838720,
+      "gpu_kv_storage_bytes": 14615838720,
+      "gpu_num_blocks": 3717,
+      "gpu_role_backing_bytes": {
+        "hisparse_hot": 14615838720,
+        "hisparse_indexer": 14615838720,
+        "hisparse_resident": 14615838720
+      },
+      "gpu_storage_minus_configured_bytes": 0,
+      "hisparse_kv_staging_storage_bytes": {
+        "cuda:0": {
+          "bytes": 62914560,
+          "disjoint_extents": 1
+        }
+      },
+      "hisparse_metadata_storage_bytes": {
+        "cpu": {
+          "bytes": 960,
+          "disjoint_extents": 60
+        },
+        "cuda:0": {
+          "bytes": 613248,
+          "disjoint_extents": 608
+        }
+      },
+      "host_block_stride": 3932160,
+      "host_num_blocks": 1753,
+      "host_shared_regions": [
+        {
+          "bytes": 6893076480,
+          "owner": 0
+        }
+      ],
+      "host_storage_visible_bytes": 6893076480,
+      "rank": 0
+    },
+    {
+      "cache_groups": [
+        {
+          "block_pool_id": null,
+          "block_size": 128,
+          "group_id": 0,
+          "hot_blocks_per_request": null,
+          "layer_names_count": 60,
+          "page_bytes": 3932160,
+          "role": "hisparse_source",
+          "spec": "UniformTypeKVCacheSpecs"
+        },
+        {
+          "block_pool_id": 0,
+          "block_size": 128,
+          "group_id": 1,
+          "hot_blocks_per_request": null,
+          "layer_names_count": 60,
+          "page_bytes": 1966080,
+          "role": "hisparse_indexer",
+          "spec": "UniformTypeKVCacheSpecs"
+        },
+        {
+          "block_pool_id": 0,
+          "block_size": 128,
+          "group_id": 2,
+          "hot_blocks_per_request": null,
+          "layer_names_count": 60,
+          "page_bytes": 3932160,
+          "role": "default",
+          "spec": "HiSparseResidentSpec"
+        },
+        {
+          "block_pool_id": 0,
+          "block_size": 128,
+          "group_id": 3,
+          "hot_blocks_per_request": 32,
+          "layer_names_count": 60,
+          "page_bytes": 3932160,
+          "role": "default",
+          "spec": "HiSparseHotSpec"
+        }
+      ],
+      "gpu_block_stride": 3932160,
+      "gpu_configured_bytes": 14615838720,
+      "gpu_kv_storage_bytes": 14615838720,
+      "gpu_num_blocks": 3717,
+      "gpu_role_backing_bytes": {
+        "hisparse_hot": 14615838720,
+        "hisparse_indexer": 14615838720,
+        "hisparse_resident": 14615838720
+      },
+      "gpu_storage_minus_configured_bytes": 0,
+      "hisparse_kv_staging_storage_bytes": {
+        "cuda:1": {
+          "bytes": 62914560,
+          "disjoint_extents": 1
+        }
+      },
+      "hisparse_metadata_storage_bytes": {
+        "cpu": {
+          "bytes": 960,
+          "disjoint_extents": 60
+        },
+        "cuda:1": {
+          "bytes": 613248,
+          "disjoint_extents": 608
+        }
+      },
+      "host_block_stride": 3932160,
+      "host_num_blocks": 1753,
+      "host_shared_regions": [
+        {
+          "bytes": 6893076480,
+          "owner": 1
+        }
+      ],
+      "host_storage_visible_bytes": 6893076480,
+      "rank": 1
+    },
+    {
+      "cache_groups": [
+        {
+          "block_pool_id": null,
+          "block_size": 128,
+          "group_id": 0,
+          "hot_blocks_per_request": null,
+          "layer_names_count": 60,
+          "page_bytes": 3932160,
+          "role": "hisparse_source",
+          "spec": "UniformTypeKVCacheSpecs"
+        },
+        {
+          "block_pool_id": 0,
+          "block_size": 128,
+          "group_id": 1,
+          "hot_blocks_per_request": null,
+          "layer_names_count": 60,
+          "page_bytes": 1966080,
+          "role": "hisparse_indexer",
+          "spec": "UniformTypeKVCacheSpecs"
+        },
+        {
+          "block_pool_id": 0,
+          "block_size": 128,
+          "group_id": 2,
+          "hot_blocks_per_request": null,
+          "layer_names_count": 60,
+          "page_bytes": 3932160,
+          "role": "default",
+          "spec": "HiSparseResidentSpec"
+        },
+        {
+          "block_pool_id": 0,
+          "block_size": 128,
+          "group_id": 3,
+          "hot_blocks_per_request": 32,
+          "layer_names_count": 60,
+          "page_bytes": 3932160,
+          "role": "default",
+          "spec": "HiSparseHotSpec"
+        }
+      ],
+      "gpu_block_stride": 3932160,
+      "gpu_configured_bytes": 14615838720,
+      "gpu_kv_storage_bytes": 14615838720,
+      "gpu_num_blocks": 3717,
+      "gpu_role_backing_bytes": {
+        "hisparse_hot": 14615838720,
+        "hisparse_indexer": 14615838720,
+        "hisparse_resident": 14615838720
+      },
+      "gpu_storage_minus_configured_bytes": 0,
+      "hisparse_kv_staging_storage_bytes": {
+        "cuda:2": {
+          "bytes": 62914560,
+          "disjoint_extents": 1
+        }
+      },
+      "hisparse_metadata_storage_bytes": {
+        "cpu": {
+          "bytes": 960,
+          "disjoint_extents": 60
+        },
+        "cuda:2": {
+          "bytes": 613248,
+          "disjoint_extents": 608
+        }
+      },
+      "host_block_stride": 3932160,
+      "host_num_blocks": 1753,
+      "host_shared_regions": [
+        {
+          "bytes": 6893076480,
+          "owner": 2
+        }
+      ],
+      "host_storage_visible_bytes": 6893076480,
+      "rank": 2
+    },
+    {
+      "cache_groups": [
+        {
+          "block_pool_id": null,
+          "block_size": 128,
+          "group_id": 0,
+          "hot_blocks_per_request": null,
+          "layer_names_count": 60,
+          "page_bytes": 3932160,
+          "role": "hisparse_source",
+          "spec": "UniformTypeKVCacheSpecs"
+        },
+        {
+          "block_pool_id": 0,
+          "block_size": 128,
+          "group_id": 1,
+          "hot_blocks_per_request": null,
+          "layer_names_count": 60,
+          "page_bytes": 1966080,
+          "role": "hisparse_indexer",
+          "spec": "UniformTypeKVCacheSpecs"
+        },
+        {
+          "block_pool_id": 0,
+          "block_size": 128,
+          "group_id": 2,
+          "hot_blocks_per_request": null,
+          "layer_names_count": 60,
+          "page_bytes": 3932160,
+          "role": "default",
+          "spec": "HiSparseResidentSpec"
+        },
+        {
+          "block_pool_id": 0,
+          "block_size": 128,
+          "group_id": 3,
+          "hot_blocks_per_request": 32,
+          "layer_names_count": 60,
+          "page_bytes": 3932160,
+          "role": "default",
+          "spec": "HiSparseHotSpec"
+        }
+      ],
+      "gpu_block_stride": 3932160,
+      "gpu_configured_bytes": 14615838720,
+      "gpu_kv_storage_bytes": 14615838720,
+      "gpu_num_blocks": 3717,
+      "gpu_role_backing_bytes": {
+        "hisparse_hot": 14615838720,
+        "hisparse_indexer": 14615838720,
+        "hisparse_resident": 14615838720
+      },
+      "gpu_storage_minus_configured_bytes": 0,
+      "hisparse_kv_staging_storage_bytes": {
+        "cuda:3": {
+          "bytes": 62914560,
+          "disjoint_extents": 1
+        }
+      },
+      "hisparse_metadata_storage_bytes": {
+        "cpu": {
+          "bytes": 960,
+          "disjoint_extents": 60
+        },
+        "cuda:3": {
+          "bytes": 613248,
+          "disjoint_extents": 608
+        }
+      },
+      "host_block_stride": 3932160,
+      "host_num_blocks": 1753,
+      "host_shared_regions": [
+        {
+          "bytes": 6893076480,
+          "owner": 3
+        }
+      ],
+      "host_storage_visible_bytes": 6893076480,
+      "rank": 3
+    }
+  ]
+}

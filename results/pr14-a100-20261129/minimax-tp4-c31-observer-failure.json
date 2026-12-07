@@ -1,0 +1,20 @@
+{
+  "schema": "vllm-partial-decode-observer-failure-v1",
+  "run_directory": "minimax-c4-auto-native31-dl31s5gy",
+  "exit": 1,
+  "rank_imports": 124,
+  "requests": 31,
+  "native_dispatch_rounds": 189,
+  "scheduled_ordinals_histogram": {
+    "189": 12,
+    "187": 2,
+    "185": 17
+  },
+  "complete_decode_performance": false,
+  "private_client_output_saved": false,
+  "failure": "snapshot_prompt_placement: nonresident imported page lacks completed host evidence",
+  "identified_observer_bug": "initial prompt-tail full-page bound was never advanced after decode growth; corrected observer still requires native completed host-valid proof",
+  "retry_directory": "minimax-c4-native31-tailfix-8crn04fn",
+  "native_policy_changed": false,
+  "trace_sha256": "ac7cb635667c3960985493047f9066b24cf4b1036b89f1eebd6c26ff254b08d6"
+}

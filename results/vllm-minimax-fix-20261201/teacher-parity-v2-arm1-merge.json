@@ -1,0 +1,24 @@
+{
+  "tp": 4,
+  "vocab_size": 200064,
+  "steps": 16,
+  "merged_logits": "/job/minimax-vllm-fix-20261201-agy/teacher-parity-v2/arm1-resident-graph/parity/merged-logits.jsonl",
+  "merged_topk": "/job/minimax-vllm-fix-20261201-agy/teacher-parity-v2/arm1-resident-graph/parity/merged-topk.jsonl",
+  "resident_consumed_total": 245760,
+  "hot_consumed_total": 0,
+  "min_distinct_layer_selections": 55,
+  "graph_steps_per_rank": [
+    15,
+    15,
+    15,
+    15
+  ],
+  "eager_steps_per_rank": [
+    1,
+    1,
+    1,
+    1
+  ],
+  "plan_path": "/job/minimax-vllm-fix-20261201-agy/teacher-parity-v2/arm1-resident-graph/parity/plan.json",
+  "forced_tokens_path": "/job/minimax-vllm-fix-20261201-agy/teacher-parity-v2/arm1-resident-graph/parity/forced_tokens.json"
+}

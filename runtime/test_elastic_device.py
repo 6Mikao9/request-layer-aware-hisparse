@@ -31,6 +31,49 @@ SRC = os.environ.get("SGLANG_SRC")
 FIXTURES = Path(__file__).parent / "fixtures" / "elastic"
 
 
+class QueueObservationTests(unittest.TestCase):
+    def test_idle_pd_deduplicates_and_counts_only_unallocated_pages(self):
+        from .elastic_device import Runtime
+
+        def req(rid, prompt, slot, allocated):
+            return types.SimpleNamespace(rid=rid, origin_input_ids=[1] * prompt, output_ids=[],
+                                         kv=types.SimpleNamespace(req_pool_idx=slot, kv_allocated_len=allocated))
+
+        ready, held, transfer, fresh = (req("ready", 8, 1, 8), req("held", 10, 2, 5),
+                                         req("transfer", 13, 3, 12), req("fresh", 11, None, 11))
+        logical = types.SimpleNamespace(a=types.SimpleNamespace(page_size=4), tokens=lambda: 64,
+                                       used_tokens=lambda: 28)
+        hot = types.SimpleNamespace(tokens=logical.tokens, used_tokens=logical.used_tokens)
+        logical.peak_tokens = unittest.mock.Mock(return_value=36)
+        hot.peak_tokens = unittest.mock.Mock(return_value=44)
+        logical.peak_tokens_together = unittest.mock.Mock(return_value=(36, 44))
+        rt = types.SimpleNamespace(
+            controller=types.SimpleNamespace(geometry=types.SimpleNamespace(max_running=8)),
+            held=[held], kv=types.SimpleNamespace(fills=[(None, held), (None, ready)]),
+            c=types.SimpleNamespace(has_ongoing_staging=lambda: False, compress_ratio=1),
+            step_ms=[], fill_job=None, steps=0, level=1, logical=logical, hot=hot)
+        scheduler = types.SimpleNamespace(
+            running_batch=None, waiting_queue=[ready],
+            disagg_decode_transfer_queue=types.SimpleNamespace(queue=[types.SimpleNamespace(req=transfer)]),
+            disagg_decode_prealloc_queue=types.SimpleNamespace(queue=[types.SimpleNamespace(req=fresh)]))
+        config = dict(schema=ec.SCHEMA, model="minimax_m3", controller={"horizon_steps": 2},
+                      layers={"eviction_order": [0]})
+        rt.cfg = ec.parse(config)
+        obs = Runtime.observe(rt, scheduler)
+        self.assertEqual((obs.running, obs.waiting, obs.waiting_tokens, obs.mean_context), (0, 4, 42, 10.5))
+        self.assertEqual(obs.waiting_unallocated, (4, 4, 4, 16))
+        self.assertEqual((obs.tokens_peak, obs.hot_peak), (36, 44))
+        logical.peak_tokens.assert_called_once_with()
+        hot.peak_tokens.assert_called_once_with()
+        logical.peak_tokens_together.assert_not_called()
+
+        rt.cfg = ec.parse(dict(config, features={"combined_peak_readback": True}))
+        self.assertEqual(Runtime.observe(rt, scheduler), obs)
+        logical.peak_tokens_together.assert_called_once_with(hot)
+        logical.peak_tokens.assert_called_once_with()
+        hot.peak_tokens.assert_called_once_with()
+
+
 def value(uid, layer, pos):
     return [float(uid), float(layer), float(pos), 1.0]
 
@@ -77,6 +120,7 @@ class Host:
     def __init__(self, rows, shape=(1, DIM), dtype=None, page=PAGE):
         self.kv_buffer = [torch.zeros((rows, *shape), dtype=dtype or torch.float32) for _ in LAYERS]
         self.next, self.page = 0, page
+        self.page_size = page
 
     def alloc_paged_token_slots(self, req_to_host_pool, allocated_len, slot, start, count):
         end, have = start + count, int(allocated_len[slot])
@@ -383,7 +427,7 @@ class Rig:
         self.rt.kv.finished(slot)
         self.skip.discard(slot)
 
-    def step(self):
+    def step(self, *, try_empty_backup=False):
         """One decode batch over every live request: the paced backfill tick, map_last_loc_to_buffer (write-through
         of the record the previous token closed, reserved slot of the one this token closes), then per layer the
         store of each closed record and a checked read (C4 closes a record every 4 tokens)."""
@@ -394,7 +438,8 @@ class Rig:
         new = [int(self._locs(s, self.seq[s], self.seq[s] + 1)[0]) for s in slots]
         backup = [(s, self.seq[s] // r - 1) for s in slots if s not in self.skip and self.seq[s] % r == 0]
         self.skip -= set(slots)
-        if backup:
+        if backup and not (try_empty_backup and kv.try_reserve_without_writeback(
+                [s for s, _ in backup], [q for _, q in backup])):
             host = torch.cat([c.mem_pool_host.alloc_paged_token_slots(
                 c.req_to_host_pool, c.req_to_host_pool_allocated_len, s, record, 1) for s, record in backup])
             kv.write_through([s for s, _ in backup], [q for _, q in backup], host)
@@ -539,6 +584,39 @@ class RigCase(unittest.TestCase):
         return rig.rt.receipts[-1]
 
 
+    def check_paced_write_through(self, rig):
+        rt, c = rig.rt, rig.c
+        slot = rig.admit(1, 8 * rig.r + (rig.r - 1))
+        rig.move(1)
+        rig.move(0)
+        indices = rt.fill_job[1]
+        self.assertEqual(len(indices), 2)
+        rt.fill_job = (*rt.fill_job[:3], {})  # force real copies, even for still-backed stale rows
+        rt.pending_overlap_result = False
+        kv = rt.kv
+        kv.forward_begins()
+        host = c.req_to_host_pool[slot, :1].long()
+        original_d2h, original_h2d = kv.rows.d2h, kv.rows.h2d
+        queued, copied = [], []
+        def post(i, src, dst):
+            queued.append((i, src.clone(), dst.clone()))
+        def wait():
+            for args in queued:
+                original_d2h(*args)
+            queued.clear()
+        def copy(i, src, dst):
+            self.assertFalse(queued, "read of a host record before write-through completed")
+            copied.append(len(src))
+            original_h2d(i, src, dst)
+        with unittest.mock.patch.object(kv.rows, "d2h", side_effect=post):
+            kv.write_through([slot], [0], host)
+        self.assertTrue(queued)
+        with unittest.mock.patch.object(c, "wait_for_pending_backup", side_effect=wait), \
+             unittest.mock.patch.object(kv.rows, "h2d", side_effect=copy), \
+             unittest.mock.patch.object(rt, "_sync", side_effect=AssertionError("device-wide fence")):
+            rt._advance_fill(None)
+        self.assertEqual(copied, [3, 3])
+
 class TransitionTests(RigCase):
     def test_steady_offload_and_backfill_keep_every_read(self):
         rig = Rig(self)
@@ -549,6 +627,9 @@ class TransitionTests(RigCase):
         warm = [r["detail"] for r in rig.rt.receipts if "warmed_rows" in (r["detail"] or {})]
         self.assertTrue(warm and all(d["warmed_rows"] > 0 for d in warm))
 
+    def test_smooth_budget_and_pending_write_through_without_overlap(self):
+        self.check_paced_write_through(Rig(self, mode="smooth", size=128, controller={"backfill_gbps": 4.8e-6}))
+
     def test_smooth_paced_backfill_reads_stale_rows(self):
         # A few records per layer and step; the paced copy backs both regions of the returning group.
         rig = Rig(self, mode="smooth", size=128, controller={"backfill_gbps": 5e-6})
@@ -556,7 +637,8 @@ class TransitionTests(RigCase):
         self.assertIsNotNone(rig.rt.fill_job)                                   # the paced copy is still running
         while rig.rt.fill_job is not None:
             rig.step()
-            rig.move(rig.rt.level)                      # same-level grows go on during the copy
+            if rig.rt.fill_job is not None:
+                rig.move(rig.rt.level)                  # same-level grows go on during the copy
         self.assertEqual(rig.rt.level, 1)
         self.assertGreater(rig.stats["stale"], 0)       # offloaded layers read rows written before the offload
         self.assertGreater(rig.stats["resident"], 0)
@@ -581,6 +663,37 @@ class TransitionTests(RigCase):
         rig = Rig(self, features={"write_through": False})
         self.run_path(rig, [5, 14, 20], [1, 2])
         self.assertFalse(rig.rt.kv.through)
+
+    def test_empty_backup_preserves_page_reservations_and_offload_flushes_actual_history(self):
+        rig = Rig(self, features={"write_through": False})
+        kv, c = rig.rt.kv, rig.c
+        slot = rig.admit(1, 7, direct=True)
+        initial_hosted = kv.hosted[slot]
+        initial_allocated = int(c.req_to_host_pool_allocated_len[slot])
+        with unittest.mock.patch.object(
+            c.mem_pool_host, "alloc_paged_token_slots", wraps=c.mem_pool_host.alloc_paged_token_slots
+        ) as allocate:
+            for _ in range(4):
+                rig.step(try_empty_backup=True)
+            self.assertEqual([call.args[3:] for call in allocate.call_args_list], [(initial_allocated, 1)])
+        self.assertEqual(int(c.req_to_host_pool_allocated_len[slot]), initial_allocated + PAGE)
+        self.assertEqual(kv.hosted[slot], initial_hosted)
+        rig.move(1)
+        host_rows = c.req_to_host_pool[slot, :rig.seq[slot]]
+        for layer in range(2):
+            self.assertEqual([rig._read(c.mem_pool_host.kv_buffer[layer], row) for row in host_rows],
+                             [rig.expected[1, layer, pos] for pos in range(rig.seq[slot])])
+        rig.step(try_empty_backup=True)
+        self.assertGreater(kv.hosted[slot], initial_hosted)
+        rig.finish(slot)
+        self.assertNotIn(slot, kv.hosted)
+        reused = rig.admit(2, 7, direct=True)
+        self.assertEqual(reused, slot)
+        rig.move(0)
+        with unittest.mock.patch.object(c.mem_pool_host, "alloc_paged_token_slots",
+                                        wraps=c.mem_pool_host.alloc_paged_token_slots) as allocate:
+            rig.step(try_empty_backup=True)
+            allocate.assert_not_called()
 
     def test_shared_index_followers_stay_offloaded_while_anchors_switch(self):
         for mode in ("steady", "smooth"):
@@ -658,6 +771,10 @@ class C4Tests(RigCase):
         self.assertEqual(rig.rt.level, 0)
         self.assertGreater(rig.c.misses, 0)
 
+    def test_c4_budget_and_pending_write_through_without_overlap(self):
+        # Six 584-byte compressed records in a 20 ms tick.
+        self.check_paced_write_through(C4Rig(self, mode="smooth", controller={"backfill_gbps": 1.752e-4}))
+
     def test_smooth_paced_backfill_reads_stale_rows(self):
         rig = C4Rig(self, mode="smooth", controller={"backfill_gbps": 2e-4})      # 6 records per layer and step
         self.run_path(rig, [85, 290, 401], [1, 2, 1], steps=5, finish_before={2: [2]})
@@ -681,15 +798,90 @@ class C4Tests(RigCase):
 
 def scheduler_of(rig, waiting=()):
     """The scheduler fields ``Runtime.tick`` and ``observe`` read."""
-    reqs = [types.SimpleNamespace(origin_input_ids=[0] * n, output_ids=[]) for n in rig.seq.values()]
+    reqs = [types.SimpleNamespace(rid=f"running-{slot}", origin_input_ids=[0] * n, output_ids=[])
+            for slot, n in rig.seq.items()]
+    queued = [types.SimpleNamespace(rid=f"waiting-{i}", origin_input_ids=[0] * n, output_ids=[])
+              for i, n in enumerate(waiting)]
     batch = types.SimpleNamespace(is_empty=lambda: not reqs, reqs=reqs,
                                   forward_mode=types.SimpleNamespace(is_decode=lambda: True))
     return types.SimpleNamespace(max_running_requests=SLOTS - 1, running_batch=batch, last_batch=batch,
-                                 waiting_queue=[types.SimpleNamespace(origin_input_ids=[0] * n) for n in waiting],
+                                 waiting_queue=queued,
                                  chunked_req=None, chunked_prefill_size=0)
 
 
 class ControlLoopTests(RigCase):
+    def test_idle_queue_decides_on_arrival_and_retries_after_busy(self):
+        rig = Rig(self, controller={"interval_steps": 4})
+        scheduler = scheduler_of(rig)
+        scheduler.last_batch = None
+        observed = []
+        decide = rig.rt.controller.tick
+
+        def track(obs):
+            observed.append(obs)
+            return decide(obs)
+
+        rig.rt.controller.tick = track
+        for step in (0, 3, 4):
+            rig.rt.steps = step
+            rig.rt.tick(scheduler)
+        self.assertFalse(observed)
+        scheduler.waiting_queue = scheduler_of(rig, waiting=[rig.rt.logical.tokens() + 1]).waiting_queue
+        scheduler.chunked_req = object()
+        rig.rt.tick(scheduler)
+        self.assertTrue(observed[-1].busy)
+        scheduler.chunked_req = None
+        for _ in range(4):
+            rig.rt.tick(scheduler)
+        self.assertEqual(len(observed), 2)
+        self.assertFalse(observed[-1].busy)
+        self.assertGreater(rig.rt.logical.tokens(), observed[-1].tokens)
+        scheduler.waiting_queue = scheduler_of(rig, waiting=[8]).waiting_queue
+        rig.rt.tick(scheduler)
+        self.assertEqual(len(observed), 3)
+
+    def test_smooth_fill_waits_for_peer_and_uses_broadcast_budget(self):
+        rig = Rig(self, mode="smooth")
+        rt = rig.rt
+        rt.rank = 1
+        rt.fill_job = (0, [], [], {})
+        budgets = []
+        votes = []
+        rt._broadcast = lambda value: 7 if value is None else self.fail("nonleader supplied budget")
+
+        def vote(value):
+            votes.append(value)
+            return 0
+
+        rt._agree_min = vote
+        rt.kv.fill = lambda indices, budget, stale_rows: budgets.append(budget) or 0
+        rt._advance_fill(None)
+        self.assertEqual((budgets, votes), ([7], [1]))
+        self.assertIsNotNone(rt.fill_job)
+
+    def test_overlap_file_wave_keeps_sole_admission_authority(self):
+        rig = Rig(self)
+        rig.rt.st["file_handoff"] = "b8-overlap"
+        rig.rt.kv.fills = [(None, object())]
+        rig.rt.kv.ready = lambda: 1
+        scheduler = scheduler_of(rig)
+        rig.rt._release_filled(scheduler)
+        self.assertFalse(scheduler.waiting_queue)
+        self.assertFalse(rig.rt.kv.fills)
+
+    def test_overlap_queued_results_keep_their_page_addresses(self):
+        rig = Rig(self)
+        rt = rig.rt
+        tokens = rt.logical.tokens() - rt.logical.a.page_size
+        rt.logical.plan_moves = lambda _: [(19, 2)]
+        rt.pending_overlap_result = True
+        self.assertFalse(rt._can_shrink(tokens))
+        rt.pending_overlap_result = False
+        self.assertTrue(rt._can_shrink(tokens))
+        rt.pending_overlap_result = True
+        rt.logical.plan_moves = lambda _: []
+        self.assertTrue(rt._can_shrink(tokens))
+
     def test_pinned_level_then_controller_backfills_under_low_demand(self):
         rig = Rig(self, controller={"dwell_steps": 2})
         rig.admit(1, 6)
@@ -736,6 +928,151 @@ class ControlLoopTests(RigCase):
 
 @unittest.skipIf(torch is None, "torch is not installed")
 class PartsTests(unittest.TestCase):
+    @unittest.skipIf(torch is None, "requires torch")
+    def test_empty_backup_rejects_unsupported_reservations_before_allocating(self):
+        allocate = unittest.mock.Mock()
+        host = types.SimpleNamespace(page_size=4, alloc_paged_token_slots=allocate)
+        allocated = torch.tensor([4, 6])
+        coordinator = types.SimpleNamespace(mem_pool_host=host, req_to_host_pool_allocated_len=allocated,
+                                            req_to_host_pool=torch.empty(2, 16, dtype=torch.int64))
+        kv = types.SimpleNamespace(through=False, managed=(0,), written=(ekv.RESIDENT,),
+                                   c=coordinator, torch=torch)
+        self.assertFalse(ekv.ElasticKV.try_reserve_without_writeback(kv, [0, 1], [4, 5]))
+        for page in (None, 0, -4, True):
+            with self.subTest(page=page):
+                host.page_size = page
+                self.assertFalse(ekv.ElasticKV.try_reserve_without_writeback(kv, [0], [4]))
+        allocate.assert_not_called()
+
+    @unittest.skipIf(torch is None, "requires torch")
+    def test_resident_ingress_only_passes_quota_to_explicit_mha_upload(self):
+        mock = unittest.mock
+        native = mock.Mock()
+        buffers = [torch.zeros(4, 1, 2)]
+        host = types.SimpleNamespace(k_buffer=buffers, v_buffer=buffers)
+        rows = ekv.MHALayers(torch, buffers, buffers, host)
+        rows.k = [types.SimpleNamespace(is_cuda=True)]
+        with mock.patch.dict(sys.modules, {"sgl_kernel.kvcacheio":
+                                          types.SimpleNamespace(transfer_kv_per_layer=native)}):
+            rows.h2d(0, "host", "dst")
+            rows.h2d_resident_ingress(0, "host", "dst", 8)
+            rows.d2h(0, "src", "host")
+            rows.h2d(0, "host", "dst")
+        requests = [call.kwargs for call in native.call_args_list]
+        self.assertEqual([entry.get("block_quota") for entry in requests], [None, 8, None, None])
+        self.assertEqual(requests[0], {k: v for k, v in requests[1].items() if k != "block_quota"})
+        self.assertNotIn("num_warps_per_block", requests[1])
+
+    @unittest.skipIf(torch is None, "requires torch")
+    def test_resident_ingress_uses_only_resident_offsets_and_settles_failed_cuda_fill(self):
+        mock = unittest.mock
+        rows = mock.Mock()
+        stream = mock.Mock()
+        logical = torch.tensor([9, 17])
+        hosts = torch.tensor([3, 7])
+        kv = types.SimpleNamespace(
+            torch=types.SimpleNamespace(cuda=mock.Mock()), mode=[ekv.RESIDENT, ekv.OFFLOADED, ekv.RESIDENT],
+            rows=rows, device=types.SimpleNamespace(type="cuda"), hot_offset=[100, 200, 300],
+            logical_rows=mock.Mock(return_value=logical), _stream=lambda _: contextlib.nullcontext(),
+            fills=[], admitted=mock.Mock(),
+        )
+        rows.h2d_resident_ingress.side_effect = [None, RuntimeError("second resident launch failed")]
+        with self.assertRaisesRegex(RuntimeError, "second resident launch failed"):
+            ekv.ElasticKV.fill_request(kv, 1, 2, hosts, stream=stream, req=object(), block_quota=16)
+        calls = [call.args for call in rows.h2d_resident_ingress.call_args_list]
+        self.assertEqual([(i, h.tolist(), dst.tolist(), q) for i, h, dst, q in calls],
+                         [(0, [3, 7], [109, 117], 16), (2, [3, 7], [309, 317], 16)])
+        stream.wait_event.assert_called_once()
+        stream.synchronize.assert_called_once()
+        rows.h2d.assert_not_called()
+        kv.admitted.assert_not_called()
+        self.assertEqual(kv.fills, [])
+
+    def test_unchanged_ceiling_preserves_view_and_flushes_staged_pages(self):
+        a = Paged(64, PAGE)
+        a.need_sort = True
+        ceiling = dev.Ceiling(a, torch)
+        held = a.take(2)
+        free = a.free_pages
+        self.assertIs(ceiling._free(), free)
+        ceiling.set(64)
+        self.assertIs(a.free_pages, free)
+        a.release(held[1:])
+        ceiling.set(64)
+        self.assertFalse(a.staged_pages)
+        self.assertEqual(a.num_staged_pages, 0)
+        self.assertEqual(a.take(1).tolist(), [2])
+        self.assertEqual(held.tolist(), [1, 2])
+        a.need_sort = False
+        a.free_pages = a.free_pages.flip([0])
+        ceiling.set(64)
+        self.assertEqual(a.take(1).tolist(), [3])
+
+    def test_compaction_preserves_sentinels_and_unmoved_rows(self):
+        rig = Rig(self)
+        table = torch.tensor([[-1, -200, 0, 8, 9, 12, 99999]], dtype=torch.int32)
+        rig.c.req_to_token_pool.req_to_token = table
+        rig.rt.kv.compact([(2, 1)], 4, [], None, [])
+        self.assertEqual(table.tolist(), [[-1, -200, 0, 4, 5, 12, 99999]])
+
+    def test_peak_handles_all_free_and_parked_pages(self):
+        a = Paged(64, PAGE)
+        ceiling = dev.Ceiling(a, torch)
+        ceiling.set(4 * PAGE)
+        self.assertEqual(ceiling.peak_tokens(), 0)
+        a.take(2)
+        a.staged_pages.append(torch.tensor([12]))
+        self.assertEqual(ceiling.peak_tokens(), 3 * PAGE)
+
+    def test_paired_peaks_keep_page_geometry_and_read_back_once(self):
+        logical = dev.Ceiling(Paged(64, PAGE), torch)
+        hot = dev.Ceiling(Paged(64, 2 * PAGE), torch)
+        logical.set(4 * PAGE)
+        hot.a.take(3)
+        logical.a.staged_pages.append(torch.tensor([12]))
+        hot.a.free_pages = hot.a.free_pages.to(torch.int32)
+        self.assertEqual(logical.peak_tokens_together(hot), (0, 8 * PAGE))
+        with unittest.mock.patch.object(torch.Tensor, "tolist", autospec=True,
+                                        return_value=[0, 3]) as read, \
+             unittest.mock.patch.object(torch.Tensor, "item", side_effect=AssertionError):
+            self.assertEqual(logical.peak_tokens_together(hot), (0, 8 * PAGE))
+            read.assert_called_once()
+        logical.a.take(2)
+        self.assertEqual(logical.peak_tokens_together(hot), (3 * PAGE, 8 * PAGE))
+        self.assertEqual(logical.peak_tokens_together(hot), (logical.peak_tokens(), hot.peak_tokens()))
+
+    def test_paired_peaks_read_separately_when_devices_differ(self):
+        logical = dev.Ceiling(Paged(64, PAGE), torch)
+        hot = dev.Ceiling(Paged(64, 2 * PAGE), torch)
+        first = unittest.mock.Mock(device=torch.device("cuda:0"))
+        second = unittest.mock.Mock(device=torch.device("cuda:1"))
+        first.item.return_value = 2
+        second.item.return_value = 3
+        with unittest.mock.patch.object(logical, "_peak_page", return_value=first), \
+             unittest.mock.patch.object(hot, "_peak_page", return_value=second), \
+             unittest.mock.patch.object(torch, "stack", side_effect=AssertionError):
+            self.assertEqual(logical.peak_tokens_together(hot), (3 * PAGE, 8 * PAGE))
+        first.item.assert_called_once_with()
+        second.item.assert_called_once_with()
+
+    def test_resident_backup_reuses_addresses_and_skips_hot_gather(self):
+        rig = Rig(self)
+        kv = rig.rt.kv
+        kv.written = [ekv.RESIDENT] * len(kv.mode)
+        layers = sorted(kv.managed)
+        kv.hot_offset = [10] * len(kv.mode)
+        kv.hot_offset[layers[-1]] = 20
+        rig.c.req_to_device_buffer = None  # would fail if the unused hot gather still ran
+        sources = {}
+        kv.rows.d2h = lambda i, src, dst: sources.update({i:src})
+        kv.write_through([1], [0], torch.tensor([1]))
+        self.assertIs(sources[layers[0]], sources[layers[1]])
+        self.assertEqual(sources[layers[-1]].item() - sources[layers[0]].item(), 10)
+        kv.through = False
+        kv.c.req_to_token_pool = None
+        kv.write_through([1], [1], torch.tensor([2]))
+        self.assertEqual(kv.hosted[1], 2)
+
     def test_ceiling_hands_out_pages_below_it_and_survives_clear(self):
         a = Paged(64, PAGE)
         ceiling = dev.Ceiling(a, torch)

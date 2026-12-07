@@ -1,0 +1,59 @@
+{
+  "time_utc": "2026-12-01T01:44:16.468027+00:00",
+  "containers": {
+    "t0": {
+      "Status": "exited",
+      "Running": false,
+      "Paused": false,
+      "Restarting": false,
+      "OOMKilled": false,
+      "Dead": false,
+      "Pid": 0,
+      "ExitCode": 0,
+      "Error": "",
+      "StartedAt": "2026-12-01T00:10:05.378443172Z",
+      "FinishedAt": "2026-12-01T00:39:17.631246381Z"
+    },
+    "t8": {
+      "Status": "exited",
+      "Running": false,
+      "Paused": false,
+      "Restarting": false,
+      "OOMKilled": false,
+      "Dead": false,
+      "Pid": 0,
+      "ExitCode": 0,
+      "Error": "",
+      "StartedAt": "2026-12-01T00:39:40.515783396Z",
+      "FinishedAt": "2026-12-01T00:58:55.978174537Z"
+    },
+    "r8": {
+      "Status": "exited",
+      "Running": false,
+      "Paused": false,
+      "Restarting": false,
+      "OOMKilled": false,
+      "Dead": false,
+      "Pid": 0,
+      "ExitCode": 0,
+      "Error": "",
+      "StartedAt": "2026-12-01T00:59:29.461945798Z",
+      "FinishedAt": "2026-12-01T01:18:25.234928607Z"
+    },
+    "t8-wb": {
+      "Status": "exited",
+      "Running": false,
+      "Paused": false,
+      "Restarting": false,
+      "OOMKilled": false,
+      "Dead": false,
+      "Pid": 0,
+      "ExitCode": 0,
+      "Error": "",
+      "StartedAt": "2026-12-01T01:19:55.022585879Z",
+      "FinishedAt": "2026-12-01T01:42:07.093830159Z"
+    }
+  },
+  "gpu_snapshot": "0, GPU-21a1ae2e-55e9-4d4b-e3fc-b9692613582a, 0, 0\n1, GPU-1a5160d6-a4e2-7c39-7183-a36d5275f0ad, 0, 0\n2, GPU-659b37e4-6ff1-87d7-9b41-d9e84166a9fd, 0, 0\n3, GPU-564757b6-4aa1-7a93-f029-41583adc74e4, 0, 0\n4, GPU-1fa2ec27-d991-efcb-0b34-6341b8e6f5a9, 0, 0\n5, GPU-b1ff0398-021a-2683-e161-f2fb4e1c2d64, 0, 0\n6, GPU-a4fdc5f7-bdf7-6f81-e586-ff31e3fa2c0f, 0, 0\n7, GPU-e993a4f7-9b9f-4991-efc6-d3028901255d, 0, 0\n",
+  "compute_processes": ""
+}

@@ -1,0 +1,391 @@
+{
+  "run": "minimax-c4-auto-b8-9erl7dw7",
+  "tp": 4,
+  "batch": 8,
+  "devices": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "numa_node": 0,
+  "import_placement": "auto",
+  "replicas": "single clean/profiled pair",
+  "arms": {
+    "clean": {
+      "pair_sha256": "8358abaec764c522be52144a337eaa0f2a42f8d620a9a0ded784bda1e98c4953",
+      "evidence": {
+        "cache_mode": "hybrid",
+        "requests": 8,
+        "tp": 4,
+        "rank_imports": 32,
+        "native_hisparse_enabled": true,
+        "auto_import_guard": {
+          "native_allocator_sha256": "58296c2e58569438f0e021d371826fc367aa893d1a2e852ad185aa859f7c6e48",
+          "main_pool_reclaim_during_async_import": "rejected"
+        },
+        "import_placement": "auto",
+        "import_placement_paths": {
+          "native-host": 0,
+          "native-resident": 8
+        },
+        "full_batch_graph_steps_per_rank": null,
+        "host_only_layer_rows_per_rank": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "startup_steps_excluded_per_rank": [],
+        "pure_decode_steps_per_rank": [],
+        "steady_graph_steps_after_32_per_rank": [],
+        "resolved_runtime": {
+          "async_scheduling": true,
+          "max_concurrent_batches": 2,
+          "num_lookahead_tokens": 0,
+          "cudagraph_mode": "FULL_DECODE_ONLY"
+        }
+      },
+      "cadence": {
+        "whole_window_seconds": 5.088591821,
+        "whole_window_tokens_s": 402.4689092860923,
+        "per_request_tpot_sample_count": 8,
+        "per_request_tpot_p50_ms": 19.87732702734375,
+        "per_request_tpot_p95_ms": 19.877653684375,
+        "batch": 8,
+        "warm": 32,
+        "steps": 256,
+        "measured_coalesced_updates": 0,
+        "coalesced_interior_boundaries": 0,
+        "observed_request_intervals": 2048,
+        "expected_request_intervals": 2048,
+        "request_itl_p50_ms": 19.810212,
+        "request_itl_p95_ms": 21.284623149999998,
+        "wave_frontiers_complete": true,
+        "wave_tpot_p50_ms": 19.782904000000002,
+        "wave_tpot_p95_ms": 21.29408325,
+        "whole_window_wave_tpot_ms": 19.87731180078125
+      },
+      "output_comparison": {
+        "exact_match": false,
+        "divergent_requests": 8,
+        "first_differing_ordinal": 1,
+        "per_request": [
+          {
+            "index": 0,
+            "expected_tokens": 512,
+            "observed_tokens": 512,
+            "exact_match": false,
+            "first_differing_ordinal": 2
+          },
+          {
+            "index": 1,
+            "expected_tokens": 512,
+            "observed_tokens": 512,
+            "exact_match": false,
+            "first_differing_ordinal": 9
+          },
+          {
+            "index": 2,
+            "expected_tokens": 512,
+            "observed_tokens": 512,
+            "exact_match": false,
+            "first_differing_ordinal": 1
+          },
+          {
+            "index": 3,
+            "expected_tokens": 512,
+            "observed_tokens": 512,
+            "exact_match": false,
+            "first_differing_ordinal": 7
+          },
+          {
+            "index": 4,
+            "expected_tokens": 512,
+            "observed_tokens": 512,
+            "exact_match": false,
+            "first_differing_ordinal": 2
+          },
+          {
+            "index": 5,
+            "expected_tokens": 512,
+            "observed_tokens": 512,
+            "exact_match": false,
+            "first_differing_ordinal": 1
+          },
+          {
+            "index": 6,
+            "expected_tokens": 512,
+            "observed_tokens": 512,
+            "exact_match": false,
+            "first_differing_ordinal": 3
+          },
+          {
+            "index": 7,
+            "expected_tokens": 512,
+            "observed_tokens": 512,
+            "exact_match": false,
+            "first_differing_ordinal": 10
+          }
+        ]
+      }
+    },
+    "profiled": {
+      "pair_sha256": "8358abaec764c522be52144a337eaa0f2a42f8d620a9a0ded784bda1e98c4953",
+      "evidence": {
+        "cache_mode": "hybrid",
+        "requests": 8,
+        "tp": 4,
+        "rank_imports": 32,
+        "native_hisparse_enabled": true,
+        "auto_import_guard": {
+          "native_allocator_sha256": "58296c2e58569438f0e021d371826fc367aa893d1a2e852ad185aa859f7c6e48",
+          "main_pool_reclaim_during_async_import": "rejected"
+        },
+        "import_placement": "auto",
+        "import_placement_paths": {
+          "native-host": 0,
+          "native-resident": 8
+        },
+        "full_batch_graph_steps_per_rank": 511,
+        "host_only_layer_rows_per_rank": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "startup_steps_excluded_per_rank": [
+          4,
+          4,
+          4,
+          4
+        ],
+        "pure_decode_steps_per_rank": [
+          512,
+          512,
+          512,
+          512
+        ],
+        "steady_graph_steps_after_32_per_rank": [
+          480,
+          480,
+          480,
+          480
+        ],
+        "resolved_runtime": {
+          "async_scheduling": true,
+          "max_concurrent_batches": 2,
+          "num_lookahead_tokens": 0,
+          "cudagraph_mode": "FULL_DECODE_ONLY"
+        },
+        "eager_warmup_steps_per_rank": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "eager_tail_steps_per_rank": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "cadence": {
+        "whole_window_seconds": 12.114230848,
+        "whole_window_tokens_s": 169.0573694439804,
+        "per_request_tpot_sample_count": 8,
+        "per_request_tpot_p50_ms": 47.321326125,
+        "per_request_tpot_p95_ms": 47.32242074785156,
+        "batch": 8,
+        "warm": 32,
+        "steps": 256,
+        "measured_coalesced_updates": 0,
+        "coalesced_interior_boundaries": 0,
+        "observed_request_intervals": 2048,
+        "expected_request_intervals": 2048,
+        "request_itl_p50_ms": 19.763666,
+        "request_itl_p95_ms": 21.6785848,
+        "wave_frontiers_complete": true,
+        "wave_tpot_p50_ms": 19.774079,
+        "wave_tpot_p95_ms": 21.7166355,
+        "whole_window_wave_tpot_ms": 47.32121425
+      },
+      "output_comparison": {
+        "exact_match": false,
+        "divergent_requests": 8,
+        "first_differing_ordinal": 1,
+        "per_request": [
+          {
+            "index": 0,
+            "expected_tokens": 512,
+            "observed_tokens": 512,
+            "exact_match": false,
+            "first_differing_ordinal": 2
+          },
+          {
+            "index": 1,
+            "expected_tokens": 512,
+            "observed_tokens": 512,
+            "exact_match": false,
+            "first_differing_ordinal": 9
+          },
+          {
+            "index": 2,
+            "expected_tokens": 512,
+            "observed_tokens": 512,
+            "exact_match": false,
+            "first_differing_ordinal": 1
+          },
+          {
+            "index": 3,
+            "expected_tokens": 512,
+            "observed_tokens": 512,
+            "exact_match": false,
+            "first_differing_ordinal": 7
+          },
+          {
+            "index": 4,
+            "expected_tokens": 512,
+            "observed_tokens": 512,
+            "exact_match": false,
+            "first_differing_ordinal": 2
+          },
+          {
+            "index": 5,
+            "expected_tokens": 512,
+            "observed_tokens": 512,
+            "exact_match": false,
+            "first_differing_ordinal": 1
+          },
+          {
+            "index": 6,
+            "expected_tokens": 512,
+            "observed_tokens": 512,
+            "exact_match": false,
+            "first_differing_ordinal": 3
+          },
+          {
+            "index": 7,
+            "expected_tokens": 512,
+            "observed_tokens": 512,
+            "exact_match": false,
+            "first_differing_ordinal": 10
+          }
+        ]
+      }
+    }
+  },
+  "nsight_components": {
+    "C": {
+      "first": 34,
+      "last": 64,
+      "tp": 4,
+      "batch": 8,
+      "rank_steps": 124,
+      "semantics": "For each ordinal choose the rank with the longest complete Graph span. Report medians of that rank's named-kernel sums; sums include overlaps and are not causal contributions or full attention/decoder module times.",
+      "graph_span_p50_ms": 18.867527,
+      "critical_rank_counts": {
+        "2": 2,
+        "3": 17,
+        "1": 12
+      },
+      "critical_kernel_work_p50_ms": {
+        "attention_merge": 0.25446300000000005,
+        "index_score_topk": 1.677414000000002,
+        "kv_resolve_gather": 0.3707149999999999,
+        "moe_expert_gemm": 8.940042000000004,
+        "other_gemm_and_reduction": 6.7232080000000085,
+        "other_kernels": 3.117806000000004,
+        "sparse_attention_main": 0.9005410000000001,
+        "tp_collective_named_kernels": 1.1415959999999996
+      },
+      "graph_attention_kernel_counts": [
+        60
+      ],
+      "graph_expert_gemm_counts": [
+        114
+      ]
+    },
+    "D": {
+      "first": 34,
+      "last": 64,
+      "tp": 4,
+      "batch": 8,
+      "rank_steps": 124,
+      "semantics": "For each ordinal choose the rank with the longest complete Graph span. Report medians of that rank's named-kernel sums; sums include overlaps and are not causal contributions or full attention/decoder module times.",
+      "graph_span_p50_ms": 20.158607,
+      "critical_rank_counts": {
+        "2": 10,
+        "1": 5,
+        "3": 14,
+        "0": 2
+      },
+      "critical_kernel_work_p50_ms": {
+        "attention_merge": 0.17433399999999988,
+        "index_score_topk": 1.0467819999999999,
+        "moe_expert_gemm": 8.027785,
+        "other_gemm_and_reduction": 6.755156999999993,
+        "other_kernels": 2.4289790000000004,
+        "sparse_attention_main": 0.745504,
+        "tp_collective_named_kernels": 1.1031309999999996
+      },
+      "graph_attention_kernel_counts": [
+        60
+      ],
+      "graph_expert_gemm_counts": [
+        114
+      ]
+    },
+    "E": {
+      "first": 34,
+      "last": 64,
+      "tp": 4,
+      "batch": 8,
+      "rank_steps": 124,
+      "semantics": "For each ordinal choose the rank with the longest complete Graph span. Report medians of that rank's named-kernel sums; sums include overlaps and are not causal contributions or full attention/decoder module times.",
+      "graph_span_p50_ms": 21.367395,
+      "critical_rank_counts": {
+        "2": 5,
+        "0": 14,
+        "3": 10,
+        "1": 2
+      },
+      "critical_kernel_work_p50_ms": {
+        "attention_merge": 0.17353399999999986,
+        "index_score_topk": 1.0476389999999998,
+        "kv_resolve_gather": 0.9541390000000001,
+        "moe_expert_gemm": 7.9050569999999984,
+        "other_gemm_and_reduction": 6.778801999999992,
+        "other_kernels": 2.8594669999999933,
+        "sparse_attention_main": 0.7482839999999998,
+        "tp_collective_named_kernels": 0.9993549999999997
+      },
+      "graph_attention_kernel_counts": [
+        60
+      ],
+      "graph_expert_gemm_counts": [
+        114
+      ]
+    }
+  },
+  "gather_resolve": {
+    "selection": "each step rank with maximum complete Graph span; median sums across steps, not exposed wait",
+    "first": 34,
+    "last": 64,
+    "rank_steps_verified": 124,
+    "p50_us": {
+      "gather": 115.10200000000003,
+      "resolve": 255.71000000000004
+    },
+    "calls_per_step": {
+      "gather": [
+        60
+      ],
+      "resolve": [
+        60
+      ]
+    },
+    "miss_evidence": "zero host-only rows at all-rank import; native all-resident resolve branch zeros swap_counts; no per-step miss counter capture"
+  }
+}

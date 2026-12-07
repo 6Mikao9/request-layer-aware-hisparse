@@ -18,6 +18,7 @@ and the SLO model allows it (otherwise requests queue and admission is capped), 
 """
 from dataclasses import dataclass, replace
 import json
+from math import isfinite
 from pathlib import Path
 
 
@@ -37,14 +38,17 @@ def profile_from_measurements(path):
                 rates[str(upper)][str(row["layer"])] = row["misses"] / row["lookups"]
                 xs.append(row["misses"] / steps)
                 ys.append(timing[row["layer"]])
-    n = len(xs)
-    mx, my = sum(xs) / n, sum(ys) / n
-    slope = sum((x - mx) * (y - my) for x, y in zip(xs, ys)) / sum((x - mx) ** 2 for x in xs)
+    # Native organic B1 kernel median, MiniMax-M3.1-Flash A100 TP8, Nov 27.
+    # Use it as a low-load prior, then refit the slope conditional on that prior.
+    fixed_us = 4.096
+    slope = sum(x * (y - fixed_us) for x, y in zip(xs, ys)) / sum(x * x for x in xs)
+    if slope <= 0:
+        raise ValueError("MiniMax kernel observations imply nonpositive transfer cost")
     c4 = {}
     for wave in data["deepseek"]["waves"]:
         upper = wave["context_tokens"][1]
         c4[str(upper)] = {str(r["main_layer"]): r["miss_rate"] for r in wave["layers"]}
-    return dict(minimax=dict(miss_rate=rates, fixed_us=max(0.0, my - slope * mx),
+    return dict(minimax=dict(miss_rate=rates, fixed_us=fixed_us,
                              h2d_gbps=512 / slope / 1e3, bytes_per_miss=512, selected_rows=2048),
                 deepseek_v4=dict(miss_rate=c4, selected_rows=data["deepseek"]["top_k_c4_records"]))
 
@@ -71,7 +75,13 @@ def load_profile(config, root):
 class CostModel:
     def __init__(self, profile):
         self.p = profile
-        self._bins = [(int(k), v) for k, v in profile["miss_rate"].items()]
+        self._bins = sorted((int(k), v) for k, v in profile["miss_rate"].items())
+
+    def ranking_rate(self, layer):
+        key = str(layer)
+        if not self._bins or any(key not in rates for _, rates in self._bins):
+            raise ValueError(f"by_miss_rate requires layer {layer} in every context bin")
+        return sum(rates[key] for _, rates in self._bins) / len(self._bins)
 
     def miss_rate(self, layer, ctx):
         for upper, layers in self._bins:
@@ -93,8 +103,15 @@ class CostModel:
         return sum(self.layer_ms(layer, batch, ctx) for layer in layers)
 
 
+def _positive_finite(value):
+    try:
+        return type(value) in (int, float) and value > 0 and isfinite(value)
+    except OverflowError:
+        return False
+
+
 class BaseEstimator:
-    """Online fit of ``base(B) = a + b * B`` with exponential forgetting; seeded by ``profile.base_ms``."""
+    """Nonnegative weighted fit of ``base(B) = a + b * B`` with exponential forgetting."""
 
     def __init__(self, prior=None, decay=0.98, slope=0.5):
         self.decay, self.prior_slope = decay, (prior[1] if prior else slope)
@@ -102,18 +119,38 @@ class BaseEstimator:
         self.w = self.wx = self.wxx = self.wy = self.wxy = 0.0
 
     def observe(self, batch, base_ms):
+        if not _positive_finite(batch) or not _positive_finite(base_ms):
+            return
         d = self.decay
-        self.w, self.wx, self.wxx = d * self.w + 1, d * self.wx + batch, d * self.wxx + batch * batch
-        self.wy, self.wxy = d * self.wy + base_ms, d * self.wxy + batch * base_ms
+        batch = float(batch)
+        updated = (d * self.w + 1, d * self.wx + batch, d * self.wxx + batch * batch,
+                   d * self.wy + base_ms, d * self.wxy + batch * base_ms)
+        if all(map(isfinite, updated)):
+            self.w, self.wx, self.wxx, self.wy, self.wxy = updated
 
     def coefficients(self):
         if self.w == 0:
-            return tuple(self.prior) if self.prior else None
+            return (tuple(self.prior) if self.prior
+                    and all(type(value) in (int, float) and (value == 0 or _positive_finite(value))
+                            for value in self.prior) else None)
         mx, my = self.wx / self.w, self.wy / self.w
         var = self.wxx / self.w - mx * mx
-        slope = (self.wxy / self.w - mx * my) / var if var > 1e-6 * max(1.0, mx * mx) else self.prior_slope
-        slope = max(0.0, slope)
-        return my - slope * mx, slope
+        if var <= 1e-6 * max(1.0, mx * mx):
+            # Near one batch size, keep as much prior slope as positive
+            # observations allow while matching their weighted mean.
+            prior = self.prior_slope if _positive_finite(self.prior_slope) else 0.0
+            slope = min(prior, my / mx)
+            return max(0.0, my - slope * mx), slope
+        slope = (self.wxy / self.w - mx * my) / var
+        if not isfinite(slope):
+            return None
+        if slope <= 0:
+            return my, 0.0
+        intercept = my - slope * mx
+        if intercept >= 0:
+            return intercept, slope
+        # Positive covariance excludes the constant fit; refit on a=0.
+        return 0.0, self.wxy / self.wxx
 
     def __call__(self, batch):
         coef = self.coefficients()
@@ -138,6 +175,7 @@ class Observation:
     step_ms: float | None = None
     busy: bool = False         # staging, chunked prefill or a transition in flight
     prefill_rows: int = 0      # hot rows the next prefill chunk takes (stock HiSparse prefills into hot rows)
+    waiting_unallocated: tuple[int, ...] | None = None  # queued rows still needed, including horizon growth
 
 
 @dataclass(frozen=True)
@@ -176,35 +214,48 @@ class Controller:
     # ---- model -------------------------------------------------------------------------------------------
     def predict_ms(self, level, batch, ctx):
         base = self.base(batch)
-        if base is None:
+        if not _positive_finite(base):
             return None
-        return base + self.cost.offload_ms(self.config.offloaded(level), batch, ctx)
+        total = base + self.cost.offload_ms(self.config.offloaded(level), batch, ctx)
+        return total if _positive_finite(total) else None
 
     def slo_ok(self, level, batch, ctx):
         slo = self.config.slo
         if slo is None:
             return True
         predicted = self.predict_ms(level, batch, ctx)
-        return predicted is None or predicted * slo["tail_factor"] + slo["margin_ms"] <= slo["tpot_ms"]
+        if not _positive_finite(predicted):
+            predicted = None
+        if "measured_bounds" in slo:
+            covered = [cell["upper_ms"] for cell in slo["measured_bounds"]
+                       if cell["level"] == level and cell["batch_min"] <= batch <= cell["batch_max"]
+                       and cell["ctx_min"] <= ctx <= cell["ctx_max"]]
+            if not covered:
+                return False
+            predicted = max(covered + ([predicted] if predicted is not None else []))
+        return _positive_finite(predicted) and predicted * slo["tail_factor"] + slo["margin_ms"] <= slo["tpot_ms"]
 
-    def admission_cap(self, level, ctx):
+    def _slo_batch(self, level, ctx, minimum, maximum):
+        return next((batch for batch in range(maximum, minimum - 1, -1)
+                     if self.slo_ok(level, batch, ctx)), None)
+
+    def admission_cap(self, level, ctx, running=0):
         """Largest running batch to admit: the SLO bound (with ``slo_admission``) and the batch of the operating
         point the throughput guard last chose; None when neither applies."""
         cap = self.batch_cap
         if self.config.feature("slo_admission"):
-            slo_cap = 0
-            for batch in range(1, self.geometry.max_running + 1):
-                if not self.slo_ok(level, batch, ctx):
-                    break
-                slo_cap = batch
-            cap = max(slo_cap, 1) if cap is None else min(cap, max(slo_cap, 1))
+            floor = max(1, running)
+            upper = self.geometry.max_running if cap is None else cap
+            # Preserve the scheduler's one-request bootstrap and do not evict
+            # running requests when no admissible SLO point can be found.
+            cap = self._slo_batch(level, ctx, floor, upper) or floor
         return cap
 
     def observe(self, obs):
         """Feed the measured step of the current level into the base fit (offload cost removed)."""
-        if obs.step_ms is not None and obs.running > 0:
+        if _positive_finite(obs.step_ms) and _positive_finite(obs.running):
             offload = self.cost.offload_ms(self.config.offloaded(obs.level), obs.running, obs.mean_context)
-            self.base.observe(obs.running, max(0.0, obs.step_ms - offload))
+            self.base.observe(obs.running, obs.step_ms - offload)
 
     # ---- capacity ----------------------------------------------------------------------------------------
     def capacity(self, level, hot_rows):
@@ -225,20 +276,34 @@ class Controller:
         want = self._align(need / self.c["high_watermark"], g.layout.page)
         return min(g.layout.hot_rows, max(g.hot_min, want))
 
-    def operating_point(self, level, obs, per_new):
+    def _queued_demand(self, obs, count, per_new):
+        if obs.waiting_unallocated is None:
+            return count * per_new
+        actual = obs.waiting_unallocated[:count]
+        return sum(actual) + (count - len(actual)) * per_new
+
+    def _logical_demand(self, obs, batch, per_new):
+        extra = (obs.running * self.c["horizon_steps"]
+                 + self._queued_demand(obs, max(0, batch - obs.running), per_new))
+        if obs.waiting_unallocated is None:
+            return max(obs.tokens_peak, obs.tokens_used) + extra
+        # The last live page is a placement floor, not occupied demand.
+        return max(obs.tokens_peak, obs.tokens_used + extra)
+
+    def operating_point(self, level, obs, per_new, *, max_batch=None):
         """(batch, hot rows, tokens) of ``level`` at the largest batch whose tokens and hot rows both fit the
-        chunk pool (hot rows only cost chunks for offloaded layers). The running requests need their live rows
+        chunk pool, optionally bounded by max_batch (at least obs.running). Hot rows only cost chunks for
+        offloaded layers. The running requests need their live rows
         plus ``horizon_steps`` of growth, each admitted one ``per_new`` tokens; batch 0 when even the running
         requests do not fit."""
-        live = max(obs.tokens_peak, obs.tokens_used) + obs.running * self.c["horizon_steps"]
-
         def fit(batch):
             rows = max(obs.hot_rows if batch <= obs.running else 0, self._hot_rows_for(obs, batch))
             cap = self.capacity(level, rows)
             room = batch * self.geometry.hot_per_request <= self.geometry.layout.hot_rows
-            return room and cap >= live + max(0, batch - obs.running) * per_new, rows, cap
+            return room and cap >= self._logical_demand(obs, batch, per_new), rows, cap
 
-        lo, hi = obs.running, self.geometry.max_running
+        lo = obs.running
+        hi = self.geometry.max_running if max_batch is None else max_batch
         ok, rows, cap = fit(lo)
         if not ok:
             return 0, rows, cap
@@ -259,9 +324,12 @@ class Controller:
         room = max(0, self.geometry.max_running - obs.running)
         admit = min(obs.waiting, room)
         admit_tokens = obs.waiting_tokens if obs.waiting <= room else obs.waiting_tokens * room / obs.waiting
-        need = obs.tokens_used + obs.running * c["horizon_steps"] + admit_tokens
+        queued_need = (admit_tokens if obs.waiting_unallocated is None
+                       else self._queued_demand(obs, admit, 0))
+        need = obs.tokens_used + obs.running * c["horizon_steps"] + queued_need
         hot = self._hot_rows_for(obs, obs.running + admit)
-        hold = Decision(obs.level, obs.tokens, obs.hot_rows, self.admission_cap(obs.level, ctx), "hold")
+        hold = Decision(obs.level, obs.tokens, obs.hot_rows,
+                        self.admission_cap(obs.level, ctx, obs.running), "hold")
         if obs.busy:
             return replace(hold, reason="busy")
         pressured = obs.retracted > 0 or need > c["high_watermark"] * obs.tokens or hot > obs.hot_rows
@@ -270,16 +338,33 @@ class Controller:
             self.low_since = None
             desired = obs.running + admit
             per_new = (admit_tokens / admit if admit else ctx) + c["horizon_steps"]
+            enforce_slo = cfg.feature("slo_admission") and cfg.slo is not None
+            floor = max(1, obs.running)
             points = []     # (level, batch, hot rows, tokens) at each level's largest feasible batch
+            running_only = None
             for level in range(obs.level, cfg.max_level + 1):
-                if level > obs.level and not self.slo_ok(level, desired, ctx):
-                    break           # one more group would break the SLO: stay and let requests queue
                 batch, rows, cap = self.operating_point(level, obs, per_new)
-                if batch >= max(1, obs.running):
-                    points.append((level, batch, rows, cap))
-                    if batch >= desired:
-                        break
+                if batch < floor:
+                    continue
+                if enforce_slo:
+                    allowed = self._slo_batch(level, ctx, floor, min(batch, desired))
+                    if allowed is None:
+                        if level == obs.level and obs.running:
+                            running_only = level, *self.operating_point(
+                                level, obs, per_new, max_batch=obs.running)
+                        continue
+                    if allowed != batch:
+                        batch, rows, cap = self.operating_point(level, obs, per_new, max_batch=allowed)
+                points.append((level, batch, rows, cap))
+                if batch >= desired:
+                    break
+            running_over_slo = not points and running_only is not None
+            if running_over_slo:
+                points.append(running_only)
             if not points:
+                if enforce_slo:
+                    self.batch_cap = floor
+                    hold = replace(hold, admission_cap=floor)
                 return replace(hold, reason="pressure without a feasible level: requests queue")
             target = points[-1] if points[-1][1] >= desired else max(points, key=lambda p: (p[1], -p[0]))
             if cfg.feature("throughput_guard") and target[0] > obs.level:
@@ -287,18 +372,21 @@ class Controller:
             level, batch, rows, cap = target
             # Back only what the chosen batch needs (with the watermark slack): chunks left over keep the leaving
             # layers' rows readable (stale hits, cheaper backfill) until a later grow reclaims them.
-            live = max(obs.tokens_peak, obs.tokens_used) + obs.running * c["horizon_steps"]
-            demand = live + max(0, batch - obs.running) * per_new
+            demand = self._logical_demand(obs, batch, per_new)
             tokens = min(cap, max(obs.tokens, self._align(demand / c["high_watermark"], layout.page)))
             # Admitting past the chosen point would force the next offload once those requests grow.
-            self.batch_cap = batch if cfg.feature("throughput_guard") else None
+            self.batch_cap = batch if enforce_slo or cfg.feature("throughput_guard") else None
             if (level, tokens, rows) == (obs.level, obs.tokens, obs.hot_rows):
-                return replace(hold, admission_cap=self.admission_cap(level, ctx),
-                               reason="pressure at the best feasible capacity: requests queue")
+                return replace(hold, admission_cap=self.admission_cap(level, ctx, obs.running),
+                               reason=("running batch exceeds SLO or lacks coverage: requests queue"
+                                       if running_over_slo else
+                                       "pressure at the best feasible capacity: requests queue"))
             if level != obs.level:
                 self.last_change = obs.step
-            return Decision(level, tokens, rows, self.admission_cap(level, ctx),
-                            "grow" if level == obs.level else f"offload to level {level}")
+            reason = "grow" if level == obs.level else f"offload to level {level}"
+            if running_over_slo:
+                reason = "grow existing batch only: SLO exceeded or lacks coverage"
+            return Decision(level, tokens, rows, self.admission_cap(level, ctx, obs.running), reason)
 
         if (cfg.feature("backfill") and obs.level > c["min_level"]
                 and obs.step - self.last_change >= c["dwell_steps"]):
@@ -317,7 +405,8 @@ class Controller:
                     self.low_since, self.last_change, self.batch_cap = None, obs.step, None
                     floor = self._align(obs.tokens_used if compaction else obs.tokens_peak, layout.page)
                     tokens = min(cap, max(self._align(need / c["high_watermark"], layout.page), floor))
-                    return Decision(prev, tokens, hot, self.admission_cap(prev, ctx), f"backfill to level {prev}")
+                    return Decision(prev, tokens, hot, self.admission_cap(prev, ctx, obs.running),
+                                    f"backfill to level {prev}")
                 return replace(hold, reason="low demand, dwelling before backfill")
         self.low_since = None
         return hold
@@ -332,9 +421,11 @@ class Controller:
             if level > target[0]:
                 break
             step = self.predict_ms(level, batch, ctx)
-            if step is None:
+            if not _positive_finite(step):
                 return target
             rate = batch / step
+            if not _positive_finite(rate):
+                return target
             if best is None or rate > best_rate * (1 + self.c["min_gain"]):
                 best, best_rate = point, rate
         return best

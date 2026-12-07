@@ -1,0 +1,277 @@
+{
+  "schema": "minimax-selector-cross-framework-diagnostic-v1",
+  "sglang_run": "sgl-native-selection31-arrayfix-8a_z5feb",
+  "vllm_run": "selection-audit-9vngjoyb",
+  "batch": 31,
+  "tp": 4,
+  "sparse_layers": 60,
+  "decode_steps_sampled": [
+    1,
+    33,
+    96
+  ],
+  "sglang_generated_D_outputs_per_request": 96,
+  "sglang_actual_full_graph_replays_per_rank": [
+    97,
+    97,
+    97,
+    97
+  ],
+  "graph_note": "97 replays include native overlap lookahead beyond 96 returned D outputs",
+  "input_identity": {
+    "input_hash_matches": 31,
+    "batch": 31,
+    "p_boundary_token_matches": 15,
+    "target_boundary_equality_1based": {
+      "2": false,
+      "3": true,
+      "16": true,
+      "31": false
+    }
+  },
+  "timing_qualified": false,
+  "output_equivalence_qualified": false,
+  "scope": "Set diversity diagnosis only. Different native prefill producers and potentially different generated prefixes; not tokenwise engine equivalence. No raw tokens or selected positions exported.",
+  "rows": [
+    {
+      "input_position_1based": 2,
+      "decode_step": 1,
+      "sglang_distinct_sets_per_rank": [
+        60,
+        60,
+        60,
+        57
+      ],
+      "vllm_distinct_sets_per_rank": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "sglang_distinct_sets_all_layers_ranks": 222,
+      "vllm_distinct_sets_all_layers_ranks": 1,
+      "p_boundary_token_equal": false
+    },
+    {
+      "input_position_1based": 3,
+      "decode_step": 1,
+      "sglang_distinct_sets_per_rank": [
+        56,
+        57,
+        59,
+        54
+      ],
+      "vllm_distinct_sets_per_rank": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "sglang_distinct_sets_all_layers_ranks": 200,
+      "vllm_distinct_sets_all_layers_ranks": 1,
+      "p_boundary_token_equal": true
+    },
+    {
+      "input_position_1based": 16,
+      "decode_step": 1,
+      "sglang_distinct_sets_per_rank": [
+        57,
+        59,
+        60,
+        59
+      ],
+      "vllm_distinct_sets_per_rank": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "sglang_distinct_sets_all_layers_ranks": 223,
+      "vllm_distinct_sets_all_layers_ranks": 1,
+      "p_boundary_token_equal": true
+    },
+    {
+      "input_position_1based": 31,
+      "decode_step": 1,
+      "sglang_distinct_sets_per_rank": [
+        60,
+        58,
+        58,
+        58
+      ],
+      "vllm_distinct_sets_per_rank": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "sglang_distinct_sets_all_layers_ranks": 221,
+      "vllm_distinct_sets_all_layers_ranks": 1,
+      "p_boundary_token_equal": false
+    },
+    {
+      "input_position_1based": 2,
+      "decode_step": 33,
+      "sglang_distinct_sets_per_rank": [
+        59,
+        59,
+        60,
+        60
+      ],
+      "vllm_distinct_sets_per_rank": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "sglang_distinct_sets_all_layers_ranks": 230,
+      "vllm_distinct_sets_all_layers_ranks": 1,
+      "p_boundary_token_equal": false
+    },
+    {
+      "input_position_1based": 3,
+      "decode_step": 33,
+      "sglang_distinct_sets_per_rank": [
+        56,
+        60,
+        58,
+        59
+      ],
+      "vllm_distinct_sets_per_rank": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "sglang_distinct_sets_all_layers_ranks": 222,
+      "vllm_distinct_sets_all_layers_ranks": 1,
+      "p_boundary_token_equal": true
+    },
+    {
+      "input_position_1based": 16,
+      "decode_step": 33,
+      "sglang_distinct_sets_per_rank": [
+        60,
+        60,
+        59,
+        60
+      ],
+      "vllm_distinct_sets_per_rank": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "sglang_distinct_sets_all_layers_ranks": 229,
+      "vllm_distinct_sets_all_layers_ranks": 1,
+      "p_boundary_token_equal": true
+    },
+    {
+      "input_position_1based": 31,
+      "decode_step": 33,
+      "sglang_distinct_sets_per_rank": [
+        60,
+        60,
+        59,
+        60
+      ],
+      "vllm_distinct_sets_per_rank": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "sglang_distinct_sets_all_layers_ranks": 235,
+      "vllm_distinct_sets_all_layers_ranks": 1,
+      "p_boundary_token_equal": false
+    },
+    {
+      "input_position_1based": 2,
+      "decode_step": 96,
+      "sglang_distinct_sets_per_rank": [
+        59,
+        60,
+        58,
+        60
+      ],
+      "vllm_distinct_sets_per_rank": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "sglang_distinct_sets_all_layers_ranks": 231,
+      "vllm_distinct_sets_all_layers_ranks": 1,
+      "p_boundary_token_equal": false
+    },
+    {
+      "input_position_1based": 3,
+      "decode_step": 96,
+      "sglang_distinct_sets_per_rank": [
+        60,
+        59,
+        60,
+        59
+      ],
+      "vllm_distinct_sets_per_rank": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "sglang_distinct_sets_all_layers_ranks": 236,
+      "vllm_distinct_sets_all_layers_ranks": 1,
+      "p_boundary_token_equal": true
+    },
+    {
+      "input_position_1based": 16,
+      "decode_step": 96,
+      "sglang_distinct_sets_per_rank": [
+        60,
+        58,
+        60,
+        56
+      ],
+      "vllm_distinct_sets_per_rank": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "sglang_distinct_sets_all_layers_ranks": 220,
+      "vllm_distinct_sets_all_layers_ranks": 1,
+      "p_boundary_token_equal": true
+    },
+    {
+      "input_position_1based": 31,
+      "decode_step": 96,
+      "sglang_distinct_sets_per_rank": [
+        60,
+        59,
+        59,
+        59
+      ],
+      "vllm_distinct_sets_per_rank": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "sglang_distinct_sets_all_layers_ranks": 231,
+      "vllm_distinct_sets_all_layers_ranks": 1,
+      "p_boundary_token_equal": false
+    }
+  ],
+  "vllm_observed_graph_buckets_by_dispatch": {
+    "1": [],
+    "2": [
+      31
+    ],
+    "33": [
+      31
+    ],
+    "96": [
+      31
+    ]
+  }
+}

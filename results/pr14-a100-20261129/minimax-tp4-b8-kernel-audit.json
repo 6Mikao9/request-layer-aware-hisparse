@@ -1,0 +1,111 @@
+{
+  "analyzer_sha256": "fbf5c5b39b75fb88bb43936f8d4d64e8fd294557c345af2a0fea9693d4fb7a66",
+  "arms": {
+    "B": {
+      "first": 34,
+      "last": 64,
+      "tp": 4,
+      "batch": 8,
+      "rank_steps": 124,
+      "semantics": "For each ordinal choose the rank with the longest complete Graph span. Report medians of that rank's named-kernel sums; sums include overlaps and are not causal contributions or full attention/decoder module times.",
+      "graph_span_p50_ms": 26.586872,
+      "critical_rank_counts": {
+        "3": 12,
+        "1": 3,
+        "0": 7,
+        "2": 9
+      },
+      "critical_kernel_work_p50_ms": {
+        "attention_merge": 0.17414399999999988,
+        "index_score_topk": 1.3697020000000002,
+        "kv_resolve_gather": 4.523873,
+        "moe_expert_gemm": 7.896684999999996,
+        "other_gemm_and_reduction": 6.7812880000000035,
+        "other_kernels": 2.595115999999996,
+        "sparse_attention_main": 0.7251250000000001,
+        "tp_collective_named_kernels": 2.7967430000000006
+      },
+      "graph_attention_kernel_counts": [
+        60
+      ],
+      "graph_expert_gemm_counts": [
+        114
+      ],
+      "swap_calls_per_rank_step": [
+        60
+      ]
+    },
+    "C": {
+      "first": 34,
+      "last": 64,
+      "tp": 4,
+      "batch": 8,
+      "rank_steps": 124,
+      "semantics": "For each ordinal choose the rank with the longest complete Graph span. Report medians of that rank's named-kernel sums; sums include overlaps and are not causal contributions or full attention/decoder module times.",
+      "graph_span_p50_ms": 12.911141,
+      "critical_rank_counts": {
+        "2": 1,
+        "3": 29,
+        "1": 1
+      },
+      "critical_kernel_work_p50_ms": {
+        "attention_merge": 0.257993,
+        "index_score_topk": 1.686137000000002,
+        "kv_resolve_gather": 0.37172800000000006,
+        "moe_expert_gemm": 3.046221,
+        "other_gemm_and_reduction": 5.6975029999999975,
+        "other_kernels": 2.998111999999995,
+        "sparse_attention_main": 0.7510959999999999,
+        "tp_collective_named_kernels": 1.1830190000000007
+      },
+      "graph_attention_kernel_counts": [
+        60
+      ],
+      "graph_expert_gemm_counts": [
+        114
+      ],
+      "swap_calls_per_rank_step": [
+        120
+      ]
+    },
+    "D": {
+      "first": 34,
+      "last": 64,
+      "tp": 4,
+      "batch": 8,
+      "rank_steps": 124,
+      "semantics": "For each ordinal choose the rank with the longest complete Graph span. Report medians of that rank's named-kernel sums; sums include overlaps and are not causal contributions or full attention/decoder module times.",
+      "graph_span_p50_ms": 21.051318,
+      "critical_rank_counts": {
+        "0": 11,
+        "3": 15,
+        "1": 4,
+        "2": 1
+      },
+      "critical_kernel_work_p50_ms": {
+        "attention_merge": 0.17026800000000006,
+        "index_score_topk": 1.11415,
+        "kv_resolve_gather": 0.386753,
+        "moe_expert_gemm": 7.954194000000001,
+        "other_gemm_and_reduction": 6.741805999999984,
+        "other_kernels": 2.447196,
+        "sparse_attention_main": 0.7495980000000002,
+        "tp_collective_named_kernels": 1.552064000000001
+      },
+      "graph_attention_kernel_counts": [
+        60
+      ],
+      "graph_expert_gemm_counts": [
+        114
+      ],
+      "swap_calls_per_rank_step": [
+        8
+      ]
+    }
+  },
+  "actual_miss_rows_and_bytes": "not measured; kernel duration is not a byte counter",
+  "C_swap_parts_p50_ms": {
+    "hisparse_resolve_residency_kernel": 0.25667900000000005,
+    "hisparse_gather_compact_kernel": 0.11500900000000003
+  }
+}

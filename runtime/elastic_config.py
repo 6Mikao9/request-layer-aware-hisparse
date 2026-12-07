@@ -36,13 +36,21 @@ FEATURES = {
     "slo_admission": True,   # with an SLO, cap the running batch at the largest size the model predicts fits
     "throughput_guard": True,  # offload another group only if the model expects more decode tokens per second
     "fused_route": True,     # the CUDA route kernels (elastic_route.cuh) instead of their torch statements
+    "resident_fastpath": False,  # MiniMax smooth: a second, pre-captured all-resident graph with no route kernels
+    "resident_fused_store": False,  # MiniMax resident rows: reuse stock main+index fused store with resident views
+    "index_vmm": False,       # MiniMax K-only index shares the main VMM physical budget
+    "combined_peak_readback": False,  # read both allocator peaks together when on the same device
+    "batched_writeback": False,  # MiniMax: one native all-layer backup per distinct source-row mapping
+    "allocated_host_writeback": False,  # MiniMax: gather already allocated host rows in one operation
+    "skip_empty_host_writeback": False,  # MiniMax steady: reserve any missing host pages without building backup rows
 }
-_TOP = {"schema", "model", "mode", "layers", "slo", "profile", "controller", "memory", "features"}
+_TOP = {"schema", "model", "mode", "layers", "slo", "profile", "controller", "memory", "features",
+        "resident_ingress_block_quota"}
 _LAYERS = {"eviction_order", "always_offload", "granularity", "pinned_resident"}
 # Symbolic layer lists resolved when a worker binds the real model (``ElasticConfig.resolve``).
 BY_MISS_RATE = "by_miss_rate"                     # eligible layers, lowest profiled miss rate first
 SHARED_INDEX_FOLLOWERS = "shared_index_followers"  # DSA layers that reuse the previous layer's top-k
-_SLO = {"tpot_ms", "tail_factor", "margin_ms"}
+_SLO = {"tpot_ms", "tail_factor", "margin_ms", "measured_bounds"}
 _PROFILE = {"bytes_per_miss", "selected_rows", "h2d_gbps", "fixed_us", "per_request_us", "miss_rate",
             "default_miss_rate", "exposed", "base_ms", "measurements"}
 _CONTROLLER = {"interval_steps", "high_watermark", "low_watermark", "dwell_steps", "horizon_steps",
@@ -56,6 +64,22 @@ def _number(value, where, *, low=0.0, high=None, strict=False):
     if value < low or (strict and value == low) or (high is not None and value > high):
         raise ValueError(f"{where} is out of range")
     return float(value)
+
+
+def _measured_bounds(rows):
+    fields = {"level", "batch_min", "batch_max", "ctx_min", "ctx_max", "upper_ms"}
+    if type(rows) is not list:
+        raise ValueError("slo.measured_bounds must be an array")
+    result = []
+    for row in rows:
+        if type(row) is not dict or set(row) != fields:
+            raise ValueError(f"slo.measured_bounds requires {sorted(fields)}")
+        cell = {k: _count(row[k], k) for k in fields - {"upper_ms"}}
+        cell["upper_ms"] = _number(row["upper_ms"], "upper_ms", strict=True)
+        if not (1 <= cell["batch_min"] <= cell["batch_max"] and 1 <= cell["ctx_min"] <= cell["ctx_max"]):
+            raise ValueError("slo.measured_bounds has invalid batch/context range")
+        result.append(cell)
+    return result
 
 
 def _layer_list(value, where):
@@ -72,10 +96,10 @@ def _groups(layers):
     step = 1 if granularity is None else _count(granularity, "layers.granularity")
     if step < 1:
         raise ValueError("layers.granularity must be at least 1")
-    if order == BY_MISS_RATE:
-        return BY_MISS_RATE, step
+    if order in (BY_MISS_RATE, "by_layer_id"):
+        return order, step
     if type(order) is not list:
-        raise ValueError(f"layers.eviction_order must be an array or {BY_MISS_RATE!r}")
+        raise ValueError(f"layers.eviction_order must be an array, by_layer_id, or {BY_MISS_RATE!r}")
     nested = [type(x) is list for x in order]
     if any(nested) and not all(nested):
         raise ValueError("layers.eviction_order mixes layer IDs and groups")
@@ -108,6 +132,7 @@ class ElasticConfig:
     features: dict = field(default_factory=dict)
     pinned_resident: tuple = ()
     granularity: int = 1
+    resident_ingress_block_quota: int = 2
 
     @property
     def resolved(self):
@@ -155,13 +180,17 @@ class ElasticConfig:
         eligible = tuple(sorted(eligible))
         always = tuple(sorted(followers)) if self.always_offload == SHARED_INDEX_FOLLOWERS else self.always_offload
         groups = self.groups
-        if groups == BY_MISS_RATE:
+        if groups in (BY_MISS_RATE, "by_layer_id"):
             rest = [layer for layer in eligible if layer not in always and layer not in self.pinned_resident]
-            rest.sort(key=lambda layer: (miss_rate(layer) if miss_rate else 0.0, layer))
+            if groups == BY_MISS_RATE:
+                if miss_rate is None:
+                    raise ValueError("by_miss_rate requires measured layer rates")
+                rest.sort(key=lambda layer: (miss_rate(layer), layer))
             groups = _chunk(rest, self.granularity)
         bound = ElasticConfig(self.model, self.mode, groups, always, self.slo, self.profile,
                               dict(self.controller, max_level=min(self.controller["max_level"], len(groups))),
-                              self.memory, self.features, self.pinned_resident, self.granularity)
+                              self.memory, self.features, self.pinned_resident, self.granularity,
+                              self.resident_ingress_block_quota)
         bound.check_layers(eligible)
         flat = bound.managed
         if len(set(flat)) != len(flat) or set(flat) & set(self.pinned_resident):
@@ -173,11 +202,15 @@ class ElasticConfig:
     def as_dict(self):
         groups = self.groups if type(self.groups) is str else [list(g) for g in self.groups]
         always = self.always_offload if type(self.always_offload) is str else list(self.always_offload)
-        return dict(schema=SCHEMA, model=self.model, mode=self.mode,
+        features = {k: v for k, v in self.features.items() if k != "skip_empty_host_writeback" or v}
+        data = dict(schema=SCHEMA, model=self.model, mode=self.mode,
                     layers=dict(eviction_order=groups, always_offload=always,
                                 pinned_resident=list(self.pinned_resident), granularity=self.granularity),
                     slo=self.slo, profile=self.profile, controller=self.controller, memory=self.memory,
-                    features=self.features)
+                    features=features)
+        if self.resident_ingress_block_quota != 2:
+            data["resident_ingress_block_quota"] = self.resident_ingress_block_quota
+        return data
 
     @property
     def digest(self):
@@ -230,6 +263,9 @@ def parse(data):
                    tail_factor=_number(raw.get("tail_factor", 1.1), "slo.tail_factor", low=1.0),
                    margin_ms=_number(raw.get("margin_ms", 1.0), "slo.margin_ms"))
 
+        if "measured_bounds" in raw:
+            slo["measured_bounds"] = _measured_bounds(raw["measured_bounds"])
+
     raw = _section(data, "profile", _PROFILE)
     profile = dict(bytes_per_miss=_count(raw.get("bytes_per_miss", 512), "profile.bytes_per_miss"),
                    selected_rows=_count(raw.get("selected_rows", 2048), "profile.selected_rows"),
@@ -279,14 +315,31 @@ def parse(data):
     if any(type(v) is not bool for v in raw.values()):
         raise ValueError("features values must be booleans")
     features = {**FEATURES, **raw}
+    if features["resident_fastpath"] and (model != "minimax_m3" or mode != "smooth"):
+        raise ValueError("features.resident_fastpath currently requires minimax_m3 smooth mode")
+    if features["resident_fused_store"] and model != "minimax_m3":
+        raise ValueError("features.resident_fused_store currently requires minimax_m3")
+    if features["index_vmm"] and model != "minimax_m3":
+        raise ValueError("features.index_vmm currently requires minimax_m3")
+    if features["batched_writeback"] and model != "minimax_m3":
+        raise ValueError("features.batched_writeback currently requires minimax_m3")
+    if features["allocated_host_writeback"] and model != "minimax_m3":
+        raise ValueError("features.allocated_host_writeback currently requires minimax_m3")
+    if features["skip_empty_host_writeback"] and (model != "minimax_m3" or mode != "steady"):
+        raise ValueError("features.skip_empty_host_writeback requires minimax_m3 steady mode")
     if mode == "steady":
         features["stale_hits"] = False   # the stock kernels of the steady sets have no stale-row path
     if model == "deepseek_v4":           # a moved page would also move its SWA, C128 and indexer-K entries
         features["compaction"] = False
     if slo is None:
         features["slo_admission"] = False
+    quota = data.get("resident_ingress_block_quota", 2)
+    if type(quota) is not int or quota not in (2, 8, 16):
+        raise ValueError("resident_ingress_block_quota must be 2, 8 or 16")
+    if quota != 2 and model != "minimax_m3":
+        raise ValueError("resident_ingress_block_quota requires minimax_m3")
     return ElasticConfig(model, mode, groups, always, slo, profile, controller, memory, features, pinned,
-                         granularity)
+                         granularity, quota)
 
 
 def _object(value, where):

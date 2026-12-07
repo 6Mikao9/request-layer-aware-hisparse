@@ -1,0 +1,224 @@
+{
+  "arm": "E",
+  "tp_size": 4,
+  "batch": 8,
+  "warmup_steps": 32,
+  "steps": 256,
+  "rank_clocks_ms": [
+    {
+      "rank": 0,
+      "host_elapsed_ms": 5565.334628,
+      "cuda_elapsed_ms": 5567.4111328125
+    },
+    {
+      "rank": 1,
+      "host_elapsed_ms": 5565.205418,
+      "cuda_elapsed_ms": 5567.4345703125
+    },
+    {
+      "rank": 2,
+      "host_elapsed_ms": 5565.421739,
+      "cuda_elapsed_ms": 5567.41015625
+    },
+    {
+      "rank": 3,
+      "host_elapsed_ms": 5565.702458,
+      "cuda_elapsed_ms": 5567.38232421875
+    }
+  ],
+  "capacity_at_release": [
+    {
+      "page_size": 128,
+      "profiled_physical_main_rows": 112128,
+      "main_physical_bytes": 3447717888,
+      "main_mapped_bytes": 3305111552,
+      "logical_capacity_rows": 224256,
+      "logical_main_payload_bytes": 6889144320,
+      "active_hot_rows": 67584,
+      "active_logical_rows": 106368,
+      "active_level": 1,
+      "index_device_bytes": 3446538240,
+      "host_capacity_rows": 224384,
+      "host_main_bytes": 6893076480,
+      "effective_host_ratio": 2
+    },
+    {
+      "page_size": 128,
+      "profiled_physical_main_rows": 112128,
+      "main_physical_bytes": 3447717888,
+      "main_mapped_bytes": 3305111552,
+      "logical_capacity_rows": 224256,
+      "logical_main_payload_bytes": 6889144320,
+      "active_hot_rows": 67584,
+      "active_logical_rows": 106368,
+      "active_level": 1,
+      "index_device_bytes": 3446538240,
+      "host_capacity_rows": 224384,
+      "host_main_bytes": 6893076480,
+      "effective_host_ratio": 2
+    },
+    {
+      "page_size": 128,
+      "profiled_physical_main_rows": 112128,
+      "main_physical_bytes": 3447717888,
+      "main_mapped_bytes": 3305111552,
+      "logical_capacity_rows": 224256,
+      "logical_main_payload_bytes": 6889144320,
+      "active_hot_rows": 67584,
+      "active_logical_rows": 106368,
+      "active_level": 1,
+      "index_device_bytes": 3446538240,
+      "host_capacity_rows": 224384,
+      "host_main_bytes": 6893076480,
+      "effective_host_ratio": 2
+    },
+    {
+      "page_size": 128,
+      "profiled_physical_main_rows": 112128,
+      "main_physical_bytes": 3447717888,
+      "main_mapped_bytes": 3305111552,
+      "logical_capacity_rows": 224256,
+      "logical_main_payload_bytes": 6889144320,
+      "active_hot_rows": 67584,
+      "active_logical_rows": 106368,
+      "active_level": 1,
+      "index_device_bytes": 3446538240,
+      "host_capacity_rows": 224384,
+      "host_main_bytes": 6893076480,
+      "effective_host_ratio": 2
+    }
+  ],
+  "capacity_at_end": [
+    {
+      "page_size": 128,
+      "profiled_physical_main_rows": 112128,
+      "main_physical_bytes": 3447717888,
+      "main_mapped_bytes": 3305111552,
+      "logical_capacity_rows": 224256,
+      "logical_main_payload_bytes": 6889144320,
+      "active_hot_rows": 67584,
+      "active_logical_rows": 106368,
+      "active_level": 1,
+      "index_device_bytes": 3446538240,
+      "host_capacity_rows": 224384,
+      "host_main_bytes": 6893076480,
+      "effective_host_ratio": 2
+    },
+    {
+      "page_size": 128,
+      "profiled_physical_main_rows": 112128,
+      "main_physical_bytes": 3447717888,
+      "main_mapped_bytes": 3305111552,
+      "logical_capacity_rows": 224256,
+      "logical_main_payload_bytes": 6889144320,
+      "active_hot_rows": 67584,
+      "active_logical_rows": 106368,
+      "active_level": 1,
+      "index_device_bytes": 3446538240,
+      "host_capacity_rows": 224384,
+      "host_main_bytes": 6893076480,
+      "effective_host_ratio": 2
+    },
+    {
+      "page_size": 128,
+      "profiled_physical_main_rows": 112128,
+      "main_physical_bytes": 3447717888,
+      "main_mapped_bytes": 3305111552,
+      "logical_capacity_rows": 224256,
+      "logical_main_payload_bytes": 6889144320,
+      "active_hot_rows": 67584,
+      "active_logical_rows": 106368,
+      "active_level": 1,
+      "index_device_bytes": 3446538240,
+      "host_capacity_rows": 224384,
+      "host_main_bytes": 6893076480,
+      "effective_host_ratio": 2
+    },
+    {
+      "page_size": 128,
+      "profiled_physical_main_rows": 112128,
+      "main_physical_bytes": 3447717888,
+      "main_mapped_bytes": 3305111552,
+      "logical_capacity_rows": 224256,
+      "logical_main_payload_bytes": 6889144320,
+      "active_hot_rows": 67584,
+      "active_logical_rows": 106368,
+      "active_level": 1,
+      "index_device_bytes": 3446538240,
+      "host_capacity_rows": 224384,
+      "host_main_bytes": 6893076480,
+      "effective_host_ratio": 2
+    }
+  ],
+  "host_tokens_per_s": 367.96792776018,
+  "cuda_tokens_per_s": 367.8534474245372,
+  "client_outputs_verified": true,
+  "gpu_clocks": {
+    "0": {
+      "uuid": "GPU-21a1ae2e-55e9-4d4b-e3fc-b9692613582a",
+      "samples": 22,
+      "sm_mhz": [
+        1410,
+        1410
+      ],
+      "memory_mhz": [
+        1593,
+        1593
+      ]
+    },
+    "1": {
+      "uuid": "GPU-1a5160d6-a4e2-7c39-7183-a36d5275f0ad",
+      "samples": 22,
+      "sm_mhz": [
+        1410,
+        1410
+      ],
+      "memory_mhz": [
+        1593,
+        1593
+      ]
+    },
+    "2": {
+      "uuid": "GPU-659b37e4-6ff1-87d7-9b41-d9e84166a9fd",
+      "samples": 22,
+      "sm_mhz": [
+        1410,
+        1410
+      ],
+      "memory_mhz": [
+        1593,
+        1593
+      ]
+    },
+    "3": {
+      "uuid": "GPU-564757b6-4aa1-7a93-f029-41583adc74e4",
+      "samples": 22,
+      "sm_mhz": [
+        1410,
+        1410
+      ],
+      "memory_mhz": [
+        1593,
+        1593
+      ]
+    }
+  },
+  "config_pair_sha256": "4bc34b4cf095ae27c9f8fd1708f4e77afa35ec639da8b457be2a5cc96d114d57",
+  "reference_arm": "B",
+  "independent_native_reference_verified": false,
+  "output_consistency": {
+    "status": "suffix_mismatch",
+    "tp_size_matches": true,
+    "identity_matches": true,
+    "proof_metadata_matches": true,
+    "outputs_match": false,
+    "matching_requests": 0,
+    "reference_requests": 8,
+    "observed_requests": 8,
+    "reference_arm": "B"
+  },
+  "source_run": "minimax4-smooth-fixed1-_26rathg/E",
+  "source_sha256": "3d7f7ce16279840a6b18cb066a4508f2656bd776c27b2dc9dcbdfec80d38fd93",
+  "status": "performance_diagnostic_output_consistency_pending",
+  "cuda_step_ms": 21.747791290283203
+}

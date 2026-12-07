@@ -1,0 +1,59 @@
+{
+  "schema": "method-layer-overhead-audit-v1",
+  "scope": "Same-engine SGLang MiniMax evidence on A100. vLLM C is excluded.",
+  "b8_layer_profile": {
+    "tp": 4,
+    "actual_batch": 8,
+    "first_decode_ordinal": 33,
+    "last_decode_ordinal": 64,
+    "rank_steps_per_arm": 128,
+    "profile_pairs": 1,
+    "offloaded_layers_zero_based": [0, 1, 2, 3, 15, 18, 47, 58],
+    "offloaded_rank_layer_pairs": 32,
+    "resident_rank_layer_pairs": 208,
+    "columns": ["B_median_us", "D_median_us", "paired_D_minus_B_median_us"],
+    "reduction": "Median over same-rank same-layer pairs of each arm's public across-step medians, with paired differences taken before the final median. Individual per-step observations are unavailable here.",
+    "offloaded_swap_route": [42.912, 43.32825, -0.05575],
+    "offloaded_sparse_main": [12.168, 12.224, 0.02375],
+    "offloaded_main_to_merge_span": [15.16, 15.176, 0.0235],
+    "offloaded_swap_to_merge_span": [58.616, 58.67125, -0.10375],
+    "d_resident_layers_main_to_merge_span_vs_b_hisparse": [15.024, 15.78375, 0.78375],
+    "forward_span_ms": {"B": 26.630, "D": 21.084},
+    "swap_route_sum_ms": {"B": 4.525, "D": 0.385},
+    "swap_route_invocations": {"B": 60, "D": 8},
+    "forward_reduction": "At each step choose the longest forward rank; all kernel sums use that one rank. Then take medians over steps. Sums may include overlap.",
+    "actual_matched_miss_payload_bytes": null,
+    "whole_decoder_layer_timings": null,
+    "whole_self_attention_timings": null,
+    "sources": ["minimax-tp4-b8-profile-B.json", "minimax-tp4-b8-profile-D.json", "minimax-tp4-b8-kernel-audit.json"]
+  },
+  "clean_step_ms": [
+    {"config": "tp4-b8-bf16-fixed8", "window": [33, 288], "metric": "max_rank_cuda", "A": 19.63334, "B": 27.35993, "D": 20.75145, "E": 21.74779, "output_parity": "D/E diverge vs B"},
+    {"config": "tp4-b8-bf16-optimized-resident", "window": [33, 288], "metric": "max_rank_cuda", "A": 19.69208, "D": 19.65855, "E": 19.75058, "output_parity": "D/E each match B 8/8", "source": "minimax-tp4-b8-resident-optimized.json"},
+    {"config": "tp4-b16-bf16", "window": [33, 288], "metric": "client_wave", "A": 27.2092, "B": 38.4694, "D": 29.8814, "E": 31.2171, "d_contains_switch": true, "output_parity": "16/16 pairwise", "source": "minimax-tp4-aligned-abde-b16.json"},
+    {"config": "tp4-b16-marlin-resident", "window": [33, 288], "metric": "client_wave", "A": 26.9347, "B": 38.2883, "D": 27.0685, "E": 26.9702, "runs_per_arm": 1, "across_run_ci95": null, "output_parity": "16/16 pairwise; independent native reference unqualified", "gpu_kv_bytes_per_rank": {"A": 12232949760, "B": 12234915840, "D": 12233867264, "E": 12233867264}, "source": "minimax-tp4-marlin-abde16.json"},
+    {"config": "tp4-b24-marlin-old-index-pool", "window": [33, 288], "metric": "client_wave", "A": 32.6817, "B": 48.0316, "D": 36.2113, "E": 39.1523, "e_contains_switch": true, "source": "minimax-tp4-marlin-abde24.json"},
+    {"config": "tp4-b24-marlin-index-vmm-resident", "window": [33, 288], "metric": "client_wave", "historical_A": 32.6817, "D": 33.2142, "E": 32.8987, "runs_per_arm": 1, "across_run_ci95": null, "output_parity": "0/24 each vs A", "gpu_kv_bytes_per_rank": {"A": 12232949760, "D": 12232687616, "E": 12232687616}, "source": "minimax-tp4-marlin-indexvmm24.json"},
+    {"config": "tp4-b32-marlin-index-vmm", "window": [33, 160], "metric": "client_wave", "B": 53.0049972890625, "D": 42.3655548359375, "E": 42.7084081875, "de_offloaded_layers": 32, "source": "minimax-tp4-b32-regimes.json"},
+    {"config": "tp4-b32-marlin-index-vmm", "window": [177, 288], "metric": "client_wave", "B": 56.74631011607143, "D": 47.2578966875, "E": 47.794318999999994, "de_offloaded_layers": 40, "source": "minimax-tp4-b32-regimes.json"}
+  ],
+  "b32_tp4": {
+    "gpu_kv_bytes_per_rank": {"B": 12234915840, "D": 12232687616, "E": 12232687616},
+    "host_main_bytes_per_rank_all_arms": 12232949760,
+    "model_storage_bytes_per_rank_all_arms": 62880533692,
+    "full_suffix_matches": {"B_D": 1, "B_E": 0, "D_E": 1},
+    "management_max_rank_ms": {"D169_D": 340.068, "D169_E": 332.018, "D305_D_growth": 69.213},
+    "whole_window_including_switch_ms": {"B": 54.880422464843754, "D": 46.08494967578125, "E": 46.587836460937496},
+    "switch_guard_band_inclusive": [161, 176],
+    "switch_bounds_nsys_verified": false,
+    "sources": ["minimax-tp4-bde32.json", "minimax-tp4-b32-regimes.json"]
+  },
+  "historical_b32_tp8": {
+    "prompt_length_range_ki_tokens": [16, 32],
+    "mem_fraction_static": 0.84,
+    "fixed_offloaded_layers": 40,
+    "steady_full_batch_steps_per_arm": 476,
+    "tpot_p50_ms": {"native_hisparse": 78.13, "fixed_40": 58.64},
+    "source": "299639e5da4ae824dc27d0370d637c3101e22ce2:results/a100-hisparse-profiling-20261125/issue3/b32-fixed-work/README.md"
+  }
+}

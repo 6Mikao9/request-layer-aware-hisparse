@@ -1,0 +1,2907 @@
+{
+  "schema": "minimax-indexer-rootcause-handoff-v1",
+  "run": "numeric-geometryfix-wti19m44",
+  "exit_code": 1,
+  "exit_reason": "Postprocessor still required dispatch 96/128, numeric protocol emitted D1 and first full Graph D2",
+  "numeric_receipts": 8,
+  "all_numeric_local_ok": true,
+  "coordinates": [
+    {
+      "rank": 0,
+      "dispatch": 1,
+      "mode": "no_full_graph_replay_observed"
+    },
+    {
+      "rank": 0,
+      "dispatch": 2,
+      "mode": "full_graph_replay"
+    },
+    {
+      "rank": 1,
+      "dispatch": 1,
+      "mode": "no_full_graph_replay_observed"
+    },
+    {
+      "rank": 1,
+      "dispatch": 2,
+      "mode": "full_graph_replay"
+    },
+    {
+      "rank": 2,
+      "dispatch": 1,
+      "mode": "no_full_graph_replay_observed"
+    },
+    {
+      "rank": 2,
+      "dispatch": 2,
+      "mode": "full_graph_replay"
+    },
+    {
+      "rank": 3,
+      "dispatch": 1,
+      "mode": "no_full_graph_replay_observed"
+    },
+    {
+      "rank": 3,
+      "dispatch": 2,
+      "mode": "full_graph_replay"
+    }
+  ],
+  "target_observations": 96,
+  "all_target_raw_scores_zero": true,
+  "target_query_nonfinite": 0,
+  "target_score_nonfinite": 0,
+  "target_invalid_tables": 0,
+  "cache_strides": [
+    [
+      1966080,
+      128,
+      1
+    ]
+  ],
+  "raw_metrics": [
+    {
+      "rank": 0,
+      "dispatch": 1,
+      "layer": 0,
+      "ordinal": 1,
+      "query_nonfinite": 0,
+      "score_nonfinite": 0,
+      "score_distinct": 1,
+      "score_min": 0.0,
+      "score_max": 0.0,
+      "table_invalid": 0,
+      "cache_shape": [
+        3754,
+        128,
+        128
+      ],
+      "cache_stride": [
+        1966080,
+        128,
+        1
+      ]
+    },
+    {
+      "rank": 0,
+      "dispatch": 1,
+      "layer": 0,
+      "ordinal": 2,
+      "query_nonfinite": 0,
+      "score_nonfinite": 0,
+      "score_distinct": 1,
+      "score_min": 0.0,
+      "score_max": 0.0,
+      "table_invalid": 0,
+      "cache_shape": [
+        3754,
+        128,
+        128
+      ],
+      "cache_stride": [
+        1966080,
+        128,
+        1
+      ]
+    },
+    {
+      "rank": 0,
+      "dispatch": 1,
+      "layer": 0,
+      "ordinal": 15,
+      "query_nonfinite": 0,
+      "score_nonfinite": 0,
+      "score_distinct": 1,
+      "score_min": 0.0,
+      "score_max": 0.0,
+      "table_invalid": 0,
+      "cache_shape": [
+        3754,
+        128,
+        128
+      ],
+      "cache_stride": [
+        1966080,
+        128,
+        1
+      ]
+    },
+    {
+      "rank": 0,
+      "dispatch": 1,
+      "layer": 0,
+      "ordinal": 30,
+      "query_nonfinite": 0,
+      "score_nonfinite": 0,
+      "score_distinct": 1,
+      "score_min": 0.0,
+      "score_max": 0.0,
+      "table_invalid": 0,
+      "cache_shape": [
+        3754,
+        128,
+        128
+      ],
+      "cache_stride": [
+        1966080,
+        128,
+        1
+      ]
+    },
+    {
+      "rank": 0,
+      "dispatch": 1,
+      "layer": 15,
+      "ordinal": 1,
+      "query_nonfinite": 0,
+      "score_nonfinite": 0,
+      "score_distinct": 1,
+      "score_min": 0.0,
+      "score_max": 0.0,
+      "table_invalid": 0,
+      "cache_shape": [
+        3754,
+        128,
+        128
+      ],
+      "cache_stride": [
+        1966080,
+        128,
+        1
+      ]
+    },
+    {
+      "rank": 0,
+      "dispatch": 1,
+      "layer": 15,
+      "ordinal": 2,
+      "query_nonfinite": 0,
+      "score_nonfinite": 0,
+      "score_distinct": 1,
+      "score_min": 0.0,
+      "score_max": 0.0,
+      "table_invalid": 0,
+      "cache_shape": [
+        3754,
+        128,
+        128
+      ],
+      "cache_stride": [
+        1966080,
+        128,
+        1
+      ]
+    },
+    {
+      "rank": 0,
+      "dispatch": 1,
+      "layer": 15,
+      "ordinal": 15,
+      "query_nonfinite": 0,
+      "score_nonfinite": 0,
+      "score_distinct": 1,
+      "score_min": 0.0,
+      "score_max": 0.0,
+      "table_invalid": 0,
+      "cache_shape": [
+        3754,
+        128,
+        128
+      ],
+      "cache_stride": [
+        1966080,
+        128,
+        1
+      ]
+    },
+    {
+      "rank": 0,
+      "dispatch": 1,
+      "layer": 15,
+      "ordinal": 30,
+      "query_nonfinite": 0,
+      "score_nonfinite": 0,
+      "score_distinct": 1,
+      "score_min": 0.0,
+      "score_max": 0.0,
+      "table_invalid": 0,
+      "cache_shape": [
+        3754,
+        128,
+        128
+      ],
+      "cache_stride": [
+        1966080,
+        128,
+        1
+      ]
+    },
+    {
+      "rank": 0,
+      "dispatch": 1,
+      "layer": 30,
+      "ordinal": 1,
+      "query_nonfinite": 0,
+      "score_nonfinite": 0,
+      "score_distinct": 1,
+      "score_min": 0.0,
+      "score_max": 0.0,
+      "table_invalid": 0,
+      "cache_shape": [
+        3754,
+        128,
+        128
+      ],
+      "cache_stride": [
+        1966080,
+        128,
+        1
+      ]
+    },
+    {
+      "rank": 0,
+      "dispatch": 1,
+      "layer": 30,
+      "ordinal": 2,
+      "query_nonfinite": 0,
+      "score_nonfinite": 0,
+      "score_distinct": 1,
+      "score_min": 0.0,
+      "score_max": 0.0,
+      "table_invalid": 0,
+      "cache_shape": [
+        3754,
+        128,
+        128
+      ],
+      "cache_stride": [
+        1966080,
+        128,
+        1
+      ]
+    },
+    {
+      "rank": 0,
+      "dispatch": 1,
+      "layer": 30,
+      "ordinal": 15,
+      "query_nonfinite": 0,
+      "score_nonfinite": 0,
+      "score_distinct": 1,
+      "score_min": 0.0,
+      "score_max": 0.0,
+      "table_invalid": 0,
+      "cache_shape": [
+        3754,
+        128,
+        128
+      ],
+      "cache_stride": [
+        1966080,
+        128,
+        1
+      ]
+    },
+    {
+      "rank": 0,
+      "dispatch": 1,
+      "layer": 30,
+      "ordinal": 30,
+      "query_nonfinite": 0,
+      "score_nonfinite": 0,
+      "score_distinct": 1,
+      "score_min": 0.0,
+      "score_max": 0.0,
+      "table_invalid": 0,
+      "cache_shape": [
+        3754,
+        128,
+        128
+      ],
+      "cache_stride": [
+        1966080,
+        128,
+        1
+      ]
+    },
+    {
+      "rank": 0,
+      "dispatch": 2,
+      "layer": 0,
+      "ordinal": 1,
+      "query_nonfinite": 0,
+      "score_nonfinite": 0,
+      "score_distinct": 1,
+      "score_min": 0.0,
+      "score_max": 0.0,
+      "table_invalid": 0,
+      "cache_shape": [
+        3754,
+        128,
+        128
+      ],
+      "cache_stride": [
+        1966080,
+        128,
+        1
+      ]
+    },
+    {
+      "rank": 0,
+      "dispatch": 2,
+      "layer": 0,
+      "ordinal": 2,
+      "query_nonfinite": 0,
+      "score_nonfinite": 0,
+      "score_distinct": 1,
+      "score_min": 0.0,
+      "score_max": 0.0,
+      "table_invalid": 0,
+      "cache_shape": [
+        3754,
+        128,
+        128
+      ],
+      "cache_stride": [
+        1966080,
+        128,
+        1
+      ]
+    },
+    {
+      "rank": 0,
+      "dispatch": 2,
+      "layer": 0,
+      "ordinal": 15,
+      "query_nonfinite": 0,
+      "score_nonfinite": 0,
+      "score_distinct": 1,
+      "score_min": 0.0,
+      "score_max": 0.0,
+      "table_invalid": 0,
+      "cache_shape": [
+        3754,
+        128,
+        128
+      ],
+      "cache_stride": [
+        1966080,
+        128,
+        1
+      ]
+    },
+    {
+      "rank": 0,
+      "dispatch": 2,
+      "layer": 0,
+      "ordinal": 30,
+      "query_nonfinite": 0,
+      "score_nonfinite": 0,
+      "score_distinct": 1,
+      "score_min": 0.0,
+      "score_max": 0.0,
+      "table_invalid": 0,
+      "cache_shape": [
+        3754,
+        128,
+        128
+      ],
+      "cache_stride": [
+        1966080,
+        128,
+        1
+      ]
+    },
+    {
+      "rank": 0,
+      "dispatch": 2,
+      "layer": 15,
+      "ordinal": 1,
+      "query_nonfinite": 0,
+      "score_nonfinite": 0,
+      "score_distinct": 1,
+      "score_min": 0.0,
+      "score_max": 0.0,
+      "table_invalid": 0,
+      "cache_shape": [
+        3754,
+        128,
+        128
+      ],
+      "cache_stride": [
+        1966080,
+        128,
+        1
+      ]
+    },
+    {
+      "rank": 0,
+      "dispatch": 2,
+      "layer": 15,
+      "ordinal": 2,
+      "query_nonfinite": 0,
+      "score_nonfinite": 0,
+      "score_distinct": 1,
+      "score_min": 0.0,
+      "score_max": 0.0,
+      "table_invalid": 0,
+      "cache_shape": [
+        3754,
+        128,
+        128
+      ],
+      "cache_stride": [
+        1966080,
+        128,
+        1
+      ]
+    },
+    {
+      "rank": 0,
+      "dispatch": 2,
+      "layer": 15,
+      "ordinal": 15,
+      "query_nonfinite": 0,
+      "score_nonfinite": 0,
+      "score_distinct": 1,
+      "score_min": 0.0,
+      "score_max": 0.0,
+      "table_invalid": 0,
+      "cache_shape": [
+        3754,
+        128,
+        128
+      ],
+      "cache_stride": [
+        1966080,
+        128,
+        1
+      ]
+    },
+    {
+      "rank": 0,
+      "dispatch": 2,
+      "layer": 15,
+      "ordinal": 30,
+      "query_nonfinite": 0,
+      "score_nonfinite": 0,
+      "score_distinct": 1,
+      "score_min": 0.0,
+      "score_max": 0.0,
+      "table_invalid": 0,
+      "cache_shape": [
+        3754,
+        128,
+        128
+      ],
+      "cache_stride": [
+        1966080,
+        128,
+        1
+      ]
+    },
+    {
+      "rank": 0,
+      "dispatch": 2,
+      "layer": 30,
+      "ordinal": 1,
+      "query_nonfinite": 0,
+      "score_nonfinite": 0,
+      "score_distinct": 1,
+      "score_min": 0.0,
+      "score_max": 0.0,
+      "table_invalid": 0,
+      "cache_shape": [
+        3754,
+        128,
+        128
+      ],
+      "cache_stride": [
+        1966080,
+        128,
+        1
+      ]
+    },
+    {
+      "rank": 0,
+      "dispatch": 2,
+      "layer": 30,
+      "ordinal": 2,
+      "query_nonfinite": 0,
+      "score_nonfinite": 0,
+      "score_distinct": 1,
+      "score_min": 0.0,
+      "score_max": 0.0,
+      "table_invalid": 0,
+      "cache_shape": [
+        3754,
+        128,
+        128
+      ],
+      "cache_stride": [
+        1966080,
+        128,
+        1
+      ]
+    },
+    {
+      "rank": 0,
+      "dispatch": 2,
+      "layer": 30,
+      "ordinal": 15,
+      "query_nonfinite": 0,
+      "score_nonfinite": 0,
+      "score_distinct": 1,
+      "score_min": 0.0,
+      "score_max": 0.0,
+      "table_invalid": 0,
+      "cache_shape": [
+        3754,
+        128,
+        128
+      ],
+      "cache_stride": [
+        1966080,
+        128,
+        1
+      ]
+    },
+    {
+      "rank": 0,
+      "dispatch": 2,
+      "layer": 30,
+      "ordinal": 30,
+      "query_nonfinite": 0,
+      "score_nonfinite": 0,
+      "score_distinct": 1,
+      "score_min": 0.0,
+      "score_max": 0.0,
+      "table_invalid": 0,
+      "cache_shape": [
+        3754,
+        128,
+        128
+      ],
+      "cache_stride": [
+        1966080,
+        128,
+        1
+      ]
+    },
+    {
+      "rank": 1,
+      "dispatch": 1,
+      "layer": 0,
+      "ordinal": 1,
+      "query_nonfinite": 0,
+      "score_nonfinite": 0,
+      "score_distinct": 1,
+      "score_min": 0.0,
+      "score_max": 0.0,
+      "table_invalid": 0,
+      "cache_shape": [
+        3754,
+        128,
+        128
+      ],
+      "cache_stride": [
+        1966080,
+        128,
+        1
+      ]
+    },
+    {
+      "rank": 1,
+      "dispatch": 1,
+      "layer": 0,
+      "ordinal": 2,
+      "query_nonfinite": 0,
+      "score_nonfinite": 0,
+      "score_distinct": 1,
+      "score_min": 0.0,
+      "score_max": 0.0,
+      "table_invalid": 0,
+      "cache_shape": [
+        3754,
+        128,
+        128
+      ],
+      "cache_stride": [
+        1966080,
+        128,
+        1
+      ]
+    },
+    {
+      "rank": 1,
+      "dispatch": 1,
+      "layer": 0,
+      "ordinal": 15,
+      "query_nonfinite": 0,
+      "score_nonfinite": 0,
+      "score_distinct": 1,
+      "score_min": 0.0,
+      "score_max": 0.0,
+      "table_invalid": 0,
+      "cache_shape": [
+        3754,
+        128,
+        128
+      ],
+      "cache_stride": [
+        1966080,
+        128,
+        1
+      ]
+    },
+    {
+      "rank": 1,
+      "dispatch": 1,
+      "layer": 0,
+      "ordinal": 30,
+      "query_nonfinite": 0,
+      "score_nonfinite": 0,
+      "score_distinct": 1,
+      "score_min": 0.0,
+      "score_max": 0.0,
+      "table_invalid": 0,
+      "cache_shape": [
+        3754,
+        128,
+        128
+      ],
+      "cache_stride": [
+        1966080,
+        128,
+        1
+      ]
+    },
+    {
+      "rank": 1,
+      "dispatch": 1,
+      "layer": 15,
+      "ordinal": 1,
+      "query_nonfinite": 0,
+      "score_nonfinite": 0,
+      "score_distinct": 1,
+      "score_min": 0.0,
+      "score_max": 0.0,
+      "table_invalid": 0,
+      "cache_shape": [
+        3754,
+        128,
+        128
+      ],
+      "cache_stride": [
+        1966080,
+        128,
+        1
+      ]
+    },
+    {
+      "rank": 1,
+      "dispatch": 1,
+      "layer": 15,
+      "ordinal": 2,
+      "query_nonfinite": 0,
+      "score_nonfinite": 0,
+      "score_distinct": 1,
+      "score_min": 0.0,
+      "score_max": 0.0,
+      "table_invalid": 0,
+      "cache_shape": [
+        3754,
+        128,
+        128
+      ],
+      "cache_stride": [
+        1966080,
+        128,
+        1
+      ]
+    },
+    {
+      "rank": 1,
+      "dispatch": 1,
+      "layer": 15,
+      "ordinal": 15,
+      "query_nonfinite": 0,
+      "score_nonfinite": 0,
+      "score_distinct": 1,
+      "score_min": 0.0,
+      "score_max": 0.0,
+      "table_invalid": 0,
+      "cache_shape": [
+        3754,
+        128,
+        128
+      ],
+      "cache_stride": [
+        1966080,
+        128,
+        1
+      ]
+    },
+    {
+      "rank": 1,
+      "dispatch": 1,
+      "layer": 15,
+      "ordinal": 30,
+      "query_nonfinite": 0,
+      "score_nonfinite": 0,
+      "score_distinct": 1,
+      "score_min": 0.0,
+      "score_max": 0.0,
+      "table_invalid": 0,
+      "cache_shape": [
+        3754,
+        128,
+        128
+      ],
+      "cache_stride": [
+        1966080,
+        128,
+        1
+      ]
+    },
+    {
+      "rank": 1,
+      "dispatch": 1,
+      "layer": 30,
+      "ordinal": 1,
+      "query_nonfinite": 0,
+      "score_nonfinite": 0,
+      "score_distinct": 1,
+      "score_min": 0.0,
+      "score_max": 0.0,
+      "table_invalid": 0,
+      "cache_shape": [
+        3754,
+        128,
+        128
+      ],
+      "cache_stride": [
+        1966080,
+        128,
+        1
+      ]
+    },
+    {
+      "rank": 1,
+      "dispatch": 1,
+      "layer": 30,
+      "ordinal": 2,
+      "query_nonfinite": 0,
+      "score_nonfinite": 0,
+      "score_distinct": 1,
+      "score_min": 0.0,
+      "score_max": 0.0,
+      "table_invalid": 0,
+      "cache_shape": [
+        3754,
+        128,
+        128
+      ],
+      "cache_stride": [
+        1966080,
+        128,
+        1
+      ]
+    },
+    {
+      "rank": 1,
+      "dispatch": 1,
+      "layer": 30,
+      "ordinal": 15,
+      "query_nonfinite": 0,
+      "score_nonfinite": 0,
+      "score_distinct": 1,
+      "score_min": 0.0,
+      "score_max": 0.0,
+      "table_invalid": 0,
+      "cache_shape": [
+        3754,
+        128,
+        128
+      ],
+      "cache_stride": [
+        1966080,
+        128,
+        1
+      ]
+    },
+    {
+      "rank": 1,
+      "dispatch": 1,
+      "layer": 30,
+      "ordinal": 30,
+      "query_nonfinite": 0,
+      "score_nonfinite": 0,
+      "score_distinct": 1,
+      "score_min": 0.0,
+      "score_max": 0.0,
+      "table_invalid": 0,
+      "cache_shape": [
+        3754,
+        128,
+        128
+      ],
+      "cache_stride": [
+        1966080,
+        128,
+        1
+      ]
+    },
+    {
+      "rank": 1,
+      "dispatch": 2,
+      "layer": 0,
+      "ordinal": 1,
+      "query_nonfinite": 0,
+      "score_nonfinite": 0,
+      "score_distinct": 1,
+      "score_min": 0.0,
+      "score_max": 0.0,
+      "table_invalid": 0,
+      "cache_shape": [
+        3754,
+        128,
+        128
+      ],
+      "cache_stride": [
+        1966080,
+        128,
+        1
+      ]
+    },
+    {
+      "rank": 1,
+      "dispatch": 2,
+      "layer": 0,
+      "ordinal": 2,
+      "query_nonfinite": 0,
+      "score_nonfinite": 0,
+      "score_distinct": 1,
+      "score_min": 0.0,
+      "score_max": 0.0,
+      "table_invalid": 0,
+      "cache_shape": [
+        3754,
+        128,
+        128
+      ],
+      "cache_stride": [
+        1966080,
+        128,
+        1
+      ]
+    },
+    {
+      "rank": 1,
+      "dispatch": 2,
+      "layer": 0,
+      "ordinal": 15,
+      "query_nonfinite": 0,
+      "score_nonfinite": 0,
+      "score_distinct": 1,
+      "score_min": 0.0,
+      "score_max": 0.0,
+      "table_invalid": 0,
+      "cache_shape": [
+        3754,
+        128,
+        128
+      ],
+      "cache_stride": [
+        1966080,
+        128,
+        1
+      ]
+    },
+    {
+      "rank": 1,
+      "dispatch": 2,
+      "layer": 0,
+      "ordinal": 30,
+      "query_nonfinite": 0,
+      "score_nonfinite": 0,
+      "score_distinct": 1,
+      "score_min": 0.0,
+      "score_max": 0.0,
+      "table_invalid": 0,
+      "cache_shape": [
+        3754,
+        128,
+        128
+      ],
+      "cache_stride": [
+        1966080,
+        128,
+        1
+      ]
+    },
+    {
+      "rank": 1,
+      "dispatch": 2,
+      "layer": 15,
+      "ordinal": 1,
+      "query_nonfinite": 0,
+      "score_nonfinite": 0,
+      "score_distinct": 1,
+      "score_min": 0.0,
+      "score_max": 0.0,
+      "table_invalid": 0,
+      "cache_shape": [
+        3754,
+        128,
+        128
+      ],
+      "cache_stride": [
+        1966080,
+        128,
+        1
+      ]
+    },
+    {
+      "rank": 1,
+      "dispatch": 2,
+      "layer": 15,
+      "ordinal": 2,
+      "query_nonfinite": 0,
+      "score_nonfinite": 0,
+      "score_distinct": 1,
+      "score_min": 0.0,
+      "score_max": 0.0,
+      "table_invalid": 0,
+      "cache_shape": [
+        3754,
+        128,
+        128
+      ],
+      "cache_stride": [
+        1966080,
+        128,
+        1
+      ]
+    },
+    {
+      "rank": 1,
+      "dispatch": 2,
+      "layer": 15,
+      "ordinal": 15,
+      "query_nonfinite": 0,
+      "score_nonfinite": 0,
+      "score_distinct": 1,
+      "score_min": 0.0,
+      "score_max": 0.0,
+      "table_invalid": 0,
+      "cache_shape": [
+        3754,
+        128,
+        128
+      ],
+      "cache_stride": [
+        1966080,
+        128,
+        1
+      ]
+    },
+    {
+      "rank": 1,
+      "dispatch": 2,
+      "layer": 15,
+      "ordinal": 30,
+      "query_nonfinite": 0,
+      "score_nonfinite": 0,
+      "score_distinct": 1,
+      "score_min": 0.0,
+      "score_max": 0.0,
+      "table_invalid": 0,
+      "cache_shape": [
+        3754,
+        128,
+        128
+      ],
+      "cache_stride": [
+        1966080,
+        128,
+        1
+      ]
+    },
+    {
+      "rank": 1,
+      "dispatch": 2,
+      "layer": 30,
+      "ordinal": 1,
+      "query_nonfinite": 0,
+      "score_nonfinite": 0,
+      "score_distinct": 1,
+      "score_min": 0.0,
+      "score_max": 0.0,
+      "table_invalid": 0,
+      "cache_shape": [
+        3754,
+        128,
+        128
+      ],
+      "cache_stride": [
+        1966080,
+        128,
+        1
+      ]
+    },
+    {
+      "rank": 1,
+      "dispatch": 2,
+      "layer": 30,
+      "ordinal": 2,
+      "query_nonfinite": 0,
+      "score_nonfinite": 0,
+      "score_distinct": 1,
+      "score_min": 0.0,
+      "score_max": 0.0,
+      "table_invalid": 0,
+      "cache_shape": [
+        3754,
+        128,
+        128
+      ],
+      "cache_stride": [
+        1966080,
+        128,
+        1
+      ]
+    },
+    {
+      "rank": 1,
+      "dispatch": 2,
+      "layer": 30,
+      "ordinal": 15,
+      "query_nonfinite": 0,
+      "score_nonfinite": 0,
+      "score_distinct": 1,
+      "score_min": 0.0,
+      "score_max": 0.0,
+      "table_invalid": 0,
+      "cache_shape": [
+        3754,
+        128,
+        128
+      ],
+      "cache_stride": [
+        1966080,
+        128,
+        1
+      ]
+    },
+    {
+      "rank": 1,
+      "dispatch": 2,
+      "layer": 30,
+      "ordinal": 30,
+      "query_nonfinite": 0,
+      "score_nonfinite": 0,
+      "score_distinct": 1,
+      "score_min": 0.0,
+      "score_max": 0.0,
+      "table_invalid": 0,
+      "cache_shape": [
+        3754,
+        128,
+        128
+      ],
+      "cache_stride": [
+        1966080,
+        128,
+        1
+      ]
+    },
+    {
+      "rank": 2,
+      "dispatch": 1,
+      "layer": 0,
+      "ordinal": 1,
+      "query_nonfinite": 0,
+      "score_nonfinite": 0,
+      "score_distinct": 1,
+      "score_min": 0.0,
+      "score_max": 0.0,
+      "table_invalid": 0,
+      "cache_shape": [
+        3754,
+        128,
+        128
+      ],
+      "cache_stride": [
+        1966080,
+        128,
+        1
+      ]
+    },
+    {
+      "rank": 2,
+      "dispatch": 1,
+      "layer": 0,
+      "ordinal": 2,
+      "query_nonfinite": 0,
+      "score_nonfinite": 0,
+      "score_distinct": 1,
+      "score_min": 0.0,
+      "score_max": 0.0,
+      "table_invalid": 0,
+      "cache_shape": [
+        3754,
+        128,
+        128
+      ],
+      "cache_stride": [
+        1966080,
+        128,
+        1
+      ]
+    },
+    {
+      "rank": 2,
+      "dispatch": 1,
+      "layer": 0,
+      "ordinal": 15,
+      "query_nonfinite": 0,
+      "score_nonfinite": 0,
+      "score_distinct": 1,
+      "score_min": 0.0,
+      "score_max": 0.0,
+      "table_invalid": 0,
+      "cache_shape": [
+        3754,
+        128,
+        128
+      ],
+      "cache_stride": [
+        1966080,
+        128,
+        1
+      ]
+    },
+    {
+      "rank": 2,
+      "dispatch": 1,
+      "layer": 0,
+      "ordinal": 30,
+      "query_nonfinite": 0,
+      "score_nonfinite": 0,
+      "score_distinct": 1,
+      "score_min": 0.0,
+      "score_max": 0.0,
+      "table_invalid": 0,
+      "cache_shape": [
+        3754,
+        128,
+        128
+      ],
+      "cache_stride": [
+        1966080,
+        128,
+        1
+      ]
+    },
+    {
+      "rank": 2,
+      "dispatch": 1,
+      "layer": 15,
+      "ordinal": 1,
+      "query_nonfinite": 0,
+      "score_nonfinite": 0,
+      "score_distinct": 1,
+      "score_min": 0.0,
+      "score_max": 0.0,
+      "table_invalid": 0,
+      "cache_shape": [
+        3754,
+        128,
+        128
+      ],
+      "cache_stride": [
+        1966080,
+        128,
+        1
+      ]
+    },
+    {
+      "rank": 2,
+      "dispatch": 1,
+      "layer": 15,
+      "ordinal": 2,
+      "query_nonfinite": 0,
+      "score_nonfinite": 0,
+      "score_distinct": 1,
+      "score_min": 0.0,
+      "score_max": 0.0,
+      "table_invalid": 0,
+      "cache_shape": [
+        3754,
+        128,
+        128
+      ],
+      "cache_stride": [
+        1966080,
+        128,
+        1
+      ]
+    },
+    {
+      "rank": 2,
+      "dispatch": 1,
+      "layer": 15,
+      "ordinal": 15,
+      "query_nonfinite": 0,
+      "score_nonfinite": 0,
+      "score_distinct": 1,
+      "score_min": 0.0,
+      "score_max": 0.0,
+      "table_invalid": 0,
+      "cache_shape": [
+        3754,
+        128,
+        128
+      ],
+      "cache_stride": [
+        1966080,
+        128,
+        1
+      ]
+    },
+    {
+      "rank": 2,
+      "dispatch": 1,
+      "layer": 15,
+      "ordinal": 30,
+      "query_nonfinite": 0,
+      "score_nonfinite": 0,
+      "score_distinct": 1,
+      "score_min": 0.0,
+      "score_max": 0.0,
+      "table_invalid": 0,
+      "cache_shape": [
+        3754,
+        128,
+        128
+      ],
+      "cache_stride": [
+        1966080,
+        128,
+        1
+      ]
+    },
+    {
+      "rank": 2,
+      "dispatch": 1,
+      "layer": 30,
+      "ordinal": 1,
+      "query_nonfinite": 0,
+      "score_nonfinite": 0,
+      "score_distinct": 1,
+      "score_min": 0.0,
+      "score_max": 0.0,
+      "table_invalid": 0,
+      "cache_shape": [
+        3754,
+        128,
+        128
+      ],
+      "cache_stride": [
+        1966080,
+        128,
+        1
+      ]
+    },
+    {
+      "rank": 2,
+      "dispatch": 1,
+      "layer": 30,
+      "ordinal": 2,
+      "query_nonfinite": 0,
+      "score_nonfinite": 0,
+      "score_distinct": 1,
+      "score_min": 0.0,
+      "score_max": 0.0,
+      "table_invalid": 0,
+      "cache_shape": [
+        3754,
+        128,
+        128
+      ],
+      "cache_stride": [
+        1966080,
+        128,
+        1
+      ]
+    },
+    {
+      "rank": 2,
+      "dispatch": 1,
+      "layer": 30,
+      "ordinal": 15,
+      "query_nonfinite": 0,
+      "score_nonfinite": 0,
+      "score_distinct": 1,
+      "score_min": 0.0,
+      "score_max": 0.0,
+      "table_invalid": 0,
+      "cache_shape": [
+        3754,
+        128,
+        128
+      ],
+      "cache_stride": [
+        1966080,
+        128,
+        1
+      ]
+    },
+    {
+      "rank": 2,
+      "dispatch": 1,
+      "layer": 30,
+      "ordinal": 30,
+      "query_nonfinite": 0,
+      "score_nonfinite": 0,
+      "score_distinct": 1,
+      "score_min": 0.0,
+      "score_max": 0.0,
+      "table_invalid": 0,
+      "cache_shape": [
+        3754,
+        128,
+        128
+      ],
+      "cache_stride": [
+        1966080,
+        128,
+        1
+      ]
+    },
+    {
+      "rank": 2,
+      "dispatch": 2,
+      "layer": 0,
+      "ordinal": 1,
+      "query_nonfinite": 0,
+      "score_nonfinite": 0,
+      "score_distinct": 1,
+      "score_min": 0.0,
+      "score_max": 0.0,
+      "table_invalid": 0,
+      "cache_shape": [
+        3754,
+        128,
+        128
+      ],
+      "cache_stride": [
+        1966080,
+        128,
+        1
+      ]
+    },
+    {
+      "rank": 2,
+      "dispatch": 2,
+      "layer": 0,
+      "ordinal": 2,
+      "query_nonfinite": 0,
+      "score_nonfinite": 0,
+      "score_distinct": 1,
+      "score_min": 0.0,
+      "score_max": 0.0,
+      "table_invalid": 0,
+      "cache_shape": [
+        3754,
+        128,
+        128
+      ],
+      "cache_stride": [
+        1966080,
+        128,
+        1
+      ]
+    },
+    {
+      "rank": 2,
+      "dispatch": 2,
+      "layer": 0,
+      "ordinal": 15,
+      "query_nonfinite": 0,
+      "score_nonfinite": 0,
+      "score_distinct": 1,
+      "score_min": 0.0,
+      "score_max": 0.0,
+      "table_invalid": 0,
+      "cache_shape": [
+        3754,
+        128,
+        128
+      ],
+      "cache_stride": [
+        1966080,
+        128,
+        1
+      ]
+    },
+    {
+      "rank": 2,
+      "dispatch": 2,
+      "layer": 0,
+      "ordinal": 30,
+      "query_nonfinite": 0,
+      "score_nonfinite": 0,
+      "score_distinct": 1,
+      "score_min": 0.0,
+      "score_max": 0.0,
+      "table_invalid": 0,
+      "cache_shape": [
+        3754,
+        128,
+        128
+      ],
+      "cache_stride": [
+        1966080,
+        128,
+        1
+      ]
+    },
+    {
+      "rank": 2,
+      "dispatch": 2,
+      "layer": 15,
+      "ordinal": 1,
+      "query_nonfinite": 0,
+      "score_nonfinite": 0,
+      "score_distinct": 1,
+      "score_min": 0.0,
+      "score_max": 0.0,
+      "table_invalid": 0,
+      "cache_shape": [
+        3754,
+        128,
+        128
+      ],
+      "cache_stride": [
+        1966080,
+        128,
+        1
+      ]
+    },
+    {
+      "rank": 2,
+      "dispatch": 2,
+      "layer": 15,
+      "ordinal": 2,
+      "query_nonfinite": 0,
+      "score_nonfinite": 0,
+      "score_distinct": 1,
+      "score_min": 0.0,
+      "score_max": 0.0,
+      "table_invalid": 0,
+      "cache_shape": [
+        3754,
+        128,
+        128
+      ],
+      "cache_stride": [
+        1966080,
+        128,
+        1
+      ]
+    },
+    {
+      "rank": 2,
+      "dispatch": 2,
+      "layer": 15,
+      "ordinal": 15,
+      "query_nonfinite": 0,
+      "score_nonfinite": 0,
+      "score_distinct": 1,
+      "score_min": 0.0,
+      "score_max": 0.0,
+      "table_invalid": 0,
+      "cache_shape": [
+        3754,
+        128,
+        128
+      ],
+      "cache_stride": [
+        1966080,
+        128,
+        1
+      ]
+    },
+    {
+      "rank": 2,
+      "dispatch": 2,
+      "layer": 15,
+      "ordinal": 30,
+      "query_nonfinite": 0,
+      "score_nonfinite": 0,
+      "score_distinct": 1,
+      "score_min": 0.0,
+      "score_max": 0.0,
+      "table_invalid": 0,
+      "cache_shape": [
+        3754,
+        128,
+        128
+      ],
+      "cache_stride": [
+        1966080,
+        128,
+        1
+      ]
+    },
+    {
+      "rank": 2,
+      "dispatch": 2,
+      "layer": 30,
+      "ordinal": 1,
+      "query_nonfinite": 0,
+      "score_nonfinite": 0,
+      "score_distinct": 1,
+      "score_min": 0.0,
+      "score_max": 0.0,
+      "table_invalid": 0,
+      "cache_shape": [
+        3754,
+        128,
+        128
+      ],
+      "cache_stride": [
+        1966080,
+        128,
+        1
+      ]
+    },
+    {
+      "rank": 2,
+      "dispatch": 2,
+      "layer": 30,
+      "ordinal": 2,
+      "query_nonfinite": 0,
+      "score_nonfinite": 0,
+      "score_distinct": 1,
+      "score_min": 0.0,
+      "score_max": 0.0,
+      "table_invalid": 0,
+      "cache_shape": [
+        3754,
+        128,
+        128
+      ],
+      "cache_stride": [
+        1966080,
+        128,
+        1
+      ]
+    },
+    {
+      "rank": 2,
+      "dispatch": 2,
+      "layer": 30,
+      "ordinal": 15,
+      "query_nonfinite": 0,
+      "score_nonfinite": 0,
+      "score_distinct": 1,
+      "score_min": 0.0,
+      "score_max": 0.0,
+      "table_invalid": 0,
+      "cache_shape": [
+        3754,
+        128,
+        128
+      ],
+      "cache_stride": [
+        1966080,
+        128,
+        1
+      ]
+    },
+    {
+      "rank": 2,
+      "dispatch": 2,
+      "layer": 30,
+      "ordinal": 30,
+      "query_nonfinite": 0,
+      "score_nonfinite": 0,
+      "score_distinct": 1,
+      "score_min": 0.0,
+      "score_max": 0.0,
+      "table_invalid": 0,
+      "cache_shape": [
+        3754,
+        128,
+        128
+      ],
+      "cache_stride": [
+        1966080,
+        128,
+        1
+      ]
+    },
+    {
+      "rank": 3,
+      "dispatch": 1,
+      "layer": 0,
+      "ordinal": 1,
+      "query_nonfinite": 0,
+      "score_nonfinite": 0,
+      "score_distinct": 1,
+      "score_min": 0.0,
+      "score_max": 0.0,
+      "table_invalid": 0,
+      "cache_shape": [
+        3754,
+        128,
+        128
+      ],
+      "cache_stride": [
+        1966080,
+        128,
+        1
+      ]
+    },
+    {
+      "rank": 3,
+      "dispatch": 1,
+      "layer": 0,
+      "ordinal": 2,
+      "query_nonfinite": 0,
+      "score_nonfinite": 0,
+      "score_distinct": 1,
+      "score_min": 0.0,
+      "score_max": 0.0,
+      "table_invalid": 0,
+      "cache_shape": [
+        3754,
+        128,
+        128
+      ],
+      "cache_stride": [
+        1966080,
+        128,
+        1
+      ]
+    },
+    {
+      "rank": 3,
+      "dispatch": 1,
+      "layer": 0,
+      "ordinal": 15,
+      "query_nonfinite": 0,
+      "score_nonfinite": 0,
+      "score_distinct": 1,
+      "score_min": 0.0,
+      "score_max": 0.0,
+      "table_invalid": 0,
+      "cache_shape": [
+        3754,
+        128,
+        128
+      ],
+      "cache_stride": [
+        1966080,
+        128,
+        1
+      ]
+    },
+    {
+      "rank": 3,
+      "dispatch": 1,
+      "layer": 0,
+      "ordinal": 30,
+      "query_nonfinite": 0,
+      "score_nonfinite": 0,
+      "score_distinct": 1,
+      "score_min": 0.0,
+      "score_max": 0.0,
+      "table_invalid": 0,
+      "cache_shape": [
+        3754,
+        128,
+        128
+      ],
+      "cache_stride": [
+        1966080,
+        128,
+        1
+      ]
+    },
+    {
+      "rank": 3,
+      "dispatch": 1,
+      "layer": 15,
+      "ordinal": 1,
+      "query_nonfinite": 0,
+      "score_nonfinite": 0,
+      "score_distinct": 1,
+      "score_min": 0.0,
+      "score_max": 0.0,
+      "table_invalid": 0,
+      "cache_shape": [
+        3754,
+        128,
+        128
+      ],
+      "cache_stride": [
+        1966080,
+        128,
+        1
+      ]
+    },
+    {
+      "rank": 3,
+      "dispatch": 1,
+      "layer": 15,
+      "ordinal": 2,
+      "query_nonfinite": 0,
+      "score_nonfinite": 0,
+      "score_distinct": 1,
+      "score_min": 0.0,
+      "score_max": 0.0,
+      "table_invalid": 0,
+      "cache_shape": [
+        3754,
+        128,
+        128
+      ],
+      "cache_stride": [
+        1966080,
+        128,
+        1
+      ]
+    },
+    {
+      "rank": 3,
+      "dispatch": 1,
+      "layer": 15,
+      "ordinal": 15,
+      "query_nonfinite": 0,
+      "score_nonfinite": 0,
+      "score_distinct": 1,
+      "score_min": 0.0,
+      "score_max": 0.0,
+      "table_invalid": 0,
+      "cache_shape": [
+        3754,
+        128,
+        128
+      ],
+      "cache_stride": [
+        1966080,
+        128,
+        1
+      ]
+    },
+    {
+      "rank": 3,
+      "dispatch": 1,
+      "layer": 15,
+      "ordinal": 30,
+      "query_nonfinite": 0,
+      "score_nonfinite": 0,
+      "score_distinct": 1,
+      "score_min": 0.0,
+      "score_max": 0.0,
+      "table_invalid": 0,
+      "cache_shape": [
+        3754,
+        128,
+        128
+      ],
+      "cache_stride": [
+        1966080,
+        128,
+        1
+      ]
+    },
+    {
+      "rank": 3,
+      "dispatch": 1,
+      "layer": 30,
+      "ordinal": 1,
+      "query_nonfinite": 0,
+      "score_nonfinite": 0,
+      "score_distinct": 1,
+      "score_min": 0.0,
+      "score_max": 0.0,
+      "table_invalid": 0,
+      "cache_shape": [
+        3754,
+        128,
+        128
+      ],
+      "cache_stride": [
+        1966080,
+        128,
+        1
+      ]
+    },
+    {
+      "rank": 3,
+      "dispatch": 1,
+      "layer": 30,
+      "ordinal": 2,
+      "query_nonfinite": 0,
+      "score_nonfinite": 0,
+      "score_distinct": 1,
+      "score_min": 0.0,
+      "score_max": 0.0,
+      "table_invalid": 0,
+      "cache_shape": [
+        3754,
+        128,
+        128
+      ],
+      "cache_stride": [
+        1966080,
+        128,
+        1
+      ]
+    },
+    {
+      "rank": 3,
+      "dispatch": 1,
+      "layer": 30,
+      "ordinal": 15,
+      "query_nonfinite": 0,
+      "score_nonfinite": 0,
+      "score_distinct": 1,
+      "score_min": 0.0,
+      "score_max": 0.0,
+      "table_invalid": 0,
+      "cache_shape": [
+        3754,
+        128,
+        128
+      ],
+      "cache_stride": [
+        1966080,
+        128,
+        1
+      ]
+    },
+    {
+      "rank": 3,
+      "dispatch": 1,
+      "layer": 30,
+      "ordinal": 30,
+      "query_nonfinite": 0,
+      "score_nonfinite": 0,
+      "score_distinct": 1,
+      "score_min": 0.0,
+      "score_max": 0.0,
+      "table_invalid": 0,
+      "cache_shape": [
+        3754,
+        128,
+        128
+      ],
+      "cache_stride": [
+        1966080,
+        128,
+        1
+      ]
+    },
+    {
+      "rank": 3,
+      "dispatch": 2,
+      "layer": 0,
+      "ordinal": 1,
+      "query_nonfinite": 0,
+      "score_nonfinite": 0,
+      "score_distinct": 1,
+      "score_min": 0.0,
+      "score_max": 0.0,
+      "table_invalid": 0,
+      "cache_shape": [
+        3754,
+        128,
+        128
+      ],
+      "cache_stride": [
+        1966080,
+        128,
+        1
+      ]
+    },
+    {
+      "rank": 3,
+      "dispatch": 2,
+      "layer": 0,
+      "ordinal": 2,
+      "query_nonfinite": 0,
+      "score_nonfinite": 0,
+      "score_distinct": 1,
+      "score_min": 0.0,
+      "score_max": 0.0,
+      "table_invalid": 0,
+      "cache_shape": [
+        3754,
+        128,
+        128
+      ],
+      "cache_stride": [
+        1966080,
+        128,
+        1
+      ]
+    },
+    {
+      "rank": 3,
+      "dispatch": 2,
+      "layer": 0,
+      "ordinal": 15,
+      "query_nonfinite": 0,
+      "score_nonfinite": 0,
+      "score_distinct": 1,
+      "score_min": 0.0,
+      "score_max": 0.0,
+      "table_invalid": 0,
+      "cache_shape": [
+        3754,
+        128,
+        128
+      ],
+      "cache_stride": [
+        1966080,
+        128,
+        1
+      ]
+    },
+    {
+      "rank": 3,
+      "dispatch": 2,
+      "layer": 0,
+      "ordinal": 30,
+      "query_nonfinite": 0,
+      "score_nonfinite": 0,
+      "score_distinct": 1,
+      "score_min": 0.0,
+      "score_max": 0.0,
+      "table_invalid": 0,
+      "cache_shape": [
+        3754,
+        128,
+        128
+      ],
+      "cache_stride": [
+        1966080,
+        128,
+        1
+      ]
+    },
+    {
+      "rank": 3,
+      "dispatch": 2,
+      "layer": 15,
+      "ordinal": 1,
+      "query_nonfinite": 0,
+      "score_nonfinite": 0,
+      "score_distinct": 1,
+      "score_min": 0.0,
+      "score_max": 0.0,
+      "table_invalid": 0,
+      "cache_shape": [
+        3754,
+        128,
+        128
+      ],
+      "cache_stride": [
+        1966080,
+        128,
+        1
+      ]
+    },
+    {
+      "rank": 3,
+      "dispatch": 2,
+      "layer": 15,
+      "ordinal": 2,
+      "query_nonfinite": 0,
+      "score_nonfinite": 0,
+      "score_distinct": 1,
+      "score_min": 0.0,
+      "score_max": 0.0,
+      "table_invalid": 0,
+      "cache_shape": [
+        3754,
+        128,
+        128
+      ],
+      "cache_stride": [
+        1966080,
+        128,
+        1
+      ]
+    },
+    {
+      "rank": 3,
+      "dispatch": 2,
+      "layer": 15,
+      "ordinal": 15,
+      "query_nonfinite": 0,
+      "score_nonfinite": 0,
+      "score_distinct": 1,
+      "score_min": 0.0,
+      "score_max": 0.0,
+      "table_invalid": 0,
+      "cache_shape": [
+        3754,
+        128,
+        128
+      ],
+      "cache_stride": [
+        1966080,
+        128,
+        1
+      ]
+    },
+    {
+      "rank": 3,
+      "dispatch": 2,
+      "layer": 15,
+      "ordinal": 30,
+      "query_nonfinite": 0,
+      "score_nonfinite": 0,
+      "score_distinct": 1,
+      "score_min": 0.0,
+      "score_max": 0.0,
+      "table_invalid": 0,
+      "cache_shape": [
+        3754,
+        128,
+        128
+      ],
+      "cache_stride": [
+        1966080,
+        128,
+        1
+      ]
+    },
+    {
+      "rank": 3,
+      "dispatch": 2,
+      "layer": 30,
+      "ordinal": 1,
+      "query_nonfinite": 0,
+      "score_nonfinite": 0,
+      "score_distinct": 1,
+      "score_min": 0.0,
+      "score_max": 0.0,
+      "table_invalid": 0,
+      "cache_shape": [
+        3754,
+        128,
+        128
+      ],
+      "cache_stride": [
+        1966080,
+        128,
+        1
+      ]
+    },
+    {
+      "rank": 3,
+      "dispatch": 2,
+      "layer": 30,
+      "ordinal": 2,
+      "query_nonfinite": 0,
+      "score_nonfinite": 0,
+      "score_distinct": 1,
+      "score_min": 0.0,
+      "score_max": 0.0,
+      "table_invalid": 0,
+      "cache_shape": [
+        3754,
+        128,
+        128
+      ],
+      "cache_stride": [
+        1966080,
+        128,
+        1
+      ]
+    },
+    {
+      "rank": 3,
+      "dispatch": 2,
+      "layer": 30,
+      "ordinal": 15,
+      "query_nonfinite": 0,
+      "score_nonfinite": 0,
+      "score_distinct": 1,
+      "score_min": 0.0,
+      "score_max": 0.0,
+      "table_invalid": 0,
+      "cache_shape": [
+        3754,
+        128,
+        128
+      ],
+      "cache_stride": [
+        1966080,
+        128,
+        1
+      ]
+    },
+    {
+      "rank": 3,
+      "dispatch": 2,
+      "layer": 30,
+      "ordinal": 30,
+      "query_nonfinite": 0,
+      "score_nonfinite": 0,
+      "score_distinct": 1,
+      "score_min": 0.0,
+      "score_max": 0.0,
+      "table_invalid": 0,
+      "cache_shape": [
+        3754,
+        128,
+        128
+      ],
+      "cache_stride": [
+        1966080,
+        128,
+        1
+      ]
+    }
+  ],
+  "source_writer_sha256": "0ba581500c30844b55de482386715ec5e1bbe9dcb09c174b221d50fa205f6b86",
+  "p_capsule_finite_audit": {
+    "source_sha256": "bd2e183df6efa74c9602053ba4f0b482d59e7af806b1d9015150af4830daf6ae",
+    "records": [
+      {
+        "ordinal": 0,
+        "rank": 0,
+        "layer": 0,
+        "rows": 10982,
+        "finite_values": 1405696,
+        "nonfinite_values": 0,
+        "finite_nonzero_values": 32768,
+        "finite_absmax": 12.4375,
+        "finite_std": 0.40458315478497126,
+        "distinct_stored_vectors": 257
+      },
+      {
+        "ordinal": 0,
+        "rank": 0,
+        "layer": 15,
+        "rows": 10982,
+        "finite_values": 1405696,
+        "nonfinite_values": 0,
+        "finite_nonzero_values": 16384,
+        "finite_absmax": 9.1875,
+        "finite_std": 0.2713544588848482,
+        "distinct_stored_vectors": 129
+      },
+      {
+        "ordinal": 0,
+        "rank": 0,
+        "layer": 30,
+        "rows": 10982,
+        "finite_values": 1405696,
+        "nonfinite_values": 0,
+        "finite_nonzero_values": 16384,
+        "finite_absmax": 17.125,
+        "finite_std": 0.3199772235076697,
+        "distinct_stored_vectors": 129
+      },
+      {
+        "ordinal": 0,
+        "rank": 1,
+        "layer": 0,
+        "rows": 10982,
+        "finite_values": 1405696,
+        "nonfinite_values": 0,
+        "finite_nonzero_values": 32768,
+        "finite_absmax": 12.4375,
+        "finite_std": 0.40458315478497126,
+        "distinct_stored_vectors": 257
+      },
+      {
+        "ordinal": 0,
+        "rank": 1,
+        "layer": 15,
+        "rows": 10982,
+        "finite_values": 1405696,
+        "nonfinite_values": 0,
+        "finite_nonzero_values": 16384,
+        "finite_absmax": 9.1875,
+        "finite_std": 0.2713544588848482,
+        "distinct_stored_vectors": 129
+      },
+      {
+        "ordinal": 0,
+        "rank": 1,
+        "layer": 30,
+        "rows": 10982,
+        "finite_values": 1405696,
+        "nonfinite_values": 0,
+        "finite_nonzero_values": 16384,
+        "finite_absmax": 17.125,
+        "finite_std": 0.3199772235076697,
+        "distinct_stored_vectors": 129
+      },
+      {
+        "ordinal": 0,
+        "rank": 2,
+        "layer": 0,
+        "rows": 10982,
+        "finite_values": 1405696,
+        "nonfinite_values": 0,
+        "finite_nonzero_values": 32768,
+        "finite_absmax": 12.4375,
+        "finite_std": 0.40458315478497126,
+        "distinct_stored_vectors": 257
+      },
+      {
+        "ordinal": 0,
+        "rank": 2,
+        "layer": 15,
+        "rows": 10982,
+        "finite_values": 1405696,
+        "nonfinite_values": 0,
+        "finite_nonzero_values": 16384,
+        "finite_absmax": 9.1875,
+        "finite_std": 0.2713544588848482,
+        "distinct_stored_vectors": 129
+      },
+      {
+        "ordinal": 0,
+        "rank": 2,
+        "layer": 30,
+        "rows": 10982,
+        "finite_values": 1405696,
+        "nonfinite_values": 0,
+        "finite_nonzero_values": 16384,
+        "finite_absmax": 17.125,
+        "finite_std": 0.3199772235076697,
+        "distinct_stored_vectors": 129
+      },
+      {
+        "ordinal": 0,
+        "rank": 3,
+        "layer": 0,
+        "rows": 10982,
+        "finite_values": 1405696,
+        "nonfinite_values": 0,
+        "finite_nonzero_values": 32768,
+        "finite_absmax": 12.4375,
+        "finite_std": 0.40458315478497126,
+        "distinct_stored_vectors": 257
+      },
+      {
+        "ordinal": 0,
+        "rank": 3,
+        "layer": 15,
+        "rows": 10982,
+        "finite_values": 1405696,
+        "nonfinite_values": 0,
+        "finite_nonzero_values": 16384,
+        "finite_absmax": 9.1875,
+        "finite_std": 0.2713544588848482,
+        "distinct_stored_vectors": 129
+      },
+      {
+        "ordinal": 0,
+        "rank": 3,
+        "layer": 30,
+        "rows": 10982,
+        "finite_values": 1405696,
+        "nonfinite_values": 0,
+        "finite_nonzero_values": 16384,
+        "finite_absmax": 17.125,
+        "finite_std": 0.3199772235076697,
+        "distinct_stored_vectors": 129
+      },
+      {
+        "ordinal": 1,
+        "rank": 0,
+        "layer": 0,
+        "rows": 8409,
+        "finite_values": 1076352,
+        "nonfinite_values": 0,
+        "finite_nonzero_values": 0,
+        "finite_absmax": 0.0,
+        "finite_std": 0.0,
+        "distinct_stored_vectors": 1
+      },
+      {
+        "ordinal": 1,
+        "rank": 0,
+        "layer": 15,
+        "rows": 8409,
+        "finite_values": 1076352,
+        "nonfinite_values": 0,
+        "finite_nonzero_values": 0,
+        "finite_absmax": 0.0,
+        "finite_std": 0.0,
+        "distinct_stored_vectors": 1
+      },
+      {
+        "ordinal": 1,
+        "rank": 0,
+        "layer": 30,
+        "rows": 8409,
+        "finite_values": 1076352,
+        "nonfinite_values": 0,
+        "finite_nonzero_values": 0,
+        "finite_absmax": 0.0,
+        "finite_std": 0.0,
+        "distinct_stored_vectors": 1
+      },
+      {
+        "ordinal": 1,
+        "rank": 1,
+        "layer": 0,
+        "rows": 8409,
+        "finite_values": 1076352,
+        "nonfinite_values": 0,
+        "finite_nonzero_values": 0,
+        "finite_absmax": 0.0,
+        "finite_std": 0.0,
+        "distinct_stored_vectors": 1
+      },
+      {
+        "ordinal": 1,
+        "rank": 1,
+        "layer": 15,
+        "rows": 8409,
+        "finite_values": 1076352,
+        "nonfinite_values": 0,
+        "finite_nonzero_values": 0,
+        "finite_absmax": 0.0,
+        "finite_std": 0.0,
+        "distinct_stored_vectors": 1
+      },
+      {
+        "ordinal": 1,
+        "rank": 1,
+        "layer": 30,
+        "rows": 8409,
+        "finite_values": 1076352,
+        "nonfinite_values": 0,
+        "finite_nonzero_values": 0,
+        "finite_absmax": 0.0,
+        "finite_std": 0.0,
+        "distinct_stored_vectors": 1
+      },
+      {
+        "ordinal": 1,
+        "rank": 2,
+        "layer": 0,
+        "rows": 8409,
+        "finite_values": 1076352,
+        "nonfinite_values": 0,
+        "finite_nonzero_values": 0,
+        "finite_absmax": 0.0,
+        "finite_std": 0.0,
+        "distinct_stored_vectors": 1
+      },
+      {
+        "ordinal": 1,
+        "rank": 2,
+        "layer": 15,
+        "rows": 8409,
+        "finite_values": 1076352,
+        "nonfinite_values": 0,
+        "finite_nonzero_values": 0,
+        "finite_absmax": 0.0,
+        "finite_std": 0.0,
+        "distinct_stored_vectors": 1
+      },
+      {
+        "ordinal": 1,
+        "rank": 2,
+        "layer": 30,
+        "rows": 8409,
+        "finite_values": 1076352,
+        "nonfinite_values": 0,
+        "finite_nonzero_values": 0,
+        "finite_absmax": 0.0,
+        "finite_std": 0.0,
+        "distinct_stored_vectors": 1
+      },
+      {
+        "ordinal": 1,
+        "rank": 3,
+        "layer": 0,
+        "rows": 8409,
+        "finite_values": 1076352,
+        "nonfinite_values": 0,
+        "finite_nonzero_values": 0,
+        "finite_absmax": 0.0,
+        "finite_std": 0.0,
+        "distinct_stored_vectors": 1
+      },
+      {
+        "ordinal": 1,
+        "rank": 3,
+        "layer": 15,
+        "rows": 8409,
+        "finite_values": 1076352,
+        "nonfinite_values": 0,
+        "finite_nonzero_values": 0,
+        "finite_absmax": 0.0,
+        "finite_std": 0.0,
+        "distinct_stored_vectors": 1
+      },
+      {
+        "ordinal": 1,
+        "rank": 3,
+        "layer": 30,
+        "rows": 8409,
+        "finite_values": 1076352,
+        "nonfinite_values": 0,
+        "finite_nonzero_values": 0,
+        "finite_absmax": 0.0,
+        "finite_std": 0.0,
+        "distinct_stored_vectors": 1
+      },
+      {
+        "ordinal": 2,
+        "rank": 0,
+        "layer": 0,
+        "rows": 8841,
+        "finite_values": 1131648,
+        "nonfinite_values": 0,
+        "finite_nonzero_values": 0,
+        "finite_absmax": 0.0,
+        "finite_std": 0.0,
+        "distinct_stored_vectors": 1
+      },
+      {
+        "ordinal": 2,
+        "rank": 0,
+        "layer": 15,
+        "rows": 8841,
+        "finite_values": 1131648,
+        "nonfinite_values": 0,
+        "finite_nonzero_values": 0,
+        "finite_absmax": 0.0,
+        "finite_std": 0.0,
+        "distinct_stored_vectors": 1
+      },
+      {
+        "ordinal": 2,
+        "rank": 0,
+        "layer": 30,
+        "rows": 8841,
+        "finite_values": 1131648,
+        "nonfinite_values": 0,
+        "finite_nonzero_values": 0,
+        "finite_absmax": 0.0,
+        "finite_std": 0.0,
+        "distinct_stored_vectors": 1
+      },
+      {
+        "ordinal": 2,
+        "rank": 1,
+        "layer": 0,
+        "rows": 8841,
+        "finite_values": 1131648,
+        "nonfinite_values": 0,
+        "finite_nonzero_values": 0,
+        "finite_absmax": 0.0,
+        "finite_std": 0.0,
+        "distinct_stored_vectors": 1
+      },
+      {
+        "ordinal": 2,
+        "rank": 1,
+        "layer": 15,
+        "rows": 8841,
+        "finite_values": 1131648,
+        "nonfinite_values": 0,
+        "finite_nonzero_values": 0,
+        "finite_absmax": 0.0,
+        "finite_std": 0.0,
+        "distinct_stored_vectors": 1
+      },
+      {
+        "ordinal": 2,
+        "rank": 1,
+        "layer": 30,
+        "rows": 8841,
+        "finite_values": 1131648,
+        "nonfinite_values": 0,
+        "finite_nonzero_values": 0,
+        "finite_absmax": 0.0,
+        "finite_std": 0.0,
+        "distinct_stored_vectors": 1
+      },
+      {
+        "ordinal": 2,
+        "rank": 2,
+        "layer": 0,
+        "rows": 8841,
+        "finite_values": 1131648,
+        "nonfinite_values": 0,
+        "finite_nonzero_values": 0,
+        "finite_absmax": 0.0,
+        "finite_std": 0.0,
+        "distinct_stored_vectors": 1
+      },
+      {
+        "ordinal": 2,
+        "rank": 2,
+        "layer": 15,
+        "rows": 8841,
+        "finite_values": 1131648,
+        "nonfinite_values": 0,
+        "finite_nonzero_values": 0,
+        "finite_absmax": 0.0,
+        "finite_std": 0.0,
+        "distinct_stored_vectors": 1
+      },
+      {
+        "ordinal": 2,
+        "rank": 2,
+        "layer": 30,
+        "rows": 8841,
+        "finite_values": 1131648,
+        "nonfinite_values": 0,
+        "finite_nonzero_values": 0,
+        "finite_absmax": 0.0,
+        "finite_std": 0.0,
+        "distinct_stored_vectors": 1
+      },
+      {
+        "ordinal": 2,
+        "rank": 3,
+        "layer": 0,
+        "rows": 8841,
+        "finite_values": 1131648,
+        "nonfinite_values": 0,
+        "finite_nonzero_values": 0,
+        "finite_absmax": 0.0,
+        "finite_std": 0.0,
+        "distinct_stored_vectors": 1
+      },
+      {
+        "ordinal": 2,
+        "rank": 3,
+        "layer": 15,
+        "rows": 8841,
+        "finite_values": 1131648,
+        "nonfinite_values": 0,
+        "finite_nonzero_values": 0,
+        "finite_absmax": 0.0,
+        "finite_std": 0.0,
+        "distinct_stored_vectors": 1
+      },
+      {
+        "ordinal": 2,
+        "rank": 3,
+        "layer": 30,
+        "rows": 8841,
+        "finite_values": 1131648,
+        "nonfinite_values": 0,
+        "finite_nonzero_values": 0,
+        "finite_absmax": 0.0,
+        "finite_std": 0.0,
+        "distinct_stored_vectors": 1
+      },
+      {
+        "ordinal": 15,
+        "rank": 0,
+        "layer": 0,
+        "rows": 10699,
+        "finite_values": 1369472,
+        "nonfinite_values": 0,
+        "finite_nonzero_values": 0,
+        "finite_absmax": 0.0,
+        "finite_std": 0.0,
+        "distinct_stored_vectors": 1
+      },
+      {
+        "ordinal": 15,
+        "rank": 0,
+        "layer": 15,
+        "rows": 10699,
+        "finite_values": 1369472,
+        "nonfinite_values": 0,
+        "finite_nonzero_values": 0,
+        "finite_absmax": 0.0,
+        "finite_std": 0.0,
+        "distinct_stored_vectors": 1
+      },
+      {
+        "ordinal": 15,
+        "rank": 0,
+        "layer": 30,
+        "rows": 10699,
+        "finite_values": 1369472,
+        "nonfinite_values": 0,
+        "finite_nonzero_values": 0,
+        "finite_absmax": 0.0,
+        "finite_std": 0.0,
+        "distinct_stored_vectors": 1
+      },
+      {
+        "ordinal": 15,
+        "rank": 1,
+        "layer": 0,
+        "rows": 10699,
+        "finite_values": 1369472,
+        "nonfinite_values": 0,
+        "finite_nonzero_values": 0,
+        "finite_absmax": 0.0,
+        "finite_std": 0.0,
+        "distinct_stored_vectors": 1
+      },
+      {
+        "ordinal": 15,
+        "rank": 1,
+        "layer": 15,
+        "rows": 10699,
+        "finite_values": 1369472,
+        "nonfinite_values": 0,
+        "finite_nonzero_values": 0,
+        "finite_absmax": 0.0,
+        "finite_std": 0.0,
+        "distinct_stored_vectors": 1
+      },
+      {
+        "ordinal": 15,
+        "rank": 1,
+        "layer": 30,
+        "rows": 10699,
+        "finite_values": 1369472,
+        "nonfinite_values": 0,
+        "finite_nonzero_values": 0,
+        "finite_absmax": 0.0,
+        "finite_std": 0.0,
+        "distinct_stored_vectors": 1
+      },
+      {
+        "ordinal": 15,
+        "rank": 2,
+        "layer": 0,
+        "rows": 10699,
+        "finite_values": 1369472,
+        "nonfinite_values": 0,
+        "finite_nonzero_values": 0,
+        "finite_absmax": 0.0,
+        "finite_std": 0.0,
+        "distinct_stored_vectors": 1
+      },
+      {
+        "ordinal": 15,
+        "rank": 2,
+        "layer": 15,
+        "rows": 10699,
+        "finite_values": 1369472,
+        "nonfinite_values": 0,
+        "finite_nonzero_values": 0,
+        "finite_absmax": 0.0,
+        "finite_std": 0.0,
+        "distinct_stored_vectors": 1
+      },
+      {
+        "ordinal": 15,
+        "rank": 2,
+        "layer": 30,
+        "rows": 10699,
+        "finite_values": 1369472,
+        "nonfinite_values": 0,
+        "finite_nonzero_values": 0,
+        "finite_absmax": 0.0,
+        "finite_std": 0.0,
+        "distinct_stored_vectors": 1
+      },
+      {
+        "ordinal": 15,
+        "rank": 3,
+        "layer": 0,
+        "rows": 10699,
+        "finite_values": 1369472,
+        "nonfinite_values": 0,
+        "finite_nonzero_values": 0,
+        "finite_absmax": 0.0,
+        "finite_std": 0.0,
+        "distinct_stored_vectors": 1
+      },
+      {
+        "ordinal": 15,
+        "rank": 3,
+        "layer": 15,
+        "rows": 10699,
+        "finite_values": 1369472,
+        "nonfinite_values": 0,
+        "finite_nonzero_values": 0,
+        "finite_absmax": 0.0,
+        "finite_std": 0.0,
+        "distinct_stored_vectors": 1
+      },
+      {
+        "ordinal": 15,
+        "rank": 3,
+        "layer": 30,
+        "rows": 10699,
+        "finite_values": 1369472,
+        "nonfinite_values": 0,
+        "finite_nonzero_values": 0,
+        "finite_absmax": 0.0,
+        "finite_std": 0.0,
+        "distinct_stored_vectors": 1
+      },
+      {
+        "ordinal": 30,
+        "rank": 0,
+        "layer": 0,
+        "rows": 8552,
+        "finite_values": 1094656,
+        "nonfinite_values": 0,
+        "finite_nonzero_values": 0,
+        "finite_absmax": 0.0,
+        "finite_std": 0.0,
+        "distinct_stored_vectors": 1
+      },
+      {
+        "ordinal": 30,
+        "rank": 0,
+        "layer": 15,
+        "rows": 8552,
+        "finite_values": 1094656,
+        "nonfinite_values": 0,
+        "finite_nonzero_values": 0,
+        "finite_absmax": 0.0,
+        "finite_std": 0.0,
+        "distinct_stored_vectors": 1
+      },
+      {
+        "ordinal": 30,
+        "rank": 0,
+        "layer": 30,
+        "rows": 8552,
+        "finite_values": 1094656,
+        "nonfinite_values": 0,
+        "finite_nonzero_values": 0,
+        "finite_absmax": 0.0,
+        "finite_std": 0.0,
+        "distinct_stored_vectors": 1
+      },
+      {
+        "ordinal": 30,
+        "rank": 1,
+        "layer": 0,
+        "rows": 8552,
+        "finite_values": 1094656,
+        "nonfinite_values": 0,
+        "finite_nonzero_values": 0,
+        "finite_absmax": 0.0,
+        "finite_std": 0.0,
+        "distinct_stored_vectors": 1
+      },
+      {
+        "ordinal": 30,
+        "rank": 1,
+        "layer": 15,
+        "rows": 8552,
+        "finite_values": 1094656,
+        "nonfinite_values": 0,
+        "finite_nonzero_values": 0,
+        "finite_absmax": 0.0,
+        "finite_std": 0.0,
+        "distinct_stored_vectors": 1
+      },
+      {
+        "ordinal": 30,
+        "rank": 1,
+        "layer": 30,
+        "rows": 8552,
+        "finite_values": 1094656,
+        "nonfinite_values": 0,
+        "finite_nonzero_values": 0,
+        "finite_absmax": 0.0,
+        "finite_std": 0.0,
+        "distinct_stored_vectors": 1
+      },
+      {
+        "ordinal": 30,
+        "rank": 2,
+        "layer": 0,
+        "rows": 8552,
+        "finite_values": 1094656,
+        "nonfinite_values": 0,
+        "finite_nonzero_values": 0,
+        "finite_absmax": 0.0,
+        "finite_std": 0.0,
+        "distinct_stored_vectors": 1
+      },
+      {
+        "ordinal": 30,
+        "rank": 2,
+        "layer": 15,
+        "rows": 8552,
+        "finite_values": 1094656,
+        "nonfinite_values": 0,
+        "finite_nonzero_values": 0,
+        "finite_absmax": 0.0,
+        "finite_std": 0.0,
+        "distinct_stored_vectors": 1
+      },
+      {
+        "ordinal": 30,
+        "rank": 2,
+        "layer": 30,
+        "rows": 8552,
+        "finite_values": 1094656,
+        "nonfinite_values": 0,
+        "finite_nonzero_values": 0,
+        "finite_absmax": 0.0,
+        "finite_std": 0.0,
+        "distinct_stored_vectors": 1
+      },
+      {
+        "ordinal": 30,
+        "rank": 3,
+        "layer": 0,
+        "rows": 8552,
+        "finite_values": 1094656,
+        "nonfinite_values": 0,
+        "finite_nonzero_values": 0,
+        "finite_absmax": 0.0,
+        "finite_std": 0.0,
+        "distinct_stored_vectors": 1
+      },
+      {
+        "ordinal": 30,
+        "rank": 3,
+        "layer": 15,
+        "rows": 8552,
+        "finite_values": 1094656,
+        "nonfinite_values": 0,
+        "finite_nonzero_values": 0,
+        "finite_absmax": 0.0,
+        "finite_std": 0.0,
+        "distinct_stored_vectors": 1
+      },
+      {
+        "ordinal": 30,
+        "rank": 3,
+        "layer": 30,
+        "rows": 8552,
+        "finite_values": 1094656,
+        "nonfinite_values": 0,
+        "finite_nonzero_values": 0,
+        "finite_absmax": 0.0,
+        "finite_std": 0.0,
+        "distinct_stored_vectors": 1
+      }
+    ]
+  },
+  "timing_qualified": false,
+  "gpu_writer_regression_run": false,
+  "fixed_writer_compiled": false,
+  "new_p_generated": false,
+  "full_logit_topk_parity_passed": false
+}

@@ -13,6 +13,37 @@ def base(**layers):
 
 
 class ParseTests(unittest.TestCase):
+    def test_empty_host_writeback_flag_is_opt_in_for_steady_minimax(self):
+        stock = ec.parse(base())
+        self.assertFalse(stock.feature("skip_empty_host_writeback"))
+        self.assertNotIn("skip_empty_host_writeback", stock.as_dict()["features"])
+        explicit_off = ec.parse(base() | {"features": {"skip_empty_host_writeback": False}})
+        self.assertEqual(explicit_off.resolve(range(3)).digest, stock.resolve(range(3)).digest)
+        opt_in = base() | {"features": {"skip_empty_host_writeback": True}}
+        config = ec.parse(opt_in)
+        self.assertTrue(config.feature("skip_empty_host_writeback"))
+        self.assertNotEqual(config.digest, stock.digest)
+        for change in ({"model": "dsa"}, {"mode": "smooth"}):
+            with self.subTest(change=change), self.assertRaisesRegex(ValueError, "requires minimax_m3 steady"):
+                ec.parse(opt_in | change)
+
+    def test_resident_ingress_quota_is_a_minimax_only_resolved_setting(self):
+        stock = ec.parse(base())
+        self.assertEqual(stock.resident_ingress_block_quota, 2)
+        self.assertEqual(ec.parse(base() | {"resident_ingress_block_quota": 2}).digest, stock.digest)
+        for quota in (8, 16):
+            with self.subTest(quota=quota):
+                resolved = ec.parse(base() | {"resident_ingress_block_quota": quota}).resolve(range(3))
+                self.assertEqual(resolved.resident_ingress_block_quota, quota)
+                self.assertEqual(resolved.as_dict()["resident_ingress_block_quota"], quota)
+                self.assertNotEqual(resolved.digest, stock.resolve(range(3)).digest)
+        for quota in (True, 8.0, "8", 4):
+            with self.subTest(quota=quota), self.assertRaisesRegex(ValueError, "quota must be"):
+                ec.parse(base() | {"resident_ingress_block_quota": quota})
+        for model in ("dsa", "deepseek_v4"):
+            with self.subTest(model=model), self.assertRaisesRegex(ValueError, "quota requires minimax"):
+                ec.parse(base() | {"model": model, "resident_ingress_block_quota": 8})
+
     def test_every_fixture_parses_and_explains_its_levels(self):
         for path in sorted(FIXTURES.glob("*.json")):
             with self.subTest(path.name):
@@ -60,8 +91,39 @@ class ParseTests(unittest.TestCase):
         self.assertFalse(ec.parse(dict(base(), model="deepseek_v4", features={"compaction": True}))
                          .feature("compaction"))
 
+    def test_combined_peak_readback_is_an_opt_in_boolean(self):
+        self.assertFalse(ec.parse(base()).feature("combined_peak_readback"))
+        self.assertTrue(ec.parse(dict(base(), features={"combined_peak_readback": True}))
+                        .feature("combined_peak_readback"))
+        with self.assertRaisesRegex(ValueError, "features values must be booleans"):
+            ec.parse(dict(base(), features={"combined_peak_readback": 1}))
+
+    def test_batched_writeback_is_an_opt_in_for_minimax_only(self):
+        self.assertFalse(ec.parse(base()).feature("batched_writeback"))
+        self.assertTrue(ec.parse(dict(base(), features={"batched_writeback": True}))
+                        .feature("batched_writeback"))
+        for model in ("dsa", "deepseek_v4"):
+            with self.subTest(model=model):
+                self.assertFalse(ec.parse(dict(base(), model=model)).feature("batched_writeback"))
+                with self.assertRaisesRegex(ValueError, r"features\.batched_writeback.*minimax_m3"):
+                    ec.parse(dict(base(), model=model, features={"batched_writeback": True}))
+
+    def test_allocated_host_writeback_is_an_independent_minimax_opt_in(self):
+        self.assertFalse(ec.parse(base()).feature("allocated_host_writeback"))
+        enabled = ec.parse(dict(base(), features={"allocated_host_writeback": True}))
+        self.assertTrue(enabled.feature("allocated_host_writeback"))
+        self.assertFalse(enabled.feature("batched_writeback"))
+        for model in ("dsa", "deepseek_v4"):
+            with self.subTest(model=model), self.assertRaisesRegex(ValueError, "allocated_host_writeback"):
+                ec.parse(dict(base(), model=model, features={"allocated_host_writeback": True}))
+
 
 class ResolveTests(unittest.TestCase):
+    def test_glm51_prior_is_explicit_and_does_not_require_profile(self):
+        cfg, _ = ec.read(FIXTURES / "glm51_quant_steady.json")
+        self.assertEqual(cfg.groups, "by_layer_id")
+        self.assertEqual(cfg.resolve(range(12)).groups, (tuple(range(1, 9)), (9, 10, 11)))
+
     def test_symbolic_lists_resolve_against_the_bound_model(self):
         config = ec.parse({"schema": ec.SCHEMA, "model": "dsa", "mode": "smooth",
                            "layers": {"eviction_order": ec.BY_MISS_RATE, "granularity": 2,

@@ -1,0 +1,219 @@
+{
+  "scope": "invalid old sentinel; diagnostics only",
+  "profile": {
+    "C24": {
+      "full_batch_dispatch_count": 33,
+      "all_rank_batch_histogram": {
+        "24": 132
+      },
+      "graph_span_ms": 31.201282,
+      "kernel_work_ms": {
+        "attention_merge": 0.362207,
+        "index_score_topk": 3.404114,
+        "kv_resolve_gather": 0.38226899999999997,
+        "moe_expert_gemm": 17.263131,
+        "other_gemm_and_reduction": 6.994725,
+        "other_kernels": 3.5584350000000002,
+        "sparse_attention_main": 1.60355,
+        "tp_collective_named_kernels": 2.30204
+      },
+      "kernel_counts": {
+        "attention_merge": [
+          60
+        ],
+        "index_score_topk": [
+          180
+        ],
+        "kv_resolve_gather": [
+          120
+        ],
+        "moe_expert_gemm": [
+          114
+        ],
+        "other_gemm_and_reduction": [
+          354
+        ],
+        "other_kernels": [
+          697
+        ],
+        "sparse_attention_main": [
+          60
+        ],
+        "tp_collective_named_kernels": [
+          120
+        ]
+      },
+      "source_sha256": "e5407a793994a5c3d5a8b65174ca9ee57c0aabab87a9324dc20264955874f741"
+    },
+    "C31": {
+      "full_batch_dispatch_count": 31,
+      "all_rank_batch_histogram": {
+        "31": 124,
+        "6": 8
+      },
+      "graph_span_ms": 36.111173,
+      "kernel_work_ms": {
+        "attention_merge": 0.414304,
+        "index_score_topk": 4.176648999999999,
+        "kv_resolve_gather": 14.148737,
+        "moe_expert_gemm": 7.092354,
+        "other_gemm_and_reduction": 6.7069849999999995,
+        "other_kernels": 3.378935,
+        "sparse_attention_main": 1.536889,
+        "tp_collective_named_kernels": 2.722837
+      },
+      "kernel_counts": {
+        "attention_merge": [
+          60
+        ],
+        "index_score_topk": [
+          180
+        ],
+        "kv_resolve_gather": [
+          120
+        ],
+        "moe_expert_gemm": [
+          114
+        ],
+        "other_gemm_and_reduction": [
+          354
+        ],
+        "other_kernels": [
+          697
+        ],
+        "sparse_attention_main": [
+          60
+        ],
+        "tp_collective_named_kernels": [
+          120
+        ]
+      },
+      "source_sha256": "9e1d1dacc9bff4e7b7a3832e407f797fed263ce1fedeb1e74c70b67549263c27"
+    }
+  },
+  "host_audit": [
+    {
+      "schema": "minimax-post-admission-host-audit-v1",
+      "rank": 0,
+      "timing_qualified": false,
+      "scope": "captured import host slots before first D",
+      "request_count": 31,
+      "error_type": null,
+      "changed_bytes": 0,
+      "layer_errors": 0,
+      "local_ok": true
+    },
+    {
+      "schema": "minimax-post-admission-host-audit-v1",
+      "rank": 1,
+      "timing_qualified": false,
+      "scope": "captured import host slots before first D",
+      "request_count": 31,
+      "error_type": null,
+      "changed_bytes": 0,
+      "layer_errors": 0,
+      "local_ok": true
+    },
+    {
+      "schema": "minimax-post-admission-host-audit-v1",
+      "rank": 2,
+      "timing_qualified": false,
+      "scope": "captured import host slots before first D",
+      "request_count": 31,
+      "error_type": null,
+      "changed_bytes": 0,
+      "layer_errors": 0,
+      "local_ok": true
+    },
+    {
+      "schema": "minimax-post-admission-host-audit-v1",
+      "rank": 3,
+      "timing_qualified": false,
+      "scope": "captured import host slots before first D",
+      "request_count": 31,
+      "error_type": null,
+      "changed_bytes": 0,
+      "layer_errors": 0,
+      "local_ok": true
+    }
+  ],
+  "gate": {
+    "status": "passed",
+    "schema": "_C_cache_ops::hisparse_resolve_residency(Tensor host_cache, Tensor($0! -> ) hot_cache, Tensor hot_block_table, Tensor global_indices, Tensor($1! -> ) hot_indices, Tensor($2! -> ) device_global_indices, Tensor($3! -> ) lru_slots, Tensor? request_state_indices, int region_stride, Tensor(a!)? miss_mask=None, Tensor(b!)? stats=None, Tensor(c!)? attention_indices=None, int attention_block_stride=0, Tensor? request_ids=None, Tensor? source_block_table=None, int source_block_size=0, int logical_block_size=1, Tensor(d!)? resolved_global_indices=None, Tensor(e!)? valid_counts=None, Tensor(f!)? swap_host_physical_rows=None, Tensor(g!)? swap_device_physical_rows=None, Tensor(h!)? swap_counts=None, Tensor? resident_block_table=None, int resident_block_size=0, int resident_null_block=0) -> ()",
+    "cases": [
+      {
+        "logical_block_size": 128,
+        "row_bytes": 512,
+        "graph": false,
+        "resident_null_block": 0,
+        "first_gather_blocks": 1,
+        "repeat_gather_blocks": 0,
+        "classification": "correct"
+      },
+      {
+        "logical_block_size": 128,
+        "row_bytes": 512,
+        "graph": false,
+        "resident_null_block": 128,
+        "first_gather_blocks": 1,
+        "repeat_gather_blocks": 0,
+        "classification": "reproduced_wrong_routing"
+      },
+      {
+        "logical_block_size": 128,
+        "row_bytes": 512,
+        "graph": true,
+        "resident_null_block": 0,
+        "first_gather_blocks": 1,
+        "repeat_gather_blocks": 0,
+        "classification": "correct"
+      },
+      {
+        "logical_block_size": 128,
+        "row_bytes": 512,
+        "graph": true,
+        "resident_null_block": 128,
+        "first_gather_blocks": 1,
+        "repeat_gather_blocks": 0,
+        "classification": "reproduced_wrong_routing"
+      },
+      {
+        "logical_block_size": 1,
+        "row_bytes": 512,
+        "graph": false,
+        "resident_null_block": 0,
+        "first_gather_blocks": 1,
+        "repeat_gather_blocks": 0,
+        "classification": "correct"
+      },
+      {
+        "logical_block_size": 1,
+        "row_bytes": 512,
+        "graph": false,
+        "resident_null_block": 128,
+        "first_gather_blocks": 1,
+        "repeat_gather_blocks": 0,
+        "classification": "reproduced_wrong_routing"
+      },
+      {
+        "logical_block_size": 1,
+        "row_bytes": 512,
+        "graph": true,
+        "resident_null_block": 0,
+        "first_gather_blocks": 1,
+        "repeat_gather_blocks": 0,
+        "classification": "correct"
+      },
+      {
+        "logical_block_size": 1,
+        "row_bytes": 512,
+        "graph": true,
+        "resident_null_block": 128,
+        "first_gather_blocks": 1,
+        "repeat_gather_blocks": 0,
+        "classification": "reproduced_wrong_routing"
+      }
+    ],
+    "scope": "synthetic physical-address and KV payload correctness, no model"
+  }
+}

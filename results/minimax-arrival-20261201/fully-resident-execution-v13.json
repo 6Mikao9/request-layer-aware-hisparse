@@ -1,0 +1,1236 @@
+{
+  "schema": "minimax-arrival-execution-v1",
+  "comparison_scope": "independent_resident_capacity",
+  "selection_contrast": false,
+  "preparation_sha256": "9db31da5f1a2c9207cf9a6f09b931c4fcd5a61909ec50249000f953876a6bc42",
+  "rank_events_sha256": [
+    "e97226590ce060e40d7f7096efff0a27ed168118ed8939ea9ccb294608ce29e4",
+    "11fae60bae88dbd1e12cefd76e4e2f6101b3ada348a965675e2ae79153ffc196",
+    "3d95421e304dfaf1fb248c39b7f25e06c3c8ae758bf1dca091f0e1fb2c053c02",
+    "cea1abb03fbd2baa9d41e98e5ea6b2066672561cff1430c811db9bf8bae8f84b",
+    "0a645541a51ecbc522b8e9a86de5222cb43db0a29013976bd27904e64a140518",
+    "ec03d68af0add27b1b8eb5c75c57247ef2d4236b80e747882dbe687c4567bd85",
+    "df96f5d6bede772a108aeddc6feae135a5338edb99cbe151f8e0124644ff3006",
+    "e6d7ff3bed53a74a4ee8ba2b9e5ad8133c2060a520c36a15988f28a62037cf89"
+  ],
+  "boundary_rule": "adjacent decode histogram flush timestamps must both lie in the measured window",
+  "padding_basis": "unoccupied slots divided by total captured slots in full-Graph replays",
+  "scope": "TP ranks share one execution; flush timestamps do not measure GPU time",
+  "points": [
+    {
+      "target_rps": 1.6,
+      "measured_duration_ns": 120000000000,
+      "capacity_status": "overload",
+      "ranks": [
+        {
+          "rank": 0,
+          "measured_steps_covered_by_complete_flushes": 2972,
+          "included_flushes": 553,
+          "pre_window_flush_seen": true,
+          "post_window_flush_seen": true,
+          "discarded_edges": {
+            "left": {
+              "flushes": 1,
+              "steps": 6
+            },
+            "right": {
+              "flushes": 1,
+              "steps": 5
+            },
+            "both": {
+              "flushes": 0,
+              "steps": 0
+            },
+            "unknown_start": {
+              "flushes": 0,
+              "steps": 0
+            }
+          },
+          "first_included_interval_start_ns_relative": 26323834,
+          "last_included_flush_ns_relative": 119952669681,
+          "step_weighted_actual_batch": 32.0,
+          "full_graph_steps": 2972,
+          "native_overlap_steps": 2972,
+          "full_graph_fraction": 1.0,
+          "native_overlap_fraction": 1.0,
+          "full_graph_slots": 95104,
+          "full_graph_padded_slots": 0,
+          "full_graph_padding_fraction": 0.0,
+          "actual_batch_by_graph_bucket": [
+            {
+              "actual_batch": 32,
+              "graph_bucket": 32,
+              "full_graph": true,
+              "native_overlap": true,
+              "steps": 2972
+            }
+          ],
+          "rank_zero_queue_samples": {
+            "count": 554,
+            "active_by_sample_count": {
+              "32": 554
+            },
+            "server_queued_by_sample_count": {
+              "18": 18,
+              "19": 77,
+              "20": 94,
+              "21": 92,
+              "22": 76,
+              "23": 86,
+              "24": 84,
+              "25": 27
+            }
+          }
+        },
+        {
+          "rank": 1,
+          "measured_steps_covered_by_complete_flushes": 2972,
+          "included_flushes": 553,
+          "pre_window_flush_seen": true,
+          "post_window_flush_seen": true,
+          "discarded_edges": {
+            "left": {
+              "flushes": 1,
+              "steps": 6
+            },
+            "right": {
+              "flushes": 1,
+              "steps": 5
+            },
+            "both": {
+              "flushes": 0,
+              "steps": 0
+            },
+            "unknown_start": {
+              "flushes": 0,
+              "steps": 0
+            }
+          },
+          "first_included_interval_start_ns_relative": 26317818,
+          "last_included_flush_ns_relative": 119952656995,
+          "step_weighted_actual_batch": 32.0,
+          "full_graph_steps": 2972,
+          "native_overlap_steps": 2972,
+          "full_graph_fraction": 1.0,
+          "native_overlap_fraction": 1.0,
+          "full_graph_slots": 95104,
+          "full_graph_padded_slots": 0,
+          "full_graph_padding_fraction": 0.0,
+          "actual_batch_by_graph_bucket": [
+            {
+              "actual_batch": 32,
+              "graph_bucket": 32,
+              "full_graph": true,
+              "native_overlap": true,
+              "steps": 2972
+            }
+          ],
+          "rank_zero_queue_samples": null
+        },
+        {
+          "rank": 2,
+          "measured_steps_covered_by_complete_flushes": 2972,
+          "included_flushes": 553,
+          "pre_window_flush_seen": true,
+          "post_window_flush_seen": true,
+          "discarded_edges": {
+            "left": {
+              "flushes": 1,
+              "steps": 6
+            },
+            "right": {
+              "flushes": 1,
+              "steps": 5
+            },
+            "both": {
+              "flushes": 0,
+              "steps": 0
+            },
+            "unknown_start": {
+              "flushes": 0,
+              "steps": 0
+            }
+          },
+          "first_included_interval_start_ns_relative": 26385158,
+          "last_included_flush_ns_relative": 119952811601,
+          "step_weighted_actual_batch": 32.0,
+          "full_graph_steps": 2972,
+          "native_overlap_steps": 2972,
+          "full_graph_fraction": 1.0,
+          "native_overlap_fraction": 1.0,
+          "full_graph_slots": 95104,
+          "full_graph_padded_slots": 0,
+          "full_graph_padding_fraction": 0.0,
+          "actual_batch_by_graph_bucket": [
+            {
+              "actual_batch": 32,
+              "graph_bucket": 32,
+              "full_graph": true,
+              "native_overlap": true,
+              "steps": 2972
+            }
+          ],
+          "rank_zero_queue_samples": null
+        },
+        {
+          "rank": 3,
+          "measured_steps_covered_by_complete_flushes": 2972,
+          "included_flushes": 553,
+          "pre_window_flush_seen": true,
+          "post_window_flush_seen": true,
+          "discarded_edges": {
+            "left": {
+              "flushes": 1,
+              "steps": 6
+            },
+            "right": {
+              "flushes": 1,
+              "steps": 5
+            },
+            "both": {
+              "flushes": 0,
+              "steps": 0
+            },
+            "unknown_start": {
+              "flushes": 0,
+              "steps": 0
+            }
+          },
+          "first_included_interval_start_ns_relative": 26366777,
+          "last_included_flush_ns_relative": 119952706053,
+          "step_weighted_actual_batch": 32.0,
+          "full_graph_steps": 2972,
+          "native_overlap_steps": 2972,
+          "full_graph_fraction": 1.0,
+          "native_overlap_fraction": 1.0,
+          "full_graph_slots": 95104,
+          "full_graph_padded_slots": 0,
+          "full_graph_padding_fraction": 0.0,
+          "actual_batch_by_graph_bucket": [
+            {
+              "actual_batch": 32,
+              "graph_bucket": 32,
+              "full_graph": true,
+              "native_overlap": true,
+              "steps": 2972
+            }
+          ],
+          "rank_zero_queue_samples": null
+        },
+        {
+          "rank": 4,
+          "measured_steps_covered_by_complete_flushes": 2972,
+          "included_flushes": 553,
+          "pre_window_flush_seen": true,
+          "post_window_flush_seen": true,
+          "discarded_edges": {
+            "left": {
+              "flushes": 1,
+              "steps": 6
+            },
+            "right": {
+              "flushes": 1,
+              "steps": 5
+            },
+            "both": {
+              "flushes": 0,
+              "steps": 0
+            },
+            "unknown_start": {
+              "flushes": 0,
+              "steps": 0
+            }
+          },
+          "first_included_interval_start_ns_relative": 26293459,
+          "last_included_flush_ns_relative": 119952542364,
+          "step_weighted_actual_batch": 32.0,
+          "full_graph_steps": 2972,
+          "native_overlap_steps": 2972,
+          "full_graph_fraction": 1.0,
+          "native_overlap_fraction": 1.0,
+          "full_graph_slots": 95104,
+          "full_graph_padded_slots": 0,
+          "full_graph_padding_fraction": 0.0,
+          "actual_batch_by_graph_bucket": [
+            {
+              "actual_batch": 32,
+              "graph_bucket": 32,
+              "full_graph": true,
+              "native_overlap": true,
+              "steps": 2972
+            }
+          ],
+          "rank_zero_queue_samples": null
+        },
+        {
+          "rank": 5,
+          "measured_steps_covered_by_complete_flushes": 2972,
+          "included_flushes": 553,
+          "pre_window_flush_seen": true,
+          "post_window_flush_seen": true,
+          "discarded_edges": {
+            "left": {
+              "flushes": 1,
+              "steps": 6
+            },
+            "right": {
+              "flushes": 1,
+              "steps": 5
+            },
+            "both": {
+              "flushes": 0,
+              "steps": 0
+            },
+            "unknown_start": {
+              "flushes": 0,
+              "steps": 0
+            }
+          },
+          "first_included_interval_start_ns_relative": 26348452,
+          "last_included_flush_ns_relative": 119952680781,
+          "step_weighted_actual_batch": 32.0,
+          "full_graph_steps": 2972,
+          "native_overlap_steps": 2972,
+          "full_graph_fraction": 1.0,
+          "native_overlap_fraction": 1.0,
+          "full_graph_slots": 95104,
+          "full_graph_padded_slots": 0,
+          "full_graph_padding_fraction": 0.0,
+          "actual_batch_by_graph_bucket": [
+            {
+              "actual_batch": 32,
+              "graph_bucket": 32,
+              "full_graph": true,
+              "native_overlap": true,
+              "steps": 2972
+            }
+          ],
+          "rank_zero_queue_samples": null
+        },
+        {
+          "rank": 6,
+          "measured_steps_covered_by_complete_flushes": 2972,
+          "included_flushes": 554,
+          "pre_window_flush_seen": true,
+          "post_window_flush_seen": true,
+          "discarded_edges": {
+            "left": {
+              "flushes": 1,
+              "steps": 6
+            },
+            "right": {
+              "flushes": 1,
+              "steps": 5
+            },
+            "both": {
+              "flushes": 0,
+              "steps": 0
+            },
+            "unknown_start": {
+              "flushes": 0,
+              "steps": 0
+            }
+          },
+          "first_included_interval_start_ns_relative": 26347705,
+          "last_included_flush_ns_relative": 119952839203,
+          "step_weighted_actual_batch": 32.0,
+          "full_graph_steps": 2972,
+          "native_overlap_steps": 2972,
+          "full_graph_fraction": 1.0,
+          "native_overlap_fraction": 1.0,
+          "full_graph_slots": 95104,
+          "full_graph_padded_slots": 0,
+          "full_graph_padding_fraction": 0.0,
+          "actual_batch_by_graph_bucket": [
+            {
+              "actual_batch": 32,
+              "graph_bucket": 32,
+              "full_graph": true,
+              "native_overlap": true,
+              "steps": 2972
+            }
+          ],
+          "rank_zero_queue_samples": null
+        },
+        {
+          "rank": 7,
+          "measured_steps_covered_by_complete_flushes": 2972,
+          "included_flushes": 554,
+          "pre_window_flush_seen": true,
+          "post_window_flush_seen": true,
+          "discarded_edges": {
+            "left": {
+              "flushes": 1,
+              "steps": 6
+            },
+            "right": {
+              "flushes": 1,
+              "steps": 5
+            },
+            "both": {
+              "flushes": 0,
+              "steps": 0
+            },
+            "unknown_start": {
+              "flushes": 0,
+              "steps": 0
+            }
+          },
+          "first_included_interval_start_ns_relative": 26400552,
+          "last_included_flush_ns_relative": 119952894908,
+          "step_weighted_actual_batch": 32.0,
+          "full_graph_steps": 2972,
+          "native_overlap_steps": 2972,
+          "full_graph_fraction": 1.0,
+          "native_overlap_fraction": 1.0,
+          "full_graph_slots": 95104,
+          "full_graph_padded_slots": 0,
+          "full_graph_padding_fraction": 0.0,
+          "actual_batch_by_graph_bucket": [
+            {
+              "actual_batch": 32,
+              "graph_bucket": 32,
+              "full_graph": true,
+              "native_overlap": true,
+              "steps": 2972
+            }
+          ],
+          "rank_zero_queue_samples": null
+        }
+      ]
+    },
+    {
+      "target_rps": 1.75,
+      "measured_duration_ns": 120000000000,
+      "capacity_status": "overload",
+      "ranks": [
+        {
+          "rank": 0,
+          "measured_steps_covered_by_complete_flushes": 2956,
+          "included_flushes": 546,
+          "pre_window_flush_seen": true,
+          "post_window_flush_seen": true,
+          "discarded_edges": {
+            "left": {
+              "flushes": 1,
+              "steps": 6
+            },
+            "right": {
+              "flushes": 1,
+              "steps": 6
+            },
+            "both": {
+              "flushes": 0,
+              "steps": 0
+            },
+            "unknown_start": {
+              "flushes": 0,
+              "steps": 0
+            }
+          },
+          "first_included_interval_start_ns_relative": 206943983,
+          "last_included_flush_ns_relative": 119962494088,
+          "step_weighted_actual_batch": 32.0,
+          "full_graph_steps": 2956,
+          "native_overlap_steps": 2956,
+          "full_graph_fraction": 1.0,
+          "native_overlap_fraction": 1.0,
+          "full_graph_slots": 94592,
+          "full_graph_padded_slots": 0,
+          "full_graph_padding_fraction": 0.0,
+          "actual_batch_by_graph_bucket": [
+            {
+              "actual_batch": 32,
+              "graph_bucket": 32,
+              "full_graph": true,
+              "native_overlap": true,
+              "steps": 2956
+            }
+          ],
+          "rank_zero_queue_samples": {
+            "count": 547,
+            "active_by_sample_count": {
+              "32": 547
+            },
+            "server_queued_by_sample_count": {
+              "71": 10,
+              "72": 17,
+              "73": 41,
+              "74": 21,
+              "75": 11,
+              "76": 17,
+              "77": 27,
+              "78": 36,
+              "79": 9,
+              "80": 15,
+              "81": 22,
+              "82": 42,
+              "83": 13,
+              "84": 12,
+              "85": 18,
+              "86": 40,
+              "87": 21,
+              "88": 12,
+              "89": 17,
+              "90": 29,
+              "91": 33,
+              "92": 11,
+              "93": 13,
+              "94": 21,
+              "95": 35,
+              "96": 4
+            }
+          }
+        },
+        {
+          "rank": 1,
+          "measured_steps_covered_by_complete_flushes": 2956,
+          "included_flushes": 546,
+          "pre_window_flush_seen": true,
+          "post_window_flush_seen": true,
+          "discarded_edges": {
+            "left": {
+              "flushes": 1,
+              "steps": 6
+            },
+            "right": {
+              "flushes": 1,
+              "steps": 6
+            },
+            "both": {
+              "flushes": 0,
+              "steps": 0
+            },
+            "unknown_start": {
+              "flushes": 0,
+              "steps": 0
+            }
+          },
+          "first_included_interval_start_ns_relative": 206917984,
+          "last_included_flush_ns_relative": 119962438871,
+          "step_weighted_actual_batch": 32.0,
+          "full_graph_steps": 2956,
+          "native_overlap_steps": 2956,
+          "full_graph_fraction": 1.0,
+          "native_overlap_fraction": 1.0,
+          "full_graph_slots": 94592,
+          "full_graph_padded_slots": 0,
+          "full_graph_padding_fraction": 0.0,
+          "actual_batch_by_graph_bucket": [
+            {
+              "actual_batch": 32,
+              "graph_bucket": 32,
+              "full_graph": true,
+              "native_overlap": true,
+              "steps": 2956
+            }
+          ],
+          "rank_zero_queue_samples": null
+        },
+        {
+          "rank": 2,
+          "measured_steps_covered_by_complete_flushes": 2956,
+          "included_flushes": 546,
+          "pre_window_flush_seen": true,
+          "post_window_flush_seen": true,
+          "discarded_edges": {
+            "left": {
+              "flushes": 1,
+              "steps": 6
+            },
+            "right": {
+              "flushes": 1,
+              "steps": 6
+            },
+            "both": {
+              "flushes": 0,
+              "steps": 0
+            },
+            "unknown_start": {
+              "flushes": 0,
+              "steps": 0
+            }
+          },
+          "first_included_interval_start_ns_relative": 206914842,
+          "last_included_flush_ns_relative": 119962489252,
+          "step_weighted_actual_batch": 32.0,
+          "full_graph_steps": 2956,
+          "native_overlap_steps": 2956,
+          "full_graph_fraction": 1.0,
+          "native_overlap_fraction": 1.0,
+          "full_graph_slots": 94592,
+          "full_graph_padded_slots": 0,
+          "full_graph_padding_fraction": 0.0,
+          "actual_batch_by_graph_bucket": [
+            {
+              "actual_batch": 32,
+              "graph_bucket": 32,
+              "full_graph": true,
+              "native_overlap": true,
+              "steps": 2956
+            }
+          ],
+          "rank_zero_queue_samples": null
+        },
+        {
+          "rank": 3,
+          "measured_steps_covered_by_complete_flushes": 2956,
+          "included_flushes": 545,
+          "pre_window_flush_seen": true,
+          "post_window_flush_seen": true,
+          "discarded_edges": {
+            "left": {
+              "flushes": 1,
+              "steps": 6
+            },
+            "right": {
+              "flushes": 1,
+              "steps": 6
+            },
+            "both": {
+              "flushes": 0,
+              "steps": 0
+            },
+            "unknown_start": {
+              "flushes": 0,
+              "steps": 0
+            }
+          },
+          "first_included_interval_start_ns_relative": 206966412,
+          "last_included_flush_ns_relative": 119962587375,
+          "step_weighted_actual_batch": 32.0,
+          "full_graph_steps": 2956,
+          "native_overlap_steps": 2956,
+          "full_graph_fraction": 1.0,
+          "native_overlap_fraction": 1.0,
+          "full_graph_slots": 94592,
+          "full_graph_padded_slots": 0,
+          "full_graph_padding_fraction": 0.0,
+          "actual_batch_by_graph_bucket": [
+            {
+              "actual_batch": 32,
+              "graph_bucket": 32,
+              "full_graph": true,
+              "native_overlap": true,
+              "steps": 2956
+            }
+          ],
+          "rank_zero_queue_samples": null
+        },
+        {
+          "rank": 4,
+          "measured_steps_covered_by_complete_flushes": 2956,
+          "included_flushes": 546,
+          "pre_window_flush_seen": true,
+          "post_window_flush_seen": true,
+          "discarded_edges": {
+            "left": {
+              "flushes": 1,
+              "steps": 6
+            },
+            "right": {
+              "flushes": 1,
+              "steps": 6
+            },
+            "both": {
+              "flushes": 0,
+              "steps": 0
+            },
+            "unknown_start": {
+              "flushes": 0,
+              "steps": 0
+            }
+          },
+          "first_included_interval_start_ns_relative": 207026385,
+          "last_included_flush_ns_relative": 119962418577,
+          "step_weighted_actual_batch": 32.0,
+          "full_graph_steps": 2956,
+          "native_overlap_steps": 2956,
+          "full_graph_fraction": 1.0,
+          "native_overlap_fraction": 1.0,
+          "full_graph_slots": 94592,
+          "full_graph_padded_slots": 0,
+          "full_graph_padding_fraction": 0.0,
+          "actual_batch_by_graph_bucket": [
+            {
+              "actual_batch": 32,
+              "graph_bucket": 32,
+              "full_graph": true,
+              "native_overlap": true,
+              "steps": 2956
+            }
+          ],
+          "rank_zero_queue_samples": null
+        },
+        {
+          "rank": 5,
+          "measured_steps_covered_by_complete_flushes": 2956,
+          "included_flushes": 546,
+          "pre_window_flush_seen": true,
+          "post_window_flush_seen": true,
+          "discarded_edges": {
+            "left": {
+              "flushes": 1,
+              "steps": 6
+            },
+            "right": {
+              "flushes": 1,
+              "steps": 6
+            },
+            "both": {
+              "flushes": 0,
+              "steps": 0
+            },
+            "unknown_start": {
+              "flushes": 0,
+              "steps": 0
+            }
+          },
+          "first_included_interval_start_ns_relative": 206924886,
+          "last_included_flush_ns_relative": 119962517974,
+          "step_weighted_actual_batch": 32.0,
+          "full_graph_steps": 2956,
+          "native_overlap_steps": 2956,
+          "full_graph_fraction": 1.0,
+          "native_overlap_fraction": 1.0,
+          "full_graph_slots": 94592,
+          "full_graph_padded_slots": 0,
+          "full_graph_padding_fraction": 0.0,
+          "actual_batch_by_graph_bucket": [
+            {
+              "actual_batch": 32,
+              "graph_bucket": 32,
+              "full_graph": true,
+              "native_overlap": true,
+              "steps": 2956
+            }
+          ],
+          "rank_zero_queue_samples": null
+        },
+        {
+          "rank": 6,
+          "measured_steps_covered_by_complete_flushes": 2956,
+          "included_flushes": 546,
+          "pre_window_flush_seen": true,
+          "post_window_flush_seen": true,
+          "discarded_edges": {
+            "left": {
+              "flushes": 1,
+              "steps": 6
+            },
+            "right": {
+              "flushes": 1,
+              "steps": 6
+            },
+            "both": {
+              "flushes": 0,
+              "steps": 0
+            },
+            "unknown_start": {
+              "flushes": 0,
+              "steps": 0
+            }
+          },
+          "first_included_interval_start_ns_relative": 206879585,
+          "last_included_flush_ns_relative": 119962469927,
+          "step_weighted_actual_batch": 32.0,
+          "full_graph_steps": 2956,
+          "native_overlap_steps": 2956,
+          "full_graph_fraction": 1.0,
+          "native_overlap_fraction": 1.0,
+          "full_graph_slots": 94592,
+          "full_graph_padded_slots": 0,
+          "full_graph_padding_fraction": 0.0,
+          "actual_batch_by_graph_bucket": [
+            {
+              "actual_batch": 32,
+              "graph_bucket": 32,
+              "full_graph": true,
+              "native_overlap": true,
+              "steps": 2956
+            }
+          ],
+          "rank_zero_queue_samples": null
+        },
+        {
+          "rank": 7,
+          "measured_steps_covered_by_complete_flushes": 2956,
+          "included_flushes": 546,
+          "pre_window_flush_seen": true,
+          "post_window_flush_seen": true,
+          "discarded_edges": {
+            "left": {
+              "flushes": 1,
+              "steps": 6
+            },
+            "right": {
+              "flushes": 1,
+              "steps": 6
+            },
+            "both": {
+              "flushes": 0,
+              "steps": 0
+            },
+            "unknown_start": {
+              "flushes": 0,
+              "steps": 0
+            }
+          },
+          "first_included_interval_start_ns_relative": 206978959,
+          "last_included_flush_ns_relative": 119962567687,
+          "step_weighted_actual_batch": 32.0,
+          "full_graph_steps": 2956,
+          "native_overlap_steps": 2956,
+          "full_graph_fraction": 1.0,
+          "native_overlap_fraction": 1.0,
+          "full_graph_slots": 94592,
+          "full_graph_padded_slots": 0,
+          "full_graph_padding_fraction": 0.0,
+          "actual_batch_by_graph_bucket": [
+            {
+              "actual_batch": 32,
+              "graph_bucket": 32,
+              "full_graph": true,
+              "native_overlap": true,
+              "steps": 2956
+            }
+          ],
+          "rank_zero_queue_samples": null
+        }
+      ]
+    },
+    {
+      "target_rps": 2.0,
+      "measured_duration_ns": 120000000000,
+      "capacity_status": "overload",
+      "ranks": [
+        {
+          "rank": 0,
+          "measured_steps_covered_by_complete_flushes": 2956,
+          "included_flushes": 538,
+          "pre_window_flush_seen": true,
+          "post_window_flush_seen": true,
+          "discarded_edges": {
+            "left": {
+              "flushes": 1,
+              "steps": 4
+            },
+            "right": {
+              "flushes": 1,
+              "steps": 6
+            },
+            "both": {
+              "flushes": 0,
+              "steps": 0
+            },
+            "unknown_start": {
+              "flushes": 0,
+              "steps": 0
+            }
+          },
+          "first_included_interval_start_ns_relative": 103534036,
+          "last_included_flush_ns_relative": 119884654863,
+          "step_weighted_actual_batch": 32.0,
+          "full_graph_steps": 2956,
+          "native_overlap_steps": 2956,
+          "full_graph_fraction": 1.0,
+          "native_overlap_fraction": 1.0,
+          "full_graph_slots": 94592,
+          "full_graph_padded_slots": 0,
+          "full_graph_padding_fraction": 0.0,
+          "actual_batch_by_graph_bucket": [
+            {
+              "actual_batch": 32,
+              "graph_bucket": 32,
+              "full_graph": true,
+              "native_overlap": true,
+              "steps": 2956
+            }
+          ],
+          "rank_zero_queue_samples": {
+            "count": 539,
+            "active_by_sample_count": {
+              "32": 539
+            },
+            "server_queued_by_sample_count": {
+              "160": 7,
+              "161": 25,
+              "162": 15,
+              "163": 5,
+              "164": 6,
+              "165": 6,
+              "166": 6,
+              "167": 6,
+              "168": 8,
+              "169": 10,
+              "170": 13,
+              "171": 30,
+              "172": 6,
+              "173": 5,
+              "174": 5,
+              "175": 6,
+              "176": 7,
+              "177": 7,
+              "178": 7,
+              "179": 11,
+              "180": 16,
+              "181": 26,
+              "182": 4,
+              "183": 6,
+              "184": 6,
+              "185": 5,
+              "186": 7,
+              "187": 8,
+              "188": 11,
+              "189": 12,
+              "190": 27,
+              "191": 10,
+              "192": 5,
+              "193": 6,
+              "194": 5,
+              "195": 6,
+              "196": 7,
+              "197": 9,
+              "198": 11,
+              "199": 16,
+              "200": 26,
+              "201": 4,
+              "202": 6,
+              "203": 6,
+              "204": 6,
+              "205": 6,
+              "206": 7,
+              "207": 10,
+              "208": 11,
+              "209": 25,
+              "210": 15,
+              "211": 4,
+              "212": 7,
+              "213": 5,
+              "214": 6,
+              "215": 1
+            }
+          }
+        },
+        {
+          "rank": 1,
+          "measured_steps_covered_by_complete_flushes": 2956,
+          "included_flushes": 538,
+          "pre_window_flush_seen": true,
+          "post_window_flush_seen": true,
+          "discarded_edges": {
+            "left": {
+              "flushes": 1,
+              "steps": 4
+            },
+            "right": {
+              "flushes": 1,
+              "steps": 6
+            },
+            "both": {
+              "flushes": 0,
+              "steps": 0
+            },
+            "unknown_start": {
+              "flushes": 0,
+              "steps": 0
+            }
+          },
+          "first_included_interval_start_ns_relative": 103728800,
+          "last_included_flush_ns_relative": 119884539022,
+          "step_weighted_actual_batch": 32.0,
+          "full_graph_steps": 2956,
+          "native_overlap_steps": 2956,
+          "full_graph_fraction": 1.0,
+          "native_overlap_fraction": 1.0,
+          "full_graph_slots": 94592,
+          "full_graph_padded_slots": 0,
+          "full_graph_padding_fraction": 0.0,
+          "actual_batch_by_graph_bucket": [
+            {
+              "actual_batch": 32,
+              "graph_bucket": 32,
+              "full_graph": true,
+              "native_overlap": true,
+              "steps": 2956
+            }
+          ],
+          "rank_zero_queue_samples": null
+        },
+        {
+          "rank": 2,
+          "measured_steps_covered_by_complete_flushes": 2956,
+          "included_flushes": 538,
+          "pre_window_flush_seen": true,
+          "post_window_flush_seen": true,
+          "discarded_edges": {
+            "left": {
+              "flushes": 1,
+              "steps": 4
+            },
+            "right": {
+              "flushes": 1,
+              "steps": 6
+            },
+            "both": {
+              "flushes": 0,
+              "steps": 0
+            },
+            "unknown_start": {
+              "flushes": 0,
+              "steps": 0
+            }
+          },
+          "first_included_interval_start_ns_relative": 103488501,
+          "last_included_flush_ns_relative": 119884535013,
+          "step_weighted_actual_batch": 32.0,
+          "full_graph_steps": 2956,
+          "native_overlap_steps": 2956,
+          "full_graph_fraction": 1.0,
+          "native_overlap_fraction": 1.0,
+          "full_graph_slots": 94592,
+          "full_graph_padded_slots": 0,
+          "full_graph_padding_fraction": 0.0,
+          "actual_batch_by_graph_bucket": [
+            {
+              "actual_batch": 32,
+              "graph_bucket": 32,
+              "full_graph": true,
+              "native_overlap": true,
+              "steps": 2956
+            }
+          ],
+          "rank_zero_queue_samples": null
+        },
+        {
+          "rank": 3,
+          "measured_steps_covered_by_complete_flushes": 2956,
+          "included_flushes": 538,
+          "pre_window_flush_seen": true,
+          "post_window_flush_seen": true,
+          "discarded_edges": {
+            "left": {
+              "flushes": 1,
+              "steps": 4
+            },
+            "right": {
+              "flushes": 1,
+              "steps": 6
+            },
+            "both": {
+              "flushes": 0,
+              "steps": 0
+            },
+            "unknown_start": {
+              "flushes": 0,
+              "steps": 0
+            }
+          },
+          "first_included_interval_start_ns_relative": 103783829,
+          "last_included_flush_ns_relative": 119884632085,
+          "step_weighted_actual_batch": 32.0,
+          "full_graph_steps": 2956,
+          "native_overlap_steps": 2956,
+          "full_graph_fraction": 1.0,
+          "native_overlap_fraction": 1.0,
+          "full_graph_slots": 94592,
+          "full_graph_padded_slots": 0,
+          "full_graph_padding_fraction": 0.0,
+          "actual_batch_by_graph_bucket": [
+            {
+              "actual_batch": 32,
+              "graph_bucket": 32,
+              "full_graph": true,
+              "native_overlap": true,
+              "steps": 2956
+            }
+          ],
+          "rank_zero_queue_samples": null
+        },
+        {
+          "rank": 4,
+          "measured_steps_covered_by_complete_flushes": 2956,
+          "included_flushes": 538,
+          "pre_window_flush_seen": true,
+          "post_window_flush_seen": true,
+          "discarded_edges": {
+            "left": {
+              "flushes": 1,
+              "steps": 4
+            },
+            "right": {
+              "flushes": 1,
+              "steps": 6
+            },
+            "both": {
+              "flushes": 0,
+              "steps": 0
+            },
+            "unknown_start": {
+              "flushes": 0,
+              "steps": 0
+            }
+          },
+          "first_included_interval_start_ns_relative": 103616133,
+          "last_included_flush_ns_relative": 119884337512,
+          "step_weighted_actual_batch": 32.0,
+          "full_graph_steps": 2956,
+          "native_overlap_steps": 2956,
+          "full_graph_fraction": 1.0,
+          "native_overlap_fraction": 1.0,
+          "full_graph_slots": 94592,
+          "full_graph_padded_slots": 0,
+          "full_graph_padding_fraction": 0.0,
+          "actual_batch_by_graph_bucket": [
+            {
+              "actual_batch": 32,
+              "graph_bucket": 32,
+              "full_graph": true,
+              "native_overlap": true,
+              "steps": 2956
+            }
+          ],
+          "rank_zero_queue_samples": null
+        },
+        {
+          "rank": 5,
+          "measured_steps_covered_by_complete_flushes": 2956,
+          "included_flushes": 538,
+          "pre_window_flush_seen": true,
+          "post_window_flush_seen": true,
+          "discarded_edges": {
+            "left": {
+              "flushes": 1,
+              "steps": 4
+            },
+            "right": {
+              "flushes": 1,
+              "steps": 6
+            },
+            "both": {
+              "flushes": 0,
+              "steps": 0
+            },
+            "unknown_start": {
+              "flushes": 0,
+              "steps": 0
+            }
+          },
+          "first_included_interval_start_ns_relative": 103918733,
+          "last_included_flush_ns_relative": 119884355831,
+          "step_weighted_actual_batch": 32.0,
+          "full_graph_steps": 2956,
+          "native_overlap_steps": 2956,
+          "full_graph_fraction": 1.0,
+          "native_overlap_fraction": 1.0,
+          "full_graph_slots": 94592,
+          "full_graph_padded_slots": 0,
+          "full_graph_padding_fraction": 0.0,
+          "actual_batch_by_graph_bucket": [
+            {
+              "actual_batch": 32,
+              "graph_bucket": 32,
+              "full_graph": true,
+              "native_overlap": true,
+              "steps": 2956
+            }
+          ],
+          "rank_zero_queue_samples": null
+        },
+        {
+          "rank": 6,
+          "measured_steps_covered_by_complete_flushes": 2956,
+          "included_flushes": 538,
+          "pre_window_flush_seen": true,
+          "post_window_flush_seen": true,
+          "discarded_edges": {
+            "left": {
+              "flushes": 1,
+              "steps": 4
+            },
+            "right": {
+              "flushes": 1,
+              "steps": 6
+            },
+            "both": {
+              "flushes": 0,
+              "steps": 0
+            },
+            "unknown_start": {
+              "flushes": 0,
+              "steps": 0
+            }
+          },
+          "first_included_interval_start_ns_relative": 103625638,
+          "last_included_flush_ns_relative": 119884370468,
+          "step_weighted_actual_batch": 32.0,
+          "full_graph_steps": 2956,
+          "native_overlap_steps": 2956,
+          "full_graph_fraction": 1.0,
+          "native_overlap_fraction": 1.0,
+          "full_graph_slots": 94592,
+          "full_graph_padded_slots": 0,
+          "full_graph_padding_fraction": 0.0,
+          "actual_batch_by_graph_bucket": [
+            {
+              "actual_batch": 32,
+              "graph_bucket": 32,
+              "full_graph": true,
+              "native_overlap": true,
+              "steps": 2956
+            }
+          ],
+          "rank_zero_queue_samples": null
+        },
+        {
+          "rank": 7,
+          "measured_steps_covered_by_complete_flushes": 2956,
+          "included_flushes": 538,
+          "pre_window_flush_seen": true,
+          "post_window_flush_seen": true,
+          "discarded_edges": {
+            "left": {
+              "flushes": 1,
+              "steps": 4
+            },
+            "right": {
+              "flushes": 1,
+              "steps": 6
+            },
+            "both": {
+              "flushes": 0,
+              "steps": 0
+            },
+            "unknown_start": {
+              "flushes": 0,
+              "steps": 0
+            }
+          },
+          "first_included_interval_start_ns_relative": 103964370,
+          "last_included_flush_ns_relative": 119884457530,
+          "step_weighted_actual_batch": 32.0,
+          "full_graph_steps": 2956,
+          "native_overlap_steps": 2956,
+          "full_graph_fraction": 1.0,
+          "native_overlap_fraction": 1.0,
+          "full_graph_slots": 94592,
+          "full_graph_padded_slots": 0,
+          "full_graph_padding_fraction": 0.0,
+          "actual_batch_by_graph_bucket": [
+            {
+              "actual_batch": 32,
+              "graph_bucket": 32,
+              "full_graph": true,
+              "native_overlap": true,
+              "steps": 2956
+            }
+          ],
+          "rank_zero_queue_samples": null
+        }
+      ]
+    }
+  ],
+  "analysis_source_manifest_sha256": "582a45992ae103a175ed75f78c8bc8b7e407143ab64781398ffcd9ef0f54492f",
+  "source_analysis_dir": "execution-analysis-v2",
+  "gpu_used_for_analysis": false
+}

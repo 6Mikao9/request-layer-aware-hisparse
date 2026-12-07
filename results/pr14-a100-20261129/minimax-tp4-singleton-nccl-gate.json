@@ -1,0 +1,69 @@
+{
+  "purpose": "startup-only communication gate; no model weights loaded or inference measured",
+  "baseline_free_bytes": {
+    "3": 78798520320,
+    "0": 78798520320,
+    "1": 78194540544,
+    "2": 78194540544
+  },
+  "reuse_free_bytes": {
+    "1": 80342024192,
+    "3": 80946003968,
+    "0": 80946003968,
+    "2": 80342024192
+  },
+  "saved_bytes_per_rank": {
+    "3": 2147483648,
+    "0": 2147483648,
+    "1": 2147483648,
+    "2": 2147483648
+  },
+  "checks": [
+    {
+      "rank": 0,
+      "world_size": 4,
+      "singleton_device_groups": 1,
+      "logical_groups": 5,
+      "cpu_groups": 5,
+      "graph_replays": 3,
+      "all_reduce": "exact",
+      "all_gather": "exact",
+      "purpose": "communication correctness only, not full model performance"
+    },
+    {
+      "rank": 1,
+      "world_size": 4,
+      "singleton_device_groups": 1,
+      "logical_groups": 5,
+      "cpu_groups": 5,
+      "graph_replays": 3,
+      "all_reduce": "exact",
+      "all_gather": "exact",
+      "purpose": "communication correctness only, not full model performance"
+    },
+    {
+      "rank": 2,
+      "world_size": 4,
+      "singleton_device_groups": 1,
+      "logical_groups": 5,
+      "cpu_groups": 5,
+      "graph_replays": 3,
+      "all_reduce": "exact",
+      "all_gather": "exact",
+      "purpose": "communication correctness only, not full model performance"
+    },
+    {
+      "rank": 3,
+      "world_size": 4,
+      "singleton_device_groups": 1,
+      "logical_groups": 5,
+      "cpu_groups": 5,
+      "graph_replays": 3,
+      "all_reduce": "exact",
+      "all_gather": "exact",
+      "purpose": "communication correctness only, not full model performance"
+    }
+  ],
+  "source_sha256": "5cf0e34e193e2136f073a16dc5dab965ad65051cf81aded3fe71143f835c256d",
+  "exit_note": "exit1 expected: explicit MEMORY_AUDIT_EXPECTED_STOP_BEFORE_WEIGHTS after all four successful receipts; original non-reusing signature failure kept separately"
+}

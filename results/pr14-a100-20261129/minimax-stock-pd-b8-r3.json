@@ -1,0 +1,15 @@
+{
+  "actual_graph_replay": {
+    "tp_ranks": 8,
+    "steps_per_rank": 7,
+    "returned_replays": 56,
+    "raw_B": 8,
+    "capture_bucket": 8
+  },
+  "import_readbacks": 64,
+  "actual_B": 8,
+  "decode_calls_per_rank": 7,
+  "tp_ranks": 8,
+  "initial_state": "long direct-admit cold",
+  "mode": "full decode graph, non-overlap import qualification"
+}

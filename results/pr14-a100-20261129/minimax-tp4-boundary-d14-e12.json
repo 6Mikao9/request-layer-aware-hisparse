@@ -1,0 +1,622 @@
+{
+  "schema": "minimax-sglang-clean-window-v1",
+  "runs": [
+    {
+      "run": 1,
+      "arm": "D",
+      "batch": 14,
+      "tp": 4,
+      "wave_identity": "213cce371d541a5de78c0a33f902eecc2faa9b5b161e87b213717e8a524f3338",
+      "ordered_input_identity": "750b418d79f806a026de8717f275223fe2ac65aa238cbf7842c18864a81fe559",
+      "ordered_prompt_lengths": [
+        10982,
+        8409,
+        8841,
+        10036,
+        9444,
+        10020,
+        10267,
+        8423,
+        8730,
+        9744,
+        12087,
+        9068,
+        11549,
+        11480
+      ],
+      "summary_kind": "complete.json",
+      "cadence": {
+        "whole_window_seconds": 6.696415437,
+        "whole_window_metric_kind": "nominal_cohort_progress",
+        "nominal_progress_tokens": 3584,
+        "whole_window_tokens_s": 535.211716435209,
+        "actual_window_received_tokens": 3584,
+        "actual_window_received_tokens_s": 535.211716435209,
+        "per_request_tpot_sample_count": 14,
+        "per_request_tpot_p50_ms": 26.154496833984375,
+        "per_request_tpot_p95_ms": 26.159327558789062,
+        "batch": 14,
+        "warm": 32,
+        "steps": 256,
+        "measured_coalesced_updates": 0,
+        "coalesced_interior_boundaries": 0,
+        "observed_request_intervals": 3584,
+        "expected_request_intervals": 3584,
+        "request_itl_p50_ms": 26.102716,
+        "request_itl_p95_ms": 28.453119,
+        "wave_frontiers_complete": true,
+        "wave_tpot_p50_ms": 26.313248,
+        "wave_tpot_p95_ms": 27.17606675,
+        "whole_window_wave_tpot_ms": 26.15787280078125
+      },
+      "cuda_max_rank_step_ms": 26.15030860900879,
+      "cuda_nominal_tokens_s": 535.3665308246877,
+      "graph": {
+        "actual_batch": 14,
+        "decode_outputs_per_request": 512,
+        "native_overlap": true,
+        "verified_imports": 56,
+        "returned_per_rank": [
+          513,
+          513,
+          513,
+          513
+        ],
+        "timed_first_graph": 33,
+        "timed_last_graph": 288
+      },
+      "placement": {
+        "batch": 14,
+        "placement": "mixed",
+        "import_placement": "mixed",
+        "first_decode": "mixed",
+        "first_mixed_ordinal": 1,
+        "ranks_first_mixed": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "highest_offload_rank_at_first_mixed": 0,
+        "steady_states": [
+          "mixed"
+        ],
+        "scope": "all-rank committed GPU layer modes",
+        "import_state": {
+          "ordinal": 0,
+          "level": 1,
+          "fill_pending": false,
+          "offloaded_layers": [
+            0,
+            1,
+            2,
+            3,
+            15,
+            18,
+            47,
+            58
+          ],
+          "offloaded_units": 8,
+          "total_units": 60
+        },
+        "first_decode_state": {
+          "ordinal": 1,
+          "level": 1,
+          "fill_pending": false,
+          "offloaded_layers": [
+            0,
+            1,
+            2,
+            3,
+            15,
+            18,
+            47,
+            58
+          ],
+          "offloaded_units": 8,
+          "total_units": 60
+        },
+        "committed_changes": [],
+        "complete_through": 512,
+        "measured_window": {
+          "first": 33,
+          "last": 288,
+          "kind": "homogeneous-mixed",
+          "segments": [
+            {
+              "first": 33,
+              "last": 288,
+              "level": 1,
+              "offloaded_layers": [
+                0,
+                1,
+                2,
+                3,
+                15,
+                18,
+                47,
+                58
+              ],
+              "offloaded_units": 8,
+              "total_units": 60
+            }
+          ]
+        }
+      },
+      "capacity_at_release": [
+        {
+          "page_size": 128,
+          "profiled_physical_main_rows": 145024,
+          "main_physical_bytes": 4458545152,
+          "main_mapped_bytes": 4458545152,
+          "logical_capacity_rows": 290048,
+          "logical_main_payload_bytes": 8910274560,
+          "active_hot_rows": 61184,
+          "active_logical_rows": 155520,
+          "active_level": 1,
+          "index_device_bytes": 4457103360,
+          "host_capacity_rows": 290176,
+          "host_main_bytes": 8914206720,
+          "effective_host_ratio": 2,
+          "device_main_and_index_bytes": 8915648512
+        },
+        {
+          "page_size": 128,
+          "profiled_physical_main_rows": 145024,
+          "main_physical_bytes": 4458545152,
+          "main_mapped_bytes": 4458545152,
+          "logical_capacity_rows": 290048,
+          "logical_main_payload_bytes": 8910274560,
+          "active_hot_rows": 61184,
+          "active_logical_rows": 155520,
+          "active_level": 1,
+          "index_device_bytes": 4457103360,
+          "host_capacity_rows": 290176,
+          "host_main_bytes": 8914206720,
+          "effective_host_ratio": 2,
+          "device_main_and_index_bytes": 8915648512
+        },
+        {
+          "page_size": 128,
+          "profiled_physical_main_rows": 145024,
+          "main_physical_bytes": 4458545152,
+          "main_mapped_bytes": 4458545152,
+          "logical_capacity_rows": 290048,
+          "logical_main_payload_bytes": 8910274560,
+          "active_hot_rows": 61184,
+          "active_logical_rows": 155520,
+          "active_level": 1,
+          "index_device_bytes": 4457103360,
+          "host_capacity_rows": 290176,
+          "host_main_bytes": 8914206720,
+          "effective_host_ratio": 2,
+          "device_main_and_index_bytes": 8915648512
+        },
+        {
+          "page_size": 128,
+          "profiled_physical_main_rows": 145024,
+          "main_physical_bytes": 4458545152,
+          "main_mapped_bytes": 4458545152,
+          "logical_capacity_rows": 290048,
+          "logical_main_payload_bytes": 8910274560,
+          "active_hot_rows": 61184,
+          "active_logical_rows": 155520,
+          "active_level": 1,
+          "index_device_bytes": 4457103360,
+          "host_capacity_rows": 290176,
+          "host_main_bytes": 8914206720,
+          "effective_host_ratio": 2,
+          "device_main_and_index_bytes": 8915648512
+        }
+      ],
+      "capacity_at_end": [
+        {
+          "page_size": 128,
+          "profiled_physical_main_rows": 145024,
+          "main_physical_bytes": 4458545152,
+          "main_mapped_bytes": 4458545152,
+          "logical_capacity_rows": 290048,
+          "logical_main_payload_bytes": 8910274560,
+          "active_hot_rows": 70400,
+          "active_logical_rows": 155520,
+          "active_level": 1,
+          "index_device_bytes": 4457103360,
+          "host_capacity_rows": 290176,
+          "host_main_bytes": 8914206720,
+          "effective_host_ratio": 2,
+          "device_main_and_index_bytes": 8915648512
+        },
+        {
+          "page_size": 128,
+          "profiled_physical_main_rows": 145024,
+          "main_physical_bytes": 4458545152,
+          "main_mapped_bytes": 4458545152,
+          "logical_capacity_rows": 290048,
+          "logical_main_payload_bytes": 8910274560,
+          "active_hot_rows": 70400,
+          "active_logical_rows": 155520,
+          "active_level": 1,
+          "index_device_bytes": 4457103360,
+          "host_capacity_rows": 290176,
+          "host_main_bytes": 8914206720,
+          "effective_host_ratio": 2,
+          "device_main_and_index_bytes": 8915648512
+        },
+        {
+          "page_size": 128,
+          "profiled_physical_main_rows": 145024,
+          "main_physical_bytes": 4458545152,
+          "main_mapped_bytes": 4458545152,
+          "logical_capacity_rows": 290048,
+          "logical_main_payload_bytes": 8910274560,
+          "active_hot_rows": 70400,
+          "active_logical_rows": 155520,
+          "active_level": 1,
+          "index_device_bytes": 4457103360,
+          "host_capacity_rows": 290176,
+          "host_main_bytes": 8914206720,
+          "effective_host_ratio": 2,
+          "device_main_and_index_bytes": 8915648512
+        },
+        {
+          "page_size": 128,
+          "profiled_physical_main_rows": 145024,
+          "main_physical_bytes": 4458545152,
+          "main_mapped_bytes": 4458545152,
+          "logical_capacity_rows": 290048,
+          "logical_main_payload_bytes": 8910274560,
+          "active_hot_rows": 70400,
+          "active_logical_rows": 155520,
+          "active_level": 1,
+          "index_device_bytes": 4457103360,
+          "host_capacity_rows": 290176,
+          "host_main_bytes": 8914206720,
+          "effective_host_ratio": 2,
+          "device_main_and_index_bytes": 8915648512
+        }
+      ],
+      "gpu_clocks": {
+        "0": {
+          "samples": 26,
+          "sm_mhz": [
+            1410,
+            1410
+          ],
+          "memory_mhz": [
+            1593,
+            1593
+          ]
+        },
+        "1": {
+          "samples": 26,
+          "sm_mhz": [
+            1410,
+            1410
+          ],
+          "memory_mhz": [
+            1593,
+            1593
+          ]
+        },
+        "2": {
+          "samples": 26,
+          "sm_mhz": [
+            1410,
+            1410
+          ],
+          "memory_mhz": [
+            1593,
+            1593
+          ]
+        },
+        "3": {
+          "samples": 26,
+          "sm_mhz": [
+            1410,
+            1410
+          ],
+          "memory_mhz": [
+            1593,
+            1593
+          ]
+        }
+      },
+      "output_consistency": {
+        "status": "no_reference"
+      },
+      "independent_native_reference_verified": false
+    },
+    {
+      "run": 2,
+      "arm": "E",
+      "batch": 12,
+      "tp": 4,
+      "wave_identity": "3926d91b62a9f3dfc2740592c66c816f4af01d3b1c8afc58ccfa494c5a521550",
+      "ordered_input_identity": "18cf01530db17241f270e1d36b27fcd8cd148b1281c66ae0fc7b00fbc7047c5a",
+      "ordered_prompt_lengths": [
+        10982,
+        8409,
+        8841,
+        10036,
+        9444,
+        10020,
+        10267,
+        8423,
+        8730,
+        9744,
+        12087,
+        9068
+      ],
+      "summary_kind": "complete.json",
+      "cadence": {
+        "whole_window_seconds": 6.056192514,
+        "whole_window_metric_kind": "nominal_cohort_progress",
+        "nominal_progress_tokens": 3072,
+        "whole_window_tokens_s": 507.2493968609004,
+        "actual_window_received_tokens": 3072,
+        "actual_window_received_tokens_s": 507.2493968609004,
+        "per_request_tpot_sample_count": 12,
+        "per_request_tpot_p50_ms": 23.65511795703125,
+        "per_request_tpot_p95_ms": 23.65766150761719,
+        "batch": 12,
+        "warm": 32,
+        "steps": 256,
+        "measured_coalesced_updates": 0,
+        "coalesced_interior_boundaries": 0,
+        "observed_request_intervals": 3072,
+        "expected_request_intervals": 3072,
+        "request_itl_p50_ms": 23.5822195,
+        "request_itl_p95_ms": 25.5631227,
+        "wave_frontiers_complete": true,
+        "wave_tpot_p50_ms": 23.731715,
+        "wave_tpot_p95_ms": 24.64358425,
+        "whole_window_wave_tpot_ms": 23.6570020078125
+      },
+      "cuda_max_rank_step_ms": 23.663211822509766,
+      "cuda_nominal_tokens_s": 507.11628201649836,
+      "graph": {
+        "actual_batch": 12,
+        "decode_outputs_per_request": 512,
+        "native_overlap": true,
+        "verified_imports": 48,
+        "returned_per_rank": [
+          513,
+          513,
+          513,
+          513
+        ],
+        "timed_first_graph": 33,
+        "timed_last_graph": 288
+      },
+      "placement": {
+        "batch": 12,
+        "placement": "all-resident",
+        "import_placement": "all-resident",
+        "first_decode": "all-resident",
+        "first_mixed_ordinal": null,
+        "ranks_first_mixed": [],
+        "highest_offload_rank_at_first_mixed": null,
+        "steady_states": [
+          "all-resident"
+        ],
+        "scope": "all-rank committed GPU layer modes",
+        "import_state": {
+          "ordinal": 0,
+          "level": 0,
+          "fill_pending": false,
+          "offloaded_layers": [],
+          "offloaded_units": 0,
+          "total_units": 60
+        },
+        "first_decode_state": {
+          "ordinal": 1,
+          "level": 0,
+          "fill_pending": false,
+          "offloaded_layers": [],
+          "offloaded_units": 0,
+          "total_units": 60
+        },
+        "committed_changes": [],
+        "complete_through": 512,
+        "measured_window": {
+          "first": 33,
+          "last": 288,
+          "kind": "homogeneous-resident",
+          "segments": [
+            {
+              "first": 33,
+              "last": 288,
+              "level": 0,
+              "offloaded_layers": [],
+              "offloaded_units": 0,
+              "total_units": 60
+            }
+          ]
+        }
+      },
+      "capacity_at_release": [
+        {
+          "page_size": 128,
+          "profiled_physical_main_rows": 145024,
+          "main_physical_bytes": 4458545152,
+          "main_mapped_bytes": 4278190080,
+          "logical_capacity_rows": 290048,
+          "logical_main_payload_bytes": 8910274560,
+          "active_hot_rows": 145024,
+          "active_logical_rows": 130944,
+          "active_level": 0,
+          "index_device_bytes": 4457103360,
+          "host_capacity_rows": 290176,
+          "host_main_bytes": 8914206720,
+          "effective_host_ratio": 2,
+          "device_main_and_index_bytes": 8915648512
+        },
+        {
+          "page_size": 128,
+          "profiled_physical_main_rows": 145024,
+          "main_physical_bytes": 4458545152,
+          "main_mapped_bytes": 4278190080,
+          "logical_capacity_rows": 290048,
+          "logical_main_payload_bytes": 8910274560,
+          "active_hot_rows": 145024,
+          "active_logical_rows": 130944,
+          "active_level": 0,
+          "index_device_bytes": 4457103360,
+          "host_capacity_rows": 290176,
+          "host_main_bytes": 8914206720,
+          "effective_host_ratio": 2,
+          "device_main_and_index_bytes": 8915648512
+        },
+        {
+          "page_size": 128,
+          "profiled_physical_main_rows": 145024,
+          "main_physical_bytes": 4458545152,
+          "main_mapped_bytes": 4278190080,
+          "logical_capacity_rows": 290048,
+          "logical_main_payload_bytes": 8910274560,
+          "active_hot_rows": 145024,
+          "active_logical_rows": 130944,
+          "active_level": 0,
+          "index_device_bytes": 4457103360,
+          "host_capacity_rows": 290176,
+          "host_main_bytes": 8914206720,
+          "effective_host_ratio": 2,
+          "device_main_and_index_bytes": 8915648512
+        },
+        {
+          "page_size": 128,
+          "profiled_physical_main_rows": 145024,
+          "main_physical_bytes": 4458545152,
+          "main_mapped_bytes": 4278190080,
+          "logical_capacity_rows": 290048,
+          "logical_main_payload_bytes": 8910274560,
+          "active_hot_rows": 145024,
+          "active_logical_rows": 130944,
+          "active_level": 0,
+          "index_device_bytes": 4457103360,
+          "host_capacity_rows": 290176,
+          "host_main_bytes": 8914206720,
+          "effective_host_ratio": 2,
+          "device_main_and_index_bytes": 8915648512
+        }
+      ],
+      "capacity_at_end": [
+        {
+          "page_size": 128,
+          "profiled_physical_main_rows": 145024,
+          "main_physical_bytes": 4458545152,
+          "main_mapped_bytes": 4278190080,
+          "logical_capacity_rows": 290048,
+          "logical_main_payload_bytes": 8910274560,
+          "active_hot_rows": 61056,
+          "active_logical_rows": 130944,
+          "active_level": 0,
+          "index_device_bytes": 4457103360,
+          "host_capacity_rows": 290176,
+          "host_main_bytes": 8914206720,
+          "effective_host_ratio": 2,
+          "device_main_and_index_bytes": 8915648512
+        },
+        {
+          "page_size": 128,
+          "profiled_physical_main_rows": 145024,
+          "main_physical_bytes": 4458545152,
+          "main_mapped_bytes": 4278190080,
+          "logical_capacity_rows": 290048,
+          "logical_main_payload_bytes": 8910274560,
+          "active_hot_rows": 61056,
+          "active_logical_rows": 130944,
+          "active_level": 0,
+          "index_device_bytes": 4457103360,
+          "host_capacity_rows": 290176,
+          "host_main_bytes": 8914206720,
+          "effective_host_ratio": 2,
+          "device_main_and_index_bytes": 8915648512
+        },
+        {
+          "page_size": 128,
+          "profiled_physical_main_rows": 145024,
+          "main_physical_bytes": 4458545152,
+          "main_mapped_bytes": 4278190080,
+          "logical_capacity_rows": 290048,
+          "logical_main_payload_bytes": 8910274560,
+          "active_hot_rows": 61056,
+          "active_logical_rows": 130944,
+          "active_level": 0,
+          "index_device_bytes": 4457103360,
+          "host_capacity_rows": 290176,
+          "host_main_bytes": 8914206720,
+          "effective_host_ratio": 2,
+          "device_main_and_index_bytes": 8915648512
+        },
+        {
+          "page_size": 128,
+          "profiled_physical_main_rows": 145024,
+          "main_physical_bytes": 4458545152,
+          "main_mapped_bytes": 4278190080,
+          "logical_capacity_rows": 290048,
+          "logical_main_payload_bytes": 8910274560,
+          "active_hot_rows": 61056,
+          "active_logical_rows": 130944,
+          "active_level": 0,
+          "index_device_bytes": 4457103360,
+          "host_capacity_rows": 290176,
+          "host_main_bytes": 8914206720,
+          "effective_host_ratio": 2,
+          "device_main_and_index_bytes": 8915648512
+        }
+      ],
+      "gpu_clocks": {
+        "0": {
+          "samples": 24,
+          "sm_mhz": [
+            1410,
+            1410
+          ],
+          "memory_mhz": [
+            1593,
+            1593
+          ]
+        },
+        "1": {
+          "samples": 24,
+          "sm_mhz": [
+            1410,
+            1410
+          ],
+          "memory_mhz": [
+            1593,
+            1593
+          ]
+        },
+        "2": {
+          "samples": 24,
+          "sm_mhz": [
+            1410,
+            1410
+          ],
+          "memory_mhz": [
+            1593,
+            1593
+          ]
+        },
+        "3": {
+          "samples": 24,
+          "sm_mhz": [
+            1410,
+            1410
+          ],
+          "memory_mhz": [
+            1593,
+            1593
+          ]
+        }
+      },
+      "output_consistency": {
+        "status": "no_reference"
+      },
+      "independent_native_reference_verified": false
+    }
+  ],
+  "same_wave_output_matches": []
+}

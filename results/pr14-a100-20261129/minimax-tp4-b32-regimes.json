@@ -1,0 +1,494 @@
+{
+  "schema": "minimax-client-regime-v1",
+  "full_window_frontiers": [
+    32,
+    288
+  ],
+  "guard_steps": 8,
+  "guard_note": "Heuristic exclusion by decision ordinal, not a kernel or Nsight boundary.",
+  "transition_duration_note": "Seconds per rank; maximum is a rank-local duration, not a measured client stall.",
+  "excluded_d_ordinal_ranges": [
+    [
+      161,
+      176
+    ]
+  ],
+  "remaining_d_ordinal_ranges": [
+    [
+      33,
+      160
+    ],
+    [
+      177,
+      288
+    ]
+  ],
+  "expected_ranks": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "arms": {
+    "D": {
+      "full_window_including_management": {
+        "whole_window_seconds": 11.797747117,
+        "whole_window_metric_kind": "nominal_cohort_progress",
+        "nominal_progress_tokens": 8192,
+        "whole_window_tokens_s": 694.3698588178511,
+        "actual_window_received_tokens": 8192,
+        "actual_window_received_tokens_s": 694.3698588178511,
+        "per_request_tpot_sample_count": 32,
+        "per_request_tpot_p50_ms": 46.08388802539062,
+        "per_request_tpot_p95_ms": 46.08889319707031,
+        "batch": 32,
+        "warm": 32,
+        "steps": 256,
+        "measured_coalesced_updates": 0,
+        "coalesced_interior_boundaries": 0,
+        "observed_request_intervals": 8192,
+        "expected_request_intervals": 8192,
+        "request_itl_p50_ms": 44.6134195,
+        "request_itl_p95_ms": 50.79046965,
+        "wave_frontiers_complete": true,
+        "wave_tpot_p50_ms": 44.736084500000004,
+        "wave_tpot_p95_ms": 48.43839575,
+        "mean_wave_tpot_ms": 46.08494967578125
+      },
+      "management_events": [
+        {
+          "decision_step": 168,
+          "occurrence": 1,
+          "effective_d_ordinal": 169,
+          "reason": "offload to level 5",
+          "reasons_observed": [
+            "offload to level 5"
+          ],
+          "rank_seconds": {
+            "0": 0.336012,
+            "1": 0.340068,
+            "2": 0.339468,
+            "3": 0.338831
+          },
+          "rank_status": {
+            "0": "committed",
+            "1": "committed",
+            "2": "committed",
+            "3": "committed"
+          },
+          "rank_evidence_complete": true,
+          "missing_ranks": [],
+          "decisions_agree": true,
+          "max_observed_rank_seconds": 0.340068,
+          "max_rank_seconds": 0.340068,
+          "excluded_d_ordinals": [
+            161,
+            176
+          ]
+        },
+        {
+          "decision_step": 304,
+          "occurrence": 1,
+          "effective_d_ordinal": 305,
+          "reason": "grow",
+          "reasons_observed": [
+            "grow"
+          ],
+          "rank_seconds": {
+            "0": 0.069213,
+            "1": 0.068359,
+            "2": 0.068145,
+            "3": 0.066446
+          },
+          "rank_status": {
+            "0": "committed",
+            "1": "committed",
+            "2": "committed",
+            "3": "committed"
+          },
+          "rank_evidence_complete": true,
+          "missing_ranks": [],
+          "decisions_agree": true,
+          "max_observed_rank_seconds": 0.069213,
+          "max_rank_seconds": 0.069213,
+          "excluded_d_ordinals": null
+        }
+      ],
+      "guard_excluded_windows": [
+        {
+          "start_frontier_d_ordinal": 32,
+          "end_frontier_d_ordinal": 160,
+          "cadence": {
+            "whole_window_seconds": 5.422791019,
+            "whole_window_metric_kind": "nominal_cohort_progress",
+            "nominal_progress_tokens": 4096,
+            "whole_window_tokens_s": 755.3306010961364,
+            "actual_window_received_tokens": 4096,
+            "actual_window_received_tokens_s": 755.3306010961364,
+            "per_request_tpot_sample_count": 32,
+            "per_request_tpot_p50_ms": 42.35997547265625,
+            "per_request_tpot_p95_ms": 42.37312421835937,
+            "batch": 32,
+            "warm": 32,
+            "steps": 128,
+            "measured_coalesced_updates": 0,
+            "coalesced_interior_boundaries": 0,
+            "observed_request_intervals": 4096,
+            "expected_request_intervals": 4096,
+            "request_itl_p50_ms": 42.226397000000006,
+            "request_itl_p95_ms": 46.439854249999996,
+            "wave_frontiers_complete": true,
+            "wave_tpot_p50_ms": 42.380325,
+            "wave_tpot_p95_ms": 44.469377099999996,
+            "mean_wave_tpot_ms": 42.3655548359375
+          },
+          "offloaded_layers": 32,
+          "layer_state_changes_inside": []
+        },
+        {
+          "start_frontier_d_ordinal": 176,
+          "end_frontier_d_ordinal": 288,
+          "cadence": {
+            "whole_window_seconds": 5.292884429,
+            "whole_window_metric_kind": "nominal_cohort_progress",
+            "nominal_progress_tokens": 3584,
+            "whole_window_tokens_s": 677.1355105286392,
+            "actual_window_received_tokens": 3584,
+            "actual_window_received_tokens_s": 677.1355105286392,
+            "per_request_tpot_sample_count": 32,
+            "per_request_tpot_p50_ms": 47.26320591964286,
+            "per_request_tpot_p95_ms": 47.271483216071424,
+            "batch": 32,
+            "warm": 176,
+            "steps": 112,
+            "measured_coalesced_updates": 0,
+            "coalesced_interior_boundaries": 0,
+            "observed_request_intervals": 3584,
+            "expected_request_intervals": 3584,
+            "request_itl_p50_ms": 47.363342,
+            "request_itl_p95_ms": 51.326252849999996,
+            "wave_frontiers_complete": true,
+            "wave_tpot_p50_ms": 47.145983,
+            "wave_tpot_p95_ms": 48.9142483,
+            "mean_wave_tpot_ms": 47.2578966875
+          },
+          "offloaded_layers": 40,
+          "layer_state_changes_inside": []
+        }
+      ],
+      "pooled_guard_excluded_windows": {
+        "window_count": 2,
+        "steps": 240,
+        "whole_window_seconds": 10.715675447999999,
+        "mean_wave_tpot_ms": 44.64864769999999,
+        "nominal_progress_tokens": 7680,
+        "nominal_progress_tokens_s": 716.7070370196229,
+        "actual_received_tokens": 7680,
+        "actual_received_tokens_s": 716.7070370196229
+      },
+      "run_directory": "minimax4-marlin-indexvmm32-i77bru79"
+    },
+    "E": {
+      "full_window_including_management": {
+        "whole_window_seconds": 11.926486134,
+        "whole_window_metric_kind": "nominal_cohort_progress",
+        "nominal_progress_tokens": 8192,
+        "whole_window_tokens_s": 686.8745670735544,
+        "actual_window_received_tokens": 8192,
+        "actual_window_received_tokens_s": 686.8745670735544,
+        "per_request_tpot_sample_count": 32,
+        "per_request_tpot_p50_ms": 46.58126226171875,
+        "per_request_tpot_p95_ms": 46.59264020703125,
+        "batch": 32,
+        "warm": 32,
+        "steps": 256,
+        "measured_coalesced_updates": 0,
+        "coalesced_interior_boundaries": 0,
+        "observed_request_intervals": 8192,
+        "expected_request_intervals": 8192,
+        "request_itl_p50_ms": 45.0003065,
+        "request_itl_p95_ms": 51.633236000000004,
+        "wave_frontiers_complete": true,
+        "wave_tpot_p50_ms": 46.081517500000004,
+        "wave_tpot_p95_ms": 49.49206925,
+        "mean_wave_tpot_ms": 46.587836460937496
+      },
+      "management_events": [
+        {
+          "decision_step": 168,
+          "occurrence": 1,
+          "effective_d_ordinal": 169,
+          "reason": "offload to level 5",
+          "reasons_observed": [
+            "offload to level 5"
+          ],
+          "rank_seconds": {
+            "0": 0.306782,
+            "1": 0.332018,
+            "2": 0.318136,
+            "3": 0.317803
+          },
+          "rank_status": {
+            "0": "committed",
+            "1": "committed",
+            "2": "committed",
+            "3": "committed"
+          },
+          "rank_evidence_complete": true,
+          "missing_ranks": [],
+          "decisions_agree": true,
+          "max_observed_rank_seconds": 0.332018,
+          "max_rank_seconds": 0.332018,
+          "excluded_d_ordinals": [
+            161,
+            176
+          ]
+        }
+      ],
+      "guard_excluded_windows": [
+        {
+          "start_frontier_d_ordinal": 32,
+          "end_frontier_d_ordinal": 160,
+          "cadence": {
+            "whole_window_seconds": 5.466676248,
+            "whole_window_metric_kind": "nominal_cohort_progress",
+            "nominal_progress_tokens": 4096,
+            "whole_window_tokens_s": 749.2669794554844,
+            "actual_window_received_tokens": 4096,
+            "actual_window_received_tokens_s": 749.2669794554844,
+            "per_request_tpot_sample_count": 32,
+            "per_request_tpot_p50_ms": 42.700669628906255,
+            "per_request_tpot_p95_ms": 42.717298660546874,
+            "batch": 32,
+            "warm": 32,
+            "steps": 128,
+            "measured_coalesced_updates": 0,
+            "coalesced_interior_boundaries": 0,
+            "observed_request_intervals": 4096,
+            "expected_request_intervals": 4096,
+            "request_itl_p50_ms": 42.5207865,
+            "request_itl_p95_ms": 46.9257655,
+            "wave_frontiers_complete": true,
+            "wave_tpot_p50_ms": 42.402561000000006,
+            "wave_tpot_p95_ms": 46.11516685,
+            "mean_wave_tpot_ms": 42.7084081875
+          },
+          "offloaded_layers": 32,
+          "layer_state_changes_inside": []
+        },
+        {
+          "start_frontier_d_ordinal": 176,
+          "end_frontier_d_ordinal": 288,
+          "cadence": {
+            "whole_window_seconds": 5.352963728,
+            "whole_window_metric_kind": "nominal_cohort_progress",
+            "nominal_progress_tokens": 3584,
+            "whole_window_tokens_s": 669.5356408363094,
+            "actual_window_received_tokens": 3584,
+            "actual_window_received_tokens_s": 669.5356408363094,
+            "per_request_tpot_sample_count": 32,
+            "per_request_tpot_p50_ms": 47.78853386160714,
+            "per_request_tpot_p95_ms": 47.81628471250001,
+            "batch": 32,
+            "warm": 176,
+            "steps": 112,
+            "measured_coalesced_updates": 0,
+            "coalesced_interior_boundaries": 0,
+            "observed_request_intervals": 3584,
+            "expected_request_intervals": 3584,
+            "request_itl_p50_ms": 47.8661125,
+            "request_itl_p95_ms": 52.06454615,
+            "wave_frontiers_complete": true,
+            "wave_tpot_p50_ms": 47.7402595,
+            "wave_tpot_p95_ms": 49.55017255,
+            "mean_wave_tpot_ms": 47.794318999999994
+          },
+          "offloaded_layers": 40,
+          "layer_state_changes_inside": []
+        }
+      ],
+      "pooled_guard_excluded_windows": {
+        "window_count": 2,
+        "steps": 240,
+        "whole_window_seconds": 10.819639976,
+        "mean_wave_tpot_ms": 45.081833233333334,
+        "nominal_progress_tokens": 7680,
+        "nominal_progress_tokens_s": 709.8202913438605,
+        "actual_received_tokens": 7680,
+        "actual_received_tokens_s": 709.8202913438605
+      },
+      "run_directory": "minimax4-marlin-indexvmm32-i77bru79"
+    },
+    "B": {
+      "full_window_including_management": {
+        "whole_window_seconds": 14.049388151,
+        "whole_window_metric_kind": "nominal_cohort_progress",
+        "nominal_progress_tokens": 8192,
+        "whole_window_tokens_s": 583.0858904283966,
+        "actual_window_received_tokens": 8192,
+        "actual_window_received_tokens_s": 583.0858904283966,
+        "per_request_tpot_sample_count": 32,
+        "per_request_tpot_p50_ms": 54.8733901953125,
+        "per_request_tpot_p95_ms": 54.8839775609375,
+        "batch": 32,
+        "warm": 32,
+        "steps": 256,
+        "measured_coalesced_updates": 0,
+        "coalesced_interior_boundaries": 0,
+        "observed_request_intervals": 8192,
+        "expected_request_intervals": 8192,
+        "request_itl_p50_ms": 54.6998045,
+        "request_itl_p95_ms": 60.76022285,
+        "wave_frontiers_complete": true,
+        "wave_tpot_p50_ms": 55.416920000000005,
+        "wave_tpot_p95_ms": 59.138355000000004,
+        "mean_wave_tpot_ms": 54.880422464843754
+      },
+      "management_events": [],
+      "guard_excluded_windows": [
+        {
+          "start_frontier_d_ordinal": 32,
+          "end_frontier_d_ordinal": 160,
+          "cadence": {
+            "whole_window_seconds": 6.784639653,
+            "whole_window_metric_kind": "nominal_cohort_progress",
+            "nominal_progress_tokens": 4096,
+            "whole_window_tokens_s": 603.7166613836079,
+            "actual_window_received_tokens": 4096,
+            "actual_window_received_tokens_s": 603.7166613836079,
+            "per_request_tpot_sample_count": 32,
+            "per_request_tpot_p50_ms": 52.999100859375,
+            "per_request_tpot_p95_ms": 53.00955906367187,
+            "batch": 32,
+            "warm": 32,
+            "steps": 128,
+            "measured_coalesced_updates": 0,
+            "coalesced_interior_boundaries": 0,
+            "observed_request_intervals": 4096,
+            "expected_request_intervals": 4096,
+            "request_itl_p50_ms": 52.578162500000005,
+            "request_itl_p95_ms": 58.56058324999999,
+            "wave_frontiers_complete": true,
+            "wave_tpot_p50_ms": 52.586387,
+            "wave_tpot_p95_ms": 57.771136,
+            "mean_wave_tpot_ms": 53.0049972890625
+          }
+        },
+        {
+          "start_frontier_d_ordinal": 176,
+          "end_frontier_d_ordinal": 288,
+          "cadence": {
+            "whole_window_seconds": 6.355586733,
+            "whole_window_metric_kind": "nominal_cohort_progress",
+            "nominal_progress_tokens": 3584,
+            "whole_window_tokens_s": 563.9133176156437,
+            "actual_window_received_tokens": 3584,
+            "actual_window_received_tokens_s": 563.9133176156437,
+            "per_request_tpot_sample_count": 32,
+            "per_request_tpot_p50_ms": 56.740008424107145,
+            "per_request_tpot_p95_ms": 56.770172244196424,
+            "batch": 32,
+            "warm": 176,
+            "steps": 112,
+            "measured_coalesced_updates": 0,
+            "coalesced_interior_boundaries": 0,
+            "observed_request_intervals": 3584,
+            "expected_request_intervals": 3584,
+            "request_itl_p50_ms": 56.5268945,
+            "request_itl_p95_ms": 61.745260650000006,
+            "wave_frontiers_complete": true,
+            "wave_tpot_p50_ms": 56.598124999999996,
+            "wave_tpot_p95_ms": 59.455791850000004,
+            "mean_wave_tpot_ms": 56.74631011607143
+          }
+        }
+      ],
+      "pooled_guard_excluded_windows": {
+        "window_count": 2,
+        "steps": 240,
+        "whole_window_seconds": 13.140226386,
+        "mean_wave_tpot_ms": 54.750943275000004,
+        "nominal_progress_tokens": 7680,
+        "nominal_progress_tokens_s": 584.4648162365381,
+        "actual_received_tokens": 7680,
+        "actual_received_tokens_s": 584.4648162365381
+      },
+      "run_directory": "minimax4-marlin-native32-wda_a7w_"
+    }
+  },
+  "methodology": {
+    "comparison": "same SSE frontier spans; report each fixed D/E offload level separately",
+    "guard": "8 steps before and after union of D/E management events; heuristic, Nsight precise boundary pending",
+    "baseline_C": "native paging/spill cost retained, not filtered out as per-layer policy cutovers",
+    "pooled_warning": "pooled guard-excluded windows may contain multiple distinct layer levels; not a single fixed-level steady result",
+    "accuracy": "independent same-backend native prefill verification pending; outputs diverge; diagnostic only",
+    "source_sha256": "dab6b45b52b7521b426b60e66cd87d01f6cfadd06cb7ff644f877503675efac3"
+  },
+  "approximate_references": {
+    "C31": {
+      "batch": 31,
+      "run_directory": "minimax-c4-native31-tailfix-8crn04fn",
+      "matched_B32": false,
+      "reason": "first31 of B32 cohort; C32 native capacity unestablished because staged full-wave admission stalled",
+      "same_frontier_windows": [
+        {
+          "start_frontier_d_ordinal": 32,
+          "end_frontier_d_ordinal": 160,
+          "cadence": {
+            "whole_window_seconds": 3.077410171,
+            "whole_window_metric_kind": "nominal_cohort_progress",
+            "nominal_progress_tokens": 3968,
+            "whole_window_tokens_s": 1289.3958814435855,
+            "actual_window_received_tokens": 3991,
+            "actual_window_received_tokens_s": 1296.869698296711,
+            "per_request_tpot_sample_count": 31,
+            "per_request_tpot_p50_ms": 24.040008390625,
+            "per_request_tpot_p95_ms": 24.046413589843752,
+            "batch": 31,
+            "warm": 32,
+            "steps": 128,
+            "measured_coalesced_updates": 0,
+            "coalesced_interior_boundaries": 0,
+            "observed_request_intervals": 3968,
+            "expected_request_intervals": 3968,
+            "request_itl_p50_ms": 23.742935,
+            "request_itl_p95_ms": 26.12812245,
+            "wave_frontiers_complete": true,
+            "wave_tpot_p50_ms": 23.699120999999998,
+            "wave_tpot_p95_ms": 25.606386999999998,
+            "mean_wave_tpot_ms": 24.0422669609375
+          }
+        },
+        {
+          "start_frontier_d_ordinal": 176,
+          "end_frontier_d_ordinal": 288,
+          "cadence": {
+            "whole_window_seconds": 2.646142256,
+            "whole_window_metric_kind": "nominal_cohort_progress",
+            "nominal_progress_tokens": 3472,
+            "whole_window_tokens_s": 1312.0987702484276,
+            "actual_window_received_tokens": 3500,
+            "actual_window_received_tokens_s": 1322.6802119439794,
+            "per_request_tpot_sample_count": 31,
+            "per_request_tpot_p50_ms": 23.61997274107143,
+            "per_request_tpot_p95_ms": 23.629343709821427,
+            "batch": 31,
+            "warm": 176,
+            "steps": 112,
+            "measured_coalesced_updates": 0,
+            "coalesced_interior_boundaries": 0,
+            "observed_request_intervals": 3472,
+            "expected_request_intervals": 3472,
+            "request_itl_p50_ms": 23.334332,
+            "request_itl_p95_ms": 25.243880899999997,
+            "wave_frontiers_complete": true,
+            "wave_tpot_p50_ms": 23.1546335,
+            "wave_tpot_p95_ms": 24.670918,
+            "mean_wave_tpot_ms": 23.626270142857145
+          }
+        }
+      ],
+      "native_paging_cost_retained": true
+    }
+  }
+}

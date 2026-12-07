@@ -1,0 +1,114 @@
+{
+  "schema": "minimax-arrival-curves-v1",
+  "identity": {
+    "source_bank_sha256": "fde691aa2ce1279bc8a72facbef3e4ff6e7739f2184bd2e88ca993fe9bfae4b8",
+    "capsule_sha256": "9e51039e9a8606f487f08c87911d2276e692353aa117f1aa9d4c99b474e682b8",
+    "wave_identity": "c1ea311fde2b1789f6e0ebc8772974365cc505a6b3d828d741664a11dba8ced6",
+    "fixed_kv_budget_bytes": 43352326144,
+    "graph_buckets": [
+      1,
+      2,
+      4,
+      8,
+      12,
+      16,
+      24,
+      32,
+      40,
+      48,
+      56,
+      64
+    ],
+    "warmup_s": 360,
+    "measured_s": 120,
+    "drain_s": 600,
+    "pin_arrival_staging": true,
+    "pinned_source_bank_bytes_per_rank": 20470210560,
+    "contiguous_arrival_copy": true,
+    "cpu_main_copy_max_runs": 64,
+    "async_cpu_main": true,
+    "arrival_http_workers": 1024,
+    "receiver_pins": {
+      "decode.py": "6c6f6059076db1d8533c3f2e4f69b1fd1c798a1f71ca8ba976e5880aa8a05d9c",
+      "file_handoff.py": "b56427a515b3d792a92fb51f992359483bd64121ff7cc0be1f0fd711525b0e96",
+      "import_wave.py": "971728a0a444888b4e3f3989c63eccbd3e7e2112e7acfaf18a8cd2134b944444",
+      "import_replay.py": "84e5e96e9d76c35d75462c4f4ad61634869bf19c10436ad2e07be72bd0fbdaa2"
+    },
+    "tp_size": "8",
+    "max_running_requests": 64
+  },
+  "points": [
+    {
+      "arm": "A",
+      "target_rps": 1.6,
+      "status": "overload",
+      "steady_tokens_s": null,
+      "observed_tokens_s": 791.6416666666667,
+      "reasons": [
+        "overload_queue_growth"
+      ],
+      "realized_offloaded_layers": 0,
+      "policy_pair_sha256": null,
+      "annotations": []
+    },
+    {
+      "arm": "A",
+      "target_rps": 1.75,
+      "status": "overload",
+      "steady_tokens_s": null,
+      "observed_tokens_s": 788.5916666666667,
+      "reasons": [
+        "overload_queue_growth",
+        "completion_rate_differs_from_arrivals"
+      ],
+      "realized_offloaded_layers": 0,
+      "policy_pair_sha256": null,
+      "annotations": []
+    },
+    {
+      "arm": "A",
+      "target_rps": 2.0,
+      "status": "overload",
+      "steady_tokens_s": null,
+      "observed_tokens_s": 787.75,
+      "reasons": [
+        "overload_queue_growth",
+        "completion_rate_differs_from_arrivals"
+      ],
+      "realized_offloaded_layers": 0,
+      "policy_pair_sha256": null,
+      "annotations": []
+    }
+  ],
+  "numerical_scope": "performance-only; strict numerical parity is unresolved",
+  "comparison_scope": "independent_resident_capacity",
+  "selection_contrast": false,
+  "resident_budget_evidence": [
+    {
+      "fixed_profile_target_bytes": 43352326144,
+      "resolved_token_capacity_per_rank": [
+        940800,
+        940800,
+        940800,
+        940800,
+        940800,
+        940800,
+        940800,
+        940800
+      ],
+      "resolved_max_running_requests_per_rank": [
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64
+      ]
+    }
+  ],
+  "status_counts": {
+    "overload": 3
+  }
+}

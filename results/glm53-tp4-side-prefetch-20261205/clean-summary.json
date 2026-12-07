@@ -1,0 +1,22 @@
+{
+  "model": "GLM-5.3-W4A8, 14 layers",
+  "gpu": "A100",
+  "tp": 4,
+  "numa_node": 0,
+  "concurrency": 4,
+  "output_batch_verified": 4,
+  "configured_graph_bucket": 4,
+  "async_scheduling": false,
+  "prompt_length_range_tokens": [5731, 8321],
+  "decode_tokens_per_request": 160,
+  "measurement_ordinals": [32, 128],
+  "gpu_kv_bytes_per_rank": 805306368,
+  "shared_host_pool_gib": 8,
+  "offload_layers": [4, 5, 8, 9, 12, 13],
+  "matching_generated_tokens_per_pair": 640,
+  "runs": [
+    {"arm": "side", "step_p50_ms": 11.005364, "step_p95_ms": 12.625465, "decode_tokens_s": 355.9653, "host_only_history": true},
+    {"arm": "serial", "step_p50_ms": 10.965061, "step_p95_ms": 12.129112, "decode_tokens_s": 362.8722, "host_only_history": true},
+    {"arm": "hma_all_pages_resident", "step_p50_ms": 10.4082, "step_p95_ms": 12.1022, "decode_tokens_s": 381.82, "host_only_history": false}
+  ]
+}

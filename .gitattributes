@@ -1,2 +1,3 @@
 # The launcher pins this legacy adapter's exact bytes, including CRLF.
 runtime/compat/minimax_sm80.py -text
+runtime/generated_route/hisparse_route.cuh text eol=lf

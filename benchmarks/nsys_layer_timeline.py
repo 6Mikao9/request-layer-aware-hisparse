@@ -14,16 +14,20 @@ Per step and rank:
 * whole step: first kernel start to last kernel end of the replay, gaps included. The bottleneck rank of a step
   has the longest whole step; its own per-layer timeline explains that step (per-layer maxima of different ranks
   are never added up).
-* layer j ends at the j-th layer-end kernel. Since the previous one: read-path (swap) kernel time, its exposed part
-  (no other kernel of the replay running), read or attention start to layer end, and the period (one full decoder
-  layer). The period is also split exclusively into swap, attention (with the layer end), collective, other
-  kernels and idle; an instant with several kernels counts once, for the first of these, so the parts add up.
+* Each period ends at a sparse attention merge. The metrics cover read-path
+  (swap) kernel time, the part with no other kernel running, and the span from
+  read or attention start to merge completion. The merge-to-merge period is
+  split exclusively into swap, attention (including merge), collective, other
+  kernels and idle. Overlapping kernels are counted once in that order.
 * collective: union of NCCL and custom all-reduce kernels. The k-th collective of a step is one synchronization of
   all ranks: they leave it together, so a rank's TP wait is its kernel time above the shortest one, that of the
   last rank to arrive. The critical rank of a step waited least in total; that of a layer waited least at the
   collectives of its period.
 
 A schema or kernel-count mismatch gives reasons and null fields, never a guess.
+For MiniMax, these periods end at the sparse attention merge. The legacy
+`layer_us` field measures a merge-delimited period across model-layer
+boundaries. It cannot measure decoder-layer or self-attention module latency.
 """
 import argparse
 import itertools
@@ -246,6 +250,7 @@ def analyze(database, *, layers, tp_size, profile=None):
     for row, counts in zip(critical_layers or [], layer_critical):
         row["critical_ranks"] = dict(sorted(counts.items()))
     return dict(status="fail" if reasons else "pass", reasons=reasons, export_schema=schema, tp_size=tp_size,
+                layer_period_scope="Sparse attention merge-delimited periods; layer_us is not decoder-layer latency.",
                 steps=steps, layer_ids=list(layers), ranks=summaries,
                 bottleneck=dict(whole_step_us=_percentiles(run["whole"] for run in slowest), layers=per_layer(slowest)),
                 critical=None if not paired else dict(whole_step_us=_percentiles(run["whole"] for run in chosen),

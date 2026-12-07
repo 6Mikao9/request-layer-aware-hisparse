@@ -685,11 +685,11 @@ def _placement(kv):
     return placement
 
 
-def _patch(state, owner, name, hook):
+def _patch(state, owner, name, hook, *, native_wrapper=None):
     """Replace one pinned symbol after checking nobody else did; records it for uninstall."""
     current = owner.__dict__.get(name) if isinstance(owner, type) else getattr(owner, name)
     module = owner.__module__ if isinstance(owner, type) else owner.__name__
-    if current is None or getattr(current, "__module__", None) != module or hasattr(current, "__wrapped__"):
+    if current is None or getattr(current, "__module__", None) != module or (hasattr(current, "__wrapped__") and current is not native_wrapper):
         raise RuntimeError(f"Another hook already replaced {module}.{name}; refusing to stack hooks")
     state["patched"].append((owner, name, current, hook))
     setattr(owner, name, functools.update_wrapper(hook, current) if callable(hook) and callable(current) else hook)

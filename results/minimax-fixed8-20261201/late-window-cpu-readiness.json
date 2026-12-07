@@ -1,0 +1,44 @@
+{
+  "schema": "minimax-late-window-cpu-readiness-v1",
+  "prepared_utc": "2026-12-01T02:22:06.2214144Z",
+  "execution": "local_CPU_only",
+  "new_gpu_runs": 0,
+  "gpu_verified": false,
+  "fixed_image_verified": false,
+  "warm_steps": 415,
+  "steps": 96,
+  "measured_decode_ordinals": [
+    416,
+    511
+  ],
+  "lookahead_ordinal": 512,
+  "timing_end_boundary": "pre_forward_lookahead",
+  "historical_defaults": {
+    "warm_steps": 32,
+    "steps": 256
+  },
+  "tests": {
+    "skipped_reason": "MINIMAX_RELEASE_INSPECTION unset; frozen release command integration requires that archive",
+    "passed": 112,
+    "subtests": 7,
+    "skipped": 1
+  },
+  "source_sha256": {
+    "benchmarks/minimax_steady_window.py": "9ab37a6e72379d869998e2f75d6bc21affa9ecc62b74c5d06261cd059a013d5c",
+    "benchmarks/minimax_pd_steady.py": "835e209d0bd16d113b50240f695e3e288ae53b982b50d6441ee7499ab04f4b35",
+    "benchmarks/minimax_window_residency.py": "012d7702ae4e68f2178cdee24b98b71f8867ae55cac3e8cc9c906372556aaf83",
+    "benchmarks/minimax_fixed_d_teacher.py": "443aefa6a76335f3f5937cb900c4196d434e1eaf50748dee081c49ece211e506",
+    "benchmarks/minimax_arrival_run.py": "2cff52a50e7ccd50140137d2c28de535603e4c71ace8294ceb757610fdf5081e",
+    "benchmarks/plot_minimax_arrival_curves.py": "121a628a81b6c17adb3a01b6628aef7821886962d9c49ff8b0b590901b0a93cf",
+    "benchmarks/test_minimax_late_window.py": "d784fb4c4d0ad524fdc9bed0cedd919dedf5b1964feec44f139ba58639f3bcc5",
+    "benchmarks/test_minimax_window_residency.py": "5c25cbf005e29fa71468d87621187aef991adc8d46a5a036bc84f4234c632617",
+    "benchmarks/test_plot_minimax_arrival_curves.py": "2688713b1a7808ab27a1f38e2d099eae1384e3a9a853ceaedeb153d0c14ad5b3"
+  },
+  "qualification_notes": [
+    "No new GPU timing or numerical parity result.",
+    "Placement trace alone does not establish timing stationarity.",
+    "D512 pre-forward management may enter timing; lookahead_boundary_management_possible is separate.",
+    "A/D/R formal arrival points now use the same independent intake/drain/rank evidence reconstruction.",
+    "Completed runs and teacher-prepared-v5 remain frozen and unchanged."
+  ]
+}

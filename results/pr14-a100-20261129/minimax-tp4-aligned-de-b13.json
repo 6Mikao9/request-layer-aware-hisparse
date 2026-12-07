@@ -1,0 +1,641 @@
+{
+  "schema": "minimax-sglang-clean-window-v1",
+  "runs": [
+    {
+      "run": 1,
+      "arm": "D",
+      "batch": 13,
+      "tp": 4,
+      "wave_identity": "d1ff22af02c47e0544bc6e9b7a87238a3b3cc30b27c0970de75dc842ad11efdb",
+      "ordered_input_identity": "99d11cbdb9eb5a2bd813a9109b0852d97a0edf2459c3ec385ac3cb88f327dd9a",
+      "ordered_prompt_lengths": [
+        10982,
+        8409,
+        8841,
+        10036,
+        9444,
+        10020,
+        10267,
+        8423,
+        8730,
+        9744,
+        12087,
+        9068,
+        11549
+      ],
+      "summary_kind": "complete.json",
+      "cadence": {
+        "whole_window_seconds": 6.307075639,
+        "whole_window_metric_kind": "nominal_cohort_progress",
+        "nominal_progress_tokens": 3328,
+        "whole_window_tokens_s": 527.6613426706361,
+        "actual_window_received_tokens": 3328,
+        "actual_window_received_tokens_s": 527.6613426706361,
+        "per_request_tpot_sample_count": 13,
+        "per_request_tpot_p50_ms": 24.6350709296875,
+        "per_request_tpot_p95_ms": 24.63762960078125,
+        "batch": 13,
+        "warm": 32,
+        "steps": 256,
+        "measured_coalesced_updates": 0,
+        "coalesced_interior_boundaries": 0,
+        "observed_request_intervals": 3328,
+        "expected_request_intervals": 3328,
+        "request_itl_p50_ms": 24.548994,
+        "request_itl_p95_ms": 26.6366195,
+        "wave_frontiers_complete": true,
+        "wave_tpot_p50_ms": 24.6851545,
+        "wave_tpot_p95_ms": 25.7763845,
+        "whole_window_wave_tpot_ms": 24.63701421484375
+      },
+      "cuda_max_rank_step_ms": 24.630903244018555,
+      "cuda_nominal_tokens_s": 527.7922563865765,
+      "graph": {
+        "actual_batch": 13,
+        "decode_outputs_per_request": 512,
+        "native_overlap": true,
+        "verified_imports": 52,
+        "returned_per_rank": [
+          513,
+          513,
+          513,
+          513
+        ],
+        "timed_first_graph": 33,
+        "timed_last_graph": 288
+      },
+      "placement": {
+        "batch": 13,
+        "placement": "all-resident",
+        "import_placement": "all-resident",
+        "first_decode": "all-resident",
+        "first_mixed_ordinal": null,
+        "ranks_first_mixed": [],
+        "highest_offload_rank_at_first_mixed": null,
+        "steady_states": [
+          "all-resident"
+        ],
+        "scope": "all-rank committed GPU layer modes",
+        "import_state": {
+          "ordinal": 0,
+          "level": 0,
+          "fill_pending": false,
+          "offloaded_layers": [],
+          "offloaded_units": 0,
+          "total_units": 60
+        },
+        "first_decode_state": {
+          "ordinal": 1,
+          "level": 0,
+          "fill_pending": false,
+          "offloaded_layers": [],
+          "offloaded_units": 0,
+          "total_units": 60
+        },
+        "committed_changes": [],
+        "complete_through": 512,
+        "measured_window": {
+          "first": 33,
+          "last": 288,
+          "kind": "homogeneous-resident",
+          "segments": [
+            {
+              "first": 33,
+              "last": 288,
+              "level": 0,
+              "offloaded_layers": [],
+              "offloaded_units": 0,
+              "total_units": 60
+            }
+          ]
+        }
+      },
+      "capacity_at_release": [
+        {
+          "page_size": 128,
+          "profiled_physical_main_rows": 145024,
+          "main_physical_bytes": 4458545152,
+          "main_mapped_bytes": 4278190080,
+          "logical_capacity_rows": 290048,
+          "logical_main_payload_bytes": 8910274560,
+          "active_hot_rows": 145024,
+          "active_logical_rows": 139136,
+          "active_level": 0,
+          "index_device_bytes": 4457103360,
+          "host_capacity_rows": 290176,
+          "host_main_bytes": 8914206720,
+          "effective_host_ratio": 2,
+          "device_main_and_index_bytes": 8915648512
+        },
+        {
+          "page_size": 128,
+          "profiled_physical_main_rows": 145024,
+          "main_physical_bytes": 4458545152,
+          "main_mapped_bytes": 4278190080,
+          "logical_capacity_rows": 290048,
+          "logical_main_payload_bytes": 8910274560,
+          "active_hot_rows": 145024,
+          "active_logical_rows": 139136,
+          "active_level": 0,
+          "index_device_bytes": 4457103360,
+          "host_capacity_rows": 290176,
+          "host_main_bytes": 8914206720,
+          "effective_host_ratio": 2,
+          "device_main_and_index_bytes": 8915648512
+        },
+        {
+          "page_size": 128,
+          "profiled_physical_main_rows": 145024,
+          "main_physical_bytes": 4458545152,
+          "main_mapped_bytes": 4278190080,
+          "logical_capacity_rows": 290048,
+          "logical_main_payload_bytes": 8910274560,
+          "active_hot_rows": 145024,
+          "active_logical_rows": 139136,
+          "active_level": 0,
+          "index_device_bytes": 4457103360,
+          "host_capacity_rows": 290176,
+          "host_main_bytes": 8914206720,
+          "effective_host_ratio": 2,
+          "device_main_and_index_bytes": 8915648512
+        },
+        {
+          "page_size": 128,
+          "profiled_physical_main_rows": 145024,
+          "main_physical_bytes": 4458545152,
+          "main_mapped_bytes": 4278190080,
+          "logical_capacity_rows": 290048,
+          "logical_main_payload_bytes": 8910274560,
+          "active_hot_rows": 145024,
+          "active_logical_rows": 139136,
+          "active_level": 0,
+          "index_device_bytes": 4457103360,
+          "host_capacity_rows": 290176,
+          "host_main_bytes": 8914206720,
+          "effective_host_ratio": 2,
+          "device_main_and_index_bytes": 8915648512
+        }
+      ],
+      "capacity_at_end": [
+        {
+          "page_size": 128,
+          "profiled_physical_main_rows": 145024,
+          "main_physical_bytes": 4458545152,
+          "main_mapped_bytes": 4278190080,
+          "logical_capacity_rows": 290048,
+          "logical_main_payload_bytes": 8910274560,
+          "active_hot_rows": 65792,
+          "active_logical_rows": 139136,
+          "active_level": 0,
+          "index_device_bytes": 4457103360,
+          "host_capacity_rows": 290176,
+          "host_main_bytes": 8914206720,
+          "effective_host_ratio": 2,
+          "device_main_and_index_bytes": 8915648512
+        },
+        {
+          "page_size": 128,
+          "profiled_physical_main_rows": 145024,
+          "main_physical_bytes": 4458545152,
+          "main_mapped_bytes": 4278190080,
+          "logical_capacity_rows": 290048,
+          "logical_main_payload_bytes": 8910274560,
+          "active_hot_rows": 65792,
+          "active_logical_rows": 139136,
+          "active_level": 0,
+          "index_device_bytes": 4457103360,
+          "host_capacity_rows": 290176,
+          "host_main_bytes": 8914206720,
+          "effective_host_ratio": 2,
+          "device_main_and_index_bytes": 8915648512
+        },
+        {
+          "page_size": 128,
+          "profiled_physical_main_rows": 145024,
+          "main_physical_bytes": 4458545152,
+          "main_mapped_bytes": 4278190080,
+          "logical_capacity_rows": 290048,
+          "logical_main_payload_bytes": 8910274560,
+          "active_hot_rows": 65792,
+          "active_logical_rows": 139136,
+          "active_level": 0,
+          "index_device_bytes": 4457103360,
+          "host_capacity_rows": 290176,
+          "host_main_bytes": 8914206720,
+          "effective_host_ratio": 2,
+          "device_main_and_index_bytes": 8915648512
+        },
+        {
+          "page_size": 128,
+          "profiled_physical_main_rows": 145024,
+          "main_physical_bytes": 4458545152,
+          "main_mapped_bytes": 4278190080,
+          "logical_capacity_rows": 290048,
+          "logical_main_payload_bytes": 8910274560,
+          "active_hot_rows": 65792,
+          "active_logical_rows": 139136,
+          "active_level": 0,
+          "index_device_bytes": 4457103360,
+          "host_capacity_rows": 290176,
+          "host_main_bytes": 8914206720,
+          "effective_host_ratio": 2,
+          "device_main_and_index_bytes": 8915648512
+        }
+      ],
+      "gpu_clocks": {
+        "0": {
+          "samples": 25,
+          "sm_mhz": [
+            1410,
+            1410
+          ],
+          "memory_mhz": [
+            1593,
+            1593
+          ]
+        },
+        "1": {
+          "samples": 25,
+          "sm_mhz": [
+            1410,
+            1410
+          ],
+          "memory_mhz": [
+            1593,
+            1593
+          ]
+        },
+        "2": {
+          "samples": 25,
+          "sm_mhz": [
+            1410,
+            1410
+          ],
+          "memory_mhz": [
+            1593,
+            1593
+          ]
+        },
+        "3": {
+          "samples": 25,
+          "sm_mhz": [
+            1410,
+            1410
+          ],
+          "memory_mhz": [
+            1593,
+            1593
+          ]
+        }
+      },
+      "output_consistency": {
+        "status": "no_reference"
+      },
+      "independent_native_reference_verified": false
+    },
+    {
+      "run": 2,
+      "arm": "E",
+      "batch": 13,
+      "tp": 4,
+      "wave_identity": "d1ff22af02c47e0544bc6e9b7a87238a3b3cc30b27c0970de75dc842ad11efdb",
+      "ordered_input_identity": "99d11cbdb9eb5a2bd813a9109b0852d97a0edf2459c3ec385ac3cb88f327dd9a",
+      "ordered_prompt_lengths": [
+        10982,
+        8409,
+        8841,
+        10036,
+        9444,
+        10020,
+        10267,
+        8423,
+        8730,
+        9744,
+        12087,
+        9068,
+        11549
+      ],
+      "summary_kind": "complete.json",
+      "cadence": {
+        "whole_window_seconds": 6.884802321,
+        "whole_window_metric_kind": "nominal_cohort_progress",
+        "nominal_progress_tokens": 3328,
+        "whole_window_tokens_s": 483.3835228426162,
+        "actual_window_received_tokens": 3328,
+        "actual_window_received_tokens_s": 483.3835228426162,
+        "per_request_tpot_sample_count": 13,
+        "per_request_tpot_p50_ms": 26.8917159765625,
+        "per_request_tpot_p95_ms": 26.89385207578125,
+        "batch": 13,
+        "warm": 32,
+        "steps": 256,
+        "measured_coalesced_updates": 0,
+        "coalesced_interior_boundaries": 0,
+        "observed_request_intervals": 3328,
+        "expected_request_intervals": 3328,
+        "request_itl_p50_ms": 26.4984995,
+        "request_itl_p95_ms": 29.21370995,
+        "wave_frontiers_complete": true,
+        "wave_tpot_p50_ms": 27.023842000000002,
+        "wave_tpot_p95_ms": 28.04810475,
+        "whole_window_wave_tpot_ms": 26.893759066406247
+      },
+      "cuda_max_rank_step_ms": 26.887819290161133,
+      "cuda_nominal_tokens_s": 483.490306882455,
+      "graph": {
+        "actual_batch": 13,
+        "decode_outputs_per_request": 512,
+        "native_overlap": true,
+        "verified_imports": 52,
+        "returned_per_rank": [
+          513,
+          513,
+          513,
+          513
+        ],
+        "timed_first_graph": 33,
+        "timed_last_graph": 288
+      },
+      "placement": {
+        "batch": 13,
+        "placement": "mixed",
+        "import_placement": "all-resident",
+        "first_decode": "all-resident",
+        "first_mixed_ordinal": 121,
+        "ranks_first_mixed": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "highest_offload_rank_at_first_mixed": 0,
+        "steady_states": [
+          "all-resident",
+          "mixed"
+        ],
+        "scope": "all-rank committed GPU layer modes",
+        "import_state": {
+          "ordinal": 0,
+          "level": 0,
+          "fill_pending": false,
+          "offloaded_layers": [],
+          "offloaded_units": 0,
+          "total_units": 60
+        },
+        "first_decode_state": {
+          "ordinal": 1,
+          "level": 0,
+          "fill_pending": false,
+          "offloaded_layers": [],
+          "offloaded_units": 0,
+          "total_units": 60
+        },
+        "committed_changes": [
+          {
+            "ordinal": 121,
+            "level": 1,
+            "fill_pending": false,
+            "offloaded_layers": [
+              0,
+              1,
+              2,
+              3,
+              15,
+              18,
+              47,
+              58
+            ],
+            "offloaded_units": 8,
+            "total_units": 60
+          }
+        ],
+        "complete_through": 512,
+        "measured_window": {
+          "first": 33,
+          "last": 288,
+          "kind": "contains-transition",
+          "segments": [
+            {
+              "first": 33,
+              "last": 120,
+              "level": 0,
+              "offloaded_layers": [],
+              "offloaded_units": 0,
+              "total_units": 60
+            },
+            {
+              "first": 121,
+              "last": 288,
+              "level": 1,
+              "offloaded_layers": [
+                0,
+                1,
+                2,
+                3,
+                15,
+                18,
+                47,
+                58
+              ],
+              "offloaded_units": 8,
+              "total_units": 60
+            }
+          ]
+        }
+      },
+      "capacity_at_release": [
+        {
+          "page_size": 128,
+          "profiled_physical_main_rows": 145024,
+          "main_physical_bytes": 4458545152,
+          "main_mapped_bytes": 4278190080,
+          "logical_capacity_rows": 290048,
+          "logical_main_payload_bytes": 8910274560,
+          "active_hot_rows": 56576,
+          "active_logical_rows": 130944,
+          "active_level": 0,
+          "index_device_bytes": 4457103360,
+          "host_capacity_rows": 290176,
+          "host_main_bytes": 8914206720,
+          "effective_host_ratio": 2,
+          "device_main_and_index_bytes": 8915648512
+        },
+        {
+          "page_size": 128,
+          "profiled_physical_main_rows": 145024,
+          "main_physical_bytes": 4458545152,
+          "main_mapped_bytes": 4278190080,
+          "logical_capacity_rows": 290048,
+          "logical_main_payload_bytes": 8910274560,
+          "active_hot_rows": 56576,
+          "active_logical_rows": 130944,
+          "active_level": 0,
+          "index_device_bytes": 4457103360,
+          "host_capacity_rows": 290176,
+          "host_main_bytes": 8914206720,
+          "effective_host_ratio": 2,
+          "device_main_and_index_bytes": 8915648512
+        },
+        {
+          "page_size": 128,
+          "profiled_physical_main_rows": 145024,
+          "main_physical_bytes": 4458545152,
+          "main_mapped_bytes": 4278190080,
+          "logical_capacity_rows": 290048,
+          "logical_main_payload_bytes": 8910274560,
+          "active_hot_rows": 56576,
+          "active_logical_rows": 130944,
+          "active_level": 0,
+          "index_device_bytes": 4457103360,
+          "host_capacity_rows": 290176,
+          "host_main_bytes": 8914206720,
+          "effective_host_ratio": 2,
+          "device_main_and_index_bytes": 8915648512
+        },
+        {
+          "page_size": 128,
+          "profiled_physical_main_rows": 145024,
+          "main_physical_bytes": 4458545152,
+          "main_mapped_bytes": 4278190080,
+          "logical_capacity_rows": 290048,
+          "logical_main_payload_bytes": 8910274560,
+          "active_hot_rows": 56576,
+          "active_logical_rows": 130944,
+          "active_level": 0,
+          "index_device_bytes": 4457103360,
+          "host_capacity_rows": 290176,
+          "host_main_bytes": 8914206720,
+          "effective_host_ratio": 2,
+          "device_main_and_index_bytes": 8915648512
+        }
+      ],
+      "capacity_at_end": [
+        {
+          "page_size": 128,
+          "profiled_physical_main_rows": 145024,
+          "main_physical_bytes": 4458545152,
+          "main_mapped_bytes": 4458545152,
+          "logical_capacity_rows": 290048,
+          "logical_main_payload_bytes": 8910274560,
+          "active_hot_rows": 65792,
+          "active_logical_rows": 147328,
+          "active_level": 1,
+          "index_device_bytes": 4457103360,
+          "host_capacity_rows": 290176,
+          "host_main_bytes": 8914206720,
+          "effective_host_ratio": 2,
+          "device_main_and_index_bytes": 8915648512
+        },
+        {
+          "page_size": 128,
+          "profiled_physical_main_rows": 145024,
+          "main_physical_bytes": 4458545152,
+          "main_mapped_bytes": 4458545152,
+          "logical_capacity_rows": 290048,
+          "logical_main_payload_bytes": 8910274560,
+          "active_hot_rows": 65792,
+          "active_logical_rows": 147328,
+          "active_level": 1,
+          "index_device_bytes": 4457103360,
+          "host_capacity_rows": 290176,
+          "host_main_bytes": 8914206720,
+          "effective_host_ratio": 2,
+          "device_main_and_index_bytes": 8915648512
+        },
+        {
+          "page_size": 128,
+          "profiled_physical_main_rows": 145024,
+          "main_physical_bytes": 4458545152,
+          "main_mapped_bytes": 4458545152,
+          "logical_capacity_rows": 290048,
+          "logical_main_payload_bytes": 8910274560,
+          "active_hot_rows": 65792,
+          "active_logical_rows": 147328,
+          "active_level": 1,
+          "index_device_bytes": 4457103360,
+          "host_capacity_rows": 290176,
+          "host_main_bytes": 8914206720,
+          "effective_host_ratio": 2,
+          "device_main_and_index_bytes": 8915648512
+        },
+        {
+          "page_size": 128,
+          "profiled_physical_main_rows": 145024,
+          "main_physical_bytes": 4458545152,
+          "main_mapped_bytes": 4458545152,
+          "logical_capacity_rows": 290048,
+          "logical_main_payload_bytes": 8910274560,
+          "active_hot_rows": 65792,
+          "active_logical_rows": 147328,
+          "active_level": 1,
+          "index_device_bytes": 4457103360,
+          "host_capacity_rows": 290176,
+          "host_main_bytes": 8914206720,
+          "effective_host_ratio": 2,
+          "device_main_and_index_bytes": 8915648512
+        }
+      ],
+      "gpu_clocks": {
+        "0": {
+          "samples": 28,
+          "sm_mhz": [
+            1410,
+            1410
+          ],
+          "memory_mhz": [
+            1593,
+            1593
+          ]
+        },
+        "1": {
+          "samples": 28,
+          "sm_mhz": [
+            1410,
+            1410
+          ],
+          "memory_mhz": [
+            1593,
+            1593
+          ]
+        },
+        "2": {
+          "samples": 28,
+          "sm_mhz": [
+            1410,
+            1410
+          ],
+          "memory_mhz": [
+            1593,
+            1593
+          ]
+        },
+        "3": {
+          "samples": 28,
+          "sm_mhz": [
+            1410,
+            1410
+          ],
+          "memory_mhz": [
+            1593,
+            1593
+          ]
+        }
+      },
+      "output_consistency": {
+        "status": "no_reference"
+      },
+      "independent_native_reference_verified": false
+    }
+  ],
+  "same_wave_output_matches": [
+    {
+      "left_run": 1,
+      "right_run": 2,
+      "requests": 13,
+      "boundary_matches": 13,
+      "suffix_matches": 13,
+      "full_matches": 13
+    }
+  ],
+  "run_id": "minimax4-clean-singleton-b13-j1570hwf"
+}

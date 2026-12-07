@@ -26,6 +26,7 @@ from contextlib import contextmanager, nullcontext
 import hashlib
 import importlib
 import json
+import os
 from pathlib import Path
 import time
 
@@ -33,6 +34,7 @@ from . import elastic_config as ec
 from . import elastic_kv as ekv
 from . import elastic_memory as em
 from . import elastic_policy as ep
+from . import minimax_index_vmm as mi
 from .dynamic_offload_device import PROVENANCE, _find, _patch, _restore, emit, pinned_digests
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
@@ -243,6 +245,9 @@ class Ceiling:
         allocator.clear = clear
 
     def _free(self):
+        # Callers only read this tensor. Keep the allocator-owned view when no merge is needed.
+        if not self.a.staged_pages:
+            return self.a.free_pages
         return self.torch.cat((self.a.free_pages, *self.a.staged_pages))
 
     def _clip(self):
@@ -256,15 +261,30 @@ class Ceiling:
     def used_tokens(self):
         return self.tokens() - self.a.available_size()
 
-    def peak_tokens(self):
-        """One past the highest live location (a device reduction and one host sync)."""
+    def _peak_page(self):
         t = self.torch
         free = self._free()
-        live = t.ones(self.ceiling + 1, dtype=t.bool, device=free.device)
-        live[0] = False
-        live[free[free <= self.ceiling]] = False
-        top = t.nonzero(live).max().item() if bool(live.any()) else 0
+        # Parked pages above the ceiling map to a discarded sentinel. A fixed-shape
+        # reduction avoids the implicit CUDA synchronizations of bool masks/nonzero.
+        live = t.arange(self.ceiling + 2, dtype=free.dtype, device=free.device)
+        live[free.clamp(max=self.ceiling + 1).long()] = 0
+        return live[:-1].max()
+
+    def _peak_tokens_from_page(self, top):
         return (top + 1) * self.a.page_size if top else 0
+
+    def peak_tokens(self):
+        """One past the highest live location (a device reduction and one host sync)."""
+        return self._peak_tokens_from_page(self._peak_page().item())
+
+    def peak_tokens_together(self, other):
+        """Read both peak pages with one host transfer when their tensors share a device."""
+        first, second = self._peak_page(), other._peak_page()
+        if first.device == second.device:
+            first_page, second_page = self.torch.stack((first, second)).tolist()
+        else:
+            first_page, second_page = first.item(), second.item()
+        return self._peak_tokens_from_page(first_page), other._peak_tokens_from_page(second_page)
 
     def live_pages_above(self, pages):
         t = self.torch
@@ -282,7 +302,14 @@ class Ceiling:
         if pages > self.a.num_pages:
             raise ValueError(f"ceiling {tokens} exceeds the allocator's {self.a.num_pages * page} tokens")
         old = self.ceiling
-        if pages >= old:
+        if pages == old:
+            # need_sort allocators release into staged_pages and consume a sorted prefix.
+            # Other allocators can prepend unsorted frees, so retain the existing ordering guarantee.
+            if self.a.staged_pages or not getattr(self.a, "need_sort", True):
+                self.a.free_pages = t.sort(self._free())[0]
+                self.a.staged_pages, self.a.num_staged_pages = [], 0
+            return
+        if pages > old:
             extra = t.arange(old + 1, pages + 1, dtype=self.a.free_pages.dtype, device=self.a.free_pages.device)
             self.ceiling = pages
             self.a.free_pages = t.sort(t.cat((self._free(), extra)))[0]
@@ -325,9 +352,12 @@ class Runtime:
         self.group = coordinator.tp_group                  # the coordinator's CPU (Gloo) TP group
         self.rank = dist.get_rank(group=self.group)
         self.steps, self.last_tick, self.step_ms = 0, None, []
+        self.idle_head, self.idle_polls = None, 0
         self.pinned_level, self.receipts = None, []
         self.captured = set()
         self.capture_level = None
+        self.capture_route = None
+        self.smooth_capture_started = False
         self.decoding, self.layer = False, None
         layout = self.memory.layout
         geometry = ep.Geometry(layout, len(self.memory.handles), coordinator.padded_buffer_size,
@@ -345,6 +375,7 @@ class Runtime:
         self.kv = state["make_kv"](self)
         self.kv.publish_stale(self._stale())
         self.admission, self.stock_running = None, None
+        self.pending_overlap_result = False
         self.fill_job = None            # smooth backfill in flight: (target level, pool indices, layers)
         self.held = []                  # PD requests whose resident-layer fill is still copying
 
@@ -376,6 +407,27 @@ class Runtime:
         level = self.level if self.capture_level is None else self.capture_level
         return ekv.OFFLOADED if layer in self.cfg.offloaded(level) else ekv.RESIDENT
 
+    def has_resident_fastpath(self):
+        # Other model families need their own consumer/shared-index validation.
+        # An always-offloaded layer means there is no all-resident state.
+        return (self.mode == "smooth" and self.cfg.model == "minimax_m3"
+                and self.cfg.features.get("resident_fastpath", False)
+                and not self.cfg.always_offload)
+
+    def resident_fastpath(self):
+        """One predicate for graph keys, views, stores and swap routing. During paced backfill the generic
+        graph stays active until _finish_fill has fenced copies and committed the new modes."""
+        if not self.has_resident_fastpath():
+            return False
+        route = getattr(self, "capture_route", None)
+        if route is not None:
+            return route == "resident"
+        return not self.cfg.offloaded(self.level) and self.fill_job is None
+
+    def smooth_route(self, layer):
+        return (self.mode == "smooth" and self.decoding and layer in self.cfg.managed
+                and not self.resident_fastpath())
+
     def _stale(self):
         if not self.cfg.feature("stale_hits"):
             return {}
@@ -387,24 +439,49 @@ class Runtime:
         batch = scheduler.running_batch
         reqs = [] if batch is None or batch.is_empty() else batch.reqs
         waiting = list(scheduler.waiting_queue)
-        prealloc = getattr(getattr(scheduler, "disagg_decode_prealloc_queue", None), "queue", [])
-        queued = waiting + self.held + [getattr(d, "req", d) for d in prealloc]
+        prealloc = getattr(scheduler, "disagg_decode_prealloc_queue", None)
+        transfer = getattr(scheduler, "disagg_decode_transfer_queue", None)
+        candidates = (*waiting, *self.held, *(req for _, req in self.kv.fills),
+                      *getattr(transfer, "queue", ()), *getattr(prealloc, "retracted_queue", ()),
+                      *getattr(prealloc, "queue", ()))
+        seen = {req.rid for req in reqs}
+        queued = []
+        for item in candidates:
+            req = getattr(item, "req", item)
+            if req.rid not in seen:
+                queued.append(req)
+                seen.add(req.rid)
         busy = bool(self.c.has_ongoing_staging() or getattr(scheduler, "chunked_req", None) is not None
                     or self.fill_job is not None and self.mode == "steady")
         step_ms = sum(self.step_ms) / len(self.step_ms) if self.step_ms else None
         self.step_ms = []
-        lengths = [len(r.origin_input_ids) + len(r.output_ids) for r in reqs]
+        eligible = queued[:self.controller.geometry.max_running]
+        lengths = [len(r.origin_input_ids) + len(r.output_ids) for r in (reqs or eligible)]
+        page = self.logical.a.page_size
+        horizon = self.cfg.controller["horizon_steps"]
+        unallocated = []
+        for req in eligible if prealloc is not None else ():
+            # Only device KV with a live request row is included in allocator usage.
+            allocated = req.kv.kv_allocated_len if req.kv.req_pool_idx is not None else 0
+            target = len(req.origin_input_ids) + len(req.output_ids) + horizon
+            unallocated.append(max(0, ((target + page - 1) // page
+                                       - (allocated + page - 1) // page) * page))
         chunk = getattr(scheduler, "chunked_prefill_size", None) or 0
-        decode_node = getattr(scheduler, "disagg_decode_prealloc_queue", None) is not None
+        decode_node = prealloc is not None
         prefill = 0 if decode_node or not waiting else len(waiting[0].origin_input_ids)
         prefill = min(prefill, chunk) if chunk > 0 else prefill
+        if self.cfg.feature("combined_peak_readback"):
+            tokens_peak, hot_peak = self.logical.peak_tokens_together(self.hot)
+        else:
+            tokens_peak, hot_peak = self.logical.peak_tokens(), self.hot.peak_tokens()
         return ep.Observation(
             step=self.steps, level=self.level, tokens=self.logical.tokens(),
-            tokens_used=self.logical.used_tokens(), tokens_peak=self.logical.peak_tokens(),
-            hot_rows=self.hot.tokens(), hot_used=self.hot.used_tokens(), hot_peak=self.hot.peak_tokens(),
+            tokens_used=self.logical.used_tokens(), tokens_peak=tokens_peak,
+            hot_rows=self.hot.tokens(), hot_used=self.hot.used_tokens(), hot_peak=hot_peak,
             running=len(reqs), mean_context=sum(lengths) / len(lengths) if lengths else 1.0,
             waiting=len(queued), waiting_tokens=sum(len(r.origin_input_ids) for r in queued[:256]),
-            step_ms=step_ms, busy=busy, prefill_rows=-(-prefill // self.c.compress_ratio))
+            step_ms=step_ms, busy=busy, prefill_rows=-(-prefill // self.c.compress_ratio),
+            waiting_unallocated=tuple(unallocated) if decode_node else None)
 
     def _broadcast(self, payload):
         if self.dist.get_world_size(group=self.group) == 1:
@@ -425,9 +502,15 @@ class Runtime:
         rank (FIFO, one agreed count; every rank admitted the same requests), so no decode step waits for a
         long host-to-device copy."""
         kv = self.kv
-        self.held = [req for _, req in kv.fills]
         if not kv.fills:
+            self.held.clear()
             return
+        if self.st.get("file_handoff") in ("b8", "b8-overlap", "b8-overlap-tp8", "b8-overlap-tp4"):
+            # The file receiver synchronizes each imported request, then publishes
+            # the entire ordered wave after its own TP vote.
+            del kv.fills[:kv.ready()]
+            return
+        self.held = [req for _, req in kv.fills]
         pending = {id(req) for req in self.held}
         scheduler.waiting_queue[:] = [r for r in scheduler.waiting_queue if id(r) not in pending]
         done = self._agree_min(kv.ready())
@@ -438,19 +521,39 @@ class Runtime:
     def tick(self, scheduler, last_batch=None):
         """Between batches: count decode steps, and every ``interval_steps`` let rank 0 decide and every rank
         apply the decision (a paced smooth backfill advances on every step)."""
+        # Queued results keep the original batch's physical out_cache_loc values until
+        # process_batch_result runs. Do not compact those addresses behind its back.
+        self.pending_overlap_result = bool(getattr(scheduler, "enable_overlap", False)
+                                           and getattr(scheduler, "result_queue", ()))
         if self.stock_running is None:
             self.stock_running = scheduler.max_running_requests
         now = time.monotonic()
         last = last_batch if last_batch is not None else getattr(scheduler, "last_batch", None)
-        if last is not None and last.forward_mode.is_decode():
+        decoded = last is not None and last.forward_mode.is_decode()
+        if decoded:
             self.steps += 1
-            if self.last_tick is not None:
+            if self.rank == 0 and self.last_tick is not None:
                 self.step_ms.append(1e3 * (now - self.last_tick))
         self.last_tick = now
         self._release_filled(scheduler)
         if self.fill_job is not None:
             self._advance_fill(scheduler)
-        if self.steps == 0 or self.steps % self.cfg.controller["interval_steps"]:
+        interval = self.cfg.controller["interval_steps"]
+        due = decoded and self.steps % interval == 0
+        prealloc = getattr(getattr(scheduler, "disagg_decode_prealloc_queue", None), "queue", ())
+        transfer = getattr(getattr(scheduler, "disagg_decode_transfer_queue", None), "queue", ())
+        queue = scheduler.waiting_queue or self.held or transfer or prealloc
+        batch = scheduler.running_batch
+        # A blocked head may never produce a decode. Retry after busy or deferred decisions.
+        if not decoded and queue and (batch is None or batch.is_empty()):
+            head = queue[0]
+            if self.idle_head is not head:
+                self.idle_head, self.idle_polls = head, 0
+            due = self.idle_polls % max(2, interval) == 0
+            self.idle_polls += 1
+        else:
+            self.idle_head, self.idle_polls = None, 0
+        if not due:
             return
         decision = None
         if self.rank == 0:
@@ -534,7 +637,7 @@ class Runtime:
         if tokens >= self.logical.tokens():
             return True
         moves = self.logical.plan_moves(tokens // self.logical.a.page_size)
-        return moves is not None and (not moves or self.cfg.feature("compaction"))
+        return moves is not None and (not moves or self.cfg.feature("compaction") and not self.pending_overlap_result)
 
     def _hot_floor(self, hot):
         """Hot rows never drop below the highest live device-buffer row."""
@@ -649,8 +752,13 @@ class Runtime:
         from the hot rows and the modes flip."""
         level, indices, returning, bounds = self.fill_job
         step = self.step_ms[-1] if self.step_ms else 20.0
-        budget = ep.backfill_rows_per_step(self.cfg, step, self.kv.record_bytes())
-        if self.kv.fill(indices, budget=budget, stale_rows=bounds):
+        # fill applies this budget to each returning layer.
+        layer_bytes = len(indices) * self.kv.record_bytes() if self.rank == 0 else 0
+        budget = self._broadcast(ep.backfill_rows_per_step(self.cfg, step, layer_bytes) if self.rank == 0 else None)
+        # hosted advances as soon as asynchronous D2H is submitted in either scheduler mode.
+        self.c.wait_for_pending_backup()
+        left = self.kv.fill(indices, budget=budget, stale_rows=bounds)
+        if not self._agree_min(int(left == 0)):
             return
         self._sync()
         self.c.wait_for_pending_backup()
@@ -705,10 +813,35 @@ class Runtime:
             self.captured.add(level)
 
     def graph_key(self, shape_key):
+        if self.has_resident_fastpath():
+            return ("hisparse-elastic-smooth", "resident" if self.resident_fastpath() else "generic", shape_key)
         if self.mode != "steady":
             return shape_key
         level = self.level if self.capture_level is None else self.capture_level
         return ("hisparse-elastic", level, shape_key)
+
+    def precapture_smooth(self, runner):
+        """Two graph families, captured once before requests exist. The generic family retains device routing
+        for every mixed state; the resident family uses stock logical-row reads and writes. Keep the same
+        VMM address reservations/base anchors and restore the configured initial backing even on failure."""
+        if not self.has_resident_fastpath():
+            raise RuntimeError("smooth resident graph was requested without an eligible configuration")
+        if (getattr(self, "smooth_capture_started", False) or self.kv.live or self.kv.fills
+                or self.fill_job is not None):
+            raise RuntimeError("smooth graph families must be captured once, before any live request or fill")
+        self.smooth_capture_started = True
+        page, stock = self.logical.a.page_size, self.st["stock_capture"]
+        try:
+            self.capture_route = "generic"
+            stock(runner)
+            self.memory.resize(tokens=page, hot_rows=page, offloaded=frozenset(), keep_stale=False)
+            self.capture_route, self.capture_level = "resident", 0
+            stock(runner)
+        finally:
+            self.capture_route, self.capture_level = None, None
+            self.memory.resize(tokens=self.logical.tokens(), hot_rows=self.hot.tokens(),
+                               offloaded=self.cfg.offloaded(self.level), keep_stale=False)
+            self.kv.publish_stale(self._stale())
 
 
 # ---- VMM buffers of the HiSparse device pool ---------------------------------------------------------------
@@ -725,7 +858,7 @@ class Factory:
         backend = state.get("backend") or (em.CudaVmmBackend(torch) if torch.cuda.is_available()
                                            else em.CpuBackend(torch))
         self.memory = em.ElasticMemory(layout, backend, torch=torch)
-        self.stock_bytes, self.views, self.made = 0, {}, 0
+        self.stock_bytes, self.index_stock_bytes, self.views, self.made = 0, 0, {}, 0
 
     @classmethod
     def tokens(cls, state, torch, *, size, ratio, page, layers):
@@ -756,7 +889,19 @@ class Factory:
         return self.views[(layer, part)]["hot"]
 
     def seal(self):
-        chunks = self.stock_bytes // self.memory.layout.chunk
+        chunk = self.memory.layout.chunk
+        # Preserve the old main-pool rounding before folding in the stock index.
+        chunks = (self.stock_bytes - self.index_stock_bytes) // chunk + self.index_stock_bytes // chunk
+        explicit_budget = os.environ.get("MINIMAX_GPU_KV_BUDGET_BYTES")
+        if explicit_budget is not None:
+            # Pool geometry was sized by KVCacheConfigurator from the same byte
+            # target. Include the index pool; do not silently add it on top.
+            if not self.state["config"].features.get("index_vmm", False):
+                raise ValueError("explicit elastic byte budget requires index_vmm")
+            target = int(explicit_budget)
+            if target <= 0 or target % chunk:
+                raise ValueError("elastic byte budget must be a positive VMM chunk multiple")
+            chunks = target // chunk
         self.memory.seal(chunks)
         return chunks
 
@@ -772,7 +917,7 @@ def _view(layer, part):
     views = st["views"][(layer, part)]
     if rt is None:
         return views["hot"]
-    if rt.mode == "smooth" and rt.decoding and layer in rt.cfg.managed:
+    if rt.smooth_route(layer):
         return views["full"]
     return views["resident"] if rt.layer_mode(layer) == ekv.RESIDENT else views["hot"]
 
@@ -782,7 +927,7 @@ def _store_target(layer, raw):
     rt = _runtime()
     if rt is None:
         return None
-    if rt.mode == "smooth" and rt.decoding and layer in rt.cfg.managed:
+    if rt.smooth_route(layer):
         return rt.kv.store_rows(rt.kv.index[layer], raw), "full"
     if rt.layer_mode(layer) == ekv.RESIDENT:
         return raw, "resident"
@@ -790,8 +935,49 @@ def _store_target(layer, raw):
 
 
 # ---- MiniMax-M3 ---------------------------------------------------------------------------------------------
+def _resident_fused_store(pool, layer, loc, cache_k, cache_v, cache_idx_k, cache_idx_v,
+                          k_scale=None, v_scale=None, idx_k_scale=None, idx_v_scale=None):
+    """Reuse the pinned native fused store, changing only the resident main-cache addresses.
+    Stock disables this optimization for every HiSparse layer because its main addresses are normally hot.
+    Generic smooth/offloaded paths retain their native separate stores; unsupported layouts also fall back.
+    """
+    rt = _runtime()
+    layer_id = layer.layer_id
+    if (rt is None or not rt.cfg.features.get("resident_fused_store", False)
+            or layer_id not in _state()["eligible"] or rt.layer_mode(layer_id) != ekv.RESIDENT
+            or rt.smooth_route(layer_id)):
+        return False
+    index = pool.index_k_pool if cache_idx_v is None else pool.index_kv_pool
+    scales = (k_scale, v_scale, idx_k_scale) + (() if cache_idx_v is None else (idx_v_scale,))
+    main = pool.main_pool
+    if (not all(v is None or v == 1.0 for v in scales)
+            or main.dtype != main.store_dtype or cache_k.dtype != main.dtype or cache_v.dtype != main.dtype
+            or main.kv_cache_layout != "nhd" or getattr(main, "use_hnd", False)
+            or cache_idx_v is not None and cache_idx_v.dtype != cache_idx_k.dtype):
+        return False
+    if index is None or not pool._can_fuse_kv_index_store(
+            index, cache_k, cache_idx_k, all(v is None or v == 1.0 for v in scales)):
+        return False
+    memory_mod = importlib.import_module("sglang.srt.mem_cache.memory_pool")
+    if memory_mod.write_loc_is_physical(loc):
+        return False
+    op = importlib.import_module("sglang.kernels.ops.kvcache.minimax_store_kv_index").store_kv_index
+    raw, _, _ = memory_mod.unwrap_write_loc(loc)
+    if cache_idx_v is None:
+        ik, iv = pool.get_index_k_buffer(layer_id), None
+    else:
+        ik, iv = pool.get_index_kv_buffer(layer_id)
+    pool._wait_for_layer(layer_id)
+    op(cache_k.flatten(1), cache_v.flatten(1), _view(layer_id, "k").flatten(1),
+       _view(layer_id, "v").flatten(1), cache_idx_k.flatten(1), ik.flatten(1),
+       None if cache_idx_v is None else cache_idx_v.flatten(1), None if iv is None else iv.flatten(1), raw,
+       num_kv_heads=pool.main_pool.head_num,
+       head_bytes=pool.main_pool.head_dim * pool.main_pool.dtype.itemsize)
+    return True
+
+
 def _minimax_pool(state, torch):
-    """The HiSparse main pool's sparse layers get combined buffers; dense and index pools stay stock."""
+    """Use combined main buffers and optionally share their chunk pool with the K-only index."""
     import inspect
     memory_mod = importlib.import_module("sglang.srt.mem_cache.memory_pool")
     main_cls = importlib.import_module("sglang.srt.mem_cache.hisparse_memory_pool").HiSparseMHAMainPool
@@ -811,22 +997,34 @@ def _minimax_pool(state, torch):
         self.v_buffer = [factory.buffer("v", layer, v_shape[1:], self.store_dtype) for layer in factory.layers]
 
     def pool_init(self, *args, **kwargs):
-        a = signature.bind(self, *args, **kwargs)
-        a.apply_defaults()
-        a = a.arguments
+        bound = signature.bind(self, *args, **kwargs)
+        bound.apply_defaults()
+        a = bound.arguments
         if type(self) is not pool_cls or not a["enable_hisparse"] or a["main_pool_cls"] is not mha_cls:
             raise RuntimeError("elastic layers support the stock MiniMaxSparseKVPool with --enable-hisparse")
         eligible = tuple(layer for layer in a["sparse_layer_ids"] if a["start_layer"] <= layer < a["end_layer"])
-        if eligible != tuple(range(eligible[0], eligible[0] + len(eligible))):
+        if not eligible or eligible != tuple(range(eligible[0], eligible[0] + len(eligible))):
             raise RuntimeError("the coordinator indexes sparse layers contiguously; this stage's are not")
-        state["factory"] = Factory.tokens(state, torch, size=a["size"], ratio=a["host_to_device_ratio"],
-                                          page=a["page_size"], layers=eligible)
+        index_vmm = state["config"].features.get("index_vmm", False)
+        if index_vmm:
+            mi.validate_layout(a, eligible, memory_mod, torch)
+        factory = Factory.tokens(state, torch, size=a["size"], ratio=a["host_to_device_ratio"],
+                                 page=a["page_size"], layers=eligible)
+        if index_vmm:
+            a["index_k_pool_cls"] = mi.pool_class(memory_mod, factory, torch)
+        state["factory"] = factory
         try:
-            originals["__init__"](self, *args, **kwargs)
+            if index_vmm:
+                originals["__init__"](*bound.args, **bound.kwargs)
+            else:
+                originals["__init__"](self, *args, **kwargs)
         finally:
-            factory = state.pop("factory")
+            state.pop("factory")
+        if index_vmm and (not factory.index_stock_bytes or self.index_kv_pool is not None or self.dense_pool is not None):
+            raise RuntimeError("the native MiniMax pool did not construct the expected VMM index")
         state.update(memory=factory.memory, views=factory.views, eligible=eligible, pool=self,
-                     physical_chunks=factory.seal(), stock_bytes=factory.stock_bytes)
+                     physical_chunks=factory.seal(), stock_bytes=factory.stock_bytes,
+                     index_stock_bytes=factory.index_stock_bytes)
 
     def getter(name, part):
         def hook(self, layer_id):
@@ -853,9 +1051,18 @@ def _minimax_pool(state, torch):
                                        store_dtype=main.store_dtype, device_module=main.device_module,
                                        size_limit=k.shape[0], alt_stream=main.alt_stream, v_row_dim=main.v_row_dim)
 
+    def set_fused_kv_index_buffer(self, layer, loc, cache_k, cache_v, cache_idx_k, cache_idx_v,
+                                k_scale=None, v_scale=None, idx_k_scale=None, idx_v_scale=None):
+        args = (layer, loc, cache_k, cache_v, cache_idx_k, cache_idx_v,
+                k_scale, v_scale, idx_k_scale, idx_v_scale)
+        if not _resident_fused_store(self, *args):
+            return originals["set_fused_kv_index_buffer"](self, *args)
+
     hooks = dict(__init__=pool_init, get_key_buffer=getter("get_key_buffer", "k"),
                  get_value_buffer=getter("get_value_buffer", "v"), get_kv_buffer=getter("get_kv_buffer", "kv"),
                  set_kv_buffer=set_kv_buffer)
+    if state["config"].features.get("resident_fused_store", False):
+        hooks["set_fused_kv_index_buffer"] = set_fused_kv_index_buffer
     for name, hook in hooks.items():
         originals[name] = _patch(state, pool_cls, name, hook)
     originals["_create_buffers_normal"] = _patch(state, mha_cls, "_create_buffers_normal", create_buffers)
@@ -867,18 +1074,36 @@ def _minimax_backend(state, torch):
         .MiniMaxSparseAttnBackend
     ops = importlib.import_module("sglang.srt.layers.attention.minimax_sparse_ops.minimax_sparse")
 
+    def audit(self, forward_batch, topk_idx, layer_id):
+        if os.environ.get("MM_SGL_MISS_AUDIT") != "1":
+            return
+        from benchmarks.minimax_sgl_miss_audit import GraphSnapshot
+        c = self.hisparse_coordinator
+        batch = topk_idx.shape[1]
+        bank = state.setdefault("miss_audit_snapshots", {})
+        if batch not in bank:
+            bank[batch] = GraphSnapshot(layers=state["eligible"], batch_size=batch,
+                                       topk_blocks=topk_idx.shape[2], hot_size=c.device_buffer_size,
+                                       physical_hot_size=c.device_buffer_size,
+                                       device=topk_idx.device)
+        host_layer = layer_id - c.mem_pool_device.start_layer
+        bank[batch].capture(layer_id, topk_idx[0], forward_batch.seq_lens,
+                            forward_batch.req_pool_indices, c.req_device_buffer_tokens[host_layer])
+
     def swap_blocks(self, forward_batch, topk_idx, layer_id):
         rt = _runtime()
         if layer_id not in state["eligible"] or rt is None:
             return original_swap(self, forward_batch, topk_idx, layer_id)
-        if rt.mode == "smooth" and rt.decoding and layer_id in rt.cfg.managed:
+        if rt.smooth_route(layer_id):
             kv = rt.kv
             masked, rows, reads = kv.smooth_select(kv.index[layer_id], forward_batch.req_pool_indices,
                                                    forward_batch.seq_lens, topk_idx[0], block=self.block_size_k)
+            audit(self, forward_batch, masked[None], layer_id)
             swapped = original_swap(self, forward_batch, masked[None], layer_id)
             return kv.merge(swapped[0], rows, reads)[None]
         if rt.layer_mode(layer_id) == ekv.RESIDENT:
             return None             # the stock consumer reads req_to_token rows of the resident view
+        audit(self, forward_batch, topk_idx, layer_id)
         return original_swap(self, forward_batch, topk_idx, layer_id)
 
     def forward_decode(self, *args, **kwargs):
@@ -1205,20 +1430,25 @@ def _coordinator(state, torch, dist):
             return originals["_eager_backup_previous_token"](self, seq_lens, req_pool_indices, seq_lens_cpu,
                                                              req_pool_indices_cpu)
         r, slots, records = self.compress_ratio, [], []
-        for seq, rid in zip(seq_lens_cpu.tolist(), req_pool_indices_cpu.tolist()):
+        seqs, req_slots = seq_lens_cpu.tolist(), req_pool_indices_cpu.tolist()
+        for seq, rid in zip(seqs, req_slots):
             if self._skip_first_backup[rid]:
                 self._skip_first_backup[rid] = False
             elif (seq - 1) % r == 0:      # the previous step produced record (seq - 1) // r - 1
                 slots.append(rid)
                 records.append((seq - 1) // r - 1)
         kv = rt.kv
-        if slots:
+        if slots and not (
+            (rt.cfg.feature("skip_empty_host_writeback") and kv.try_reserve_without_writeback(slots, records))
+            or (rt.cfg.feature("allocated_host_writeback")
+                and kv.try_allocated_writeback(slots, records, req_slots, seqs, seq_lens, req_pool_indices))
+        ):
             host = torch.cat([self.mem_pool_host.alloc_paged_token_slots(
                 self.req_to_host_pool, self.req_to_host_pool_allocated_len, rid, record, 1)
                 for rid, record in zip(slots, records)])
             kv.write_through(slots, records, host)
         kv.forward_begins()
-        kv.decode_begins(req_pool_indices_cpu.tolist(), [seq // r for seq in seq_lens_cpu.tolist()])
+        kv.decode_begins(req_slots, [seq // r for seq in seqs])
 
     def admit_request_into_staging(self, req):
         rt = _runtime()
@@ -1256,8 +1486,10 @@ def _coordinator(state, torch, dist):
         rt = _runtime()
         if rt is not None:
             slot, n = req.kv.req_pool_idx, self.host_token_len(req.kv.kv_allocated_len)
+            quota = rt.cfg.resident_ingress_block_quota if rt.cfg.model == "minimax_m3" else 2
             rt.kv.fill_request(slot, n, self.req_to_host_pool[slot, :n],
-                               stream=self.write_staging_stream if torch.cuda.is_available() else None, req=req)
+                               stream=self.write_staging_stream if torch.cuda.is_available() else None,
+                               req=req, block_quota=quota)
 
     def preload(self, req):
         rt = _runtime()
@@ -1285,18 +1517,23 @@ def _coordinator(state, torch, dist):
     return module
 
 
-def _context_errors():
+def _context_errors(*, index_vmm=False, file_handoff=None):
     """Execution the elastic path is built for: single-stream decode, eager prefill, no speculation."""
     context = importlib.import_module("sglang.srt.runtime_context")
     errors = []
     schedule, execution, memory = context.get_schedule(), context.get_exec(), context.get_memory()
     disagg = context.get_disagg()
-    if (not schedule.disable_overlap_schedule or execution.overlap.enable_two_batch_overlap
+    if (index_vmm and disagg.disaggregation_mode != "null"
+            and (file_handoff not in mi.FILE_HANDOFFS
+                 or disagg.disaggregation_transfer_backend != "fake")):
+        errors.append("MiniMax index_vmm requires local execution or the pinned file handoff without live registration")
+    if ((not schedule.disable_overlap_schedule and disagg.disaggregation_mode != "decode")
+            or execution.overlap.enable_two_batch_overlap
             or execution.overlap.enable_single_batch_overlap or not memory.disable_radix_cache
             or context.get_spec().speculative_algorithm not in (None, "NONE")
             or disagg.disaggregation_mode not in ("null", "decode") or disagg.enable_pdmux
             or context.get_parallel().pp_size != 1):
-        errors.append("requires single-stream decode: no overlap, Radix, speculation, prefill-side "
+        errors.append("scheduler overlap requires a PD decode worker; no two-batch overlap, Radix, speculation, prefill-side "
                       "disaggregation, PD multiplexing or PP")
     graph = execution.graph.cuda_graph_config
     if graph.decode.backend not in ("disabled", "full"):
@@ -1331,7 +1568,7 @@ def _model_errors(state, c, cfg):
 
 
 def _movers(state, cfg):
-    """Stock relocations of the logical-location pools outside the elastic buffers (compaction)."""
+    """Relocate logical-location dense/index rows before compaction releases backing."""
     pool = state["pool"]
     if cfg.model == "dsa":
         return [pool.index_key_cache.move]
@@ -1348,15 +1585,18 @@ def _bind(state, c, *, torch, dist, module):
     if state.get("runtime") is not None:
         raise RuntimeError("one HiSparse coordinator per worker process")
     cfg = state["config"]
-    errors = _context_errors() + _model_errors(state, c, cfg)
+    errors = _context_errors(index_vmm=cfg.features.get("index_vmm", False),
+                             file_handoff=state.get("file_handoff")) + _model_errors(state, c, cfg)
     if errors:
         raise RuntimeError("elastic HiSparse incompatible: " + "; ".join(errors))
     eligible = state["eligible"]
     followers = [layer for i, layer in enumerate(eligible) if c.enable_prefetch and c._is_shared_index_layer[i]]
     cost = ep.CostModel(ep.load_profile(cfg, REPO_ROOT))
-    bins = [int(k) for k in cost.p["miss_rate"]] or [32768]
     bound = cfg.resolve(eligible, followers=followers,
-                        miss_rate=lambda layer: sum(cost.miss_rate(layer, b) for b in bins) / len(bins))
+                        miss_rate=cost.ranking_rate)
+    # Resolve symbolic managed groups before choosing which combined pointers
+    # need a mapped base. Do this before Runtime builds its capacity cache/maps.
+    state["memory"].configure_base_anchors(bound.managed if bound.mode == "smooth" else ())
     owner = {skip: anchor for anchor, skips in c._prefetch_groups.items() for skip in skips} \
         if c.enable_prefetch else {}
     views = state["views"]
@@ -1365,7 +1605,8 @@ def _bind(state, c, *, torch, dist, module):
     if any(views[(layer, part)]["hot_offset"] != offsets[i] for i, layer in enumerate(eligible) for part in parts):
         raise RuntimeError("K and V rows of a layer differ in size; one hot offset per layer is required")
     signature = dict(model=cfg.model, eligible=list(eligible), managed=list(bound.managed), offsets=offsets,
-                     chunks=state["physical_chunks"], config=bound.digest)
+                     chunks=state["physical_chunks"], config=bound.digest,
+                     base_anchor_layers=sorted(state["memory"].layout.base_anchor_layers))
     identity = hashlib.sha256(json.dumps(signature, sort_keys=True).encode()).hexdigest()
     hashes = [None] * c.tp_world_size
     dist.all_gather_object(hashes, identity, group=c.tp_group)
@@ -1375,7 +1616,8 @@ def _bind(state, c, *, torch, dist, module):
     def make_kv(rt):
         full = [views[(layer, parts[0])]["full"] for layer in eligible]
         if cfg.model == "minimax_m3":
-            rows = ekv.MHALayers(torch, full, [views[(layer, "v")]["full"] for layer in eligible], c.mem_pool_host)
+            rows = ekv.MHALayers(torch, full, [views[(layer, "v")]["full"] for layer in eligible], c.mem_pool_host,
+                                 batched_writeback=bound.feature("batched_writeback"))
         else:
             rows = (ekv.MLALayers if cfg.model == "dsa" else ekv.C4Layers)(torch, full, c.mem_pool_host)
         return ekv.ElasticKV(rows, c, layers=eligible, managed=bound.managed, hot_offset=offsets,
@@ -1411,12 +1653,45 @@ def _bound_receipt(state, c, rt):
     return dict(event="hisparse_elastic_bound", tp_size=c.tp_world_size, model=cfg.model, mode=cfg.mode,
                 config_file_sha256=state["digest"], config_sha256=cfg.digest, resolved_config=cfg.as_dict(),
                 chunk_bytes=layout.chunk, physical_chunks=state["physical_chunks"], stock_bytes=state["stock_bytes"],
+                index_stock_bytes=state.get("index_stock_bytes", 0),
+                physical_pool_scope="main_and_index" if cfg.features.get("index_vmm", False) else "main_only",
+                base_anchor_layers=sorted(layout.base_anchor_layers),
+                base_anchor_bytes=sum(layout.chunk for s in layout.specs
+                                      if s.kind == em.SWITCHABLE and s.layer in layout.base_anchor_layers),
                 levels=ep.describe_levels(cfg, rt.controller.geometry, rt.hot.tokens()),
                 start=dict(level=rt.level, tokens=rt.logical.tokens(), hot_rows=rt.hot.tokens()),
                 signature=state["signature"], pending_hardware=list(PENDING_HARDWARE))
 
 
 # ---- scheduler, graphs and the operator pin ----------------------------------------------------------------
+def _native_scheduler_wrapper(owner, name, metrics):
+    """Match the pinned stage wrapper and its optional native NVTX wrapper, including their targets."""
+    import inspect
+    current = owner.__dict__.get(name)
+    original = getattr(current, "__wrapped__", None)
+    code = getattr(original, "__code__", None)
+    if (code is None or hasattr(original, "__wrapped__") or original.__module__ != owner.__module__
+            or getattr(code, "co_qualname", original.__qualname__) != f"{owner.__qualname__}.{name}"
+            or Path(code.co_filename).resolve() != Path(inspect.getfile(owner)).resolve()):
+        return None
+    expected = metrics.scheduler_stage_method(metrics.SCHEDULER_STAGE_GET_NEXT_BATCH)(original)
+    if current.__code__ is not expected.__code__ or current.__globals__ is not expected.__globals__:
+        return None
+    actual = inspect.getclosurevars(current).nonlocals
+    wanted = inspect.getclosurevars(expected).nonlocals
+    target, native = actual["profiled_func"], wanted["profiled_func"]
+    if actual["stage"] != wanted["stage"]:
+        return None
+    if target is native:
+        return current
+    if (getattr(target, "__code__", None) is getattr(native, "__code__", None)
+            and getattr(target, "__globals__", None) is native.__globals__
+            and getattr(target, "__wrapped__", None) is original
+            and inspect.getclosurevars(target).nonlocals == inspect.getclosurevars(native).nonlocals):
+        return current
+    return None
+
+
 def _scheduler(state):
     """The controller ticks between batches, on every TP rank, in both the normal and the PD decode loop."""
     scheduler_cls = importlib.import_module("sglang.srt.managers.scheduler").Scheduler
@@ -1434,8 +1709,11 @@ def _scheduler(state):
             rt.tick(self)
         return original_disagg(self, running_batch)
 
-    original_next = _patch(state, scheduler_cls, "get_next_batch_to_run", next_batch)
-    original_disagg = _patch(state, mixin, "get_next_disagg_decode_batch_to_run", next_disagg_batch)
+    metrics = importlib.import_module("sglang.srt.observability.scheduler_stage_metrics")
+    original_next = _patch(state, scheduler_cls, "get_next_batch_to_run", next_batch,
+                           native_wrapper=_native_scheduler_wrapper(scheduler_cls, "get_next_batch_to_run", metrics))
+    original_disagg = _patch(state, mixin, "get_next_disagg_decode_batch_to_run", next_disagg_batch,
+                             native_wrapper=_native_scheduler_wrapper(mixin, "get_next_disagg_decode_batch_to_run", metrics))
 
 
 def _graphs(state):
@@ -1451,6 +1729,8 @@ def _graphs(state):
         if rt is None or getattr(self.model_runner, "is_draft_worker", False):
             return originals["capture"](self)
         state["graph_runner"], state["stock_capture"] = self, originals["capture"]
+        if rt.has_resident_fastpath():
+            return rt.precapture_smooth(self)
         if rt.mode != "steady":
             return originals["capture"](self)
         return rt.precapture(self)
@@ -1504,10 +1784,61 @@ def elastic_digests():
     return {**pinned_digests(), **json.loads(PROVENANCE.read_text())["elastic_dependency_sha256"]}
 
 
-def verify_digests(root):
+_FILE_RECEIVERS = {
+    "1": {
+        "decode.py": "f1a3989f29b3e28501a05f93fda66008597f89f20ec547d0b122b3dab3237fc2",
+        "file_handoff.py": "f1f92539e4eabe379167251ce14484d50fc125a81f8f5b1e5538f1688800c204",
+    },
+    "b8": {
+        "decode.py": "6c6f6059076db1d8533c3f2e4f69b1fd1c798a1f71ca8ba976e5880aa8a05d9c",
+        "file_handoff.py": "14f72e2919b575ec24e944883a044782b735a26dc58bc16087811355f6275749",
+        "import_wave.py": "783fc8a839df010e8d5d53d358a3fc8f0b0fea6426180eba24bab0c845f74353",
+        "import_replay.py": "84e5e96e9d76c35d75462c4f4ad61634869bf19c10436ad2e07be72bd0fbdaa2",
+    },
+}
+
+
+_FILE_RECEIVERS["b8-overlap"] = dict(_FILE_RECEIVERS["b8"], **{
+    "import_wave.py": "620f532d83a967296e347f12b81959c7112a30043f1758d6d1ac0495f799af32",
+})
+_FILE_RECEIVERS["b8-overlap-tp8"] = dict(_FILE_RECEIVERS["b8-overlap"], **{
+    "file_handoff.py": "a72b5337e5dcc53c139186490a1b01ebdf15ff7e614b03641594eb9dae4336f1",
+})
+_FILE_RECEIVERS["b8-overlap-tp4"] = dict(_FILE_RECEIVERS["b8-overlap"], **{
+    "file_handoff.py": "b87d73aaaed6e089fcd3e2d6b149c744771338df7d52a80200f6d438b925f3f2",
+    "import_wave.py": "782fda3dcc9acc01723958957cab738f33eee40f54ea246b674c9f5e2c9b8347",
+})
+
+
+MINIMAX_PADDING_SOURCE = "kernels/ops/attention/minimax_sparse/decode/topk_sparse.py"
+MINIMAX_PADDING_SHA = "e6cdcd9e06b810f75f09f968289a6b76d6a44dea08e3125cd5af0862339b5b20"
+
+
+def verify_digests(root, *, file_handoff=None, minimax_padding_safety=None):
+    expected_files = elastic_digests()
+    if minimax_padding_safety is not None:
+        if minimax_padding_safety != "v1":
+            raise ValueError(f"unknown MiniMax padding safety overlay {minimax_padding_safety!r}")
+        expected_files[MINIMAX_PADDING_SOURCE] = MINIMAX_PADDING_SHA
+    if file_handoff is not None:
+        if file_handoff not in _FILE_RECEIVERS:
+            raise ValueError(f"unknown MiniMax file receiver {file_handoff!r}")
+        expected_files.update({
+            f"srt/disaggregation/{name}": digest for name, digest in _FILE_RECEIVERS[file_handoff].items()
+        })
     return {rel: ("missing" if not (Path(root) / rel).is_file() else
                   "ok" if hashlib.sha256((Path(root) / rel).read_bytes()).hexdigest() == expected else "mismatch")
-            for rel, expected in sorted(elastic_digests().items())}
+            for rel, expected in sorted(expected_files.items())}
+
+
+def _guard_index_file_restore(state):
+    module = importlib.import_module("sglang.srt.disaggregation.file_handoff")
+
+    def restore(root, m, rank, ids, hpool, ipool, hrows, irows):
+        mi.validate_import_rows(state["runtime"], irows)
+        return original(root, m, rank, ids, hpool, ipool, hrows, irows)
+
+    original = _patch(state, module, "restore", restore)
 
 
 def install(config, config_sha256):
@@ -1521,15 +1852,28 @@ def install(config, config_sha256):
     import torch
     import torch.distributed as dist
     import sglang
-    root = Path(sglang.__file__).resolve().parent
-    bad = {rel: status for rel, status in verify_digests(root).items() if status != "ok"}
+    file_handoff = os.environ.get("HISPARSE_MINIMAX_FILE_HANDOFF")
+    padding_safety = os.environ.get("HISPARSE_MINIMAX_PADDING_SAFETY")
+    index_vmm = config.features.get("index_vmm", False)
+    if index_vmm and file_handoff is not None and file_handoff not in mi.FILE_HANDOFFS:
+        raise ValueError("MiniMax index_vmm requires a pinned overlap TP4/TP8 file handoff")
+    if (file_handoff or padding_safety) and config.model != "minimax_m3":
+        raise ValueError("the MiniMax file receiver and padding overlay require the MiniMax M3 layout")
+    # Overlay packages have a symlink to the stock __init__.py. Inspect the
+    # active package directory itself, where Python resolves child modules.
+    root = Path(sglang.__file__).absolute().parent
+    bad = {rel: status for rel, status in verify_digests(
+        root, file_handoff=file_handoff, minimax_padding_safety=padding_safety).items()
+           if status != "ok"}
     broken = [r for r in resolve_symbols(root, config.model) if r["status"] != "ok"]
     if bad or broken:
         raise RuntimeError(f"pinned SGLang mismatch: {bad or broken}")
-    state = dict(config=config, digest=config_sha256, patched=[], runtime=None,
+    state = dict(config=config, digest=config_sha256, patched=[], runtime=None, file_handoff=file_handoff,
                  chunk_bytes=config.memory["chunk_mib"] << 20)
     _STATE = state
     try:
+        if index_vmm and file_handoff is not None:
+            _guard_index_file_restore(state)
         dict(minimax_m3=_minimax_pool, dsa=_dsa_pool, deepseek_v4=_dsv4_pool)[config.model](state, torch)
         module = _coordinator(state, torch, dist)
         if config.model != "minimax_m3":
@@ -1583,7 +1927,14 @@ def plan_layout(config, *, eligible, device_tokens, ratio, hot_slots, slots, pag
         shape = dict(pad_rows=page)
     layout.specs = tuple(em.BufferSpec(f"{part}{layer}", row_bytes, em.SWITCHABLE, layer=layer, **shape)
                          for layer in eligible for part in ("k", "v")[:buffers])
-    chunks = len(layout.specs) * stock * row_bytes // chunk
+    layout.base_anchor_layers = frozenset(config.managed if config.mode == "smooth" else ())
+    stock_bytes = len(layout.specs) * stock * row_bytes
+    chunks = stock_bytes // chunk
+    if config.features.get("index_vmm", False):
+        if config.model != "minimax_m3" or (page, row_bytes, buffers) != (128, 256, 2):
+            raise ValueError("index_vmm dry run requires the MiniMax BF16 K-only geometry")
+        layout.specs += tuple(mi.index_spec(layer, 256, page) for layer in eligible)
+        chunks += len(eligible) * (layout.max_tokens + page) * 256 // chunk
     return layout, ep.Geometry(layout, chunks, hot_slots + page, slots - 1, hot_min=hot_slots + page)
 
 
@@ -1593,14 +1944,15 @@ def dry_run(root, config, model, geo):
     eligible = parse_layers(geo["eligible"])
     followers = parse_layers(geo["followers"]) if geo["followers"] else ()
     cost = ep.CostModel(ep.load_profile(config, REPO_ROOT))
-    bins = [int(k) for k in cost.p["miss_rate"]] or [32768]
     bound = config.resolve(eligible, followers=followers,
-                           miss_rate=lambda layer: sum(cost.miss_rate(layer, b) for b in bins) / len(bins))
+                           miss_rate=cost.ranking_rate)
     layout, geometry = plan_layout(bound, **dict(geo, eligible=eligible))
     digests, symbols = verify_digests(root), resolve_symbols(root, model)
     ok = all(v == "ok" for v in digests.values()) and all(s["status"] == "ok" for s in symbols)
     hot = geometry.hot_per_request * min(geometry.max_running, 64)
     return dict(status="pass" if ok else "fail", model=model, config_sha256=bound.digest,
+                slo_evidence=("disabled" if bound.slo is None else "configured_measured_bounds"
+                              if "measured_bounds" in bound.slo else "unverified_prediction"),
                 resolved_config=bound.as_dict(), digests=digests, symbols=symbols,
                 geometry={k: v for k, v in geo.items()}, chunks=geometry.chunks, hot_rows_at_64_requests=hot,
                 levels=ep.describe_levels(bound, geometry, hot),

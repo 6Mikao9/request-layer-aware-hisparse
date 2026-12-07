@@ -1,0 +1,2134 @@
+{
+  "schema": "minimax-arrival-v10-clean-diagnostic-v1",
+  "arm": "D",
+  "profiled": false,
+  "run": "D-v10",
+  "source_manifest_sha256": "e2a40175df462fc2650934204a2d5908f200bc3a6eb42803fa0c9f465c39eef8",
+  "points": [
+    {
+      "point_index": 0,
+      "summary": {
+        "arm": "D",
+        "target_rps": 1.5,
+        "scheduled_rps": 1.5,
+        "client_dispatch_rps": 1.5,
+        "server_received_rps": 1.5,
+        "completion_rps": 0.925,
+        "dispatch_minus_scheduled_rps": 0.0,
+        "received_minus_dispatch_rps": 0.0,
+        "observed_tokens_s": 466.55833333333334,
+        "stable": false,
+        "reasons": [
+          "overload_queue_growth",
+          "completion_rate_differs_from_arrivals",
+          "unstable_token_rate",
+          "measured_residency_not_stable_or_verified"
+        ],
+        "steady_tokens_s": null,
+        "request_omissions": {
+          "unsent": 0,
+          "failed": 0,
+          "unfinished": 0,
+          "unconfirmed_server_receive": 0
+        },
+        "offer_outcomes": {
+          "unsent": 0,
+          "failed": 0,
+          "unfinished": 0,
+          "successful": 360
+        },
+        "throughput_basis": "client_observed_decode_token_delivery",
+        "coalesced_intervals": 0,
+        "boundary_coalesced_intervals": 0,
+        "growing_counters": [
+          "server_queued"
+        ],
+        "queue_bin_means": {
+          "server_queued": [
+            44.2428975405,
+            50.45436402805,
+            62.3377129408,
+            71.621129667,
+            86.77600888975,
+            101.1834531272
+          ],
+          "active": [
+            40.48775453705,
+            40.78349066105,
+            42.9770865122,
+            46.91861639525,
+            48.81781574285,
+            48.6058326919
+          ],
+          "client_pending": [
+            0.0113556753,
+            0.0,
+            0.022695215,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "flow_balance": {
+          "arrival_boundary": "server_received",
+          "arrivals_minus_completions": 69,
+          "arrivals_minus_completions_by_bin": [
+            7,
+            11,
+            16,
+            15,
+            16,
+            4
+          ],
+          "queued_last_minus_first_third_mean": 46.6311002242
+        },
+        "bin_counts": {
+          "scheduled": [
+            30,
+            30,
+            30,
+            30,
+            30,
+            30
+          ],
+          "sent": [
+            30,
+            30,
+            30,
+            30,
+            30,
+            30
+          ],
+          "received": [
+            30,
+            30,
+            30,
+            30,
+            30,
+            30
+          ],
+          "completed": [
+            23,
+            19,
+            14,
+            15,
+            14,
+            26
+          ],
+          "tokens": [
+            10370,
+            11488,
+            8736,
+            6678,
+            10052,
+            8663
+          ]
+        },
+        "graph_proof": [
+          {
+            "flush_intervals": 427,
+            "actual_batch_steps": {
+              "33": 2,
+              "34": 2,
+              "35": 2,
+              "36": 1,
+              "37": 2,
+              "38": 1,
+              "40": 112,
+              "41": 490,
+              "42": 2,
+              "43": 2,
+              "44": 23,
+              "45": 109,
+              "46": 1,
+              "47": 2,
+              "48": 76,
+              "49": 433
+            },
+            "graph": true,
+            "native_overlap": true
+          },
+          {
+            "flush_intervals": 427,
+            "actual_batch_steps": {
+              "33": 2,
+              "34": 2,
+              "35": 2,
+              "36": 1,
+              "37": 2,
+              "38": 1,
+              "40": 112,
+              "41": 490,
+              "42": 2,
+              "43": 2,
+              "44": 23,
+              "45": 109,
+              "46": 1,
+              "47": 2,
+              "48": 76,
+              "49": 433
+            },
+            "graph": true,
+            "native_overlap": true
+          },
+          {
+            "flush_intervals": 427,
+            "actual_batch_steps": {
+              "33": 2,
+              "34": 2,
+              "35": 2,
+              "36": 1,
+              "37": 2,
+              "38": 1,
+              "40": 112,
+              "41": 490,
+              "42": 2,
+              "43": 2,
+              "44": 23,
+              "45": 109,
+              "46": 1,
+              "47": 2,
+              "48": 76,
+              "49": 433
+            },
+            "graph": true,
+            "native_overlap": true
+          },
+          {
+            "flush_intervals": 426,
+            "actual_batch_steps": {
+              "33": 2,
+              "34": 2,
+              "35": 2,
+              "36": 1,
+              "37": 2,
+              "38": 1,
+              "40": 112,
+              "41": 490,
+              "42": 2,
+              "43": 2,
+              "44": 23,
+              "45": 109,
+              "46": 1,
+              "47": 2,
+              "48": 76,
+              "49": 433
+            },
+            "graph": true,
+            "native_overlap": true
+          },
+          {
+            "flush_intervals": 427,
+            "actual_batch_steps": {
+              "33": 2,
+              "34": 2,
+              "35": 2,
+              "36": 1,
+              "37": 2,
+              "38": 1,
+              "40": 112,
+              "41": 490,
+              "42": 2,
+              "43": 2,
+              "44": 23,
+              "45": 109,
+              "46": 1,
+              "47": 2,
+              "48": 76,
+              "49": 433
+            },
+            "graph": true,
+            "native_overlap": true
+          },
+          {
+            "flush_intervals": 427,
+            "actual_batch_steps": {
+              "33": 2,
+              "34": 2,
+              "35": 2,
+              "36": 1,
+              "37": 2,
+              "38": 1,
+              "40": 112,
+              "41": 490,
+              "42": 2,
+              "43": 2,
+              "44": 23,
+              "45": 109,
+              "46": 1,
+              "47": 2,
+              "48": 76,
+              "49": 433
+            },
+            "graph": true,
+            "native_overlap": true
+          },
+          {
+            "flush_intervals": 427,
+            "actual_batch_steps": {
+              "33": 2,
+              "34": 2,
+              "35": 2,
+              "36": 1,
+              "37": 2,
+              "38": 1,
+              "40": 112,
+              "41": 490,
+              "42": 2,
+              "43": 2,
+              "44": 23,
+              "45": 109,
+              "46": 1,
+              "47": 2,
+              "48": 76,
+              "49": 433
+            },
+            "graph": true,
+            "native_overlap": true
+          },
+          {
+            "flush_intervals": 427,
+            "actual_batch_steps": {
+              "33": 2,
+              "34": 2,
+              "35": 2,
+              "36": 1,
+              "37": 2,
+              "38": 1,
+              "40": 112,
+              "41": 490,
+              "42": 2,
+              "43": 2,
+              "44": 23,
+              "45": 109,
+              "46": 1,
+              "47": 2,
+              "48": 76,
+              "49": 433
+            },
+            "graph": true,
+            "native_overlap": true
+          }
+        ],
+        "pressure": {
+          "selection_pressure_eligible": false,
+          "reasons": [
+            "insufficient_measured_sample_coverage",
+            "measured_layer_transition",
+            "insufficient_sustained_active_mixed_pressure",
+            "throughput_window_unstable"
+          ],
+          "stable_layer_state": false,
+          "samples_covered": false,
+          "queue_growth_overload": true,
+          "transition_ranks": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "uncertain_boundary_ranks": [],
+          "offloaded_layer_lists_by_rank": [
+            [
+              0,
+              1,
+              2,
+              3,
+              5,
+              6,
+              7,
+              9,
+              10,
+              11,
+              15,
+              17,
+              18,
+              36,
+              38,
+              39,
+              41,
+              43,
+              45,
+              47,
+              48,
+              50,
+              51,
+              58
+            ],
+            [
+              0,
+              1,
+              2,
+              3,
+              5,
+              6,
+              7,
+              9,
+              10,
+              11,
+              15,
+              17,
+              18,
+              36,
+              38,
+              39,
+              41,
+              43,
+              45,
+              47,
+              48,
+              50,
+              51,
+              58
+            ],
+            [
+              0,
+              1,
+              2,
+              3,
+              5,
+              6,
+              7,
+              9,
+              10,
+              11,
+              15,
+              17,
+              18,
+              36,
+              38,
+              39,
+              41,
+              43,
+              45,
+              47,
+              48,
+              50,
+              51,
+              58
+            ],
+            [
+              0,
+              1,
+              2,
+              3,
+              5,
+              6,
+              7,
+              9,
+              10,
+              11,
+              15,
+              17,
+              18,
+              36,
+              38,
+              39,
+              41,
+              43,
+              45,
+              47,
+              48,
+              50,
+              51,
+              58
+            ],
+            [
+              0,
+              1,
+              2,
+              3,
+              5,
+              6,
+              7,
+              9,
+              10,
+              11,
+              15,
+              17,
+              18,
+              36,
+              38,
+              39,
+              41,
+              43,
+              45,
+              47,
+              48,
+              50,
+              51,
+              58
+            ],
+            [
+              0,
+              1,
+              2,
+              3,
+              5,
+              6,
+              7,
+              9,
+              10,
+              11,
+              15,
+              17,
+              18,
+              36,
+              38,
+              39,
+              41,
+              43,
+              45,
+              47,
+              48,
+              50,
+              51,
+              58
+            ],
+            [
+              0,
+              1,
+              2,
+              3,
+              5,
+              6,
+              7,
+              9,
+              10,
+              11,
+              15,
+              17,
+              18,
+              36,
+              38,
+              39,
+              41,
+              43,
+              45,
+              47,
+              48,
+              50,
+              51,
+              58
+            ],
+            [
+              0,
+              1,
+              2,
+              3,
+              5,
+              6,
+              7,
+              9,
+              10,
+              11,
+              15,
+              17,
+              18,
+              36,
+              38,
+              39,
+              41,
+              43,
+              45,
+              47,
+              48,
+              50,
+              51,
+              58
+            ]
+          ],
+          "sampled_levels": [],
+          "offload_seconds_by_layer_count": {},
+          "mixed_fraction": null,
+          "active_mixed_fraction": null,
+          "scheduler_active_range": null,
+          "server_queue_range": null,
+          "actual_batch_by_rank": [
+            {
+              "flush_intervals": 427,
+              "actual_batch_steps": {
+                "33": 2,
+                "34": 2,
+                "35": 2,
+                "36": 1,
+                "37": 2,
+                "38": 1,
+                "40": 112,
+                "41": 490,
+                "42": 2,
+                "43": 2,
+                "44": 23,
+                "45": 109,
+                "46": 1,
+                "47": 2,
+                "48": 76,
+                "49": 433
+              },
+              "graph": true,
+              "native_overlap": true
+            },
+            {
+              "flush_intervals": 427,
+              "actual_batch_steps": {
+                "33": 2,
+                "34": 2,
+                "35": 2,
+                "36": 1,
+                "37": 2,
+                "38": 1,
+                "40": 112,
+                "41": 490,
+                "42": 2,
+                "43": 2,
+                "44": 23,
+                "45": 109,
+                "46": 1,
+                "47": 2,
+                "48": 76,
+                "49": 433
+              },
+              "graph": true,
+              "native_overlap": true
+            },
+            {
+              "flush_intervals": 427,
+              "actual_batch_steps": {
+                "33": 2,
+                "34": 2,
+                "35": 2,
+                "36": 1,
+                "37": 2,
+                "38": 1,
+                "40": 112,
+                "41": 490,
+                "42": 2,
+                "43": 2,
+                "44": 23,
+                "45": 109,
+                "46": 1,
+                "47": 2,
+                "48": 76,
+                "49": 433
+              },
+              "graph": true,
+              "native_overlap": true
+            },
+            {
+              "flush_intervals": 426,
+              "actual_batch_steps": {
+                "33": 2,
+                "34": 2,
+                "35": 2,
+                "36": 1,
+                "37": 2,
+                "38": 1,
+                "40": 112,
+                "41": 490,
+                "42": 2,
+                "43": 2,
+                "44": 23,
+                "45": 109,
+                "46": 1,
+                "47": 2,
+                "48": 76,
+                "49": 433
+              },
+              "graph": true,
+              "native_overlap": true
+            },
+            {
+              "flush_intervals": 427,
+              "actual_batch_steps": {
+                "33": 2,
+                "34": 2,
+                "35": 2,
+                "36": 1,
+                "37": 2,
+                "38": 1,
+                "40": 112,
+                "41": 490,
+                "42": 2,
+                "43": 2,
+                "44": 23,
+                "45": 109,
+                "46": 1,
+                "47": 2,
+                "48": 76,
+                "49": 433
+              },
+              "graph": true,
+              "native_overlap": true
+            },
+            {
+              "flush_intervals": 427,
+              "actual_batch_steps": {
+                "33": 2,
+                "34": 2,
+                "35": 2,
+                "36": 1,
+                "37": 2,
+                "38": 1,
+                "40": 112,
+                "41": 490,
+                "42": 2,
+                "43": 2,
+                "44": 23,
+                "45": 109,
+                "46": 1,
+                "47": 2,
+                "48": 76,
+                "49": 433
+              },
+              "graph": true,
+              "native_overlap": true
+            },
+            {
+              "flush_intervals": 427,
+              "actual_batch_steps": {
+                "33": 2,
+                "34": 2,
+                "35": 2,
+                "36": 1,
+                "37": 2,
+                "38": 1,
+                "40": 112,
+                "41": 490,
+                "42": 2,
+                "43": 2,
+                "44": 23,
+                "45": 109,
+                "46": 1,
+                "47": 2,
+                "48": 76,
+                "49": 433
+              },
+              "graph": true,
+              "native_overlap": true
+            },
+            {
+              "flush_intervals": 427,
+              "actual_batch_steps": {
+                "33": 2,
+                "34": 2,
+                "35": 2,
+                "36": 1,
+                "37": 2,
+                "38": 1,
+                "40": 112,
+                "41": 490,
+                "42": 2,
+                "43": 2,
+                "44": 23,
+                "45": 109,
+                "46": 1,
+                "47": 2,
+                "48": 76,
+                "49": 433
+              },
+              "graph": true,
+              "native_overlap": true
+            }
+          ],
+          "actual_batch_scope": "decode histogram intervals fully inside measured window"
+        },
+        "source_bank_sha256": "fde691aa2ce1279bc8a72facbef3e4ff6e7739f2184bd2e88ca993fe9bfae4b8",
+        "numerical_status": "performance-only; strict same-prefix accuracy gate unresolved"
+      },
+      "drain": {
+        "complete": true,
+        "client_complete": true,
+        "server_empty": true,
+        "expected_requests": 360,
+        "successful_requests": 360,
+        "last_completion_ns": 976858754427691,
+        "closeout_seconds": 0.022375629981979728
+      },
+      "latency": {
+        "schema": "minimax-arrival-latency-v1",
+        "arm": "D",
+        "target_rps": 1.5,
+        "measured_seconds": 120.0,
+        "followup_after_window_seconds": 180.0,
+        "outcomes": {
+          "completed": 180,
+          "failed": 0,
+          "unsent": 0,
+          "right_censored": 0
+        },
+        "measured_arrivals": 180,
+        "cohort_metrics": {
+          "schedule_to_dispatch": {
+            "unit": "ms",
+            "population": 180,
+            "observed": 180,
+            "unobserved": 0,
+            "p50": 7.916188999999999,
+            "p95": 14.9184773,
+            "p99": 22.69852211
+          },
+          "dispatch_to_scheduler_receive": {
+            "unit": "ms",
+            "population": 180,
+            "observed": 180,
+            "unobserved": 0,
+            "p50": 76.9092505,
+            "p95": 1300.2085382999999,
+            "p99": 3555.4193960599996
+          },
+          "scheduler_receive_to_first_decode_delivery": {
+            "unit": "ms",
+            "population": 180,
+            "observed": 180,
+            "unobserved": 0,
+            "p50": 72215.64522749999,
+            "p95": 119372.85428475,
+            "p99": 120775.28754795999
+          },
+          "schedule_to_sse_completion": {
+            "unit": "ms",
+            "population": 180,
+            "observed": 180,
+            "unobserved": 0,
+            "p50": 128962.03902249999,
+            "p95": 157732.07777915,
+            "p99": 158565.59036496
+          },
+          "client_decode_tpot_D32_D288": {
+            "unit": "ms/token",
+            "population": 180,
+            "observed": 48,
+            "unobserved": 132,
+            "p50": 100.08427522851562,
+            "p95": 127.79072872480468,
+            "p99": 131.03930222144533,
+            "unavailable_reasons": {
+              "endpoint_missing": 0,
+              "endpoint_coalesced": 0,
+              "endpoint_outside_window": 132
+            }
+          }
+        },
+        "completed_subset_metrics": {
+          "schedule_to_dispatch": {
+            "unit": "ms",
+            "population": 180,
+            "observed": 180,
+            "unobserved": 0,
+            "p50": 7.916188999999999,
+            "p95": 14.9184773,
+            "p99": 22.69852211
+          },
+          "dispatch_to_scheduler_receive": {
+            "unit": "ms",
+            "population": 180,
+            "observed": 180,
+            "unobserved": 0,
+            "p50": 76.9092505,
+            "p95": 1300.2085382999999,
+            "p99": 3555.4193960599996
+          },
+          "scheduler_receive_to_first_decode_delivery": {
+            "unit": "ms",
+            "population": 180,
+            "observed": 180,
+            "unobserved": 0,
+            "p50": 72215.64522749999,
+            "p95": 119372.85428475,
+            "p99": 120775.28754795999
+          },
+          "schedule_to_sse_completion": {
+            "unit": "ms",
+            "population": 180,
+            "observed": 180,
+            "unobserved": 0,
+            "p50": 128962.03902249999,
+            "p95": 157732.07777915,
+            "p99": 158565.59036496
+          },
+          "client_decode_tpot_D32_D288": {
+            "unit": "ms/token",
+            "population": 180,
+            "observed": 48,
+            "unobserved": 132,
+            "p50": 100.08427522851562,
+            "p95": 127.79072872480468,
+            "p99": 131.03930222144533,
+            "unavailable_reasons": {
+              "endpoint_missing": 0,
+              "endpoint_coalesced": 0,
+              "endpoint_outside_window": 132
+            }
+          }
+        },
+        "censor_followup": {
+          "unit": "ms",
+          "population": 0,
+          "observed": 0,
+          "unobserved": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "timing_basis": "client SSE delivery and native scheduler receive clock",
+        "percentiles_basis": "observed values only; no censor adjustment or token interpolation"
+      },
+      "private_trace_sha256": "91fc12291d0b46c37b39025615c6431f3441b72bef84894d572ec72915b4f085"
+    },
+    {
+      "point_index": 1,
+      "summary": {
+        "arm": "D",
+        "target_rps": 1.75,
+        "scheduled_rps": 1.75,
+        "client_dispatch_rps": 1.75,
+        "server_received_rps": 1.75,
+        "completion_rps": 0.85,
+        "dispatch_minus_scheduled_rps": 0.0,
+        "received_minus_dispatch_rps": 0.0,
+        "observed_tokens_s": 429.8833333333333,
+        "stable": false,
+        "reasons": [
+          "unfinished_requests",
+          "overload_queue_growth",
+          "completion_rate_differs_from_arrivals",
+          "point_drain_not_verified"
+        ],
+        "steady_tokens_s": null,
+        "request_omissions": {
+          "unsent": 0,
+          "failed": 0,
+          "unfinished": 103,
+          "unconfirmed_server_receive": 0
+        },
+        "offer_outcomes": {
+          "unsent": 0,
+          "failed": 0,
+          "unfinished": 103,
+          "successful": 317
+        },
+        "throughput_basis": "client_observed_decode_token_delivery",
+        "coalesced_intervals": 0,
+        "boundary_coalesced_intervals": 0,
+        "growing_counters": [
+          "server_queued"
+        ],
+        "queue_bin_means": {
+          "server_queued": [
+            101.96234196,
+            116.5285769325,
+            140.7732137688,
+            156.0210828984,
+            171.6069811045,
+            195.0730826932
+          ],
+          "active": [
+            48.6840511963,
+            48.83543672355,
+            48.78989871585,
+            48.6576576602,
+            48.85912370245,
+            48.76855830515
+          ],
+          "client_pending": [
+            0.024911458,
+            0.0,
+            0.0,
+            0.0195710928,
+            0.01363212835,
+            0.01318259645
+          ]
+        },
+        "flow_balance": {
+          "arrival_boundary": "server_received",
+          "arrivals_minus_completions": 108,
+          "arrivals_minus_completions_by_bin": [
+            11,
+            24,
+            19,
+            11,
+            24,
+            19
+          ],
+          "queued_last_minus_first_third_mean": 74.09457245259998
+        },
+        "bin_counts": {
+          "scheduled": [
+            35,
+            35,
+            35,
+            35,
+            35,
+            35
+          ],
+          "sent": [
+            35,
+            35,
+            35,
+            35,
+            35,
+            35
+          ],
+          "received": [
+            35,
+            35,
+            35,
+            35,
+            35,
+            35
+          ],
+          "completed": [
+            24,
+            11,
+            16,
+            24,
+            11,
+            16
+          ],
+          "tokens": [
+            7673,
+            9275,
+            8677,
+            7814,
+            9378,
+            8769
+          ]
+        },
+        "graph_proof": [
+          {
+            "flush_intervals": 421,
+            "actual_batch_steps": {
+              "48": 202,
+              "49": 853
+            },
+            "graph": true,
+            "native_overlap": true
+          },
+          {
+            "flush_intervals": 421,
+            "actual_batch_steps": {
+              "48": 202,
+              "49": 853
+            },
+            "graph": true,
+            "native_overlap": true
+          },
+          {
+            "flush_intervals": 421,
+            "actual_batch_steps": {
+              "48": 202,
+              "49": 853
+            },
+            "graph": true,
+            "native_overlap": true
+          },
+          {
+            "flush_intervals": 421,
+            "actual_batch_steps": {
+              "48": 202,
+              "49": 853
+            },
+            "graph": true,
+            "native_overlap": true
+          },
+          {
+            "flush_intervals": 421,
+            "actual_batch_steps": {
+              "48": 202,
+              "49": 853
+            },
+            "graph": true,
+            "native_overlap": true
+          },
+          {
+            "flush_intervals": 422,
+            "actual_batch_steps": {
+              "48": 202,
+              "49": 853
+            },
+            "graph": true,
+            "native_overlap": true
+          },
+          {
+            "flush_intervals": 421,
+            "actual_batch_steps": {
+              "48": 202,
+              "49": 853
+            },
+            "graph": true,
+            "native_overlap": true
+          },
+          {
+            "flush_intervals": 421,
+            "actual_batch_steps": {
+              "48": 202,
+              "49": 853
+            },
+            "graph": true,
+            "native_overlap": true
+          }
+        ],
+        "pressure": {
+          "selection_pressure_eligible": false,
+          "reasons": [
+            "throughput_window_unstable",
+            "point_drain_not_verified"
+          ],
+          "stable_layer_state": true,
+          "samples_covered": true,
+          "queue_growth_overload": true,
+          "transition_ranks": [],
+          "uncertain_boundary_ranks": [],
+          "offloaded_layer_lists_by_rank": [
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19,
+              24,
+              26,
+              29,
+              30,
+              31,
+              32,
+              33,
+              34,
+              35,
+              36,
+              37,
+              38,
+              39,
+              40,
+              41,
+              42,
+              43,
+              44,
+              45,
+              46,
+              47,
+              48,
+              50,
+              51,
+              55,
+              57,
+              58,
+              59
+            ],
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19,
+              24,
+              26,
+              29,
+              30,
+              31,
+              32,
+              33,
+              34,
+              35,
+              36,
+              37,
+              38,
+              39,
+              40,
+              41,
+              42,
+              43,
+              44,
+              45,
+              46,
+              47,
+              48,
+              50,
+              51,
+              55,
+              57,
+              58,
+              59
+            ],
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19,
+              24,
+              26,
+              29,
+              30,
+              31,
+              32,
+              33,
+              34,
+              35,
+              36,
+              37,
+              38,
+              39,
+              40,
+              41,
+              42,
+              43,
+              44,
+              45,
+              46,
+              47,
+              48,
+              50,
+              51,
+              55,
+              57,
+              58,
+              59
+            ],
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19,
+              24,
+              26,
+              29,
+              30,
+              31,
+              32,
+              33,
+              34,
+              35,
+              36,
+              37,
+              38,
+              39,
+              40,
+              41,
+              42,
+              43,
+              44,
+              45,
+              46,
+              47,
+              48,
+              50,
+              51,
+              55,
+              57,
+              58,
+              59
+            ],
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19,
+              24,
+              26,
+              29,
+              30,
+              31,
+              32,
+              33,
+              34,
+              35,
+              36,
+              37,
+              38,
+              39,
+              40,
+              41,
+              42,
+              43,
+              44,
+              45,
+              46,
+              47,
+              48,
+              50,
+              51,
+              55,
+              57,
+              58,
+              59
+            ],
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19,
+              24,
+              26,
+              29,
+              30,
+              31,
+              32,
+              33,
+              34,
+              35,
+              36,
+              37,
+              38,
+              39,
+              40,
+              41,
+              42,
+              43,
+              44,
+              45,
+              46,
+              47,
+              48,
+              50,
+              51,
+              55,
+              57,
+              58,
+              59
+            ],
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19,
+              24,
+              26,
+              29,
+              30,
+              31,
+              32,
+              33,
+              34,
+              35,
+              36,
+              37,
+              38,
+              39,
+              40,
+              41,
+              42,
+              43,
+              44,
+              45,
+              46,
+              47,
+              48,
+              50,
+              51,
+              55,
+              57,
+              58,
+              59
+            ],
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19,
+              24,
+              26,
+              29,
+              30,
+              31,
+              32,
+              33,
+              34,
+              35,
+              36,
+              37,
+              38,
+              39,
+              40,
+              41,
+              42,
+              43,
+              44,
+              45,
+              46,
+              47,
+              48,
+              50,
+              51,
+              55,
+              57,
+              58,
+              59
+            ]
+          ],
+          "sampled_levels": [
+            6
+          ],
+          "offload_seconds_by_layer_count": {
+            "48": 120.0
+          },
+          "mixed_fraction": 1.0,
+          "active_mixed_fraction": 1.0,
+          "scheduler_active_range": [
+            48,
+            49
+          ],
+          "server_queue_range": [
+            95,
+            204
+          ],
+          "actual_batch_by_rank": [
+            {
+              "flush_intervals": 421,
+              "actual_batch_steps": {
+                "48": 202,
+                "49": 853
+              },
+              "graph": true,
+              "native_overlap": true
+            },
+            {
+              "flush_intervals": 421,
+              "actual_batch_steps": {
+                "48": 202,
+                "49": 853
+              },
+              "graph": true,
+              "native_overlap": true
+            },
+            {
+              "flush_intervals": 421,
+              "actual_batch_steps": {
+                "48": 202,
+                "49": 853
+              },
+              "graph": true,
+              "native_overlap": true
+            },
+            {
+              "flush_intervals": 421,
+              "actual_batch_steps": {
+                "48": 202,
+                "49": 853
+              },
+              "graph": true,
+              "native_overlap": true
+            },
+            {
+              "flush_intervals": 421,
+              "actual_batch_steps": {
+                "48": 202,
+                "49": 853
+              },
+              "graph": true,
+              "native_overlap": true
+            },
+            {
+              "flush_intervals": 422,
+              "actual_batch_steps": {
+                "48": 202,
+                "49": 853
+              },
+              "graph": true,
+              "native_overlap": true
+            },
+            {
+              "flush_intervals": 421,
+              "actual_batch_steps": {
+                "48": 202,
+                "49": 853
+              },
+              "graph": true,
+              "native_overlap": true
+            },
+            {
+              "flush_intervals": 421,
+              "actual_batch_steps": {
+                "48": 202,
+                "49": 853
+              },
+              "graph": true,
+              "native_overlap": true
+            }
+          ],
+          "actual_batch_scope": "decode histogram intervals fully inside measured window"
+        },
+        "source_bank_sha256": "fde691aa2ce1279bc8a72facbef3e4ff6e7739f2184bd2e88ca993fe9bfae4b8",
+        "numerical_status": "performance-only; strict same-prefix accuracy gate unresolved"
+      },
+      "drain": {
+        "complete": false,
+        "client_complete": false,
+        "server_empty": false,
+        "expected_requests": 420,
+        "successful_requests": 317,
+        "last_completion_ns": 977279345656711,
+        "closeout_seconds": 8.029164746403694e-07
+      },
+      "latency": {
+        "schema": "minimax-arrival-latency-v1",
+        "arm": "D",
+        "target_rps": 1.75,
+        "measured_seconds": 120.0,
+        "followup_after_window_seconds": 180.0,
+        "outcomes": {
+          "completed": 107,
+          "failed": 0,
+          "unsent": 0,
+          "right_censored": 103
+        },
+        "measured_arrivals": 210,
+        "cohort_metrics": {
+          "schedule_to_dispatch": {
+            "unit": "ms",
+            "population": 210,
+            "observed": 210,
+            "unobserved": 0,
+            "p50": 7.648619999999999,
+            "p95": 12.868993850000003,
+            "p99": 22.28134019
+          },
+          "dispatch_to_scheduler_receive": {
+            "unit": "ms",
+            "population": 210,
+            "observed": 210,
+            "unobserved": 0,
+            "p50": 83.152289,
+            "p95": 192.09091325,
+            "p99": 231.0309379
+          },
+          "scheduler_receive_to_first_decode_delivery": {
+            "unit": "ms",
+            "population": 210,
+            "observed": 155,
+            "unobserved": 55,
+            "p50": 153778.992894,
+            "p95": 207379.88697279998,
+            "p99": 210484.40042315997
+          },
+          "schedule_to_sse_completion": {
+            "unit": "ms",
+            "population": 210,
+            "observed": 107,
+            "unobserved": 103,
+            "p50": 205767.438261,
+            "p95": 236886.05434129998,
+            "p99": 238617.9217388
+          },
+          "client_decode_tpot_D32_D288": {
+            "unit": "ms/token",
+            "population": 210,
+            "observed": 0,
+            "unobserved": 210,
+            "p50": null,
+            "p95": null,
+            "p99": null,
+            "unavailable_reasons": {
+              "endpoint_missing": 77,
+              "endpoint_coalesced": 0,
+              "endpoint_outside_window": 133
+            }
+          }
+        },
+        "completed_subset_metrics": {
+          "schedule_to_dispatch": {
+            "unit": "ms",
+            "population": 107,
+            "observed": 107,
+            "unobserved": 0,
+            "p50": 7.569401,
+            "p95": 12.008117699999998,
+            "p99": 15.743230720000001
+          },
+          "dispatch_to_scheduler_receive": {
+            "unit": "ms",
+            "population": 107,
+            "observed": 107,
+            "unobserved": 0,
+            "p50": 86.362586,
+            "p95": 192.1005545,
+            "p99": 212.76986641999997
+          },
+          "scheduler_receive_to_first_decode_delivery": {
+            "unit": "ms",
+            "population": 107,
+            "observed": 107,
+            "unobserved": 0,
+            "p50": 147363.045192,
+            "p95": 177601.4336073,
+            "p99": 179153.97737686
+          },
+          "schedule_to_sse_completion": {
+            "unit": "ms",
+            "population": 107,
+            "observed": 107,
+            "unobserved": 0,
+            "p50": 205767.438261,
+            "p95": 236886.05434129998,
+            "p99": 238617.9217388
+          },
+          "client_decode_tpot_D32_D288": {
+            "unit": "ms/token",
+            "population": 107,
+            "observed": 0,
+            "unobserved": 107,
+            "p50": null,
+            "p95": null,
+            "p99": null,
+            "unavailable_reasons": {
+              "endpoint_missing": 0,
+              "endpoint_coalesced": 0,
+              "endpoint_outside_window": 107
+            }
+          }
+        },
+        "censor_followup": {
+          "unit": "ms",
+          "population": 103,
+          "observed": 103,
+          "unobserved": 0,
+          "p50": 209714.28571400003,
+          "p95": 235942.8571429,
+          "p99": 238274.28571456
+        },
+        "timing_basis": "client SSE delivery and native scheduler receive clock",
+        "percentiles_basis": "observed values only; no censor adjustment or token interpolation"
+      },
+      "private_trace_sha256": "bfcd4242e75c26b5ba0142a97c5044b2061c6dbd0550bd67c03167806fba5f9f"
+    }
+  ],
+  "unrun_rates": [
+    2.0
+  ],
+  "state": {
+    "Status": "exited",
+    "ExitCode": 1,
+    "OOMKilled": false,
+    "StartedAt": "2026-11-30T20:24:16.116800037Z",
+    "FinishedAt": "2026-11-30T20:57:07.885984581Z"
+  },
+  "qualification": {
+    "qualified": true,
+    "drained": true,
+    "graph": [
+      {
+        "rank": 0,
+        "rows": [
+          [
+            1,
+            1,
+            true,
+            false,
+            1
+          ],
+          [
+            7,
+            8,
+            true,
+            false,
+            1
+          ],
+          [
+            16,
+            16,
+            true,
+            false,
+            511
+          ],
+          [
+            15,
+            16,
+            true,
+            false,
+            1
+          ],
+          [
+            9,
+            12,
+            true,
+            false,
+            1
+          ]
+        ],
+        "actual_batches": [
+          1,
+          7,
+          9,
+          15,
+          16
+        ],
+        "full_graph": true,
+        "native_overlap": true
+      },
+      {
+        "rank": 1,
+        "rows": [
+          [
+            1,
+            1,
+            true,
+            false,
+            1
+          ],
+          [
+            7,
+            8,
+            true,
+            false,
+            1
+          ],
+          [
+            16,
+            16,
+            true,
+            false,
+            511
+          ],
+          [
+            15,
+            16,
+            true,
+            false,
+            1
+          ],
+          [
+            9,
+            12,
+            true,
+            false,
+            1
+          ]
+        ],
+        "actual_batches": [
+          1,
+          7,
+          9,
+          15,
+          16
+        ],
+        "full_graph": true,
+        "native_overlap": true
+      },
+      {
+        "rank": 2,
+        "rows": [
+          [
+            1,
+            1,
+            true,
+            false,
+            1
+          ],
+          [
+            7,
+            8,
+            true,
+            false,
+            1
+          ],
+          [
+            16,
+            16,
+            true,
+            false,
+            511
+          ],
+          [
+            15,
+            16,
+            true,
+            false,
+            1
+          ],
+          [
+            9,
+            12,
+            true,
+            false,
+            1
+          ]
+        ],
+        "actual_batches": [
+          1,
+          7,
+          9,
+          15,
+          16
+        ],
+        "full_graph": true,
+        "native_overlap": true
+      },
+      {
+        "rank": 3,
+        "rows": [
+          [
+            1,
+            1,
+            true,
+            false,
+            1
+          ],
+          [
+            7,
+            8,
+            true,
+            false,
+            1
+          ],
+          [
+            16,
+            16,
+            true,
+            false,
+            511
+          ],
+          [
+            15,
+            16,
+            true,
+            false,
+            1
+          ],
+          [
+            9,
+            12,
+            true,
+            false,
+            1
+          ]
+        ],
+        "actual_batches": [
+          1,
+          7,
+          9,
+          15,
+          16
+        ],
+        "full_graph": true,
+        "native_overlap": true
+      },
+      {
+        "rank": 4,
+        "rows": [
+          [
+            1,
+            1,
+            true,
+            false,
+            1
+          ],
+          [
+            7,
+            8,
+            true,
+            false,
+            1
+          ],
+          [
+            16,
+            16,
+            true,
+            false,
+            511
+          ],
+          [
+            15,
+            16,
+            true,
+            false,
+            1
+          ],
+          [
+            9,
+            12,
+            true,
+            false,
+            1
+          ]
+        ],
+        "actual_batches": [
+          1,
+          7,
+          9,
+          15,
+          16
+        ],
+        "full_graph": true,
+        "native_overlap": true
+      },
+      {
+        "rank": 5,
+        "rows": [
+          [
+            1,
+            1,
+            true,
+            false,
+            1
+          ],
+          [
+            7,
+            8,
+            true,
+            false,
+            1
+          ],
+          [
+            16,
+            16,
+            true,
+            false,
+            511
+          ],
+          [
+            15,
+            16,
+            true,
+            false,
+            1
+          ],
+          [
+            9,
+            12,
+            true,
+            false,
+            1
+          ]
+        ],
+        "actual_batches": [
+          1,
+          7,
+          9,
+          15,
+          16
+        ],
+        "full_graph": true,
+        "native_overlap": true
+      },
+      {
+        "rank": 6,
+        "rows": [
+          [
+            1,
+            1,
+            true,
+            false,
+            1
+          ],
+          [
+            7,
+            8,
+            true,
+            false,
+            1
+          ],
+          [
+            16,
+            16,
+            true,
+            false,
+            511
+          ],
+          [
+            15,
+            16,
+            true,
+            false,
+            1
+          ],
+          [
+            9,
+            12,
+            true,
+            false,
+            1
+          ]
+        ],
+        "actual_batches": [
+          1,
+          7,
+          9,
+          15,
+          16
+        ],
+        "full_graph": true,
+        "native_overlap": true
+      },
+      {
+        "rank": 7,
+        "rows": [
+          [
+            1,
+            1,
+            true,
+            false,
+            1
+          ],
+          [
+            7,
+            8,
+            true,
+            false,
+            1
+          ],
+          [
+            16,
+            16,
+            true,
+            false,
+            511
+          ],
+          [
+            15,
+            16,
+            true,
+            false,
+            1
+          ],
+          [
+            9,
+            12,
+            true,
+            false,
+            1
+          ]
+        ],
+        "actual_batches": [
+          1,
+          7,
+          9,
+          15,
+          16
+        ],
+        "full_graph": true,
+        "native_overlap": true
+      }
+    ],
+    "successful": 16
+  },
+  "interpretation": "No steady point and no matched A/R control eligibility. First rate changed layer state; second rate failed the preset drain deadline. Do not claim speedup."
+}

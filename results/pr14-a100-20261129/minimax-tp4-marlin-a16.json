@@ -1,0 +1,2656 @@
+{
+  "schema": "minimax-sglang-clean-window-v1",
+  "runs": [
+    {
+      "run": 1,
+      "arm": "A",
+      "batch": 16,
+      "tp": 4,
+      "wave_identity": "0f80e580e96acb54624987e74ce09249b7a56c5f830782659ee0fcc96b6f860d",
+      "requested_projection_backend": "bf16",
+      "marlin_extension_sha256": null,
+      "projection_provenance": "requested_only",
+      "ordered_input_identity": "d5d8bda7b9c0a8c7030da0c3df0e4a7599cb4f2bbe9c66c1c0f9017fc59283c3",
+      "ordered_prompt_lengths": [
+        10982,
+        8409,
+        8841,
+        10036,
+        9444,
+        10020,
+        10267,
+        8423,
+        8730,
+        9744,
+        12087,
+        9068,
+        11549,
+        11480,
+        8519,
+        10699
+      ],
+      "summary_kind": "complete.json",
+      "cadence": {
+        "whole_window_seconds": 6.965557533,
+        "whole_window_metric_kind": "nominal_cohort_progress",
+        "nominal_progress_tokens": 4096,
+        "whole_window_tokens_s": 588.0362024999155,
+        "actual_window_received_tokens": 4096,
+        "actual_window_received_tokens_s": 588.0362024999155,
+        "per_request_tpot_sample_count": 16,
+        "per_request_tpot_p50_ms": 27.20556719140625,
+        "per_request_tpot_p95_ms": 27.212167616210937,
+        "batch": 16,
+        "warm": 32,
+        "steps": 256,
+        "measured_coalesced_updates": 0,
+        "coalesced_interior_boundaries": 0,
+        "observed_request_intervals": 4096,
+        "expected_request_intervals": 4096,
+        "request_itl_p50_ms": 27.2249405,
+        "request_itl_p95_ms": 29.28998225,
+        "wave_frontiers_complete": true,
+        "wave_tpot_p50_ms": 27.351646000000002,
+        "wave_tpot_p95_ms": 28.298983999999997,
+        "whole_window_wave_tpot_ms": 27.20920911328125
+      },
+      "cuda_max_rank_step_ms": 27.201595306396484,
+      "cuda_nominal_tokens_s": 588.2007955701621,
+      "graph": {
+        "actual_batch": 16,
+        "decode_outputs_per_request": 512,
+        "native_overlap": true,
+        "verified_imports": 64,
+        "returned_per_rank": [
+          513,
+          513,
+          513,
+          513
+        ],
+        "timed_first_graph": 33,
+        "timed_last_graph": 288
+      },
+      "placement": {
+        "scope": "resident native D; host buffer absent"
+      },
+      "capacity_at_release": [
+        {
+          "page_size": 128,
+          "profiled_physical_main_rows": 193280,
+          "main_physical_bytes": 5941493760,
+          "main_mapped_bytes": 5941493760,
+          "logical_capacity_rows": 193280,
+          "logical_main_payload_bytes": 5937561600,
+          "active_hot_rows": 193280,
+          "active_logical_rows": 193280,
+          "active_level": null,
+          "index_device_bytes": 2970746880,
+          "host_capacity_rows": 0,
+          "host_main_bytes": 0,
+          "effective_host_ratio": null,
+          "device_main_and_index_bytes": 8912240640
+        },
+        {
+          "page_size": 128,
+          "profiled_physical_main_rows": 193280,
+          "main_physical_bytes": 5941493760,
+          "main_mapped_bytes": 5941493760,
+          "logical_capacity_rows": 193280,
+          "logical_main_payload_bytes": 5937561600,
+          "active_hot_rows": 193280,
+          "active_logical_rows": 193280,
+          "active_level": null,
+          "index_device_bytes": 2970746880,
+          "host_capacity_rows": 0,
+          "host_main_bytes": 0,
+          "effective_host_ratio": null,
+          "device_main_and_index_bytes": 8912240640
+        },
+        {
+          "page_size": 128,
+          "profiled_physical_main_rows": 193280,
+          "main_physical_bytes": 5941493760,
+          "main_mapped_bytes": 5941493760,
+          "logical_capacity_rows": 193280,
+          "logical_main_payload_bytes": 5937561600,
+          "active_hot_rows": 193280,
+          "active_logical_rows": 193280,
+          "active_level": null,
+          "index_device_bytes": 2970746880,
+          "host_capacity_rows": 0,
+          "host_main_bytes": 0,
+          "effective_host_ratio": null,
+          "device_main_and_index_bytes": 8912240640
+        },
+        {
+          "page_size": 128,
+          "profiled_physical_main_rows": 193280,
+          "main_physical_bytes": 5941493760,
+          "main_mapped_bytes": 5941493760,
+          "logical_capacity_rows": 193280,
+          "logical_main_payload_bytes": 5937561600,
+          "active_hot_rows": 193280,
+          "active_logical_rows": 193280,
+          "active_level": null,
+          "index_device_bytes": 2970746880,
+          "host_capacity_rows": 0,
+          "host_main_bytes": 0,
+          "effective_host_ratio": null,
+          "device_main_and_index_bytes": 8912240640
+        }
+      ],
+      "capacity_at_end": [
+        {
+          "page_size": 128,
+          "profiled_physical_main_rows": 193280,
+          "main_physical_bytes": 5941493760,
+          "main_mapped_bytes": 5941493760,
+          "logical_capacity_rows": 193280,
+          "logical_main_payload_bytes": 5937561600,
+          "active_hot_rows": 193280,
+          "active_logical_rows": 193280,
+          "active_level": null,
+          "index_device_bytes": 2970746880,
+          "host_capacity_rows": 0,
+          "host_main_bytes": 0,
+          "effective_host_ratio": null,
+          "device_main_and_index_bytes": 8912240640
+        },
+        {
+          "page_size": 128,
+          "profiled_physical_main_rows": 193280,
+          "main_physical_bytes": 5941493760,
+          "main_mapped_bytes": 5941493760,
+          "logical_capacity_rows": 193280,
+          "logical_main_payload_bytes": 5937561600,
+          "active_hot_rows": 193280,
+          "active_logical_rows": 193280,
+          "active_level": null,
+          "index_device_bytes": 2970746880,
+          "host_capacity_rows": 0,
+          "host_main_bytes": 0,
+          "effective_host_ratio": null,
+          "device_main_and_index_bytes": 8912240640
+        },
+        {
+          "page_size": 128,
+          "profiled_physical_main_rows": 193280,
+          "main_physical_bytes": 5941493760,
+          "main_mapped_bytes": 5941493760,
+          "logical_capacity_rows": 193280,
+          "logical_main_payload_bytes": 5937561600,
+          "active_hot_rows": 193280,
+          "active_logical_rows": 193280,
+          "active_level": null,
+          "index_device_bytes": 2970746880,
+          "host_capacity_rows": 0,
+          "host_main_bytes": 0,
+          "effective_host_ratio": null,
+          "device_main_and_index_bytes": 8912240640
+        },
+        {
+          "page_size": 128,
+          "profiled_physical_main_rows": 193280,
+          "main_physical_bytes": 5941493760,
+          "main_mapped_bytes": 5941493760,
+          "logical_capacity_rows": 193280,
+          "logical_main_payload_bytes": 5937561600,
+          "active_hot_rows": 193280,
+          "active_logical_rows": 193280,
+          "active_level": null,
+          "index_device_bytes": 2970746880,
+          "host_capacity_rows": 0,
+          "host_main_bytes": 0,
+          "effective_host_ratio": null,
+          "device_main_and_index_bytes": 8912240640
+        }
+      ],
+      "gpu_clocks": {
+        "0": {
+          "samples": 28,
+          "sm_mhz": [
+            1410,
+            1410
+          ],
+          "memory_mhz": [
+            1593,
+            1593
+          ]
+        },
+        "1": {
+          "samples": 28,
+          "sm_mhz": [
+            1410,
+            1410
+          ],
+          "memory_mhz": [
+            1593,
+            1593
+          ]
+        },
+        "2": {
+          "samples": 28,
+          "sm_mhz": [
+            1410,
+            1410
+          ],
+          "memory_mhz": [
+            1593,
+            1593
+          ]
+        },
+        "3": {
+          "samples": 28,
+          "sm_mhz": [
+            1410,
+            1410
+          ],
+          "memory_mhz": [
+            1593,
+            1593
+          ]
+        }
+      },
+      "output_consistency": {
+        "status": "no_reference"
+      },
+      "independent_native_reference_verified": false
+    },
+    {
+      "run": 2,
+      "arm": "A",
+      "batch": 16,
+      "tp": 4,
+      "wave_identity": "0f80e580e96acb54624987e74ce09249b7a56c5f830782659ee0fcc96b6f860d",
+      "requested_projection_backend": "marlin",
+      "marlin_extension_sha256": "45e7c09451712a7a2dc3c732184c6cdc6588c0ee73dc776b52c181dad16429be",
+      "projection_provenance": "requested_only",
+      "ordered_input_identity": "d5d8bda7b9c0a8c7030da0c3df0e4a7599cb4f2bbe9c66c1c0f9017fc59283c3",
+      "ordered_prompt_lengths": [
+        10982,
+        8409,
+        8841,
+        10036,
+        9444,
+        10020,
+        10267,
+        8423,
+        8730,
+        9744,
+        12087,
+        9068,
+        11549,
+        11480,
+        8519,
+        10699
+      ],
+      "summary_kind": "complete.json",
+      "cadence": {
+        "whole_window_seconds": 6.895275002,
+        "whole_window_metric_kind": "nominal_cohort_progress",
+        "nominal_progress_tokens": 4096,
+        "whole_window_tokens_s": 594.0299696258583,
+        "actual_window_received_tokens": 4096,
+        "actual_window_received_tokens_s": 594.0299696258583,
+        "per_request_tpot_sample_count": 16,
+        "per_request_tpot_p50_ms": 26.930438244140625,
+        "per_request_tpot_p95_ms": 26.936798752929686,
+        "batch": 16,
+        "warm": 32,
+        "steps": 256,
+        "measured_coalesced_updates": 0,
+        "coalesced_interior_boundaries": 0,
+        "observed_request_intervals": 4096,
+        "expected_request_intervals": 4096,
+        "request_itl_p50_ms": 26.923249,
+        "request_itl_p95_ms": 29.288978750000002,
+        "wave_frontiers_complete": true,
+        "wave_tpot_p50_ms": 27.048902,
+        "wave_tpot_p95_ms": 28.123800250000002,
+        "whole_window_wave_tpot_ms": 26.9346679765625
+      },
+      "cuda_max_rank_step_ms": 26.928123474121094,
+      "cuda_nominal_tokens_s": 594.1743402720424,
+      "graph": {
+        "actual_batch": 16,
+        "decode_outputs_per_request": 512,
+        "native_overlap": true,
+        "verified_imports": 64,
+        "returned_per_rank": [
+          513,
+          513,
+          513,
+          513
+        ],
+        "timed_first_graph": 33,
+        "timed_last_graph": 288
+      },
+      "placement": {
+        "scope": "resident native D; host buffer absent"
+      },
+      "capacity_at_release": [
+        {
+          "page_size": 128,
+          "profiled_physical_main_rows": 265344,
+          "main_physical_bytes": 8155299840,
+          "main_mapped_bytes": 8155299840,
+          "logical_capacity_rows": 265344,
+          "logical_main_payload_bytes": 8151367680,
+          "active_hot_rows": 265344,
+          "active_logical_rows": 265344,
+          "active_level": null,
+          "index_device_bytes": 4077649920,
+          "host_capacity_rows": 0,
+          "host_main_bytes": 0,
+          "effective_host_ratio": null,
+          "device_main_and_index_bytes": 12232949760
+        },
+        {
+          "page_size": 128,
+          "profiled_physical_main_rows": 265344,
+          "main_physical_bytes": 8155299840,
+          "main_mapped_bytes": 8155299840,
+          "logical_capacity_rows": 265344,
+          "logical_main_payload_bytes": 8151367680,
+          "active_hot_rows": 265344,
+          "active_logical_rows": 265344,
+          "active_level": null,
+          "index_device_bytes": 4077649920,
+          "host_capacity_rows": 0,
+          "host_main_bytes": 0,
+          "effective_host_ratio": null,
+          "device_main_and_index_bytes": 12232949760
+        },
+        {
+          "page_size": 128,
+          "profiled_physical_main_rows": 265344,
+          "main_physical_bytes": 8155299840,
+          "main_mapped_bytes": 8155299840,
+          "logical_capacity_rows": 265344,
+          "logical_main_payload_bytes": 8151367680,
+          "active_hot_rows": 265344,
+          "active_logical_rows": 265344,
+          "active_level": null,
+          "index_device_bytes": 4077649920,
+          "host_capacity_rows": 0,
+          "host_main_bytes": 0,
+          "effective_host_ratio": null,
+          "device_main_and_index_bytes": 12232949760
+        },
+        {
+          "page_size": 128,
+          "profiled_physical_main_rows": 265344,
+          "main_physical_bytes": 8155299840,
+          "main_mapped_bytes": 8155299840,
+          "logical_capacity_rows": 265344,
+          "logical_main_payload_bytes": 8151367680,
+          "active_hot_rows": 265344,
+          "active_logical_rows": 265344,
+          "active_level": null,
+          "index_device_bytes": 4077649920,
+          "host_capacity_rows": 0,
+          "host_main_bytes": 0,
+          "effective_host_ratio": null,
+          "device_main_and_index_bytes": 12232949760
+        }
+      ],
+      "capacity_at_end": [
+        {
+          "page_size": 128,
+          "profiled_physical_main_rows": 265344,
+          "main_physical_bytes": 8155299840,
+          "main_mapped_bytes": 8155299840,
+          "logical_capacity_rows": 265344,
+          "logical_main_payload_bytes": 8151367680,
+          "active_hot_rows": 265344,
+          "active_logical_rows": 265344,
+          "active_level": null,
+          "index_device_bytes": 4077649920,
+          "host_capacity_rows": 0,
+          "host_main_bytes": 0,
+          "effective_host_ratio": null,
+          "device_main_and_index_bytes": 12232949760
+        },
+        {
+          "page_size": 128,
+          "profiled_physical_main_rows": 265344,
+          "main_physical_bytes": 8155299840,
+          "main_mapped_bytes": 8155299840,
+          "logical_capacity_rows": 265344,
+          "logical_main_payload_bytes": 8151367680,
+          "active_hot_rows": 265344,
+          "active_logical_rows": 265344,
+          "active_level": null,
+          "index_device_bytes": 4077649920,
+          "host_capacity_rows": 0,
+          "host_main_bytes": 0,
+          "effective_host_ratio": null,
+          "device_main_and_index_bytes": 12232949760
+        },
+        {
+          "page_size": 128,
+          "profiled_physical_main_rows": 265344,
+          "main_physical_bytes": 8155299840,
+          "main_mapped_bytes": 8155299840,
+          "logical_capacity_rows": 265344,
+          "logical_main_payload_bytes": 8151367680,
+          "active_hot_rows": 265344,
+          "active_logical_rows": 265344,
+          "active_level": null,
+          "index_device_bytes": 4077649920,
+          "host_capacity_rows": 0,
+          "host_main_bytes": 0,
+          "effective_host_ratio": null,
+          "device_main_and_index_bytes": 12232949760
+        },
+        {
+          "page_size": 128,
+          "profiled_physical_main_rows": 265344,
+          "main_physical_bytes": 8155299840,
+          "main_mapped_bytes": 8155299840,
+          "logical_capacity_rows": 265344,
+          "logical_main_payload_bytes": 8151367680,
+          "active_hot_rows": 265344,
+          "active_logical_rows": 265344,
+          "active_level": null,
+          "index_device_bytes": 4077649920,
+          "host_capacity_rows": 0,
+          "host_main_bytes": 0,
+          "effective_host_ratio": null,
+          "device_main_and_index_bytes": 12232949760
+        }
+      ],
+      "gpu_clocks": {
+        "0": {
+          "samples": 28,
+          "sm_mhz": [
+            1410,
+            1410
+          ],
+          "memory_mhz": [
+            1593,
+            1593
+          ]
+        },
+        "1": {
+          "samples": 28,
+          "sm_mhz": [
+            1410,
+            1410
+          ],
+          "memory_mhz": [
+            1593,
+            1593
+          ]
+        },
+        "2": {
+          "samples": 28,
+          "sm_mhz": [
+            1410,
+            1410
+          ],
+          "memory_mhz": [
+            1593,
+            1593
+          ]
+        },
+        "3": {
+          "samples": 28,
+          "sm_mhz": [
+            1410,
+            1410
+          ],
+          "memory_mhz": [
+            1593,
+            1593
+          ]
+        }
+      },
+      "output_consistency": {
+        "status": "no_reference"
+      },
+      "independent_native_reference_verified": false
+    }
+  ],
+  "same_wave_output_matches": [
+    {
+      "left_run": 1,
+      "right_run": 2,
+      "requests": 16,
+      "left_requested_projection_backend": "bf16",
+      "right_requested_projection_backend": "marlin",
+      "same_requested_projection": false,
+      "boundary_matches": 16,
+      "suffix_matches": 1,
+      "full_matches": 1
+    }
+  ],
+  "marlin_actual_model_storage": [
+    {
+      "stage": "post_load_model",
+      "pid": 38,
+      "rank": 0,
+      "tp_rank": 0,
+      "device": 0,
+      "model_class": "sglang.srt.models.minimax_m3_vl.MiniMaxM3SparseForConditionalGeneration",
+      "unique_registered_cuda_storage_bytes": 62880533692,
+      "groups": [
+        {
+          "category": "routed_experts",
+          "dtype": "torch.int32",
+          "kind": "parameter",
+          "module_class": "sglang.srt.layers.moe.fused_moe_triton.layer.FusedMoE",
+          "quant_method_class": "sglang.srt.layers.quantization.compressed_tensors.compressed_tensors.CompressedTensorsFusedMoEMethod",
+          "kernel_class": null,
+          "bytes": 51640270848,
+          "storages": 114,
+          "tensor_references": 114,
+          "example_name": "model.layers.3.mlp.experts.w13_weight",
+          "example_shape": [
+            128,
+            384,
+            3072
+          ]
+        },
+        {
+          "category": "routed_experts",
+          "dtype": "torch.float8_e4m3fn",
+          "kind": "parameter",
+          "module_class": "sglang.srt.layers.moe.fused_moe_triton.layer.FusedMoE",
+          "quant_method_class": "sglang.srt.layers.quantization.compressed_tensors.compressed_tensors.CompressedTensorsFusedMoEMethod",
+          "kernel_class": null,
+          "bytes": 6455033856,
+          "storages": 114,
+          "tensor_references": 114,
+          "example_name": "model.layers.3.mlp.experts.w13_weight_scale",
+          "example_shape": [
+            128,
+            384,
+            1536
+          ]
+        },
+        {
+          "category": "projection",
+          "dtype": "torch.int32",
+          "kind": "parameter",
+          "module_class": "sglang.srt.layers.linear.QKVParallelLinear",
+          "quant_method_class": "runtime.compat.minimax_sm80_marlin.projection_class.<locals>.Sm80MarlinProjection",
+          "kernel_class": null,
+          "bytes": 943718400,
+          "storages": 120,
+          "tensor_references": 120,
+          "example_name": "model.layers.0.self_attn.qkv_proj.weight",
+          "example_shape": [
+            384,
+            9216
+          ]
+        },
+        {
+          "category": "projection",
+          "dtype": "torch.int32",
+          "kind": "parameter",
+          "module_class": "sglang.srt.layers.linear.RowParallelLinear",
+          "quant_method_class": "runtime.compat.minimax_sm80_marlin.projection_class.<locals>.Sm80MarlinProjection",
+          "kernel_class": null,
+          "bytes": 811597824,
+          "storages": 63,
+          "tensor_references": 63,
+          "example_name": "model.layers.0.self_attn.o_proj.weight",
+          "example_shape": [
+            128,
+            24576
+          ]
+        },
+        {
+          "category": "embedding_head",
+          "dtype": "torch.bfloat16",
+          "kind": "parameter",
+          "module_class": "sglang.srt.layers.vocab_parallel_embedding.ParallelLMHead",
+          "quant_method_class": "sglang.srt.layers.quantization.unquant.UnquantizedEmbeddingMethod",
+          "kernel_class": null,
+          "bytes": 614596608,
+          "storages": 1,
+          "tensor_references": 1,
+          "example_name": "lm_head.weight",
+          "example_shape": [
+            50016,
+            6144
+          ]
+        },
+        {
+          "category": "embedding_head",
+          "dtype": "torch.bfloat16",
+          "kind": "parameter",
+          "module_class": "sglang.srt.layers.vocab_parallel_embedding.VocabParallelEmbedding",
+          "quant_method_class": "sglang.srt.layers.quantization.unquant.UnquantizedEmbeddingMethod",
+          "kernel_class": null,
+          "bytes": 614596608,
+          "storages": 1,
+          "tensor_references": 1,
+          "example_name": "model.embed_tokens.weight",
+          "example_shape": [
+            50016,
+            6144
+          ]
+        },
+        {
+          "category": "shared_experts",
+          "dtype": "torch.int32",
+          "kind": "parameter",
+          "module_class": "sglang.srt.layers.linear.MergedColumnParallelLinear",
+          "quant_method_class": "runtime.compat.minimax_sm80_marlin.projection_class.<locals>.Sm80MarlinProjection",
+          "kernel_class": null,
+          "bytes": 537919488,
+          "storages": 57,
+          "tensor_references": 57,
+          "example_name": "model.layers.3.mlp.shared_experts.gate_up_proj.weight",
+          "example_shape": [
+            384,
+            6144
+          ]
+        },
+        {
+          "category": "shared_experts",
+          "dtype": "torch.int32",
+          "kind": "parameter",
+          "module_class": "sglang.srt.layers.linear.RowParallelLinear",
+          "quant_method_class": "runtime.compat.minimax_sm80_marlin.projection_class.<locals>.Sm80MarlinProjection",
+          "kernel_class": null,
+          "bytes": 268959744,
+          "storages": 57,
+          "tensor_references": 57,
+          "example_name": "model.layers.3.mlp.shared_experts.down_proj.weight",
+          "example_shape": [
+            48,
+            24576
+          ]
+        },
+        {
+          "category": "other",
+          "dtype": "torch.float32",
+          "kind": "buffer",
+          "module_class": "sglang.srt.layers.rotary_embedding.base.RotaryEmbedding",
+          "quant_method_class": null,
+          "kernel_class": null,
+          "bytes": 268435456,
+          "storages": 1,
+          "tensor_references": 120,
+          "example_name": "model.layers.0.self_attn.index_rotary_emb.cos_sin_cache",
+          "example_shape": [
+            1048576,
+            64
+          ]
+        },
+        {
+          "category": "vision",
+          "dtype": "torch.bfloat16",
+          "kind": "parameter",
+          "module_class": "sglang.srt.layers.linear.ColumnParallelLinear",
+          "quant_method_class": "sglang.srt.layers.quantization.unquant.UnquantizedLinearMethod",
+          "kernel_class": null,
+          "bytes": 184375296,
+          "storages": 68,
+          "tensor_references": 68,
+          "example_name": "vision_tower.vision_model.encoder.layers.0.fc1.weight",
+          "example_shape": [
+            1280,
+            1280
+          ]
+        },
+        {
+          "category": "vision",
+          "dtype": "torch.bfloat16",
+          "kind": "parameter",
+          "module_class": "sglang.srt.layers.linear.RowParallelLinear",
+          "quant_method_class": "sglang.srt.layers.quantization.unquant.UnquantizedLinearMethod",
+          "kernel_class": null,
+          "bytes": 169009152,
+          "storages": 132,
+          "tensor_references": 132,
+          "example_name": "vision_tower.vision_model.encoder.layers.0.self_attn.proj.weight",
+          "example_shape": [
+            1280,
+            320
+          ]
+        },
+        {
+          "category": "projection",
+          "dtype": "torch.int32",
+          "kind": "parameter",
+          "module_class": "sglang.srt.layers.linear.MergedColumnParallelLinear",
+          "quant_method_class": "runtime.compat.minimax_sm80_marlin.projection_class.<locals>.Sm80MarlinProjection",
+          "kernel_class": null,
+          "bytes": 113246208,
+          "storages": 3,
+          "tensor_references": 3,
+          "example_name": "model.layers.0.mlp.gate_up_proj.weight",
+          "example_shape": [
+            384,
+            24576
+          ]
+        },
+        {
+          "category": "other",
+          "dtype": "torch.bfloat16",
+          "kind": "parameter",
+          "module_class": "sglang.srt.layers.linear.ReplicatedLinear",
+          "quant_method_class": "sglang.srt.layers.quantization.unquant.UnquantizedLinearMethod",
+          "kernel_class": null,
+          "bytes": 89653248,
+          "storages": 57,
+          "tensor_references": 57,
+          "example_name": "model.layers.3.mlp.gate.weight",
+          "example_shape": [
+            128,
+            6144
+          ]
+        },
+        {
+          "category": "vision",
+          "dtype": "torch.bfloat16",
+          "kind": "parameter",
+          "module_class": "sglang.srt.layers.linear.QKVParallelLinear",
+          "quant_method_class": "sglang.srt.layers.quantization.unquant.UnquantizedLinearMethod",
+          "kernel_class": null,
+          "bytes": 78704640,
+          "storages": 64,
+          "tensor_references": 64,
+          "example_name": "vision_tower.vision_model.encoder.layers.0.self_attn.qkv_proj.weight",
+          "example_shape": [
+            960,
+            1280
+          ]
+        },
+        {
+          "category": "projection",
+          "dtype": "torch.float8_e8m0fnu",
+          "kind": "parameter",
+          "module_class": "sglang.srt.layers.linear.QKVParallelLinear",
+          "quant_method_class": "runtime.compat.minimax_sm80_marlin.projection_class.<locals>.Sm80MarlinProjection",
+          "kernel_class": null,
+          "bytes": 29491200,
+          "storages": 120,
+          "tensor_references": 120,
+          "example_name": "model.layers.0.self_attn.qkv_proj.weight_scale_inv",
+          "example_shape": [
+            192,
+            2304
+          ]
+        },
+        {
+          "category": "projection",
+          "dtype": "torch.float8_e8m0fnu",
+          "kind": "parameter",
+          "module_class": "sglang.srt.layers.linear.RowParallelLinear",
+          "quant_method_class": "runtime.compat.minimax_sm80_marlin.projection_class.<locals>.Sm80MarlinProjection",
+          "kernel_class": null,
+          "bytes": 25362432,
+          "storages": 63,
+          "tensor_references": 63,
+          "example_name": "model.layers.0.self_attn.o_proj.weight_scale_inv",
+          "example_shape": [
+            64,
+            6144
+          ]
+        },
+        {
+          "category": "shared_experts",
+          "dtype": "torch.float8_e8m0fnu",
+          "kind": "parameter",
+          "module_class": "sglang.srt.layers.linear.MergedColumnParallelLinear",
+          "quant_method_class": "runtime.compat.minimax_sm80_marlin.projection_class.<locals>.Sm80MarlinProjection",
+          "kernel_class": null,
+          "bytes": 16809984,
+          "storages": 57,
+          "tensor_references": 57,
+          "example_name": "model.layers.3.mlp.shared_experts.gate_up_proj.weight_scale_inv",
+          "example_shape": [
+            192,
+            1536
+          ]
+        },
+        {
+          "category": "shared_experts",
+          "dtype": "torch.float8_e8m0fnu",
+          "kind": "parameter",
+          "module_class": "sglang.srt.layers.linear.RowParallelLinear",
+          "quant_method_class": "runtime.compat.minimax_sm80_marlin.projection_class.<locals>.Sm80MarlinProjection",
+          "kernel_class": null,
+          "bytes": 8404992,
+          "storages": 57,
+          "tensor_references": 57,
+          "example_name": "model.layers.3.mlp.shared_experts.down_proj.weight_scale_inv",
+          "example_shape": [
+            24,
+            6144
+          ]
+        },
+        {
+          "category": "projection",
+          "dtype": "torch.float8_e8m0fnu",
+          "kind": "parameter",
+          "module_class": "sglang.srt.layers.linear.MergedColumnParallelLinear",
+          "quant_method_class": "runtime.compat.minimax_sm80_marlin.projection_class.<locals>.Sm80MarlinProjection",
+          "kernel_class": null,
+          "bytes": 3538944,
+          "storages": 3,
+          "tensor_references": 3,
+          "example_name": "model.layers.0.mlp.gate_up_proj.weight_scale_inv",
+          "example_shape": [
+            192,
+            6144
+          ]
+        },
+        {
+          "category": "vision",
+          "dtype": "torch.bfloat16",
+          "kind": "parameter",
+          "module_class": "torch.nn.modules.conv.Conv3d",
+          "quant_method_class": null,
+          "kernel_class": null,
+          "bytes": 3010560,
+          "storages": 1,
+          "tensor_references": 1,
+          "example_name": "vision_tower.vision_model.embeddings.patch_embedding.weight",
+          "example_shape": [
+            1280,
+            3,
+            2,
+            14,
+            14
+          ]
+        },
+        {
+          "category": "other",
+          "dtype": "torch.bfloat16",
+          "kind": "buffer",
+          "module_class": "sglang.srt.layers.layernorm.GemmaRMSNorm",
+          "quant_method_class": null,
+          "kernel_class": null,
+          "bytes": 1548288,
+          "storages": 361,
+          "tensor_references": 361,
+          "example_name": "model.layers.0.self_attn.q_norm.gemma_weight",
+          "example_shape": [
+            128
+          ]
+        },
+        {
+          "category": "other",
+          "dtype": "torch.bfloat16",
+          "kind": "parameter",
+          "module_class": "sglang.srt.layers.layernorm.GemmaRMSNorm",
+          "quant_method_class": null,
+          "kernel_class": null,
+          "bytes": 1548288,
+          "storages": 361,
+          "tensor_references": 361,
+          "example_name": "model.layers.0.self_attn.q_norm.weight",
+          "example_shape": [
+            128
+          ]
+        },
+        {
+          "category": "vision",
+          "dtype": "torch.bfloat16",
+          "kind": "parameter",
+          "module_class": "torch.nn.modules.normalization.LayerNorm",
+          "quant_method_class": null,
+          "kernel_class": null,
+          "bytes": 337920,
+          "storages": 132,
+          "tensor_references": 132,
+          "example_name": "vision_tower.vision_model.pre_layrnorm.weight",
+          "example_shape": [
+            1280
+          ]
+        },
+        {
+          "category": "routed_experts",
+          "dtype": "torch.float32",
+          "kind": "parameter",
+          "module_class": "sglang.srt.layers.moe.fused_moe_triton.layer.FusedMoE",
+          "quant_method_class": "sglang.srt.layers.quantization.compressed_tensors.compressed_tensors.CompressedTensorsFusedMoEMethod",
+          "kernel_class": null,
+          "bytes": 175104,
+          "storages": 228,
+          "tensor_references": 228,
+          "example_name": "model.layers.3.mlp.experts.w13_weight_global_scale",
+          "example_shape": [
+            128,
+            2
+          ]
+        },
+        {
+          "category": "projection",
+          "dtype": "torch.int32",
+          "kind": "buffer",
+          "module_class": "sglang.srt.layers.linear.QKVParallelLinear",
+          "quant_method_class": "runtime.compat.minimax_sm80_marlin.projection_class.<locals>.Sm80MarlinProjection",
+          "kernel_class": null,
+          "bytes": 51840,
+          "storages": 120,
+          "tensor_references": 120,
+          "example_name": "model.layers.0.self_attn.qkv_proj._marlin_projection_workspace",
+          "example_shape": [
+            108
+          ]
+        },
+        {
+          "category": "other",
+          "dtype": "torch.float32",
+          "kind": "parameter",
+          "module_class": "sglang.srt.models.minimax_m3.MiniMaxM3MoE",
+          "quant_method_class": null,
+          "kernel_class": null,
+          "bytes": 29184,
+          "storages": 57,
+          "tensor_references": 57,
+          "example_name": "model.layers.3.mlp.e_score_correction_bias",
+          "example_shape": [
+            128
+          ]
+        },
+        {
+          "category": "routed_experts",
+          "dtype": "torch.bfloat16",
+          "kind": "parameter",
+          "module_class": "sglang.srt.layers.moe.fused_moe_triton.layer.FusedMoE",
+          "quant_method_class": "sglang.srt.layers.quantization.compressed_tensors.compressed_tensors.CompressedTensorsFusedMoEMethod",
+          "kernel_class": null,
+          "bytes": 29184,
+          "storages": 114,
+          "tensor_references": 114,
+          "example_name": "model.layers.3.mlp.experts.w13_weight_scale_2",
+          "example_shape": [
+            128
+          ]
+        },
+        {
+          "category": "projection",
+          "dtype": "torch.int32",
+          "kind": "buffer",
+          "module_class": "sglang.srt.layers.linear.RowParallelLinear",
+          "quant_method_class": "runtime.compat.minimax_sm80_marlin.projection_class.<locals>.Sm80MarlinProjection",
+          "kernel_class": null,
+          "bytes": 27216,
+          "storages": 63,
+          "tensor_references": 63,
+          "example_name": "model.layers.0.self_attn.o_proj._marlin_projection_workspace",
+          "example_shape": [
+            108
+          ]
+        },
+        {
+          "category": "shared_experts",
+          "dtype": "torch.int32",
+          "kind": "buffer",
+          "module_class": "sglang.srt.layers.linear.RowParallelLinear",
+          "quant_method_class": "runtime.compat.minimax_sm80_marlin.projection_class.<locals>.Sm80MarlinProjection",
+          "kernel_class": null,
+          "bytes": 24624,
+          "storages": 57,
+          "tensor_references": 57,
+          "example_name": "model.layers.3.mlp.shared_experts.down_proj._marlin_projection_workspace",
+          "example_shape": [
+            108
+          ]
+        },
+        {
+          "category": "shared_experts",
+          "dtype": "torch.int32",
+          "kind": "buffer",
+          "module_class": "sglang.srt.layers.linear.MergedColumnParallelLinear",
+          "quant_method_class": "runtime.compat.minimax_sm80_marlin.projection_class.<locals>.Sm80MarlinProjection",
+          "kernel_class": null,
+          "bytes": 24624,
+          "storages": 57,
+          "tensor_references": 57,
+          "example_name": "model.layers.3.mlp.shared_experts.gate_up_proj._marlin_projection_workspace",
+          "example_shape": [
+            108
+          ]
+        },
+        {
+          "category": "projection",
+          "dtype": "torch.int32",
+          "kind": "buffer",
+          "module_class": "sglang.srt.layers.linear.MergedColumnParallelLinear",
+          "quant_method_class": "runtime.compat.minimax_sm80_marlin.projection_class.<locals>.Sm80MarlinProjection",
+          "kernel_class": null,
+          "bytes": 1296,
+          "storages": 3,
+          "tensor_references": 3,
+          "example_name": "model.layers.0.mlp.gate_up_proj._marlin_projection_workspace",
+          "example_shape": [
+            108
+          ]
+        },
+        {
+          "category": "other",
+          "dtype": "torch.float32",
+          "kind": "parameter",
+          "module_class": "sglang.srt.layers.radix_attention.RadixAttention",
+          "quant_method_class": "sglang.srt.layers.quantization.fp8.Fp8KVCacheMethod",
+          "kernel_class": null,
+          "bytes": 480,
+          "storages": 120,
+          "tensor_references": 120,
+          "example_name": "model.layers.0.self_attn.attn.k_scale",
+          "example_shape": []
+        },
+        {
+          "category": "vision",
+          "dtype": "torch.float32",
+          "kind": "buffer",
+          "module_class": "sglang.srt.models.minimax_vl_common.MiniMaxVLVisionTransformer",
+          "quant_method_class": null,
+          "kernel_class": null,
+          "bytes": 156,
+          "storages": 3,
+          "tensor_references": 3,
+          "example_name": "vision_tower.vision_model.inv_freq_t",
+          "example_shape": [
+            13
+          ]
+        }
+      ]
+    },
+    {
+      "stage": "post_load_model",
+      "pid": 40,
+      "rank": 1,
+      "tp_rank": 1,
+      "device": 1,
+      "model_class": "sglang.srt.models.minimax_m3_vl.MiniMaxM3SparseForConditionalGeneration",
+      "unique_registered_cuda_storage_bytes": 62880533692,
+      "groups": [
+        {
+          "category": "routed_experts",
+          "dtype": "torch.int32",
+          "kind": "parameter",
+          "module_class": "sglang.srt.layers.moe.fused_moe_triton.layer.FusedMoE",
+          "quant_method_class": "sglang.srt.layers.quantization.compressed_tensors.compressed_tensors.CompressedTensorsFusedMoEMethod",
+          "kernel_class": null,
+          "bytes": 51640270848,
+          "storages": 114,
+          "tensor_references": 114,
+          "example_name": "model.layers.3.mlp.experts.w13_weight",
+          "example_shape": [
+            128,
+            384,
+            3072
+          ]
+        },
+        {
+          "category": "routed_experts",
+          "dtype": "torch.float8_e4m3fn",
+          "kind": "parameter",
+          "module_class": "sglang.srt.layers.moe.fused_moe_triton.layer.FusedMoE",
+          "quant_method_class": "sglang.srt.layers.quantization.compressed_tensors.compressed_tensors.CompressedTensorsFusedMoEMethod",
+          "kernel_class": null,
+          "bytes": 6455033856,
+          "storages": 114,
+          "tensor_references": 114,
+          "example_name": "model.layers.3.mlp.experts.w13_weight_scale",
+          "example_shape": [
+            128,
+            384,
+            1536
+          ]
+        },
+        {
+          "category": "projection",
+          "dtype": "torch.int32",
+          "kind": "parameter",
+          "module_class": "sglang.srt.layers.linear.QKVParallelLinear",
+          "quant_method_class": "runtime.compat.minimax_sm80_marlin.projection_class.<locals>.Sm80MarlinProjection",
+          "kernel_class": null,
+          "bytes": 943718400,
+          "storages": 120,
+          "tensor_references": 120,
+          "example_name": "model.layers.0.self_attn.qkv_proj.weight",
+          "example_shape": [
+            384,
+            9216
+          ]
+        },
+        {
+          "category": "projection",
+          "dtype": "torch.int32",
+          "kind": "parameter",
+          "module_class": "sglang.srt.layers.linear.RowParallelLinear",
+          "quant_method_class": "runtime.compat.minimax_sm80_marlin.projection_class.<locals>.Sm80MarlinProjection",
+          "kernel_class": null,
+          "bytes": 811597824,
+          "storages": 63,
+          "tensor_references": 63,
+          "example_name": "model.layers.0.self_attn.o_proj.weight",
+          "example_shape": [
+            128,
+            24576
+          ]
+        },
+        {
+          "category": "embedding_head",
+          "dtype": "torch.bfloat16",
+          "kind": "parameter",
+          "module_class": "sglang.srt.layers.vocab_parallel_embedding.ParallelLMHead",
+          "quant_method_class": "sglang.srt.layers.quantization.unquant.UnquantizedEmbeddingMethod",
+          "kernel_class": null,
+          "bytes": 614596608,
+          "storages": 1,
+          "tensor_references": 1,
+          "example_name": "lm_head.weight",
+          "example_shape": [
+            50016,
+            6144
+          ]
+        },
+        {
+          "category": "embedding_head",
+          "dtype": "torch.bfloat16",
+          "kind": "parameter",
+          "module_class": "sglang.srt.layers.vocab_parallel_embedding.VocabParallelEmbedding",
+          "quant_method_class": "sglang.srt.layers.quantization.unquant.UnquantizedEmbeddingMethod",
+          "kernel_class": null,
+          "bytes": 614596608,
+          "storages": 1,
+          "tensor_references": 1,
+          "example_name": "model.embed_tokens.weight",
+          "example_shape": [
+            50016,
+            6144
+          ]
+        },
+        {
+          "category": "shared_experts",
+          "dtype": "torch.int32",
+          "kind": "parameter",
+          "module_class": "sglang.srt.layers.linear.MergedColumnParallelLinear",
+          "quant_method_class": "runtime.compat.minimax_sm80_marlin.projection_class.<locals>.Sm80MarlinProjection",
+          "kernel_class": null,
+          "bytes": 537919488,
+          "storages": 57,
+          "tensor_references": 57,
+          "example_name": "model.layers.3.mlp.shared_experts.gate_up_proj.weight",
+          "example_shape": [
+            384,
+            6144
+          ]
+        },
+        {
+          "category": "shared_experts",
+          "dtype": "torch.int32",
+          "kind": "parameter",
+          "module_class": "sglang.srt.layers.linear.RowParallelLinear",
+          "quant_method_class": "runtime.compat.minimax_sm80_marlin.projection_class.<locals>.Sm80MarlinProjection",
+          "kernel_class": null,
+          "bytes": 268959744,
+          "storages": 57,
+          "tensor_references": 57,
+          "example_name": "model.layers.3.mlp.shared_experts.down_proj.weight",
+          "example_shape": [
+            48,
+            24576
+          ]
+        },
+        {
+          "category": "other",
+          "dtype": "torch.float32",
+          "kind": "buffer",
+          "module_class": "sglang.srt.layers.rotary_embedding.base.RotaryEmbedding",
+          "quant_method_class": null,
+          "kernel_class": null,
+          "bytes": 268435456,
+          "storages": 1,
+          "tensor_references": 120,
+          "example_name": "model.layers.0.self_attn.index_rotary_emb.cos_sin_cache",
+          "example_shape": [
+            1048576,
+            64
+          ]
+        },
+        {
+          "category": "vision",
+          "dtype": "torch.bfloat16",
+          "kind": "parameter",
+          "module_class": "sglang.srt.layers.linear.ColumnParallelLinear",
+          "quant_method_class": "sglang.srt.layers.quantization.unquant.UnquantizedLinearMethod",
+          "kernel_class": null,
+          "bytes": 184375296,
+          "storages": 68,
+          "tensor_references": 68,
+          "example_name": "vision_tower.vision_model.encoder.layers.0.fc1.weight",
+          "example_shape": [
+            1280,
+            1280
+          ]
+        },
+        {
+          "category": "vision",
+          "dtype": "torch.bfloat16",
+          "kind": "parameter",
+          "module_class": "sglang.srt.layers.linear.RowParallelLinear",
+          "quant_method_class": "sglang.srt.layers.quantization.unquant.UnquantizedLinearMethod",
+          "kernel_class": null,
+          "bytes": 169009152,
+          "storages": 132,
+          "tensor_references": 132,
+          "example_name": "vision_tower.vision_model.encoder.layers.0.self_attn.proj.weight",
+          "example_shape": [
+            1280,
+            320
+          ]
+        },
+        {
+          "category": "projection",
+          "dtype": "torch.int32",
+          "kind": "parameter",
+          "module_class": "sglang.srt.layers.linear.MergedColumnParallelLinear",
+          "quant_method_class": "runtime.compat.minimax_sm80_marlin.projection_class.<locals>.Sm80MarlinProjection",
+          "kernel_class": null,
+          "bytes": 113246208,
+          "storages": 3,
+          "tensor_references": 3,
+          "example_name": "model.layers.0.mlp.gate_up_proj.weight",
+          "example_shape": [
+            384,
+            24576
+          ]
+        },
+        {
+          "category": "other",
+          "dtype": "torch.bfloat16",
+          "kind": "parameter",
+          "module_class": "sglang.srt.layers.linear.ReplicatedLinear",
+          "quant_method_class": "sglang.srt.layers.quantization.unquant.UnquantizedLinearMethod",
+          "kernel_class": null,
+          "bytes": 89653248,
+          "storages": 57,
+          "tensor_references": 57,
+          "example_name": "model.layers.3.mlp.gate.weight",
+          "example_shape": [
+            128,
+            6144
+          ]
+        },
+        {
+          "category": "vision",
+          "dtype": "torch.bfloat16",
+          "kind": "parameter",
+          "module_class": "sglang.srt.layers.linear.QKVParallelLinear",
+          "quant_method_class": "sglang.srt.layers.quantization.unquant.UnquantizedLinearMethod",
+          "kernel_class": null,
+          "bytes": 78704640,
+          "storages": 64,
+          "tensor_references": 64,
+          "example_name": "vision_tower.vision_model.encoder.layers.0.self_attn.qkv_proj.weight",
+          "example_shape": [
+            960,
+            1280
+          ]
+        },
+        {
+          "category": "projection",
+          "dtype": "torch.float8_e8m0fnu",
+          "kind": "parameter",
+          "module_class": "sglang.srt.layers.linear.QKVParallelLinear",
+          "quant_method_class": "runtime.compat.minimax_sm80_marlin.projection_class.<locals>.Sm80MarlinProjection",
+          "kernel_class": null,
+          "bytes": 29491200,
+          "storages": 120,
+          "tensor_references": 120,
+          "example_name": "model.layers.0.self_attn.qkv_proj.weight_scale_inv",
+          "example_shape": [
+            192,
+            2304
+          ]
+        },
+        {
+          "category": "projection",
+          "dtype": "torch.float8_e8m0fnu",
+          "kind": "parameter",
+          "module_class": "sglang.srt.layers.linear.RowParallelLinear",
+          "quant_method_class": "runtime.compat.minimax_sm80_marlin.projection_class.<locals>.Sm80MarlinProjection",
+          "kernel_class": null,
+          "bytes": 25362432,
+          "storages": 63,
+          "tensor_references": 63,
+          "example_name": "model.layers.0.self_attn.o_proj.weight_scale_inv",
+          "example_shape": [
+            64,
+            6144
+          ]
+        },
+        {
+          "category": "shared_experts",
+          "dtype": "torch.float8_e8m0fnu",
+          "kind": "parameter",
+          "module_class": "sglang.srt.layers.linear.MergedColumnParallelLinear",
+          "quant_method_class": "runtime.compat.minimax_sm80_marlin.projection_class.<locals>.Sm80MarlinProjection",
+          "kernel_class": null,
+          "bytes": 16809984,
+          "storages": 57,
+          "tensor_references": 57,
+          "example_name": "model.layers.3.mlp.shared_experts.gate_up_proj.weight_scale_inv",
+          "example_shape": [
+            192,
+            1536
+          ]
+        },
+        {
+          "category": "shared_experts",
+          "dtype": "torch.float8_e8m0fnu",
+          "kind": "parameter",
+          "module_class": "sglang.srt.layers.linear.RowParallelLinear",
+          "quant_method_class": "runtime.compat.minimax_sm80_marlin.projection_class.<locals>.Sm80MarlinProjection",
+          "kernel_class": null,
+          "bytes": 8404992,
+          "storages": 57,
+          "tensor_references": 57,
+          "example_name": "model.layers.3.mlp.shared_experts.down_proj.weight_scale_inv",
+          "example_shape": [
+            24,
+            6144
+          ]
+        },
+        {
+          "category": "projection",
+          "dtype": "torch.float8_e8m0fnu",
+          "kind": "parameter",
+          "module_class": "sglang.srt.layers.linear.MergedColumnParallelLinear",
+          "quant_method_class": "runtime.compat.minimax_sm80_marlin.projection_class.<locals>.Sm80MarlinProjection",
+          "kernel_class": null,
+          "bytes": 3538944,
+          "storages": 3,
+          "tensor_references": 3,
+          "example_name": "model.layers.0.mlp.gate_up_proj.weight_scale_inv",
+          "example_shape": [
+            192,
+            6144
+          ]
+        },
+        {
+          "category": "vision",
+          "dtype": "torch.bfloat16",
+          "kind": "parameter",
+          "module_class": "torch.nn.modules.conv.Conv3d",
+          "quant_method_class": null,
+          "kernel_class": null,
+          "bytes": 3010560,
+          "storages": 1,
+          "tensor_references": 1,
+          "example_name": "vision_tower.vision_model.embeddings.patch_embedding.weight",
+          "example_shape": [
+            1280,
+            3,
+            2,
+            14,
+            14
+          ]
+        },
+        {
+          "category": "other",
+          "dtype": "torch.bfloat16",
+          "kind": "buffer",
+          "module_class": "sglang.srt.layers.layernorm.GemmaRMSNorm",
+          "quant_method_class": null,
+          "kernel_class": null,
+          "bytes": 1548288,
+          "storages": 361,
+          "tensor_references": 361,
+          "example_name": "model.layers.0.self_attn.q_norm.gemma_weight",
+          "example_shape": [
+            128
+          ]
+        },
+        {
+          "category": "other",
+          "dtype": "torch.bfloat16",
+          "kind": "parameter",
+          "module_class": "sglang.srt.layers.layernorm.GemmaRMSNorm",
+          "quant_method_class": null,
+          "kernel_class": null,
+          "bytes": 1548288,
+          "storages": 361,
+          "tensor_references": 361,
+          "example_name": "model.layers.0.self_attn.q_norm.weight",
+          "example_shape": [
+            128
+          ]
+        },
+        {
+          "category": "vision",
+          "dtype": "torch.bfloat16",
+          "kind": "parameter",
+          "module_class": "torch.nn.modules.normalization.LayerNorm",
+          "quant_method_class": null,
+          "kernel_class": null,
+          "bytes": 337920,
+          "storages": 132,
+          "tensor_references": 132,
+          "example_name": "vision_tower.vision_model.pre_layrnorm.weight",
+          "example_shape": [
+            1280
+          ]
+        },
+        {
+          "category": "routed_experts",
+          "dtype": "torch.float32",
+          "kind": "parameter",
+          "module_class": "sglang.srt.layers.moe.fused_moe_triton.layer.FusedMoE",
+          "quant_method_class": "sglang.srt.layers.quantization.compressed_tensors.compressed_tensors.CompressedTensorsFusedMoEMethod",
+          "kernel_class": null,
+          "bytes": 175104,
+          "storages": 228,
+          "tensor_references": 228,
+          "example_name": "model.layers.3.mlp.experts.w13_weight_global_scale",
+          "example_shape": [
+            128,
+            2
+          ]
+        },
+        {
+          "category": "projection",
+          "dtype": "torch.int32",
+          "kind": "buffer",
+          "module_class": "sglang.srt.layers.linear.QKVParallelLinear",
+          "quant_method_class": "runtime.compat.minimax_sm80_marlin.projection_class.<locals>.Sm80MarlinProjection",
+          "kernel_class": null,
+          "bytes": 51840,
+          "storages": 120,
+          "tensor_references": 120,
+          "example_name": "model.layers.0.self_attn.qkv_proj._marlin_projection_workspace",
+          "example_shape": [
+            108
+          ]
+        },
+        {
+          "category": "other",
+          "dtype": "torch.float32",
+          "kind": "parameter",
+          "module_class": "sglang.srt.models.minimax_m3.MiniMaxM3MoE",
+          "quant_method_class": null,
+          "kernel_class": null,
+          "bytes": 29184,
+          "storages": 57,
+          "tensor_references": 57,
+          "example_name": "model.layers.3.mlp.e_score_correction_bias",
+          "example_shape": [
+            128
+          ]
+        },
+        {
+          "category": "routed_experts",
+          "dtype": "torch.bfloat16",
+          "kind": "parameter",
+          "module_class": "sglang.srt.layers.moe.fused_moe_triton.layer.FusedMoE",
+          "quant_method_class": "sglang.srt.layers.quantization.compressed_tensors.compressed_tensors.CompressedTensorsFusedMoEMethod",
+          "kernel_class": null,
+          "bytes": 29184,
+          "storages": 114,
+          "tensor_references": 114,
+          "example_name": "model.layers.3.mlp.experts.w13_weight_scale_2",
+          "example_shape": [
+            128
+          ]
+        },
+        {
+          "category": "projection",
+          "dtype": "torch.int32",
+          "kind": "buffer",
+          "module_class": "sglang.srt.layers.linear.RowParallelLinear",
+          "quant_method_class": "runtime.compat.minimax_sm80_marlin.projection_class.<locals>.Sm80MarlinProjection",
+          "kernel_class": null,
+          "bytes": 27216,
+          "storages": 63,
+          "tensor_references": 63,
+          "example_name": "model.layers.0.self_attn.o_proj._marlin_projection_workspace",
+          "example_shape": [
+            108
+          ]
+        },
+        {
+          "category": "shared_experts",
+          "dtype": "torch.int32",
+          "kind": "buffer",
+          "module_class": "sglang.srt.layers.linear.RowParallelLinear",
+          "quant_method_class": "runtime.compat.minimax_sm80_marlin.projection_class.<locals>.Sm80MarlinProjection",
+          "kernel_class": null,
+          "bytes": 24624,
+          "storages": 57,
+          "tensor_references": 57,
+          "example_name": "model.layers.3.mlp.shared_experts.down_proj._marlin_projection_workspace",
+          "example_shape": [
+            108
+          ]
+        },
+        {
+          "category": "shared_experts",
+          "dtype": "torch.int32",
+          "kind": "buffer",
+          "module_class": "sglang.srt.layers.linear.MergedColumnParallelLinear",
+          "quant_method_class": "runtime.compat.minimax_sm80_marlin.projection_class.<locals>.Sm80MarlinProjection",
+          "kernel_class": null,
+          "bytes": 24624,
+          "storages": 57,
+          "tensor_references": 57,
+          "example_name": "model.layers.3.mlp.shared_experts.gate_up_proj._marlin_projection_workspace",
+          "example_shape": [
+            108
+          ]
+        },
+        {
+          "category": "projection",
+          "dtype": "torch.int32",
+          "kind": "buffer",
+          "module_class": "sglang.srt.layers.linear.MergedColumnParallelLinear",
+          "quant_method_class": "runtime.compat.minimax_sm80_marlin.projection_class.<locals>.Sm80MarlinProjection",
+          "kernel_class": null,
+          "bytes": 1296,
+          "storages": 3,
+          "tensor_references": 3,
+          "example_name": "model.layers.0.mlp.gate_up_proj._marlin_projection_workspace",
+          "example_shape": [
+            108
+          ]
+        },
+        {
+          "category": "other",
+          "dtype": "torch.float32",
+          "kind": "parameter",
+          "module_class": "sglang.srt.layers.radix_attention.RadixAttention",
+          "quant_method_class": "sglang.srt.layers.quantization.fp8.Fp8KVCacheMethod",
+          "kernel_class": null,
+          "bytes": 480,
+          "storages": 120,
+          "tensor_references": 120,
+          "example_name": "model.layers.0.self_attn.attn.k_scale",
+          "example_shape": []
+        },
+        {
+          "category": "vision",
+          "dtype": "torch.float32",
+          "kind": "buffer",
+          "module_class": "sglang.srt.models.minimax_vl_common.MiniMaxVLVisionTransformer",
+          "quant_method_class": null,
+          "kernel_class": null,
+          "bytes": 156,
+          "storages": 3,
+          "tensor_references": 3,
+          "example_name": "vision_tower.vision_model.inv_freq_t",
+          "example_shape": [
+            13
+          ]
+        }
+      ]
+    },
+    {
+      "stage": "post_load_model",
+      "pid": 50,
+      "rank": 2,
+      "tp_rank": 2,
+      "device": 2,
+      "model_class": "sglang.srt.models.minimax_m3_vl.MiniMaxM3SparseForConditionalGeneration",
+      "unique_registered_cuda_storage_bytes": 62880533692,
+      "groups": [
+        {
+          "category": "routed_experts",
+          "dtype": "torch.int32",
+          "kind": "parameter",
+          "module_class": "sglang.srt.layers.moe.fused_moe_triton.layer.FusedMoE",
+          "quant_method_class": "sglang.srt.layers.quantization.compressed_tensors.compressed_tensors.CompressedTensorsFusedMoEMethod",
+          "kernel_class": null,
+          "bytes": 51640270848,
+          "storages": 114,
+          "tensor_references": 114,
+          "example_name": "model.layers.3.mlp.experts.w13_weight",
+          "example_shape": [
+            128,
+            384,
+            3072
+          ]
+        },
+        {
+          "category": "routed_experts",
+          "dtype": "torch.float8_e4m3fn",
+          "kind": "parameter",
+          "module_class": "sglang.srt.layers.moe.fused_moe_triton.layer.FusedMoE",
+          "quant_method_class": "sglang.srt.layers.quantization.compressed_tensors.compressed_tensors.CompressedTensorsFusedMoEMethod",
+          "kernel_class": null,
+          "bytes": 6455033856,
+          "storages": 114,
+          "tensor_references": 114,
+          "example_name": "model.layers.3.mlp.experts.w13_weight_scale",
+          "example_shape": [
+            128,
+            384,
+            1536
+          ]
+        },
+        {
+          "category": "projection",
+          "dtype": "torch.int32",
+          "kind": "parameter",
+          "module_class": "sglang.srt.layers.linear.QKVParallelLinear",
+          "quant_method_class": "runtime.compat.minimax_sm80_marlin.projection_class.<locals>.Sm80MarlinProjection",
+          "kernel_class": null,
+          "bytes": 943718400,
+          "storages": 120,
+          "tensor_references": 120,
+          "example_name": "model.layers.0.self_attn.qkv_proj.weight",
+          "example_shape": [
+            384,
+            9216
+          ]
+        },
+        {
+          "category": "projection",
+          "dtype": "torch.int32",
+          "kind": "parameter",
+          "module_class": "sglang.srt.layers.linear.RowParallelLinear",
+          "quant_method_class": "runtime.compat.minimax_sm80_marlin.projection_class.<locals>.Sm80MarlinProjection",
+          "kernel_class": null,
+          "bytes": 811597824,
+          "storages": 63,
+          "tensor_references": 63,
+          "example_name": "model.layers.0.self_attn.o_proj.weight",
+          "example_shape": [
+            128,
+            24576
+          ]
+        },
+        {
+          "category": "embedding_head",
+          "dtype": "torch.bfloat16",
+          "kind": "parameter",
+          "module_class": "sglang.srt.layers.vocab_parallel_embedding.ParallelLMHead",
+          "quant_method_class": "sglang.srt.layers.quantization.unquant.UnquantizedEmbeddingMethod",
+          "kernel_class": null,
+          "bytes": 614596608,
+          "storages": 1,
+          "tensor_references": 1,
+          "example_name": "lm_head.weight",
+          "example_shape": [
+            50016,
+            6144
+          ]
+        },
+        {
+          "category": "embedding_head",
+          "dtype": "torch.bfloat16",
+          "kind": "parameter",
+          "module_class": "sglang.srt.layers.vocab_parallel_embedding.VocabParallelEmbedding",
+          "quant_method_class": "sglang.srt.layers.quantization.unquant.UnquantizedEmbeddingMethod",
+          "kernel_class": null,
+          "bytes": 614596608,
+          "storages": 1,
+          "tensor_references": 1,
+          "example_name": "model.embed_tokens.weight",
+          "example_shape": [
+            50016,
+            6144
+          ]
+        },
+        {
+          "category": "shared_experts",
+          "dtype": "torch.int32",
+          "kind": "parameter",
+          "module_class": "sglang.srt.layers.linear.MergedColumnParallelLinear",
+          "quant_method_class": "runtime.compat.minimax_sm80_marlin.projection_class.<locals>.Sm80MarlinProjection",
+          "kernel_class": null,
+          "bytes": 537919488,
+          "storages": 57,
+          "tensor_references": 57,
+          "example_name": "model.layers.3.mlp.shared_experts.gate_up_proj.weight",
+          "example_shape": [
+            384,
+            6144
+          ]
+        },
+        {
+          "category": "shared_experts",
+          "dtype": "torch.int32",
+          "kind": "parameter",
+          "module_class": "sglang.srt.layers.linear.RowParallelLinear",
+          "quant_method_class": "runtime.compat.minimax_sm80_marlin.projection_class.<locals>.Sm80MarlinProjection",
+          "kernel_class": null,
+          "bytes": 268959744,
+          "storages": 57,
+          "tensor_references": 57,
+          "example_name": "model.layers.3.mlp.shared_experts.down_proj.weight",
+          "example_shape": [
+            48,
+            24576
+          ]
+        },
+        {
+          "category": "other",
+          "dtype": "torch.float32",
+          "kind": "buffer",
+          "module_class": "sglang.srt.layers.rotary_embedding.base.RotaryEmbedding",
+          "quant_method_class": null,
+          "kernel_class": null,
+          "bytes": 268435456,
+          "storages": 1,
+          "tensor_references": 120,
+          "example_name": "model.layers.0.self_attn.index_rotary_emb.cos_sin_cache",
+          "example_shape": [
+            1048576,
+            64
+          ]
+        },
+        {
+          "category": "vision",
+          "dtype": "torch.bfloat16",
+          "kind": "parameter",
+          "module_class": "sglang.srt.layers.linear.ColumnParallelLinear",
+          "quant_method_class": "sglang.srt.layers.quantization.unquant.UnquantizedLinearMethod",
+          "kernel_class": null,
+          "bytes": 184375296,
+          "storages": 68,
+          "tensor_references": 68,
+          "example_name": "vision_tower.vision_model.encoder.layers.0.fc1.weight",
+          "example_shape": [
+            1280,
+            1280
+          ]
+        },
+        {
+          "category": "vision",
+          "dtype": "torch.bfloat16",
+          "kind": "parameter",
+          "module_class": "sglang.srt.layers.linear.RowParallelLinear",
+          "quant_method_class": "sglang.srt.layers.quantization.unquant.UnquantizedLinearMethod",
+          "kernel_class": null,
+          "bytes": 169009152,
+          "storages": 132,
+          "tensor_references": 132,
+          "example_name": "vision_tower.vision_model.encoder.layers.0.self_attn.proj.weight",
+          "example_shape": [
+            1280,
+            320
+          ]
+        },
+        {
+          "category": "projection",
+          "dtype": "torch.int32",
+          "kind": "parameter",
+          "module_class": "sglang.srt.layers.linear.MergedColumnParallelLinear",
+          "quant_method_class": "runtime.compat.minimax_sm80_marlin.projection_class.<locals>.Sm80MarlinProjection",
+          "kernel_class": null,
+          "bytes": 113246208,
+          "storages": 3,
+          "tensor_references": 3,
+          "example_name": "model.layers.0.mlp.gate_up_proj.weight",
+          "example_shape": [
+            384,
+            24576
+          ]
+        },
+        {
+          "category": "other",
+          "dtype": "torch.bfloat16",
+          "kind": "parameter",
+          "module_class": "sglang.srt.layers.linear.ReplicatedLinear",
+          "quant_method_class": "sglang.srt.layers.quantization.unquant.UnquantizedLinearMethod",
+          "kernel_class": null,
+          "bytes": 89653248,
+          "storages": 57,
+          "tensor_references": 57,
+          "example_name": "model.layers.3.mlp.gate.weight",
+          "example_shape": [
+            128,
+            6144
+          ]
+        },
+        {
+          "category": "vision",
+          "dtype": "torch.bfloat16",
+          "kind": "parameter",
+          "module_class": "sglang.srt.layers.linear.QKVParallelLinear",
+          "quant_method_class": "sglang.srt.layers.quantization.unquant.UnquantizedLinearMethod",
+          "kernel_class": null,
+          "bytes": 78704640,
+          "storages": 64,
+          "tensor_references": 64,
+          "example_name": "vision_tower.vision_model.encoder.layers.0.self_attn.qkv_proj.weight",
+          "example_shape": [
+            960,
+            1280
+          ]
+        },
+        {
+          "category": "projection",
+          "dtype": "torch.float8_e8m0fnu",
+          "kind": "parameter",
+          "module_class": "sglang.srt.layers.linear.QKVParallelLinear",
+          "quant_method_class": "runtime.compat.minimax_sm80_marlin.projection_class.<locals>.Sm80MarlinProjection",
+          "kernel_class": null,
+          "bytes": 29491200,
+          "storages": 120,
+          "tensor_references": 120,
+          "example_name": "model.layers.0.self_attn.qkv_proj.weight_scale_inv",
+          "example_shape": [
+            192,
+            2304
+          ]
+        },
+        {
+          "category": "projection",
+          "dtype": "torch.float8_e8m0fnu",
+          "kind": "parameter",
+          "module_class": "sglang.srt.layers.linear.RowParallelLinear",
+          "quant_method_class": "runtime.compat.minimax_sm80_marlin.projection_class.<locals>.Sm80MarlinProjection",
+          "kernel_class": null,
+          "bytes": 25362432,
+          "storages": 63,
+          "tensor_references": 63,
+          "example_name": "model.layers.0.self_attn.o_proj.weight_scale_inv",
+          "example_shape": [
+            64,
+            6144
+          ]
+        },
+        {
+          "category": "shared_experts",
+          "dtype": "torch.float8_e8m0fnu",
+          "kind": "parameter",
+          "module_class": "sglang.srt.layers.linear.MergedColumnParallelLinear",
+          "quant_method_class": "runtime.compat.minimax_sm80_marlin.projection_class.<locals>.Sm80MarlinProjection",
+          "kernel_class": null,
+          "bytes": 16809984,
+          "storages": 57,
+          "tensor_references": 57,
+          "example_name": "model.layers.3.mlp.shared_experts.gate_up_proj.weight_scale_inv",
+          "example_shape": [
+            192,
+            1536
+          ]
+        },
+        {
+          "category": "shared_experts",
+          "dtype": "torch.float8_e8m0fnu",
+          "kind": "parameter",
+          "module_class": "sglang.srt.layers.linear.RowParallelLinear",
+          "quant_method_class": "runtime.compat.minimax_sm80_marlin.projection_class.<locals>.Sm80MarlinProjection",
+          "kernel_class": null,
+          "bytes": 8404992,
+          "storages": 57,
+          "tensor_references": 57,
+          "example_name": "model.layers.3.mlp.shared_experts.down_proj.weight_scale_inv",
+          "example_shape": [
+            24,
+            6144
+          ]
+        },
+        {
+          "category": "projection",
+          "dtype": "torch.float8_e8m0fnu",
+          "kind": "parameter",
+          "module_class": "sglang.srt.layers.linear.MergedColumnParallelLinear",
+          "quant_method_class": "runtime.compat.minimax_sm80_marlin.projection_class.<locals>.Sm80MarlinProjection",
+          "kernel_class": null,
+          "bytes": 3538944,
+          "storages": 3,
+          "tensor_references": 3,
+          "example_name": "model.layers.0.mlp.gate_up_proj.weight_scale_inv",
+          "example_shape": [
+            192,
+            6144
+          ]
+        },
+        {
+          "category": "vision",
+          "dtype": "torch.bfloat16",
+          "kind": "parameter",
+          "module_class": "torch.nn.modules.conv.Conv3d",
+          "quant_method_class": null,
+          "kernel_class": null,
+          "bytes": 3010560,
+          "storages": 1,
+          "tensor_references": 1,
+          "example_name": "vision_tower.vision_model.embeddings.patch_embedding.weight",
+          "example_shape": [
+            1280,
+            3,
+            2,
+            14,
+            14
+          ]
+        },
+        {
+          "category": "other",
+          "dtype": "torch.bfloat16",
+          "kind": "buffer",
+          "module_class": "sglang.srt.layers.layernorm.GemmaRMSNorm",
+          "quant_method_class": null,
+          "kernel_class": null,
+          "bytes": 1548288,
+          "storages": 361,
+          "tensor_references": 361,
+          "example_name": "model.layers.0.self_attn.q_norm.gemma_weight",
+          "example_shape": [
+            128
+          ]
+        },
+        {
+          "category": "other",
+          "dtype": "torch.bfloat16",
+          "kind": "parameter",
+          "module_class": "sglang.srt.layers.layernorm.GemmaRMSNorm",
+          "quant_method_class": null,
+          "kernel_class": null,
+          "bytes": 1548288,
+          "storages": 361,
+          "tensor_references": 361,
+          "example_name": "model.layers.0.self_attn.q_norm.weight",
+          "example_shape": [
+            128
+          ]
+        },
+        {
+          "category": "vision",
+          "dtype": "torch.bfloat16",
+          "kind": "parameter",
+          "module_class": "torch.nn.modules.normalization.LayerNorm",
+          "quant_method_class": null,
+          "kernel_class": null,
+          "bytes": 337920,
+          "storages": 132,
+          "tensor_references": 132,
+          "example_name": "vision_tower.vision_model.pre_layrnorm.weight",
+          "example_shape": [
+            1280
+          ]
+        },
+        {
+          "category": "routed_experts",
+          "dtype": "torch.float32",
+          "kind": "parameter",
+          "module_class": "sglang.srt.layers.moe.fused_moe_triton.layer.FusedMoE",
+          "quant_method_class": "sglang.srt.layers.quantization.compressed_tensors.compressed_tensors.CompressedTensorsFusedMoEMethod",
+          "kernel_class": null,
+          "bytes": 175104,
+          "storages": 228,
+          "tensor_references": 228,
+          "example_name": "model.layers.3.mlp.experts.w13_weight_global_scale",
+          "example_shape": [
+            128,
+            2
+          ]
+        },
+        {
+          "category": "projection",
+          "dtype": "torch.int32",
+          "kind": "buffer",
+          "module_class": "sglang.srt.layers.linear.QKVParallelLinear",
+          "quant_method_class": "runtime.compat.minimax_sm80_marlin.projection_class.<locals>.Sm80MarlinProjection",
+          "kernel_class": null,
+          "bytes": 51840,
+          "storages": 120,
+          "tensor_references": 120,
+          "example_name": "model.layers.0.self_attn.qkv_proj._marlin_projection_workspace",
+          "example_shape": [
+            108
+          ]
+        },
+        {
+          "category": "other",
+          "dtype": "torch.float32",
+          "kind": "parameter",
+          "module_class": "sglang.srt.models.minimax_m3.MiniMaxM3MoE",
+          "quant_method_class": null,
+          "kernel_class": null,
+          "bytes": 29184,
+          "storages": 57,
+          "tensor_references": 57,
+          "example_name": "model.layers.3.mlp.e_score_correction_bias",
+          "example_shape": [
+            128
+          ]
+        },
+        {
+          "category": "routed_experts",
+          "dtype": "torch.bfloat16",
+          "kind": "parameter",
+          "module_class": "sglang.srt.layers.moe.fused_moe_triton.layer.FusedMoE",
+          "quant_method_class": "sglang.srt.layers.quantization.compressed_tensors.compressed_tensors.CompressedTensorsFusedMoEMethod",
+          "kernel_class": null,
+          "bytes": 29184,
+          "storages": 114,
+          "tensor_references": 114,
+          "example_name": "model.layers.3.mlp.experts.w13_weight_scale_2",
+          "example_shape": [
+            128
+          ]
+        },
+        {
+          "category": "projection",
+          "dtype": "torch.int32",
+          "kind": "buffer",
+          "module_class": "sglang.srt.layers.linear.RowParallelLinear",
+          "quant_method_class": "runtime.compat.minimax_sm80_marlin.projection_class.<locals>.Sm80MarlinProjection",
+          "kernel_class": null,
+          "bytes": 27216,
+          "storages": 63,
+          "tensor_references": 63,
+          "example_name": "model.layers.0.self_attn.o_proj._marlin_projection_workspace",
+          "example_shape": [
+            108
+          ]
+        },
+        {
+          "category": "shared_experts",
+          "dtype": "torch.int32",
+          "kind": "buffer",
+          "module_class": "sglang.srt.layers.linear.RowParallelLinear",
+          "quant_method_class": "runtime.compat.minimax_sm80_marlin.projection_class.<locals>.Sm80MarlinProjection",
+          "kernel_class": null,
+          "bytes": 24624,
+          "storages": 57,
+          "tensor_references": 57,
+          "example_name": "model.layers.3.mlp.shared_experts.down_proj._marlin_projection_workspace",
+          "example_shape": [
+            108
+          ]
+        },
+        {
+          "category": "shared_experts",
+          "dtype": "torch.int32",
+          "kind": "buffer",
+          "module_class": "sglang.srt.layers.linear.MergedColumnParallelLinear",
+          "quant_method_class": "runtime.compat.minimax_sm80_marlin.projection_class.<locals>.Sm80MarlinProjection",
+          "kernel_class": null,
+          "bytes": 24624,
+          "storages": 57,
+          "tensor_references": 57,
+          "example_name": "model.layers.3.mlp.shared_experts.gate_up_proj._marlin_projection_workspace",
+          "example_shape": [
+            108
+          ]
+        },
+        {
+          "category": "projection",
+          "dtype": "torch.int32",
+          "kind": "buffer",
+          "module_class": "sglang.srt.layers.linear.MergedColumnParallelLinear",
+          "quant_method_class": "runtime.compat.minimax_sm80_marlin.projection_class.<locals>.Sm80MarlinProjection",
+          "kernel_class": null,
+          "bytes": 1296,
+          "storages": 3,
+          "tensor_references": 3,
+          "example_name": "model.layers.0.mlp.gate_up_proj._marlin_projection_workspace",
+          "example_shape": [
+            108
+          ]
+        },
+        {
+          "category": "other",
+          "dtype": "torch.float32",
+          "kind": "parameter",
+          "module_class": "sglang.srt.layers.radix_attention.RadixAttention",
+          "quant_method_class": "sglang.srt.layers.quantization.fp8.Fp8KVCacheMethod",
+          "kernel_class": null,
+          "bytes": 480,
+          "storages": 120,
+          "tensor_references": 120,
+          "example_name": "model.layers.0.self_attn.attn.k_scale",
+          "example_shape": []
+        },
+        {
+          "category": "vision",
+          "dtype": "torch.float32",
+          "kind": "buffer",
+          "module_class": "sglang.srt.models.minimax_vl_common.MiniMaxVLVisionTransformer",
+          "quant_method_class": null,
+          "kernel_class": null,
+          "bytes": 156,
+          "storages": 3,
+          "tensor_references": 3,
+          "example_name": "vision_tower.vision_model.inv_freq_t",
+          "example_shape": [
+            13
+          ]
+        }
+      ]
+    },
+    {
+      "stage": "post_load_model",
+      "pid": 59,
+      "rank": 3,
+      "tp_rank": 3,
+      "device": 3,
+      "model_class": "sglang.srt.models.minimax_m3_vl.MiniMaxM3SparseForConditionalGeneration",
+      "unique_registered_cuda_storage_bytes": 62880533692,
+      "groups": [
+        {
+          "category": "routed_experts",
+          "dtype": "torch.int32",
+          "kind": "parameter",
+          "module_class": "sglang.srt.layers.moe.fused_moe_triton.layer.FusedMoE",
+          "quant_method_class": "sglang.srt.layers.quantization.compressed_tensors.compressed_tensors.CompressedTensorsFusedMoEMethod",
+          "kernel_class": null,
+          "bytes": 51640270848,
+          "storages": 114,
+          "tensor_references": 114,
+          "example_name": "model.layers.3.mlp.experts.w13_weight",
+          "example_shape": [
+            128,
+            384,
+            3072
+          ]
+        },
+        {
+          "category": "routed_experts",
+          "dtype": "torch.float8_e4m3fn",
+          "kind": "parameter",
+          "module_class": "sglang.srt.layers.moe.fused_moe_triton.layer.FusedMoE",
+          "quant_method_class": "sglang.srt.layers.quantization.compressed_tensors.compressed_tensors.CompressedTensorsFusedMoEMethod",
+          "kernel_class": null,
+          "bytes": 6455033856,
+          "storages": 114,
+          "tensor_references": 114,
+          "example_name": "model.layers.3.mlp.experts.w13_weight_scale",
+          "example_shape": [
+            128,
+            384,
+            1536
+          ]
+        },
+        {
+          "category": "projection",
+          "dtype": "torch.int32",
+          "kind": "parameter",
+          "module_class": "sglang.srt.layers.linear.QKVParallelLinear",
+          "quant_method_class": "runtime.compat.minimax_sm80_marlin.projection_class.<locals>.Sm80MarlinProjection",
+          "kernel_class": null,
+          "bytes": 943718400,
+          "storages": 120,
+          "tensor_references": 120,
+          "example_name": "model.layers.0.self_attn.qkv_proj.weight",
+          "example_shape": [
+            384,
+            9216
+          ]
+        },
+        {
+          "category": "projection",
+          "dtype": "torch.int32",
+          "kind": "parameter",
+          "module_class": "sglang.srt.layers.linear.RowParallelLinear",
+          "quant_method_class": "runtime.compat.minimax_sm80_marlin.projection_class.<locals>.Sm80MarlinProjection",
+          "kernel_class": null,
+          "bytes": 811597824,
+          "storages": 63,
+          "tensor_references": 63,
+          "example_name": "model.layers.0.self_attn.o_proj.weight",
+          "example_shape": [
+            128,
+            24576
+          ]
+        },
+        {
+          "category": "embedding_head",
+          "dtype": "torch.bfloat16",
+          "kind": "parameter",
+          "module_class": "sglang.srt.layers.vocab_parallel_embedding.ParallelLMHead",
+          "quant_method_class": "sglang.srt.layers.quantization.unquant.UnquantizedEmbeddingMethod",
+          "kernel_class": null,
+          "bytes": 614596608,
+          "storages": 1,
+          "tensor_references": 1,
+          "example_name": "lm_head.weight",
+          "example_shape": [
+            50016,
+            6144
+          ]
+        },
+        {
+          "category": "embedding_head",
+          "dtype": "torch.bfloat16",
+          "kind": "parameter",
+          "module_class": "sglang.srt.layers.vocab_parallel_embedding.VocabParallelEmbedding",
+          "quant_method_class": "sglang.srt.layers.quantization.unquant.UnquantizedEmbeddingMethod",
+          "kernel_class": null,
+          "bytes": 614596608,
+          "storages": 1,
+          "tensor_references": 1,
+          "example_name": "model.embed_tokens.weight",
+          "example_shape": [
+            50016,
+            6144
+          ]
+        },
+        {
+          "category": "shared_experts",
+          "dtype": "torch.int32",
+          "kind": "parameter",
+          "module_class": "sglang.srt.layers.linear.MergedColumnParallelLinear",
+          "quant_method_class": "runtime.compat.minimax_sm80_marlin.projection_class.<locals>.Sm80MarlinProjection",
+          "kernel_class": null,
+          "bytes": 537919488,
+          "storages": 57,
+          "tensor_references": 57,
+          "example_name": "model.layers.3.mlp.shared_experts.gate_up_proj.weight",
+          "example_shape": [
+            384,
+            6144
+          ]
+        },
+        {
+          "category": "shared_experts",
+          "dtype": "torch.int32",
+          "kind": "parameter",
+          "module_class": "sglang.srt.layers.linear.RowParallelLinear",
+          "quant_method_class": "runtime.compat.minimax_sm80_marlin.projection_class.<locals>.Sm80MarlinProjection",
+          "kernel_class": null,
+          "bytes": 268959744,
+          "storages": 57,
+          "tensor_references": 57,
+          "example_name": "model.layers.3.mlp.shared_experts.down_proj.weight",
+          "example_shape": [
+            48,
+            24576
+          ]
+        },
+        {
+          "category": "other",
+          "dtype": "torch.float32",
+          "kind": "buffer",
+          "module_class": "sglang.srt.layers.rotary_embedding.base.RotaryEmbedding",
+          "quant_method_class": null,
+          "kernel_class": null,
+          "bytes": 268435456,
+          "storages": 1,
+          "tensor_references": 120,
+          "example_name": "model.layers.0.self_attn.index_rotary_emb.cos_sin_cache",
+          "example_shape": [
+            1048576,
+            64
+          ]
+        },
+        {
+          "category": "vision",
+          "dtype": "torch.bfloat16",
+          "kind": "parameter",
+          "module_class": "sglang.srt.layers.linear.ColumnParallelLinear",
+          "quant_method_class": "sglang.srt.layers.quantization.unquant.UnquantizedLinearMethod",
+          "kernel_class": null,
+          "bytes": 184375296,
+          "storages": 68,
+          "tensor_references": 68,
+          "example_name": "vision_tower.vision_model.encoder.layers.0.fc1.weight",
+          "example_shape": [
+            1280,
+            1280
+          ]
+        },
+        {
+          "category": "vision",
+          "dtype": "torch.bfloat16",
+          "kind": "parameter",
+          "module_class": "sglang.srt.layers.linear.RowParallelLinear",
+          "quant_method_class": "sglang.srt.layers.quantization.unquant.UnquantizedLinearMethod",
+          "kernel_class": null,
+          "bytes": 169009152,
+          "storages": 132,
+          "tensor_references": 132,
+          "example_name": "vision_tower.vision_model.encoder.layers.0.self_attn.proj.weight",
+          "example_shape": [
+            1280,
+            320
+          ]
+        },
+        {
+          "category": "projection",
+          "dtype": "torch.int32",
+          "kind": "parameter",
+          "module_class": "sglang.srt.layers.linear.MergedColumnParallelLinear",
+          "quant_method_class": "runtime.compat.minimax_sm80_marlin.projection_class.<locals>.Sm80MarlinProjection",
+          "kernel_class": null,
+          "bytes": 113246208,
+          "storages": 3,
+          "tensor_references": 3,
+          "example_name": "model.layers.0.mlp.gate_up_proj.weight",
+          "example_shape": [
+            384,
+            24576
+          ]
+        },
+        {
+          "category": "other",
+          "dtype": "torch.bfloat16",
+          "kind": "parameter",
+          "module_class": "sglang.srt.layers.linear.ReplicatedLinear",
+          "quant_method_class": "sglang.srt.layers.quantization.unquant.UnquantizedLinearMethod",
+          "kernel_class": null,
+          "bytes": 89653248,
+          "storages": 57,
+          "tensor_references": 57,
+          "example_name": "model.layers.3.mlp.gate.weight",
+          "example_shape": [
+            128,
+            6144
+          ]
+        },
+        {
+          "category": "vision",
+          "dtype": "torch.bfloat16",
+          "kind": "parameter",
+          "module_class": "sglang.srt.layers.linear.QKVParallelLinear",
+          "quant_method_class": "sglang.srt.layers.quantization.unquant.UnquantizedLinearMethod",
+          "kernel_class": null,
+          "bytes": 78704640,
+          "storages": 64,
+          "tensor_references": 64,
+          "example_name": "vision_tower.vision_model.encoder.layers.0.self_attn.qkv_proj.weight",
+          "example_shape": [
+            960,
+            1280
+          ]
+        },
+        {
+          "category": "projection",
+          "dtype": "torch.float8_e8m0fnu",
+          "kind": "parameter",
+          "module_class": "sglang.srt.layers.linear.QKVParallelLinear",
+          "quant_method_class": "runtime.compat.minimax_sm80_marlin.projection_class.<locals>.Sm80MarlinProjection",
+          "kernel_class": null,
+          "bytes": 29491200,
+          "storages": 120,
+          "tensor_references": 120,
+          "example_name": "model.layers.0.self_attn.qkv_proj.weight_scale_inv",
+          "example_shape": [
+            192,
+            2304
+          ]
+        },
+        {
+          "category": "projection",
+          "dtype": "torch.float8_e8m0fnu",
+          "kind": "parameter",
+          "module_class": "sglang.srt.layers.linear.RowParallelLinear",
+          "quant_method_class": "runtime.compat.minimax_sm80_marlin.projection_class.<locals>.Sm80MarlinProjection",
+          "kernel_class": null,
+          "bytes": 25362432,
+          "storages": 63,
+          "tensor_references": 63,
+          "example_name": "model.layers.0.self_attn.o_proj.weight_scale_inv",
+          "example_shape": [
+            64,
+            6144
+          ]
+        },
+        {
+          "category": "shared_experts",
+          "dtype": "torch.float8_e8m0fnu",
+          "kind": "parameter",
+          "module_class": "sglang.srt.layers.linear.MergedColumnParallelLinear",
+          "quant_method_class": "runtime.compat.minimax_sm80_marlin.projection_class.<locals>.Sm80MarlinProjection",
+          "kernel_class": null,
+          "bytes": 16809984,
+          "storages": 57,
+          "tensor_references": 57,
+          "example_name": "model.layers.3.mlp.shared_experts.gate_up_proj.weight_scale_inv",
+          "example_shape": [
+            192,
+            1536
+          ]
+        },
+        {
+          "category": "shared_experts",
+          "dtype": "torch.float8_e8m0fnu",
+          "kind": "parameter",
+          "module_class": "sglang.srt.layers.linear.RowParallelLinear",
+          "quant_method_class": "runtime.compat.minimax_sm80_marlin.projection_class.<locals>.Sm80MarlinProjection",
+          "kernel_class": null,
+          "bytes": 8404992,
+          "storages": 57,
+          "tensor_references": 57,
+          "example_name": "model.layers.3.mlp.shared_experts.down_proj.weight_scale_inv",
+          "example_shape": [
+            24,
+            6144
+          ]
+        },
+        {
+          "category": "projection",
+          "dtype": "torch.float8_e8m0fnu",
+          "kind": "parameter",
+          "module_class": "sglang.srt.layers.linear.MergedColumnParallelLinear",
+          "quant_method_class": "runtime.compat.minimax_sm80_marlin.projection_class.<locals>.Sm80MarlinProjection",
+          "kernel_class": null,
+          "bytes": 3538944,
+          "storages": 3,
+          "tensor_references": 3,
+          "example_name": "model.layers.0.mlp.gate_up_proj.weight_scale_inv",
+          "example_shape": [
+            192,
+            6144
+          ]
+        },
+        {
+          "category": "vision",
+          "dtype": "torch.bfloat16",
+          "kind": "parameter",
+          "module_class": "torch.nn.modules.conv.Conv3d",
+          "quant_method_class": null,
+          "kernel_class": null,
+          "bytes": 3010560,
+          "storages": 1,
+          "tensor_references": 1,
+          "example_name": "vision_tower.vision_model.embeddings.patch_embedding.weight",
+          "example_shape": [
+            1280,
+            3,
+            2,
+            14,
+            14
+          ]
+        },
+        {
+          "category": "other",
+          "dtype": "torch.bfloat16",
+          "kind": "buffer",
+          "module_class": "sglang.srt.layers.layernorm.GemmaRMSNorm",
+          "quant_method_class": null,
+          "kernel_class": null,
+          "bytes": 1548288,
+          "storages": 361,
+          "tensor_references": 361,
+          "example_name": "model.layers.0.self_attn.q_norm.gemma_weight",
+          "example_shape": [
+            128
+          ]
+        },
+        {
+          "category": "other",
+          "dtype": "torch.bfloat16",
+          "kind": "parameter",
+          "module_class": "sglang.srt.layers.layernorm.GemmaRMSNorm",
+          "quant_method_class": null,
+          "kernel_class": null,
+          "bytes": 1548288,
+          "storages": 361,
+          "tensor_references": 361,
+          "example_name": "model.layers.0.self_attn.q_norm.weight",
+          "example_shape": [
+            128
+          ]
+        },
+        {
+          "category": "vision",
+          "dtype": "torch.bfloat16",
+          "kind": "parameter",
+          "module_class": "torch.nn.modules.normalization.LayerNorm",
+          "quant_method_class": null,
+          "kernel_class": null,
+          "bytes": 337920,
+          "storages": 132,
+          "tensor_references": 132,
+          "example_name": "vision_tower.vision_model.pre_layrnorm.weight",
+          "example_shape": [
+            1280
+          ]
+        },
+        {
+          "category": "routed_experts",
+          "dtype": "torch.float32",
+          "kind": "parameter",
+          "module_class": "sglang.srt.layers.moe.fused_moe_triton.layer.FusedMoE",
+          "quant_method_class": "sglang.srt.layers.quantization.compressed_tensors.compressed_tensors.CompressedTensorsFusedMoEMethod",
+          "kernel_class": null,
+          "bytes": 175104,
+          "storages": 228,
+          "tensor_references": 228,
+          "example_name": "model.layers.3.mlp.experts.w13_weight_global_scale",
+          "example_shape": [
+            128,
+            2
+          ]
+        },
+        {
+          "category": "projection",
+          "dtype": "torch.int32",
+          "kind": "buffer",
+          "module_class": "sglang.srt.layers.linear.QKVParallelLinear",
+          "quant_method_class": "runtime.compat.minimax_sm80_marlin.projection_class.<locals>.Sm80MarlinProjection",
+          "kernel_class": null,
+          "bytes": 51840,
+          "storages": 120,
+          "tensor_references": 120,
+          "example_name": "model.layers.0.self_attn.qkv_proj._marlin_projection_workspace",
+          "example_shape": [
+            108
+          ]
+        },
+        {
+          "category": "other",
+          "dtype": "torch.float32",
+          "kind": "parameter",
+          "module_class": "sglang.srt.models.minimax_m3.MiniMaxM3MoE",
+          "quant_method_class": null,
+          "kernel_class": null,
+          "bytes": 29184,
+          "storages": 57,
+          "tensor_references": 57,
+          "example_name": "model.layers.3.mlp.e_score_correction_bias",
+          "example_shape": [
+            128
+          ]
+        },
+        {
+          "category": "routed_experts",
+          "dtype": "torch.bfloat16",
+          "kind": "parameter",
+          "module_class": "sglang.srt.layers.moe.fused_moe_triton.layer.FusedMoE",
+          "quant_method_class": "sglang.srt.layers.quantization.compressed_tensors.compressed_tensors.CompressedTensorsFusedMoEMethod",
+          "kernel_class": null,
+          "bytes": 29184,
+          "storages": 114,
+          "tensor_references": 114,
+          "example_name": "model.layers.3.mlp.experts.w13_weight_scale_2",
+          "example_shape": [
+            128
+          ]
+        },
+        {
+          "category": "projection",
+          "dtype": "torch.int32",
+          "kind": "buffer",
+          "module_class": "sglang.srt.layers.linear.RowParallelLinear",
+          "quant_method_class": "runtime.compat.minimax_sm80_marlin.projection_class.<locals>.Sm80MarlinProjection",
+          "kernel_class": null,
+          "bytes": 27216,
+          "storages": 63,
+          "tensor_references": 63,
+          "example_name": "model.layers.0.self_attn.o_proj._marlin_projection_workspace",
+          "example_shape": [
+            108
+          ]
+        },
+        {
+          "category": "shared_experts",
+          "dtype": "torch.int32",
+          "kind": "buffer",
+          "module_class": "sglang.srt.layers.linear.RowParallelLinear",
+          "quant_method_class": "runtime.compat.minimax_sm80_marlin.projection_class.<locals>.Sm80MarlinProjection",
+          "kernel_class": null,
+          "bytes": 24624,
+          "storages": 57,
+          "tensor_references": 57,
+          "example_name": "model.layers.3.mlp.shared_experts.down_proj._marlin_projection_workspace",
+          "example_shape": [
+            108
+          ]
+        },
+        {
+          "category": "shared_experts",
+          "dtype": "torch.int32",
+          "kind": "buffer",
+          "module_class": "sglang.srt.layers.linear.MergedColumnParallelLinear",
+          "quant_method_class": "runtime.compat.minimax_sm80_marlin.projection_class.<locals>.Sm80MarlinProjection",
+          "kernel_class": null,
+          "bytes": 24624,
+          "storages": 57,
+          "tensor_references": 57,
+          "example_name": "model.layers.3.mlp.shared_experts.gate_up_proj._marlin_projection_workspace",
+          "example_shape": [
+            108
+          ]
+        },
+        {
+          "category": "projection",
+          "dtype": "torch.int32",
+          "kind": "buffer",
+          "module_class": "sglang.srt.layers.linear.MergedColumnParallelLinear",
+          "quant_method_class": "runtime.compat.minimax_sm80_marlin.projection_class.<locals>.Sm80MarlinProjection",
+          "kernel_class": null,
+          "bytes": 1296,
+          "storages": 3,
+          "tensor_references": 3,
+          "example_name": "model.layers.0.mlp.gate_up_proj._marlin_projection_workspace",
+          "example_shape": [
+            108
+          ]
+        },
+        {
+          "category": "other",
+          "dtype": "torch.float32",
+          "kind": "parameter",
+          "module_class": "sglang.srt.layers.radix_attention.RadixAttention",
+          "quant_method_class": "sglang.srt.layers.quantization.fp8.Fp8KVCacheMethod",
+          "kernel_class": null,
+          "bytes": 480,
+          "storages": 120,
+          "tensor_references": 120,
+          "example_name": "model.layers.0.self_attn.attn.k_scale",
+          "example_shape": []
+        },
+        {
+          "category": "vision",
+          "dtype": "torch.float32",
+          "kind": "buffer",
+          "module_class": "sglang.srt.models.minimax_vl_common.MiniMaxVLVisionTransformer",
+          "quant_method_class": null,
+          "kernel_class": null,
+          "bytes": 156,
+          "storages": 3,
+          "tensor_references": 3,
+          "example_name": "vision_tower.vision_model.inv_freq_t",
+          "example_shape": [
+            13
+          ]
+        }
+      ]
+    }
+  ],
+  "provenance": {
+    "new_run": "minimax4-marlin-a16-x00_e5np",
+    "source_manifest_sha256": "cbc256e9a65645ab80a92db4a34a6940ca71aa4a2ee503ce6627b446237a5074",
+    "prefill_producer_projection_backend": "bf16 fallback; no fresh Marlin prefill",
+    "independent_accuracy_verified": false
+  }
+}

@@ -1,0 +1,115 @@
+{
+  "schema": "minimax-arrival-clean-diagnostic-v1",
+  "run": "D-v11",
+  "status": "completed_invalid_client_capacity",
+  "profiled": false,
+  "source_manifest_sha256": "1401d227ece8b5f4f4b17015c6a5bac222157b797841ac0cf36e84ab2a09a392",
+  "container_state": {
+    "Status": "exited",
+    "Running": false,
+    "Paused": false,
+    "Restarting": false,
+    "OOMKilled": false,
+    "Dead": false,
+    "Pid": 0,
+    "ExitCode": 1,
+    "Error": "",
+    "StartedAt": "2026-11-30T21:24:37.157131014Z",
+    "FinishedAt": "2026-11-30T21:54:42.151364403Z"
+  },
+  "gpu_release_verified": true,
+  "release_check_utc": "2026-11-30T21:57:21.108233+00:00",
+  "numerical_status": "performance-only; strict same-prefix accuracy gate unresolved",
+  "comparison_eligible": false,
+  "points": [
+    {
+      "target_rps": 1.5,
+      "status": "warmup_only_no_offload",
+      "warmup_requests": 270,
+      "measurement_skipped": true,
+      "drained": true
+    },
+    {
+      "target_rps": 2.0,
+      "scheduled_rps": 2.0,
+      "client_dispatch_rps": 1.9333333333333333,
+      "server_received_rps": 1.9333333333333333,
+      "completion_rps": 1.0583333333333333,
+      "observed_tokens_s": 540.1,
+      "stable": false,
+      "steady_tokens_s": null,
+      "reasons": [
+        "client_omitted_requests",
+        "overload_queue_growth",
+        "completion_rate_differs_from_arrivals",
+        "measured_residency_not_stable_or_verified",
+        "point_drain_not_verified"
+      ],
+      "offer_outcomes": {
+        "unsent": 8,
+        "failed": 0,
+        "unfinished": 0,
+        "successful": 592
+      },
+      "bin_counts": {
+        "scheduled": [
+          40,
+          40,
+          40,
+          40,
+          40,
+          40
+        ],
+        "sent": [
+          40,
+          40,
+          40,
+          40,
+          40,
+          32
+        ],
+        "received": [
+          40,
+          40,
+          40,
+          40,
+          40,
+          32
+        ],
+        "completed": [
+          22,
+          19,
+          29,
+          13,
+          20,
+          24
+        ],
+        "tokens": [
+          9909,
+          12283,
+          11744,
+          9098,
+          10886,
+          10892
+        ]
+      }
+    },
+    {
+      "target_rps": 2.5,
+      "status": "not_run_previous_point_invalid"
+    }
+  ],
+  "evidence_hashes": {
+    "qualification-proof.json": "f20429b44cd6572f1c93749d1c94ab31cddc11af20751dc0074033ad2f5becc1",
+    "point-00/drain-receipt.json": "d753831bc3449d7e34602aae7fa2d34f4b26f51c62c04f2ff8af460a5b438690",
+    "point-01/summary.json": "a67f0a13a4237d523448a22e0d6de9ab464d00113b28586e51c0b9b15c34a4d6",
+    "point-01/drain-receipt.json": "7d3fc1e2aa849283cb4f31a8fcee5a1ac6047a931df4cb3f876f65b49cdd2cfa",
+    "release-verification.json": "30804a98a9ab06fe46cefa2b5ebc7163eb907758a90053dc009c376db950a14c"
+  },
+  "qualification_summary": {
+    "qualified": true,
+    "drained": true,
+    "successful": 16,
+    "all_eight_rank_graph_and_native_overlap_verified": true
+  }
+}

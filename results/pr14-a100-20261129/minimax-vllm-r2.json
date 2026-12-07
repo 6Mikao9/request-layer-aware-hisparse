@@ -1,0 +1,61 @@
+{
+  "engine": "vLLM 0.29.0+hisparse / A100 SM80 adapted",
+  "mode": "colocated_prefill_decode",
+  "model": "MiniMax-M3.1-Flash",
+  "tp": 8,
+  "nominal_B": 64,
+  "hot_rows_per_request": 4096,
+  "top_k": 2048,
+  "cohort": "heldout real agent, 8K-12K",
+  "workload_sha256": "77d170c4ea7c62b71fa5539f043254d40345e8bffec84ae5d04249222063fa12",
+  "inputs": {
+    "min_tokens": 8245,
+    "max_tokens": 12191
+  },
+  "offered_rps": 10.0,
+  "max_new_tokens": 1024,
+  "output_tokens": 48538,
+  "warmup_excluded": 1,
+  "sampled_peak_running": 61,
+  "scheduler_samples": 15,
+  "nvml_peak_mib_by_physical_index_partial_window": {
+    "0": 77007,
+    "1": 77007,
+    "2": 77007,
+    "3": 77007,
+    "4": 77007,
+    "5": 77007,
+    "6": 77007,
+    "7": 77007
+  },
+  "hma_reported_host_gib_per_pool": 16,
+  "hma_reported_shared_gpu_gib": 42.9,
+  "gpu_kv_cache_tokens": 555157,
+  "client_summary": {
+    "offered": 80,
+    "finish_counts": {
+      "stop": 51,
+      "length": 29,
+      "failed": 0
+    },
+    "duration_s": 143.45301493699662,
+    "tokens_per_s": 338.35468722157907,
+    "natural_stop_goodput_req_s": 0.0,
+    "compliant": 0,
+    "latency": {
+      "ttft_s": {
+        "n": 80,
+        "p50": 54.03721994954394,
+        "p95": 100.74103935313062,
+        "p99": 104.70802998896198
+      },
+      "tpot_s": {
+        "n": 80,
+        "p50": 0.11541629491347524,
+        "p95": 0.34795351825096854,
+        "p99": 0.35649797286180546
+      }
+    }
+  },
+  "note": "Open-loop serving wall time includes prefill, queue and decode. NVML sampling started during load and omits earlier intervals."
+}

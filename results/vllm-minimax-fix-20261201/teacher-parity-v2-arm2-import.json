@@ -1,0 +1,9 @@
+{
+  "placement": "host-diagnostic",
+  "receipts": 16,
+  "all_ok": true,
+  "host_only_layer_rows_total": 8878080,
+  "placement_paths": [
+    "native-host"
+  ]
+}

@@ -1,0 +1,784 @@
+{
+  "kind": "clean automatic-residency boundary diagnostics",
+  "run_id": "minimax4-clean-singleton-b16-xgrlq5p5",
+  "source_manifest_sha256": "a1f6e5d67e76f1d9683c727fd3cfacd8f9012fc93f3ee974b6dde12c9755f4a3",
+  "singleton_nccl_reuse": true,
+  "memory_audit_hooks": false,
+  "gpu_kv_bytes_per_rank_by_arm": {
+    "D": 8915648512,
+    "E": 8907522048
+  },
+  "capacity_note": "Automatic profiling and block rounding leave E 8126464 B/rank (0.0911%) below D. Nested capacities retain the measured per-rank values.",
+  "arms": {
+    "D": {
+      "arm": "D",
+      "tp": 4,
+      "series_sha256": "5d88044f843e124a098ff9a864dba63895ea3aaadbd3609e81a45a0c10d7c837",
+      "boundary_scope": "observed brackets on sorted nested cohorts; no inference for untested B",
+      "searched_from_B": 16,
+      "lower_B_outside_search": [
+        1,
+        15
+      ],
+      "attempted_B": [
+        16
+      ],
+      "observed_B": [
+        16
+      ],
+      "first_observed_mixed_B": 16,
+      "nonmonotonic_observed": false,
+      "resident_B_above_first_mixed": [],
+      "brackets": [],
+      "boundary": null,
+      "trials": [
+        {
+          "wave_identity": "0f80e580e96acb54624987e74ce09249b7a56c5f830782659ee0fcc96b6f860d",
+          "ordered_prompt_lengths": [
+            10982,
+            8409,
+            8841,
+            10036,
+            9444,
+            10020,
+            10267,
+            8423,
+            8730,
+            9744,
+            12087,
+            9068,
+            11549,
+            11480,
+            8519,
+            10699
+          ],
+          "batch": 16,
+          "placement": "mixed",
+          "import_placement": "mixed",
+          "first_decode": "mixed",
+          "first_mixed_ordinal": 1,
+          "ranks_first_mixed": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "highest_offload_rank_at_first_mixed": 0,
+          "steady_states": [
+            "mixed"
+          ],
+          "summary_kind": "complete.json",
+          "output_consistency": "no_reference",
+          "independent_native_reference_verified": false,
+          "matching_requests": null,
+          "import_state": {
+            "ordinal": 0,
+            "level": 2,
+            "fill_pending": false,
+            "offloaded_layers": [
+              0,
+              1,
+              2,
+              3,
+              6,
+              9,
+              10,
+              11,
+              15,
+              18,
+              39,
+              41,
+              45,
+              47,
+              48,
+              58
+            ],
+            "offloaded_units": 16,
+            "total_units": 60
+          },
+          "transition_trace": {
+            "first_decode": {
+              "ordinal": 1,
+              "level": 2,
+              "fill_pending": false,
+              "offloaded_layers": [
+                0,
+                1,
+                2,
+                3,
+                6,
+                9,
+                10,
+                11,
+                15,
+                18,
+                39,
+                41,
+                45,
+                47,
+                48,
+                58
+              ],
+              "offloaded_units": 16,
+              "total_units": 60
+            },
+            "committed": [
+              {
+                "ordinal": 225,
+                "level": 3,
+                "fill_pending": false,
+                "offloaded_layers": [
+                  0,
+                  1,
+                  2,
+                  3,
+                  5,
+                  6,
+                  7,
+                  9,
+                  10,
+                  11,
+                  15,
+                  17,
+                  18,
+                  36,
+                  38,
+                  39,
+                  41,
+                  43,
+                  45,
+                  47,
+                  48,
+                  50,
+                  51,
+                  58
+                ],
+                "offloaded_units": 24,
+                "total_units": 60
+              }
+            ],
+            "complete_through": 512
+          },
+          "full_batch_graph_steps_per_rank": [
+            512,
+            512,
+            512,
+            512
+          ],
+          "window": {
+            "first": 33,
+            "last": 288,
+            "kind": "contains-transition",
+            "segments": [
+              {
+                "first": 33,
+                "last": 224,
+                "level": 2,
+                "offloaded_layers": [
+                  0,
+                  1,
+                  2,
+                  3,
+                  6,
+                  9,
+                  10,
+                  11,
+                  15,
+                  18,
+                  39,
+                  41,
+                  45,
+                  47,
+                  48,
+                  58
+                ],
+                "offloaded_units": 16,
+                "total_units": 60
+              },
+              {
+                "first": 225,
+                "last": 288,
+                "level": 3,
+                "offloaded_layers": [
+                  0,
+                  1,
+                  2,
+                  3,
+                  5,
+                  6,
+                  7,
+                  9,
+                  10,
+                  11,
+                  15,
+                  17,
+                  18,
+                  36,
+                  38,
+                  39,
+                  41,
+                  43,
+                  45,
+                  47,
+                  48,
+                  50,
+                  51,
+                  58
+                ],
+                "offloaded_units": 24,
+                "total_units": 60
+              }
+            ]
+          },
+          "cuda_max_rank_step_ms": 29.876131057739258,
+          "cuda_tokens_s": 535.5445780137345,
+          "client_cadence": {
+            "whole_window_tokens_s": 535.4503962734782,
+            "per_request_tpot_p50_ms": 29.8773497109375,
+            "per_request_tpot_p95_ms": 29.882629087890628
+          },
+          "gpu_clocks": {
+            "0": {
+              "samples": 31,
+              "sm_mhz": [
+                1410,
+                1410
+              ],
+              "memory_mhz": [
+                1593,
+                1593
+              ]
+            },
+            "1": {
+              "samples": 31,
+              "sm_mhz": [
+                1410,
+                1410
+              ],
+              "memory_mhz": [
+                1593,
+                1593
+              ]
+            },
+            "2": {
+              "samples": 31,
+              "sm_mhz": [
+                1410,
+                1410
+              ],
+              "memory_mhz": [
+                1593,
+                1593
+              ]
+            },
+            "3": {
+              "samples": 31,
+              "sm_mhz": [
+                1410,
+                1410
+              ],
+              "memory_mhz": [
+                1593,
+                1593
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "E": {
+      "arm": "E",
+      "tp": 4,
+      "series_sha256": "4865dd5937aff2b00b95ab643fa24728a864f10b4305232404490948507ae74d",
+      "boundary_scope": "observed brackets on sorted nested cohorts; no inference for untested B",
+      "searched_from_B": 16,
+      "lower_B_outside_search": [
+        1,
+        15
+      ],
+      "attempted_B": [
+        16
+      ],
+      "observed_B": [
+        16
+      ],
+      "first_observed_mixed_B": 16,
+      "nonmonotonic_observed": false,
+      "resident_B_above_first_mixed": [],
+      "brackets": [],
+      "boundary": null,
+      "trials": [
+        {
+          "wave_identity": "0f80e580e96acb54624987e74ce09249b7a56c5f830782659ee0fcc96b6f860d",
+          "ordered_prompt_lengths": [
+            10982,
+            8409,
+            8841,
+            10036,
+            9444,
+            10020,
+            10267,
+            8423,
+            8730,
+            9744,
+            12087,
+            9068,
+            11549,
+            11480,
+            8519,
+            10699
+          ],
+          "batch": 16,
+          "placement": "mixed",
+          "import_placement": "mixed",
+          "first_decode": "mixed",
+          "first_mixed_ordinal": 1,
+          "ranks_first_mixed": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "highest_offload_rank_at_first_mixed": 0,
+          "steady_states": [
+            "mixed"
+          ],
+          "summary_kind": "complete.json",
+          "output_consistency": "no_reference",
+          "independent_native_reference_verified": false,
+          "matching_requests": null,
+          "import_state": {
+            "ordinal": 0,
+            "level": 3,
+            "fill_pending": false,
+            "offloaded_layers": [
+              0,
+              1,
+              2,
+              3,
+              5,
+              6,
+              7,
+              9,
+              10,
+              11,
+              15,
+              17,
+              18,
+              36,
+              38,
+              39,
+              41,
+              43,
+              45,
+              47,
+              48,
+              50,
+              51,
+              58
+            ],
+            "offloaded_units": 24,
+            "total_units": 60
+          },
+          "transition_trace": {
+            "first_decode": {
+              "ordinal": 1,
+              "level": 3,
+              "fill_pending": false,
+              "offloaded_layers": [
+                0,
+                1,
+                2,
+                3,
+                5,
+                6,
+                7,
+                9,
+                10,
+                11,
+                15,
+                17,
+                18,
+                36,
+                38,
+                39,
+                41,
+                43,
+                45,
+                47,
+                48,
+                50,
+                51,
+                58
+              ],
+              "offloaded_units": 24,
+              "total_units": 60
+            },
+            "committed": [],
+            "complete_through": 512
+          },
+          "full_batch_graph_steps_per_rank": [
+            512,
+            512,
+            512,
+            512
+          ],
+          "window": {
+            "first": 33,
+            "last": 288,
+            "kind": "homogeneous-mixed",
+            "segments": [
+              {
+                "first": 33,
+                "last": 288,
+                "level": 3,
+                "offloaded_layers": [
+                  0,
+                  1,
+                  2,
+                  3,
+                  5,
+                  6,
+                  7,
+                  9,
+                  10,
+                  11,
+                  15,
+                  17,
+                  18,
+                  36,
+                  38,
+                  39,
+                  41,
+                  43,
+                  45,
+                  47,
+                  48,
+                  50,
+                  51,
+                  58
+                ],
+                "offloaded_units": 24,
+                "total_units": 60
+              }
+            ]
+          },
+          "cuda_max_rank_step_ms": 31.20873260498047,
+          "cuda_tokens_s": 512.6770190419917,
+          "client_cadence": {
+            "whole_window_tokens_s": 512.5401433130688,
+            "per_request_tpot_p50_ms": 31.212808884765625,
+            "per_request_tpot_p95_ms": 31.2190800078125
+          },
+          "gpu_clocks": {
+            "0": {
+              "samples": 32,
+              "sm_mhz": [
+                1410,
+                1410
+              ],
+              "memory_mhz": [
+                1593,
+                1593
+              ]
+            },
+            "1": {
+              "samples": 32,
+              "sm_mhz": [
+                1410,
+                1410
+              ],
+              "memory_mhz": [
+                1593,
+                1593
+              ]
+            },
+            "2": {
+              "samples": 32,
+              "sm_mhz": [
+                1410,
+                1410
+              ],
+              "memory_mhz": [
+                1593,
+                1593
+              ]
+            },
+            "3": {
+              "samples": 32,
+              "sm_mhz": [
+                1410,
+                1410
+              ],
+              "memory_mhz": [
+                1593,
+                1593
+              ]
+            }
+          }
+        }
+      ]
+    }
+  },
+  "quality_status": "no independent native reference; performance-only",
+  "capacities": {
+    "D": {
+      "at_release": [
+        {
+          "page_size": 128,
+          "profiled_physical_main_rows": 145024,
+          "main_physical_bytes": 4458545152,
+          "main_mapped_bytes": 4341104640,
+          "logical_capacity_rows": 290048,
+          "logical_main_payload_bytes": 8910274560,
+          "active_hot_rows": 70656,
+          "active_logical_rows": 163712,
+          "active_level": 2,
+          "index_device_bytes": 4457103360,
+          "host_capacity_rows": 290176,
+          "host_main_bytes": 8914206720,
+          "effective_host_ratio": 2
+        },
+        {
+          "page_size": 128,
+          "profiled_physical_main_rows": 145024,
+          "main_physical_bytes": 4458545152,
+          "main_mapped_bytes": 4341104640,
+          "logical_capacity_rows": 290048,
+          "logical_main_payload_bytes": 8910274560,
+          "active_hot_rows": 70656,
+          "active_logical_rows": 163712,
+          "active_level": 2,
+          "index_device_bytes": 4457103360,
+          "host_capacity_rows": 290176,
+          "host_main_bytes": 8914206720,
+          "effective_host_ratio": 2
+        },
+        {
+          "page_size": 128,
+          "profiled_physical_main_rows": 145024,
+          "main_physical_bytes": 4458545152,
+          "main_mapped_bytes": 4341104640,
+          "logical_capacity_rows": 290048,
+          "logical_main_payload_bytes": 8910274560,
+          "active_hot_rows": 70656,
+          "active_logical_rows": 163712,
+          "active_level": 2,
+          "index_device_bytes": 4457103360,
+          "host_capacity_rows": 290176,
+          "host_main_bytes": 8914206720,
+          "effective_host_ratio": 2
+        },
+        {
+          "page_size": 128,
+          "profiled_physical_main_rows": 145024,
+          "main_physical_bytes": 4458545152,
+          "main_mapped_bytes": 4341104640,
+          "logical_capacity_rows": 290048,
+          "logical_main_payload_bytes": 8910274560,
+          "active_hot_rows": 70656,
+          "active_logical_rows": 163712,
+          "active_level": 2,
+          "index_device_bytes": 4457103360,
+          "host_capacity_rows": 290176,
+          "host_main_bytes": 8914206720,
+          "effective_host_ratio": 2
+        }
+      ],
+      "at_end": [
+        {
+          "page_size": 128,
+          "profiled_physical_main_rows": 145024,
+          "main_physical_bytes": 4458545152,
+          "main_mapped_bytes": 4458545152,
+          "logical_capacity_rows": 290048,
+          "logical_main_payload_bytes": 8910274560,
+          "active_hot_rows": 79872,
+          "active_logical_rows": 180096,
+          "active_level": 3,
+          "index_device_bytes": 4457103360,
+          "host_capacity_rows": 290176,
+          "host_main_bytes": 8914206720,
+          "effective_host_ratio": 2
+        },
+        {
+          "page_size": 128,
+          "profiled_physical_main_rows": 145024,
+          "main_physical_bytes": 4458545152,
+          "main_mapped_bytes": 4458545152,
+          "logical_capacity_rows": 290048,
+          "logical_main_payload_bytes": 8910274560,
+          "active_hot_rows": 79872,
+          "active_logical_rows": 180096,
+          "active_level": 3,
+          "index_device_bytes": 4457103360,
+          "host_capacity_rows": 290176,
+          "host_main_bytes": 8914206720,
+          "effective_host_ratio": 2
+        },
+        {
+          "page_size": 128,
+          "profiled_physical_main_rows": 145024,
+          "main_physical_bytes": 4458545152,
+          "main_mapped_bytes": 4458545152,
+          "logical_capacity_rows": 290048,
+          "logical_main_payload_bytes": 8910274560,
+          "active_hot_rows": 79872,
+          "active_logical_rows": 180096,
+          "active_level": 3,
+          "index_device_bytes": 4457103360,
+          "host_capacity_rows": 290176,
+          "host_main_bytes": 8914206720,
+          "effective_host_ratio": 2
+        },
+        {
+          "page_size": 128,
+          "profiled_physical_main_rows": 145024,
+          "main_physical_bytes": 4458545152,
+          "main_mapped_bytes": 4458545152,
+          "logical_capacity_rows": 290048,
+          "logical_main_payload_bytes": 8910274560,
+          "active_hot_rows": 79872,
+          "active_logical_rows": 180096,
+          "active_level": 3,
+          "index_device_bytes": 4457103360,
+          "host_capacity_rows": 290176,
+          "host_main_bytes": 8914206720,
+          "effective_host_ratio": 2
+        }
+      ]
+    },
+    "E": {
+      "at_release": [
+        {
+          "page_size": 128,
+          "profiled_physical_main_rows": 144896,
+          "main_physical_bytes": 4454350848,
+          "main_mapped_bytes": 4454350848,
+          "logical_capacity_rows": 289792,
+          "logical_main_payload_bytes": 8902410240,
+          "active_hot_rows": 70656,
+          "active_logical_rows": 180096,
+          "active_level": 3,
+          "index_device_bytes": 4453171200,
+          "host_capacity_rows": 289920,
+          "host_main_bytes": 8906342400,
+          "effective_host_ratio": 2
+        },
+        {
+          "page_size": 128,
+          "profiled_physical_main_rows": 144896,
+          "main_physical_bytes": 4454350848,
+          "main_mapped_bytes": 4454350848,
+          "logical_capacity_rows": 289792,
+          "logical_main_payload_bytes": 8902410240,
+          "active_hot_rows": 70656,
+          "active_logical_rows": 180096,
+          "active_level": 3,
+          "index_device_bytes": 4453171200,
+          "host_capacity_rows": 289920,
+          "host_main_bytes": 8906342400,
+          "effective_host_ratio": 2
+        },
+        {
+          "page_size": 128,
+          "profiled_physical_main_rows": 144896,
+          "main_physical_bytes": 4454350848,
+          "main_mapped_bytes": 4454350848,
+          "logical_capacity_rows": 289792,
+          "logical_main_payload_bytes": 8902410240,
+          "active_hot_rows": 70656,
+          "active_logical_rows": 180096,
+          "active_level": 3,
+          "index_device_bytes": 4453171200,
+          "host_capacity_rows": 289920,
+          "host_main_bytes": 8906342400,
+          "effective_host_ratio": 2
+        },
+        {
+          "page_size": 128,
+          "profiled_physical_main_rows": 144896,
+          "main_physical_bytes": 4454350848,
+          "main_mapped_bytes": 4454350848,
+          "logical_capacity_rows": 289792,
+          "logical_main_payload_bytes": 8902410240,
+          "active_hot_rows": 70656,
+          "active_logical_rows": 180096,
+          "active_level": 3,
+          "index_device_bytes": 4453171200,
+          "host_capacity_rows": 289920,
+          "host_main_bytes": 8906342400,
+          "effective_host_ratio": 2
+        }
+      ],
+      "at_end": [
+        {
+          "page_size": 128,
+          "profiled_physical_main_rows": 144896,
+          "main_physical_bytes": 4454350848,
+          "main_mapped_bytes": 4404019200,
+          "logical_capacity_rows": 289792,
+          "logical_main_payload_bytes": 8902410240,
+          "active_hot_rows": 79872,
+          "active_logical_rows": 171904,
+          "active_level": 3,
+          "index_device_bytes": 4453171200,
+          "host_capacity_rows": 289920,
+          "host_main_bytes": 8906342400,
+          "effective_host_ratio": 2
+        },
+        {
+          "page_size": 128,
+          "profiled_physical_main_rows": 144896,
+          "main_physical_bytes": 4454350848,
+          "main_mapped_bytes": 4404019200,
+          "logical_capacity_rows": 289792,
+          "logical_main_payload_bytes": 8902410240,
+          "active_hot_rows": 79872,
+          "active_logical_rows": 171904,
+          "active_level": 3,
+          "index_device_bytes": 4453171200,
+          "host_capacity_rows": 289920,
+          "host_main_bytes": 8906342400,
+          "effective_host_ratio": 2
+        },
+        {
+          "page_size": 128,
+          "profiled_physical_main_rows": 144896,
+          "main_physical_bytes": 4454350848,
+          "main_mapped_bytes": 4404019200,
+          "logical_capacity_rows": 289792,
+          "logical_main_payload_bytes": 8902410240,
+          "active_hot_rows": 79872,
+          "active_logical_rows": 171904,
+          "active_level": 3,
+          "index_device_bytes": 4453171200,
+          "host_capacity_rows": 289920,
+          "host_main_bytes": 8906342400,
+          "effective_host_ratio": 2
+        },
+        {
+          "page_size": 128,
+          "profiled_physical_main_rows": 144896,
+          "main_physical_bytes": 4454350848,
+          "main_mapped_bytes": 4404019200,
+          "logical_capacity_rows": 289792,
+          "logical_main_payload_bytes": 8902410240,
+          "active_hot_rows": 79872,
+          "active_logical_rows": 171904,
+          "active_level": 3,
+          "index_device_bytes": 4453171200,
+          "host_capacity_rows": 289920,
+          "host_main_bytes": 8906342400,
+          "effective_host_ratio": 2
+        }
+      ]
+    }
+  },
+  "cross_arm_output_check": {
+    "same_wave_identity": true,
+    "requests": 16,
+    "complete_512_token_suffixes_matching": 16,
+    "independent_native_reference": false
+  }
+}

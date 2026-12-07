@@ -49,7 +49,7 @@ vLLM Hybrid HiSparse 按请求管理页的驻留：放得下的页留在 GPU，�
 | `memory` | `chunk_mib`（物理 chunk 大小，2 的幂且至少 2 MiB，即 A100 上的 VMM 粒度）、`precapture_levels`（steady 版启动时捕获哪些级别的 Graph，其余首次用到时捕获） |
 | `features` | 见“开关与开销” |
 
-`runtime/fixtures/elastic/` 有五份示例：`minimax_m3_steady.json`（6 组 × 8 层，按 11 月 24 日实测 miss 率从低到高，12 个最高 miss 层常驻）、`minimax_m3_smooth_slo.json`（同样 48 层按 2 层一组、TPOT SLO 60 ms）、`glm52_smooth.json`（`by_miss_rate`、3 层一组、follower 常驻卸载）、`dsv32_steady.json`（8 层一组、第 0 层常驻）和 `dsv4_flash_steady.json`（21 个 C4 层里 miss 率最低的 16 个按 11 月 24 日约 29 Ki 上下文档的实测排序，4 组 × 4 层，其余 5 个常驻）。
+`runtime/fixtures/elastic/` 包含下列示例：`minimax_m3_steady.json`（6 组 × 8 层，按 11 月 24 日实测 miss 率从低到高，12 个最高 miss 层常驻）、`minimax_m3_smooth_slo.json`（同样 48 层按 2 层一组、TPOT SLO 60 ms）、`glm52_smooth.json`（显式按层号、3 层一组、follower 常驻卸载）、`dsv32_steady.json`（8 层一组、第 0 层常驻）和 `dsv4_flash_steady.json`（21 个 C4 层里 miss 率最低的 16 个按 11 月 24 日约 29 Ki 上下文档的实测排序，4 组 × 4 层，其余 5 个常驻）。
 
 ## 显存布局
 
@@ -105,7 +105,13 @@ controller 在 TP rank 0 上每 `interval_steps` 个 decode batch 决策一次�
 t_l(B, ctx) = exposed_l × (fixed_us + per_request_us × B + B × min(selected_rows, ctx) × miss_l(ctx) × bytes_per_miss / h2d_bandwidth)
 ```
 
-`miss_l` 按上下文分档取自实测；MiniMax 的固定开销与带宽来自 `data/a100-hisparse-graph-and-c4-20261124.json` 中换入核耗时对 miss 数的拟合（固定项约 0，约 10.9 GB/s）。`base(B)` 在服务运行时在线拟合（实测步长减去模型给出的卸载开销，指数遗忘的加权最小二乘），所以模型只需要把两个卸载集合的差值算对。SLO 检查为 `T × tail_factor + margin_ms ≤ tpot_ms`。
+`miss_l` 按上下文分档取自实测；MiniMax 用 11 月 27 日 A100 TP8、B1 native organic 融合核中位数 4.096 µs 作低负载先验，再用 11 月 24 日三个高 batch 档对固定截距重拟合每 miss 斜率。这个先验含自然工作量，不是实测零 miss 截距。B1 强制 1 行 / 128 行块的融合核为 21.472 / 37.105 µs；两个强制臂分别减去 full resident：每臂每层按完整 decoder span 选最慢 rank，按层配对求 span 差，再对 60 层取中位数，得到 29.236 / 42.566 µs，相对 forced planning 的整层增量仅为 4.466 / 18.053 µs。强制选择自身改变路径，整层和端到端 TPOT 是不同窗口，不能把差值作为所有 batch 或其他模型的固定税。`exposed` 与逐层可加性仍需同 batch、上下文和请求轨迹的相邻级别对照验证；在线 base 会吸收当前级别的残差，无法纠正切换到另一层组时的反事实偏差。`base(B)` 在服务运行时在线拟合（实测步长减去模型给出的卸载开销，指数遗忘的加权最小二乘），所以模型只需要把两个卸载集合的差值算对。SLO 检查为 `T × tail_factor + margin_ms ≤ tpot_ms`。
+
+GLM-5.1 量化模型使用 `runtime/fixtures/elastic/glm51_quant_steady.json` 从显式 `by_layer_id` 顺序开始，每组 8 层并保留第 0 层。GLM-5.2 与 DS-V3.2 示例也显式按层号；0.15 是成本估算 prior。要启用实测排序，请在目标 GLM-5.1 量化 checkpoint、TP、top-k、hot buffer 和相同 Graph 模式运行原生 HiSparse，按上下文分桶，对各层累加 misses / lookups（先加计数再相除）。把每档结果写入配置的 `profile.miss_rate[上下文上界字符串][层号字符串]`，设置 `layers.eviction_order="by_miss_rate"`。每档都要覆盖所有候选层，缺测会报错。保留独立请求轨迹，对比按层号与实测排序的固定级别 TPOT/p95 和吞吐。GLM-5.1 尚无实测排序或带宽校准。
+
+issue 13 的作者以 60 层 MiniMax 对比全层与部分层开启 HiSparse 的管理开销。[原评论与图](https://github.com/6Mikao9/request-layer-aware-hisparse/issues/13#issuecomment-7214804961)。同一实验的 B1 无插桩 TPOT（ms）为 full resident 13.159、forced one row 18.464、forced one block 19.052，分别差 5.305 和 5.893 ms。模型的零载荷融合核先验即使简单乘 60 也只有 0.246 ms；这几个数的测量范围与执行路径不同，大小差异提示不能把融合核预测作为端到端 SLO 上界。实验比较独立 replay，不能从这组数据给每个 elastic 层组分摊固定 TPOT，也不能用它校准 GLM。
+
+所有模型均可只给 TPOT 目标；dry-run 的 `slo_evidence=unverified_prediction` 表示未经验证的启发式预测。若选择显式实测上界模式，以目标 checkpoint、量化、TP、Graph bucket、offload 分组及相同 P/D 导入、备份设置作配对 replay：同一请求轨迹分别固定 level 0 和待用级别，交替运行多次。在独立轨迹上验证每个工作区间的端到端 TPOT 尾部，记录含测量不确定度的绝对上界（ms）。将其作为 `slo.measured_bounds` 的数组项，字段为 `level, batch_min, batch_max, ctx_min, ctx_max, upper_ms`；batch 和平均上下文范围为闭区间。仅在一处测量时，最小值与最大值取同一个值。部署配置变更后应重新采样。控制器取命中的所有上界与在线预测的最大值，再应用 tail factor 与 margin；对给了数组但未覆盖的工作点禁止继续卸载。没有基线预测时也禁止因压力新卸载。准入层仍保留一个请求作为启动与推进的下限，因此超预算的 B1 请求不会被无限期封锁，不能据此承诺每个请求达标。
 
 每次决策：
 
@@ -147,8 +153,9 @@ DeepSeek-V4 的接入：`DeepSeekV4TokenToKVPool._make_kv_pool` 构造 `HiSparse
 | `slo_admission`（有 SLO 时开） | 按模型限制准入 | 排队变长，换 TPOT |
 | `throughput_guard`（开） | 多卸一组要换来至少 `min_gain` 的吞吐 | 无；关掉后只要装得下就卸 |
 | `fused_route`（开） | CUDA 路由核 | 首次绑定时一次 JIT 编译；关掉后常驻层每层每步多十几个小 Graph 节点，smooth 版每层再多二十多个 |
+| `combined_peak_readback`（关） | 策略观测时，同设备的 logical/hot 峰值合为一次主机读回 | 两次峰值归约照常执行，另做一次 `stack`。异设备沿用各自读回。性能影响待 GPU 验证。 |
 
-模拟器里 `min_gain` 是吞吐与 TPOT 的主要旋钮：MiniMax、8–32 Ki 输入、到达率 2 和 4 时，0.02 比 0.1 吞吐高 0.4–2.3%，TPOT p50 高 21–28%。默认值偏吞吐；更看重 TPOT 时调大，或者直接给 SLO。
+模拟器中可用 `min_gain` 调节吞吐保护，具体结果见下表。
 
 ## 复用的实现与相关工作
 
@@ -177,11 +184,11 @@ Python 3.12 + CPU PyTorch，共 49 项：
 
 | 到达率（条/秒） | full_resident | stock | fixed:3 | hybrid | elastic（min_gain 0.02） | elastic（0.1） |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | 617 tok/s，TPOT p50 23.7 ms | 507，56.3 | 605，28.4 | 617，23.8 | 613，27.8 | 615，25.1 |
-| 2 | 755，25.1 | 520，56.5 | 646，28.8 | 750，38.7 | 794，33.9 | 785，33.9 |
-| 4 | 765，25.1 | 525，56.4 | 653，28.8 | 760，38.6 | 802，34.0 | 797，33.9 |
+| 1 | 617，23.7 | 512，55.7 | 605，28.4 | 617，23.8 | 613，27.8 | 615，25.1 |
+| 2 | 755，25.1 | 525，55.9 | 646，28.8 | 753，38.5 | 795，33.9 | 786，33.8 |
+| 4 | 765，25.1 | 530，55.9 | 653，28.8 | 763，38.4 | 807，33.9 | 798，33.9 |
 
-过载时（2、4）模型给出 elastic 的吞吐比 hybrid 高约 5–6%，TPOT p50 低约 12%。到达率 1 时 elastic 的 TPOT 比 hybrid 高 6–17%：突发排队时 controller 卸到第 2、3 级换 TTFT，再等 `dwell_steps` 才回填。这些数只说明控制逻辑按预期工作，结论要看 A100。
+每格依次为 tok/s 和 TPOT p50（ms）。完整 CPU 重放指标见 `data/elastic-minimax-cpu-replay.json`。
 
 ## 运行
 

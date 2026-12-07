@@ -1,0 +1,189 @@
+{
+  "plan_sha256": "7f631eec54a1b1e0c6f90a3fcf484bafea7447f628de53506b1614a17f1579d2",
+  "summary_sha256": "9e958e05cc0d3902976d1aedb4053a99723f72ac92b5ceafacacda4995a1ebcd",
+  "private_wave_sha256": "3b97cdfad3f1c8e0acbb43029e18eca52034ef47acc1aaa73b934b734d18bc38",
+  "rank_sha256": [
+    "da8100c75e7546caae63ec8587b8c88675dd3ae76d827588d6df37b1f1f80a88",
+    "d13c793fbd2a7fd4bd4d28a6080c7c11967671b5c60926ebbb99111ff7670344",
+    "cb99fb441cb28c50c8634a85c76a2eef889a1fc3f011333e64c8a2a448168150",
+    "15e28e9564df29810dda0dd48de953099ca73d3d1e9b5be9778327e7f688fa06",
+    "a4aa0623d2be2d2c96ad54205bc0f2d390b131c4c3f096ae34244b1f4a9502ce",
+    "2de9d366e2a89f7f17298dab4c754be4a5c7a5a76b167d6f9fe291ab6a9164ab",
+    "b42ba686507b6c7d45287624f73c93db87b22440711ffed1801a0f15589b8609",
+    "2fafc74e0479007f8e12d2aa19b9dc47a02ec213566b0fdf4bba7b54ef3ce3ec"
+  ],
+  "server_log_sha256": "0f9628731fa798aa045bde2c6555047a8393da80ef44a11d6dffd68a52cfd620",
+  "policy_pair_sha256": "5f07d5bba2680d3f729a8f34ed2739fe5f8e44d7d96f0b225e6cb4d5964bdd12",
+  "config_sha256": "04251179347d1c44583d83f7b3c96e55f32384c9438fe42cb5d619cd590d3c00",
+  "offloaded_layers": [
+    0,
+    1,
+    2,
+    3,
+    15,
+    18,
+    47,
+    58
+  ],
+  "budget": {
+    "status": "attested",
+    "target_bytes": 43352326144,
+    "profiled_bytes_per_rank": [
+      43420712960,
+      43420712960,
+      43420712960,
+      43420712960,
+      43420712960,
+      43420712960,
+      43420712960,
+      43420712960
+    ],
+    "max_total_num_tokens_per_rank": [
+      705536,
+      705536,
+      705536,
+      705536,
+      705536,
+      705536,
+      705536,
+      705536
+    ],
+    "max_running_requests_per_rank": [
+      32,
+      32,
+      32,
+      32,
+      32,
+      32,
+      32,
+      32
+    ]
+  },
+  "capacity": {
+    "release": {
+      "device_main_and_index_bytes": [
+        43352326144,
+        43352326144,
+        43352326144,
+        43352326144,
+        43352326144,
+        43352326144,
+        43352326144,
+        43352326144
+      ],
+      "host_main_bytes": [
+        43352064000,
+        43352064000,
+        43352064000,
+        43352064000,
+        43352064000,
+        43352064000,
+        43352064000,
+        43352064000
+      ],
+      "active_logical_rows": [
+        1015680,
+        1015680,
+        1015680,
+        1015680,
+        1015680,
+        1015680,
+        1015680,
+        1015680
+      ],
+      "active_hot_rows": [
+        145664,
+        145664,
+        145664,
+        145664,
+        145664,
+        145664,
+        145664,
+        145664
+      ]
+    },
+    "end": {
+      "device_main_and_index_bytes": [
+        43352326144,
+        43352326144,
+        43352326144,
+        43352326144,
+        43352326144,
+        43352326144,
+        43352326144,
+        43352326144
+      ],
+      "host_main_bytes": [
+        43352064000,
+        43352064000,
+        43352064000,
+        43352064000,
+        43352064000,
+        43352064000,
+        43352064000,
+        43352064000
+      ],
+      "active_logical_rows": [
+        1015680,
+        1015680,
+        1015680,
+        1015680,
+        1015680,
+        1015680,
+        1015680,
+        1015680
+      ],
+      "active_hot_rows": [
+        168960,
+        168960,
+        168960,
+        168960,
+        168960,
+        168960,
+        168960,
+        168960
+      ]
+    }
+  },
+  "clocks": {
+    "cuda": {
+      "elapsed_ms_by_rank": [
+        9321.0078125,
+        9321.064453125,
+        9321.0087890625,
+        9320.9794921875,
+        9321.0087890625,
+        9321.0615234375,
+        9321.0234375,
+        9321.041015625
+      ],
+      "slowest_rank_step_ms": 36.41040802001953,
+      "tokens_per_s": 878.8695798851098
+    },
+    "host": {
+      "elapsed_ms_by_rank": [
+        9319.56617,
+        9319.62397,
+        9319.585507,
+        9319.585186,
+        9319.691373,
+        9319.633019,
+        9319.623674,
+        9319.574675
+      ],
+      "slowest_rank_step_ms": 36.40504442578125,
+      "tokens_per_s": 878.9990646828687
+    }
+  },
+  "output_consistency": {
+    "status": "suffix_mismatch",
+    "matching_requests": 0,
+    "independent_native_reference_verified": false
+  },
+  "sse": {
+    "actual_window_received_tokens": 8192,
+    "actual_window_received_tokens_s": 878.543509705326,
+    "coalesced_interior_boundaries": 0,
+    "wave_frontiers_complete": true
+  }
+}

@@ -1,0 +1,13 @@
+anon N0=14123376640 N1=0
+file N0=2950459392 N1=8192
+kernel_stack N0=7438336 N1=65536
+pagetables N0=159604736 N1=0
+Name:	python3
+Cpus_allowed_list:	0-31,64-95
+Mems_allowed_list:	0
+Name:	python3
+Cpus_allowed_list:	0-31,64-95
+Mems_allowed_list:	0
+Name:	python3
+Cpus_allowed_list:	0-31,64-95
+Mems_allowed_list:	0
